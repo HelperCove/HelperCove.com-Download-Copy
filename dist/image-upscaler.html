@@ -1,0 +1,719 @@
+<!--
+================================================================================
+ZONE 1: METADATA & AUDIT RECEIPT (HelperCove v2)
+Tool Name:        Image Upscaler
+Tool Slug:        image-upscaler
+Version:          2.0.0
+License:          GNU AGPL-3.0 (Public Utility - Zero Ads, Zero Tracking)
+Formula/Source:   Live ImageUpscaler Stage 1 (2026-12-18): Canvas 2D high-quality resampling at 2x/3x/4x, 3x3 box blur denoise (60/40 blend), unsharp mask (strength/100 * 1.1)
+CSP profile:      P0 (connect-src 'none')
+Model(s):         none
+Audit Receipt:
+  Builder+Annotator: Freebuff Subagent (Step 1 BUILDER / SELF_SMOKE)  2026-12-26  reports/review/image-upscaler-build.md
+  Lead:      pending  2026-12-26  pending  findings n / fixed n / accepted n
+  Security:  pending  2026-12-26  pending  rounds n
+  QA:        pending  2026-12-26  pending  Big5 pending  Fallback n/a
+  Fix rounds: n    Final sign-off: pending
+SHA-256 (dist):   9fac7c1727113b55d8b0b9423e04fb6f1d59d901c030d8eabaad5844c98df2c2
+================================================================================
+-->
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Image Upscaler - HelperCove (Private, Offline)</title><style>
+/* ===== ZONE 2 START: CSS (system fonts, high contrast) ===== */
+:root{color-scheme:light;--bg:#ffffff;--ink:#111111;--muted:#404040;--line:#111111;--link:#0849b8;--accent:#111111;--on-accent:#ffffff;--focus:#0849b8;--logo-wave:#ffffff;--ok:#0d6330;--err:#a8201a;--warn:#9c3d00;--c-pdf:#a8201a;--on-pdf:#ffffff;--c-img:#0849b8;--on-img:#ffffff;--c-av:#0d6330;--on-av:#ffffff;--c-text:#1f1f1f;--on-text:#ffffff;--c-money:#ffc21a;--on-money:#000000;--c-work:#9c3d00;--on-work:#ffffff;--c-home:#005d66;--on-home:#ffffff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121212;--ink:#ffffff;--muted:#cccccc;--line:#ffffff;--link:#93bbff;--accent:#ffffff;--on-accent:#000000;--focus:#ffc21a;--logo-wave:#000000;--ok:#74dd93;--err:#ff9a92;--warn:#ffc21a;--c-pdf:#ff9a92;--on-pdf:#000000;--c-img:#93bbff;--on-img:#000000;--c-av:#74dd93;--on-av:#000000;--c-text:#e8e8e8;--on-text:#000000;--c-money:#ffc21a;--on-money:#000000;--c-work:#ffa566;--on-work:#000000;--c-home:#63d6e0;--on-home:#000000}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121212;--ink:#ffffff;--muted:#cccccc;--line:#ffffff;--link:#93bbff;--accent:#ffffff;--on-accent:#000000;--focus:#ffc21a;--logo-wave:#000000;--ok:#74dd93;--err:#ff9a92;--warn:#ffc21a;--c-pdf:#ff9a92;--on-pdf:#000000;--c-img:#93bbff;--on-img:#000000;--c-av:#74dd93;--on-av:#000000;--c-text:#e8e8e8;--on-text:#000000;--c-money:#ffc21a;--on-money:#000000;--c-work:#ffa566;--on-work:#000000;--c-home:#63d6e0;--on-home:#000000}
+:root{--body:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--display:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--r:14px;--bw:2px;--max:1120px}
+.hue-pdf{--hue:var(--c-pdf);--on-hue:var(--on-pdf)}
+.hue-img{--hue:var(--c-img);--on-hue:var(--on-img)}
+.hue-av{--hue:var(--c-av);--on-hue:var(--on-av)}
+.hue-text{--hue:var(--c-text);--on-hue:var(--on-text)}
+.hue-money{--hue:var(--c-money);--on-hue:var(--on-money)}
+.hue-work{--hue:var(--c-work);--on-hue:var(--on-work)}
+.hue-home{--hue:var(--c-home);--on-hue:var(--on-home)}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 var(--body);overflow-wrap:break-word}
+a{color:var(--link);text-underline-offset:.18em}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0 0 .5em;text-wrap:balance}
+h1{font-weight:900;letter-spacing:-.02em}
+h2{font-weight:800}
+button,input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:var(--bw) solid var(--line);border-radius:var(--r);min-height:44px}
+input,select,textarea{padding:.45rem .7rem;width:100%}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+input[type=range]{padding:0;border:0;accent-color:var(--accent)}
+input[type=checkbox],input[type=radio]{width:auto;min-height:0}
+button,.pill{cursor:pointer;padding:.5rem 1rem;font-weight:700;border-radius:28px}
+button:disabled{cursor:not-allowed;border-style:dashed;background:var(--bg);color:var(--muted);border-color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;border:var(--bw) solid var(--line);color:var(--ink);text-decoration:none}
+.btn-main{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.actions .btn-main{background:var(--hue);color:var(--on-hue);border-color:var(--hue);min-height:56px;font-size:1.1rem;flex:1 1 220px}
+.hue-money .actions .btn-main{border-color:var(--line)}
+.actions .btn-main:disabled{background:var(--bg);color:var(--muted);border-color:var(--muted)}
+button:hover,.pill:hover,summary:hover{text-decoration:underline;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.skip{position:absolute;left:8px;top:-90px;background:var(--bg);color:var(--ink);border:3px solid var(--ink);padding:.6rem 1rem;z-index:9;font-weight:700}
+.skip:focus{top:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding-inline:16px}
+.head{border-bottom:2px solid var(--line)}
+.head .wrap{display:flex;align-items:center;gap:.5rem .9rem;flex-wrap:wrap;padding-block:12px}
+.brand{display:flex;align-items:center;gap:.55rem;font:800 1.3rem/1 var(--display);color:inherit;text-decoration:none;margin-right:auto}
+.head nav a{color:inherit;font-weight:600}
+@media(max-width:420px){.head .wrap{gap:8px}.brand{font-size:1.1rem;gap:.35rem}.brand svg{width:26px;height:26px}.head button{padding-inline:.6rem}.head nav a{font-size:.92rem}}
+.band{background:var(--hue);color:var(--on-hue);padding-block:24px;margin-bottom:24px}
+.band h1{margin:0 0 .2em;font-size:clamp(2rem,7vw,3rem)}
+.band p{margin:0;font-size:1.1rem}
+.band a{color:inherit;font-weight:700}
+.band :focus-visible{outline-color:var(--on-hue)}
+.controls{border:3px solid var(--line);border-radius:var(--r);padding:16px}
+.stage{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.stage.two{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}}
+.fields{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.fields>*{min-width:0}
+.fields .full{grid-column:1/-1}
+label,.lab{display:block;font-weight:700;margin-bottom:.25rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-width:56px;padding-inline:.6rem}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.note{color:var(--muted);font-size:.92rem}
+.status.ok{color:var(--ok)}
+.status.err{color:var(--err);font-weight:700}
+.warn{color:var(--warn);font-weight:700}
+.keep{border:3px solid var(--line);border-radius:var(--r);padding:16px;margin-top:28px;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+.keep p{margin:0}
+.keep h2{margin:0;font-size:1.2rem}
+.get{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.inspect{font-size:.85rem}
+.prose{max-width:68ch;margin-top:32px}
+.prose table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;vertical-align:top;padding:.5rem .6rem .5rem 0;border-bottom:1px solid var(--line)}
+details{border:var(--bw) solid var(--line);border-radius:var(--r);margin-bottom:10px}
+summary{cursor:pointer;padding:.75rem .9rem;font-weight:700;min-height:44px}
+details>p{margin:0;padding:0 .9rem .9rem;max-width:68ch}
+.foot{margin-top:40px;padding-block:24px 32px;border-top:var(--bw) solid var(--line)}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+/* Page-specific CSS (shared variables only) */
+.status{margin-top:.75rem;min-height:1.4em}
+.iu-sub{font-size:1.05rem;margin:0 0 .5rem}
+.iu-drop{border:2px dashed var(--line);border-radius:var(--r);padding:14px;margin-bottom:12px}
+.iu-drop.is-drag{border-style:solid;outline:3px solid var(--focus)}
+.iu-drop p{margin:0 0 .5rem}
+.iu-file{padding:.35rem;background:var(--bg)}
+.iu-note{border-left:6px solid var(--hue);padding:.5rem .75rem;margin:12px 0 0;background:var(--bg)}
+.iu-meta{display:grid;gap:6px;margin-top:12px;font-size:.95rem}
+.iu-meta span{display:block;min-width:0}
+.iu-meta strong{overflow-wrap:anywhere}
+.iu-warnings{margin:.5rem 0 0}
+.iu-warnings:empty{display:none}
+.iu-form{margin-top:14px}
+.iu-check{display:flex;gap:.5rem;align-items:flex-start;font-weight:600;margin:0}
+.iu-check input{margin-top:.35rem;flex:0 0 auto}
+.iu-range-row{display:flex;align-items:center;gap:.6rem}
+.iu-range-row input{flex:1 1 auto}
+.iu-range-row output{font-weight:800;min-width:3ch;text-align:right}
+.iu-preview{min-width:0}
+.iu-stage{position:relative;border:2px solid var(--line);border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;background:var(--bg)}
+.iu-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.iu-stage:not(.is-set) img{display:none}
+.iu-after-wrap{position:absolute;inset:0;clip-path:polygon(0 0,var(--iu-pos,50%) 0,var(--iu-pos,50%) 100%,0 100%)}
+.iu-tag{position:absolute;top:8px;font-size:.8rem;font-weight:700;padding:.15rem .45rem;border-radius:8px;background:var(--ink);color:var(--bg);max-width:46%}
+.iu-tag-before{left:8px}
+.iu-tag-after{right:8px}
+.iu-divider{position:absolute;top:0;bottom:0;left:var(--iu-pos,50%);width:3px;margin-left:-1px;background:var(--ink);pointer-events:none}
+.iu-empty{border:2px dashed var(--line);border-radius:var(--r);padding:18px;text-align:center;color:var(--muted);margin-bottom:10px}
+.iu-slider-row{margin-top:10px}
+.iu-hint{margin:.6rem 0 0}
+.iu-actions button{flex:1 1 auto}
+.iu-actions .btn-main{flex:1 1 220px}
+@media(max-width:420px){.iu-actions button{width:100%}}
+/* ===== ZONE 2 END ===== */
+</style></head><body class="tool hue-img"><a class="skip" href="#main">Skip to content</a><header class="head"><div class="wrap"><a class="brand" href="index.html" data-home><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" rx="7" fill="currentColor"/><path d="M7 21c3-8 7-8 9-2s6 6 9-3" fill="none" stroke="var(--logo-wave)" stroke-width="3" stroke-linecap="round"/></svg><span>HelperCove</span></a><nav aria-label="Site" data-web-only><a href="index.html">All tools</a></nav><button type="button" id="themeBtn" aria-label="Switch to dark theme"><span id="themeLabel">Dark</span></button></div></header><main id="main" tabindex="-1"><div class="band"><div class="wrap"><p><a href="index.html#img" data-category>Images and design</a></p><h1>Image Upscaler</h1><p>Enlarge JPG, PNG or WebP photos 2x to 4x on this device with standard resampling and sharpening. No upload, no watermark.</p></div></div><div class="wrap"><section class="stage two" aria-label="Tool workspace"><div class="controls"><h2 class="iu-sub">Choose an image</h2><div class="iu-drop" id="iuDrop"><p>Drop a photo here, or use the picker. The photo stays on this device.</p><label for="iuFile">Image file (JPG, PNG or WebP, up to 100 MB)</label><input type="file" id="iuFile" class="iu-file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"></div><p class="iu-note"><strong>Standard enlargement, not AI.</strong> Your photo is enlarged with standard resampling and sharpening. It cannot create real detail that was not in the photo. No AI model is used, and nothing is uploaded.</p><div class="iu-meta"><span>File: <strong id="iuFileName">—</strong></span><span>Original: <strong id="iuOriginalDims">—</strong></span><span>File size: <strong id="iuFileSize">—</strong></span><span>Result: <strong id="iuResultDims">—</strong></span><span>Est. working memory: <strong id="iuMemory">—</strong></span></div><p class="warn iu-warnings" id="iuWarnings"></p><div class="fields iu-form"><div><label for="iuScale">Scale</label><select id="iuScale"><option value="2" selected>2x</option><option value="3">3x</option><option value="4">4x</option></select></div><div><label for="iuFormat">Output format</label><select id="iuFormat"><option value="png" selected>PNG (keeps transparency)</option><option value="jpeg">JPG</option><option value="webp">WebP</option></select></div><div class="full"><label for="iuSharp">Sharpening (unsharp mask)</label><div class="iu-range-row"><input type="range" id="iuSharp" min="0" max="100" step="1" value="40"><output id="iuSharpOut" for="iuSharp">40</output></div></div><div class="full"><label class="iu-check"><input type="checkbox" id="iuDenoise"> Light denoise before scaling (photos with noise or grain)</label></div></div><div class="actions iu-actions"><button type="button" id="iuUpscale" class="btn-main" disabled>Upscale image</button><button type="button" id="iuDownload" disabled>Download PNG</button><button type="button" id="iuCopy" disabled>Copy summary</button><button type="button" id="reset-btn">Reset</button></div><div id="iuStatus" class="status" role="status" aria-live="polite">Choose a JPG, PNG, or WebP image to begin.</div><p class="note iu-hint">Output is capped at 8,000 px per side. Photos over 30 megapixels show a warning. Upscaling cannot fix motion blur or recover true detail; review results before use.</p></div><div class="iu-preview"><div class="iu-empty" id="iuEmpty">Your before/after preview appears here at matched zoom.</div><div class="iu-stage" id="iuStage" role="group" aria-label="Before and after preview"><img id="iuBeforeImg" alt=""><div class="iu-after-wrap" id="iuAfterWrap"><img id="iuAfterImg" alt=""></div><span class="iu-tag iu-tag-before" id="iuBeforeTag" hidden>Before</span><span class="iu-tag iu-tag-after" id="iuAfterTag" hidden>After</span><div class="iu-divider" id="iuDivider" hidden></div></div><div class="iu-slider-row" id="iuSliderRow" hidden><label for="iuCompare">Compare original and result</label><input type="range" id="iuCompare" min="0" max="100" step="1" value="50"></div></div></section><div class="keep" data-web-only><div><h2>Keep a copy</h2><p>One file. Works without internet.</p><p class="note">Running v2.0.0 — check helpercove.com for updates.</p></div><div class="get"><a class="pill" href="image-upscaler.html" download="helpercove-image-upscaler.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>Download this tool</a><a class="inspect" href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/src/image-upscaler.html" rel="noopener noreferrer">Inspect Annotated Source</a></div></div><section class="prose" aria-label="About this tool"><h2>How it works</h2><ol><li>Choose or drop a JPG, PNG, or WebP photo. Its pixel size, file size, and estimated result size and memory show right away.</li><li>Pick 2x, 3x, or 4x, a light sharpening amount, optional light denoise for noisy photos, and an output format.</li><li>Press Upscale image. The browser resamples the photo and applies the unsharp mask on this device.</li><li>Drag the compare slider to check original against result at matched zoom, then download PNG, JPG, or WebP. Files are named helpercove-upscaled-YYYYMMDD with the matching extension.</li></ol><h2>Honest limits</h2><p>This page enlarges a photo with standard resampling and sharpening. It cannot create real detail that was not in the photo. Sharpening can add crispness and halos, and light denoise can soften fine texture, so review the result before you use it. Motion blur and out-of-focus areas stay blurred. Very large photos (over 30 megapixels, or a result over 8,000 pixels on a side) show warnings or are refused by the cap. Output memory use is an estimate; close other tabs if the browser is slow. No image leaves your device and the page makes no network requests.</p><h2>Frequently asked questions</h2><details><summary>Does this create real detail or use AI?</summary><p>No. The photo is enlarged with standard resampling and sharpening. It cannot create real detail that was not in the photo. No AI model is used.</p></details><details><summary>Is my photo uploaded?</summary><p>No. Reading, resampling, sharpening and export all happen in your browser tab. There are no network requests.</p></details><details><summary>What is the maximum output size?</summary><p>Output is capped at 8,000 pixels per side. A photo over 30 megapixels shows a warning because decoding and enlarging it can be slow.</p></details><details><summary>Which formats are supported?</summary><p>Open JPG, PNG or WebP. Save as PNG (keeps transparency), JPG or WebP.</p></details><details><summary>Can upscaling fix motion blur?</summary><p>No. Blurred photos stay blurred; upscaling makes pixels larger and can sharpen edges, but it cannot recover detail that was never captured. Review results before you use them.</p></details><p class="note">For general information only. Review each result before you rely on it.</p></section></div></main><footer class="foot"><div class="wrap"><p><a href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/audit/image-upscaler/AUDIT.md" rel="noopener noreferrer">View Audit Ledger</a></p><details><summary>Verify privacy</summary><p>Press F12 &rarr; Network &rarr; run the tool &rarr; confirm 0 requests. The browser itself blocks any network call (connect-src 'none'). You can disconnect Wi-Fi and it still works.</p></details><details><summary>Support HelperCove (optional, no ads)</summary><p>Free public utility software. Support is optional: GitHub Sponsors or Ko-fi. No popups, no account walls.</p></details></div></footer><script>
+"use strict";
+const MAX_FILE_BYTES = 100 * 1048576;
+const MAX_SIDE = 8000;
+const MIN_SIDE = 1;
+const SCALES = [2, 3, 4];
+const WARN_INPUT_MP = 30;
+const WARN_MEM_MB = 200;
+const DENOISE_AMOUNT = 0.6;
+const SHARP_GAIN = 1.1;
+const SHARP_MAX = 100;
+const SHARP_DEFAULT = 40;
+const JPEG_QUALITY = 0.92;
+const BYTES_PER_PIXEL = 4;
+const MAX_COPY_LEN = 600;
+const ALLOWED_EXT = /\.(jpe?g|png|webp)$/i;
+const ALLOWED_MIME = /^image\/(jpeg|png|webp)$/i;
+const MSG = {
+idle: "Choose a JPG, PNG, or WebP image to begin.",
+reading: "Reading image…",
+loaded: "Image loaded: {w} × {h} px. Press Upscale image.",
+ready: "Ready: {w} × {h} will become {tw} × {th} px. Press Upscale image.",
+dirty: "Settings changed. Press Upscale image to refresh the result.",
+working: "Enlarging to {tw} × {th} px…",
+runLabel: "Upscale image",
+workingLabel: "Working…",
+done: "Done: {tw} × {th} px, {size}. This photo was enlarged with standard resampling and sharpening. It cannot create real detail that was not in the photo.",
+downloadPrefix: "Download ",
+downloaded: "Downloaded {name} ({w} × {h} px, {size}).",
+copied: "Summary copied to the clipboard.",
+copyFail: "Could not copy automatically. Select the summary text and copy it.",
+reset: "Cleared. Choose a JPG, PNG, or WebP image to begin.",
+origDims: "{w} × {h} px ({mp} MP)",
+resultDims: "{w} × {h} px ({mp} MP)",
+overCapDims: "Over cap ({w} × {h} px)",
+memoryAbout: "about {mb} MB",
+memoryTooBig: "too large for this cap",
+errEmpty: "That file is empty. Choose a JPG, PNG, or WebP image.",
+errType: "That file is not a supported image. Choose a JPG, PNG, or WebP.",
+errBig: "That image is over {mb} MB. Use a smaller file first.",
+errDecode: "Could not open that image. It may be damaged or not a real JPG, PNG, or WebP.",
+errDims: "The image has no valid pixel size.",
+errScale: "Choose a scale of 2x, 3x, or 4x.",
+errOverCap: "Output would be {w} × {h} px, over the {cap} px per-side cap. Choose a smaller scale.",
+errCanvas: "This browser cannot prepare a drawing canvas, so the image cannot be enlarged here.",
+errEncode: "Could not save the enlarged image. Try a smaller image, a lower scale, or lower sharpening.",
+errRun: "Could not enlarge this image. It may be too large for this device or in an unsupported format. Try a smaller image, a lower scale, or lower sharpening.",
+warnInputMP: "This photo is over 30 megapixels ({mp} MP). Decoding and enlarging it may be slow or run out of memory on small devices.",
+warnMem: "Estimated working memory for the result is about {mb} MB. Close other tabs if the browser feels slow.",
+warnNone: "none",
+warnJoin: " ",
+summary: "HelperCove Image Upscaler summary\nFile: {name} ({fsize})\nOriginal: {w} × {h} px ({imp} MP)\nScale: {scale}x\nOutput: {tw} × {th} px ({omp} MP), {fmt}, about {mem} MB\nWarnings: {warn}\nNote: Photo enlarged with standard resampling and sharpening. It cannot create real detail that was not in the photo.",
+suffixPNG: "PNG",
+suffixJPG: "JPG",
+suffixWebP: "WebP"
+};
+function isFiniteNumber(v) {
+return typeof Number(v) === "number" && isFinite(Number(v));
+}
+function fill(text, values) {
+return String(text).replace(/\{(\w+)\}/g, function (m, k) {
+return Object.prototype.hasOwnProperty.call(values || {}, k) ? String(values[k]) : m;
+});
+}
+function round1(n) {
+var v = Number(n);
+return isFinite(v) ? Math.round(v * 10) / 10 : 0;
+}
+function clamp01(n) {
+var v = Number(n);
+return isFinite(v) ? Math.max(0, Math.min(1, v)) : 0;
+}
+function parseScale(raw) {
+var n = Number(raw);
+if (!isFiniteNumber(raw) || SCALES.indexOf(n) === -1) return null;
+return n;
+}
+function parseSharp(raw) {
+if (!isFiniteNumber(raw)) return SHARP_DEFAULT;
+var n = Math.round(Number(raw));
+return Math.max(0, Math.min(SHARP_MAX, n));
+}
+function parseFormat(raw) {
+var f = String(raw || "").toLowerCase();
+if (f === "jpg" || f === "jpeg") return "jpeg";
+if (f === "webp") return "webp";
+if (f === "png") return "png";
+return null;
+}
+function validateFileMeta(meta) {
+var m = meta || {};
+var name = String(m.name || "");
+var type = String(m.type || "");
+var size = Number(m.size);
+if (!isFinite(size) || size < 0) return { ok: false, code: "type", error: MSG.errType };
+if (size === 0) return { ok: false, code: "empty", error: MSG.errEmpty };
+if (!ALLOWED_MIME.test(type) && !ALLOWED_EXT.test(name)) return { ok: false, code: "type", error: MSG.errType };
+if (size > MAX_FILE_BYTES) {
+return { ok: false, code: "big", error: fill(MSG.errBig, { mb: Math.round(MAX_FILE_BYTES / 1048576) }) };
+}
+return { ok: true };
+}
+function computeTargetSize(w, h, scale) {
+if (!isFiniteNumber(w) || !isFiniteNumber(h) || Number(w) < MIN_SIDE || Number(h) < MIN_SIDE) {
+return { ok: false, error: MSG.errDims };
+}
+if (SCALES.indexOf(Number(scale)) === -1) return { ok: false, error: MSG.errScale };
+var width = Math.round(Number(w) * Number(scale));
+var height = Math.round(Number(h) * Number(scale));
+if (width > MAX_SIDE || height > MAX_SIDE) {
+return {
+ok: false, width: width, height: height,
+error: fill(MSG.errOverCap, { w: width, h: height, cap: MAX_SIDE.toLocaleString("en-US") })
+};
+}
+return { ok: true, width: width, height: height };
+}
+function memoryEstimate(w, h) {
+var bytes = Math.max(0, Number(w) || 0) * Math.max(0, Number(h) || 0) * BYTES_PER_PIXEL;
+return { bytes: bytes, mb: round1(bytes / 1048576) };
+}
+function analyze(w, h, scale) {
+var warnings = [];
+var ww = Number(w), hh = Number(h);
+var inputMP = (isFinite(ww) && isFinite(hh)) ? ww * hh / 1e6 : 0;
+if (inputMP > WARN_INPUT_MP) warnings.push(fill(MSG.warnInputMP, { mp: round1(inputMP) }));
+var target = computeTargetSize(ww, hh, scale);
+var factor = isFiniteNumber(scale) ? Number(scale) : 1;
+var estW = target.width || Math.round(ww * factor);
+var estH = target.height || Math.round(hh * factor);
+var mem = memoryEstimate(estW, estH);
+if (mem.mb > WARN_MEM_MB) warnings.push(fill(MSG.warnMem, { mb: mem.mb }));
+return {
+ok: target.ok, error: target.error || "", warnings: warnings,
+width: estW, height: estH, inputMP: inputMP, outputMP: estW * estH / 1e6, memoryMB: mem.mb
+};
+}
+function formatBytes(n) {
+var v = Number(n);
+if (!isFinite(v) || v < 0) return "0 B";
+if (v >= 1048576) return (v / 1048576).toFixed(1) + " MB";
+if (v >= 1024) return Math.round(v / 1024) + " KB";
+return v + " B";
+}
+function boxBlurRGB(src, w, h) {
+var out = new Float32Array(src.length);
+for (var y = 0; y < h; y++) {
+var ym = (y > 0 ? y - 1 : y) * w, yp = (y < h - 1 ? y + 1 : y) * w, yc = y * w;
+for (var x = 0; x < w; x++) {
+var xm = x > 0 ? x - 1 : x, xp = x < w - 1 ? x + 1 : x;
+var i = (yc + x) * 4;
+var a = (ym + xm) * 4, b = (ym + x) * 4, c = (ym + xp) * 4;
+var d = (yc + xm) * 4, e = i, f = (yc + xp) * 4;
+var g = (yp + xm) * 4, hh = (yp + x) * 4, k = (yp + xp) * 4;
+out[i] = (src[a] + src[b] + src[c] + src[d] + src[e] + src[f] + src[g] + src[hh] + src[k]) / 9;
+out[i + 1] = (src[a + 1] + src[b + 1] + src[c + 1] + src[d + 1] + src[e + 1] + src[f + 1] + src[g + 1] + src[hh + 1] + src[k + 1]) / 9;
+out[i + 2] = (src[a + 2] + src[b + 2] + src[c + 2] + src[d + 2] + src[e + 2] + src[f + 2] + src[g + 2] + src[hh + 2] + src[k + 2]) / 9;
+}
+}
+return out;
+}
+function denoiseRGBA(data, w, h, amount) {
+var a = clamp01(amount);
+if (a <= 0 || w < 1 || h < 1) return data;
+var blur = boxBlurRGB(data, w, h);
+var out = new Uint8ClampedArray(data);
+for (var i = 0; i < data.length; i += 4) {
+out[i] = data[i] * (1 - a) + blur[i] * a;
+out[i + 1] = data[i + 1] * (1 - a) + blur[i + 1] * a;
+out[i + 2] = data[i + 2] * (1 - a) + blur[i + 2] * a;
+out[i + 3] = data[i + 3];
+}
+return out;
+}
+function unsharpRGBA(data, w, h, strength) {
+var s = Math.max(0, Math.min(SHARP_MAX, Number(strength) || 0)) / 100;
+if (s <= 0 || w < 1 || h < 1) return data;
+var k = s * SHARP_GAIN;
+var blur = boxBlurRGB(data, w, h);
+var out = new Uint8ClampedArray(data);
+for (var i = 0; i < data.length; i += 4) {
+out[i] = data[i] + k * (data[i] - blur[i]);
+out[i + 1] = data[i + 1] + k * (data[i + 1] - blur[i + 1]);
+out[i + 2] = data[i + 2] + k * (data[i + 2] - blur[i + 2]);
+out[i + 3] = data[i + 3];
+}
+return out;
+}
+function extensionFor(format) {
+var f = String(format || "png").toLowerCase();
+if (f === "jpeg" || f === "jpg") return "jpg";
+if (f === "webp") return "webp";
+return "png";
+}
+function mimeFor(format) {
+var ext = extensionFor(format);
+if (ext === "jpg") return "image/jpeg";
+if (ext === "webp") return "image/webp";
+return "image/png";
+}
+function dateStamp(d) {
+var date = d || new Date();
+return date.getFullYear() + String(date.getMonth() + 1).padStart(2, "0") + String(date.getDate()).padStart(2, "0");
+}
+function filenameFor(format, d) {
+return "helpercove-upscaled-" + dateStamp(d) + "." + extensionFor(format);
+}
+function summaryText(info) {
+var v = info || {};
+var warns = Array.isArray(v.warnings) && v.warnings.length ? v.warnings.join(MSG.warnJoin) : MSG.warnNone;
+var text = fill(MSG.summary, {
+name: String(v.name || "image"),
+fsize: formatBytes(v.fileSize),
+w: Number(v.w) || 0, h: Number(v.h) || 0, imp: round1((Number(v.w) || 0) * (Number(v.h) || 0) / 1e6),
+scale: Number(v.scale) || 0,
+tw: Number(v.tw) || 0, th: Number(v.th) || 0, omp: round1((Number(v.tw) || 0) * (Number(v.th) || 0) / 1e6),
+fmt: String(v.format || "png").toUpperCase(), mem: round1(v.memoryMB),
+warn: warns
+});
+return text.length > MAX_COPY_LEN ? text.slice(0, MAX_COPY_LEN - 1) + "…" : text;
+}
+(function () {
+var el = {};
+[
+"iuDrop", "iuFile", "iuFileName", "iuOriginalDims", "iuFileSize", "iuResultDims", "iuMemory", "iuWarnings",
+"iuScale", "iuFormat", "iuSharp", "iuSharpOut", "iuDenoise", "iuUpscale", "iuDownload", "iuCopy", "reset-btn",
+"iuStatus", "iuEmpty", "iuStage", "iuBeforeImg", "iuAfterImg", "iuAfterWrap", "iuBeforeTag", "iuAfterTag",
+"iuSliderRow", "iuCompare", "iuDivider"
+].forEach(function (id) { el[id] = document.getElementById(id); });
+var state = {
+file: null, img: null, w: 0, h: 0, beforeUrl: "", afterUrl: "", loading: false, busy: false,
+dirty: false, resultBlob: null, resultFormat: "", resultW: 0, resultH: 0, lastName: ""
+};
+function setStatus(text, kind) {
+el.iuStatus.textContent = String(text == null ? "" : text);
+el.iuStatus.className = "status" + (kind ? " " + kind : "");
+}
+function nextFrame() {
+return new Promise(function (resolve) { setTimeout(resolve, 0); });
+}
+function currentAnalysis() {
+return analyze(state.w, state.h, Number(el.iuScale.value));
+}
+function currentFormat() {
+return parseFormat(el.iuFormat.value) || "png";
+}
+function updateFormatLabel() {
+var ext = extensionFor(currentFormat());
+var word = ext === "jpg" ? MSG.suffixJPG : (ext === "webp" ? MSG.suffixWebP : MSG.suffixPNG);
+el.iuDownload.textContent = MSG.downloadPrefix + word;
+}
+function refreshControls() {
+var busy = state.busy || state.loading;
+var okTarget = !!state.img && currentAnalysis().ok;
+var hasResult = !!state.resultBlob && !state.dirty;
+el.iuUpscale.disabled = busy || !okTarget;
+el.iuDownload.disabled = busy || !hasResult;
+el.iuCopy.disabled = busy || !hasResult;
+el.iuFile.disabled = state.busy;
+el.iuScale.disabled = state.busy;
+el.iuFormat.disabled = state.busy;
+el.iuSharp.disabled = state.busy;
+el.iuDenoise.disabled = state.busy;
+el.iuCompare.disabled = state.busy;
+el["reset-btn"].disabled = state.busy;
+}
+function updateCompare() {
+var v = Number(el.iuCompare.value);
+if (!isFinite(v)) v = 50;
+v = Math.max(0, Math.min(100, v));
+el.iuStage.style.setProperty("--iu-pos", v + "%");
+}
+function invalidateResult() {
+if (state.afterUrl) { URL.revokeObjectURL(state.afterUrl); state.afterUrl = ""; }
+state.resultBlob = null; state.resultFormat = ""; state.resultW = 0; state.resultH = 0; state.lastName = "";
+el.iuAfterImg.removeAttribute("src");
+el.iuAfterImg.alt = "";
+el.iuSliderRow.hidden = true;
+el.iuDivider.hidden = true;
+el.iuAfterTag.hidden = true;
+if (state.img) {
+el.iuStage.style.aspectRatio = state.w + " / " + state.h;
+el.iuBeforeTag.textContent = "Before " + state.w + " × " + state.h;
+el.iuBeforeTag.hidden = false;
+}
+state.dirty = false;
+}
+function resetControls() {
+el.iuScale.value = "2";
+el.iuFormat.value = "png";
+el.iuSharp.value = String(SHARP_DEFAULT);
+el.iuSharpOut.textContent = String(SHARP_DEFAULT);
+el.iuDenoise.checked = false;
+el.iuCompare.value = "50";
+updateCompare();
+updateFormatLabel();
+}
+function resetAll(keepOptions) {
+invalidateResult();
+if (state.beforeUrl) { URL.revokeObjectURL(state.beforeUrl); state.beforeUrl = ""; }
+state.file = null; state.img = null; state.w = 0; state.h = 0;
+el.iuBeforeImg.removeAttribute("src");
+el.iuBeforeImg.alt = "";
+el.iuStage.classList.remove("is-set");
+el.iuStage.style.aspectRatio = "";
+el.iuEmpty.hidden = false;
+el.iuBeforeTag.hidden = true;
+el.iuFileName.textContent = "—";
+el.iuOriginalDims.textContent = "—";
+el.iuFileSize.textContent = "—";
+el.iuResultDims.textContent = "—";
+el.iuMemory.textContent = "—";
+el.iuWarnings.textContent = "";
+if (!keepOptions) resetControls();
+refreshControls();
+}
+function refreshInfo() {
+if (!state.img) return;
+var a = currentAnalysis();
+el.iuOriginalDims.textContent = fill(MSG.origDims, { w: state.w, h: state.h, mp: round1(a.inputMP) });
+el.iuResultDims.textContent = a.ok
+? fill(MSG.resultDims, { w: a.width, h: a.height, mp: round1(a.outputMP) })
+: fill(MSG.overCapDims, { w: a.width, h: a.height });
+el.iuMemory.textContent = a.ok ? fill(MSG.memoryAbout, { mb: a.memoryMB }) : MSG.memoryTooBig;
+el.iuWarnings.textContent = a.warnings.join(MSG.warnJoin);
+if (!a.ok) {
+setStatus(a.error, "error");
+} else if (state.dirty) {
+setStatus(MSG.dirty, "warn");
+} else if (!state.resultBlob) {
+setStatus(fill(MSG.ready, { w: state.w, h: state.h, tw: a.width, th: a.height }), "");
+}
+refreshControls();
+}
+function markDirty() {
+if (state.resultBlob) state.dirty = true;
+refreshInfo();
+}
+async function loadFile(file) {
+if (state.busy || state.loading || !file) return;
+resetAll(true);
+state.loading = true;
+refreshControls();
+setStatus(MSG.reading, "");
+var url = "";
+try {
+var meta = validateFileMeta({ name: file.name, type: file.type, size: file.size });
+if (!meta.ok) throw new Error(meta.error);
+url = URL.createObjectURL(file);
+var img = new Image();
+img.decoding = "async";
+img.src = url;
+try {
+await img.decode();
+} catch (err) {
+URL.revokeObjectURL(url);
+throw new Error(MSG.errDecode);
+}
+var w = img.naturalWidth, h = img.naturalHeight;
+if (!w || !h) { URL.revokeObjectURL(url); throw new Error(MSG.errDecode); }
+state.file = file; state.img = img; state.w = w; state.h = h; state.beforeUrl = url;
+el.iuBeforeImg.src = url;
+el.iuBeforeImg.alt = "Original preview: " + (file.name || "image") + " at " + w + " by " + h + " pixels";
+el.iuStage.style.aspectRatio = w + " / " + h;
+el.iuStage.classList.add("is-set");
+el.iuEmpty.hidden = true;
+el.iuFileName.textContent = file.name || "image";
+el.iuFileSize.textContent = formatBytes(file.size);
+el.iuBeforeTag.textContent = "Before " + w + " × " + h;
+el.iuBeforeTag.hidden = false;
+state.loading = false;
+refreshInfo();
+if (currentAnalysis().ok) setStatus(fill(MSG.loaded, { w: w, h: h }), "ok");
+} catch (err) {
+state.loading = false;
+if (url && !state.beforeUrl) URL.revokeObjectURL(url);
+setStatus(err && err.message ? err.message : MSG.errDecode, "error");
+refreshControls();
+}
+}
+function toBlobPromise(canvas, mime) {
+return new Promise(function (resolve) {
+try { canvas.toBlob(resolve, mime, JPEG_QUALITY); } catch (err) { resolve(null); }
+});
+}
+async function upscale() {
+if (state.busy || !state.img) return;
+var a = currentAnalysis();
+if (!a.ok) { setStatus(a.error, "error"); return; }
+var scale = parseScale(el.iuScale.value);
+var format = currentFormat();
+var mime = mimeFor(format);
+var sharp = parseSharp(el.iuSharp.value);
+var tw = a.width, th = a.height;
+state.busy = true;
+invalidateResult();
+refreshControls();
+setStatus(fill(MSG.working, { tw: tw, th: th }), "");
+el.iuUpscale.textContent = MSG.workingLabel;
+await nextFrame();
+var outCanvas = null, srcCanvas = null;
+try {
+var source = state.img;
+if (el.iuDenoise.checked) {
+srcCanvas = document.createElement("canvas");
+srcCanvas.width = state.w; srcCanvas.height = state.h;
+var sctx = srcCanvas.getContext("2d", { willReadFrequently: true });
+if (!sctx) throw new Error(MSG.errCanvas);
+sctx.drawImage(state.img, 0, 0);
+var sdata = sctx.getImageData(0, 0, state.w, state.h);
+var cleaned = denoiseRGBA(sdata.data, state.w, state.h, DENOISE_AMOUNT);
+sctx.putImageData(new ImageData(cleaned, state.w, state.h), 0, 0);
+source = srcCanvas;
+}
+await nextFrame();
+outCanvas = document.createElement("canvas");
+outCanvas.width = tw; outCanvas.height = th;
+var ctx = outCanvas.getContext("2d", { willReadFrequently: sharp > 0 });
+if (!ctx) throw new Error(MSG.errCanvas);
+if (extensionFor(format) === "jpg") { ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, tw, th); }
+ctx.imageSmoothingEnabled = true;
+ctx.imageSmoothingQuality = "high";
+ctx.drawImage(source, 0, 0, tw, th);
+if (sharp > 0) {
+await nextFrame();
+var outData = ctx.getImageData(0, 0, tw, th);
+var sharpened = unsharpRGBA(outData.data, tw, th, sharp);
+ctx.putImageData(new ImageData(sharpened, tw, th), 0, 0);
+}
+await nextFrame();
+var blob = await toBlobPromise(outCanvas, mime);
+if (!blob) throw new Error(MSG.errEncode);
+var outUrl = URL.createObjectURL(blob);
+state.resultBlob = blob; state.resultFormat = format; state.resultW = tw; state.resultH = th;
+state.afterUrl = outUrl; state.dirty = false;
+el.iuAfterImg.src = outUrl;
+el.iuAfterImg.alt = "Upscaled preview: " + tw + " by " + th + " pixels";
+el.iuStage.style.aspectRatio = tw + " / " + th;
+el.iuAfterTag.textContent = "After " + tw + " × " + th;
+el.iuAfterTag.hidden = false;
+el.iuSliderRow.hidden = false;
+el.iuDivider.hidden = false;
+el.iuCompare.value = "50";
+updateCompare();
+updateFormatLabel();
+setStatus(fill(MSG.done, { tw: tw, th: th, size: formatBytes(blob.size) }), "ok");
+state.busy = false;
+el.iuUpscale.textContent = MSG.runLabel;
+refreshControls();
+} catch (err) {
+state.busy = false;
+el.iuUpscale.textContent = MSG.runLabel;
+var msg = err && err.message && (err.message === MSG.errCanvas || err.message === MSG.errEncode) ? err.message : MSG.errRun;
+refreshControls();
+setStatus(msg, "error");
+} finally {
+if (outCanvas) { outCanvas.width = 1; outCanvas.height = 1; }
+if (srcCanvas) { srcCanvas.width = 1; srcCanvas.height = 1; }
+}
+}
+function downloadResult() {
+if (!state.resultBlob || state.dirty) return;
+var name = filenameFor(state.resultFormat);
+var url = URL.createObjectURL(state.resultBlob);
+var a = document.createElement("a");
+a.href = url; a.download = name; a.rel = "noopener";
+document.body.appendChild(a);
+a.click();
+a.remove();
+setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+state.lastName = name;
+setStatus(fill(MSG.downloaded, { name: name, w: state.resultW, h: state.resultH, size: formatBytes(state.resultBlob.size) }), "ok");
+}
+function copySummary() {
+if (!state.resultBlob || state.dirty) return;
+var a = currentAnalysis();
+var text = summaryText({
+name: state.file && state.file.name || "image", fileSize: state.file && state.file.size || 0,
+w: state.w, h: state.h, scale: Number(el.iuScale.value), format: state.resultFormat,
+tw: state.resultW, th: state.resultH, memoryMB: a.memoryMB, warnings: a.warnings
+});
+function fallbackCopy() {
+var box = document.createElement("textarea");
+box.value = text;
+box.setAttribute("readonly", "");
+box.className = "sr";
+document.body.appendChild(box);
+box.select();
+var ok = false;
+try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+box.remove();
+setStatus(ok ? MSG.copied : MSG.copyFail, ok ? "ok" : "warn");
+}
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(text).then(function () { setStatus(MSG.copied, "ok"); }, fallbackCopy);
+} else {
+fallbackCopy();
+}
+}
+function onResetClick() {
+if (state.busy || state.loading) return;
+resetAll(false);
+setStatus(MSG.reset, "");
+el.iuFile.focus();
+}
+function onFileChange() {
+var f = el.iuFile.files && el.iuFile.files[0];
+if (f) loadFile(f);
+}
+function onDragOver(e) {
+e.preventDefault();
+el.iuDrop.classList.add("is-drag");
+}
+function onDragLeave(e) {
+e.preventDefault();
+el.iuDrop.classList.remove("is-drag");
+}
+function onDrop(e) {
+e.preventDefault();
+el.iuDrop.classList.remove("is-drag");
+if (state.busy || state.loading) return;
+var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+if (f) loadFile(f);
+}
+function onSharpInput() {
+el.iuSharpOut.textContent = String(parseSharp(el.iuSharp.value));
+markDirty();
+}
+function onFormatChange() {
+updateFormatLabel();
+markDirty();
+}
+function isPlainEscape(e) {
+return e.key === "Escape" && !e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey;
+}
+function onKeyDown(e) {
+if (isPlainEscape(e)) onResetClick();
+}
+function bindEvents() {
+el.iuFile.addEventListener("change", onFileChange);
+el.iuDrop.addEventListener("dragenter", onDragOver);
+el.iuDrop.addEventListener("dragover", onDragOver);
+el.iuDrop.addEventListener("dragleave", onDragLeave);
+el.iuDrop.addEventListener("drop", onDrop);
+el.iuScale.addEventListener("change", markDirty);
+el.iuFormat.addEventListener("change", onFormatChange);
+el.iuSharp.addEventListener("input", onSharpInput);
+el.iuDenoise.addEventListener("change", markDirty);
+el.iuCompare.addEventListener("input", updateCompare);
+el.iuUpscale.addEventListener("click", upscale);
+el.iuDownload.addEventListener("click", downloadResult);
+el.iuCopy.addEventListener("click", copySummary);
+el["reset-btn"].addEventListener("click", onResetClick);
+document.addEventListener("keydown", onKeyDown);
+}
+updateCompare();
+updateFormatLabel();
+bindEvents();
+refreshControls();
+setStatus(MSG.idle, "");
+})();
+function applyTheme(theme) {
+document.documentElement.dataset.theme = theme;
+document.getElementById("themeBtn").setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
+document.getElementById("themeLabel").textContent = theme === "dark" ? "Light" : "Dark";
+}
+(function initTheme() {
+var choice = null;
+var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+applyTheme(mq && mq.matches ? "dark" : "light");
+if (mq) {
+var followSystem = function (ev) { if (!choice) applyTheme(ev.matches ? "dark" : "light"); };
+if (mq.addEventListener) mq.addEventListener("change", followSystem);
+else if (mq.addListener) mq.addListener(followSystem);
+}
+function onThemeClick() {
+var current = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+choice = current === "dark" ? "light" : "dark";
+applyTheme(choice);
+}
+document.getElementById("themeBtn").addEventListener("click", onThemeClick);
+})();
+(function hideWebOnlyOnFile() {
+if (location.protocol !== "file:") return;
+document.querySelectorAll("[data-web-only]").forEach(function (el) { el.hidden = true; });
+document.querySelectorAll(".brand, a[data-category]").forEach(function (a) { a.removeAttribute("href"); });
+})();
+</script></body></html>

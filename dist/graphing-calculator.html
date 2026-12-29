@@ -1,0 +1,1796 @@
+<!--
+================================================================================
+ZONE 1: METADATA & AUDIT RECEIPT (HelperCove v2)
+Tool Name:        Scientific and Graphing Calculator
+Tool Slug:        graphing-calculator
+Version:          2.0.0
+License:          GNU AGPL-3.0 (Public Utility - Zero Ads, Zero Tracking)
+Formula/Source:   Recursive-descent expression parser and numeric evaluator
+                  (no code generation); x-y canvas plot with adaptive tick
+                  steps; root scan by sign change plus bisection (ported from
+                  the live v1 GraphingCalculator tool, row 152).
+CSP profile:      P0 (connect-src 'none')
+Model(s):         none
+Audit Receipt:
+  Builder+Annotator: Freebuff Desktop (Step 1 builder)  2026-12-27  reports/review/graphing-calculator-build.md
+  Lead:      pending  2026-12-27  pending
+  Security:  pending  2026-12-27  pending
+  QA:        pending  2026-12-27  pending
+  Fix rounds: 0    Final sign-off: pending
+SHA-256 (dist):   2df866f67a736c64b92170da70acac845a53a217a73e1d96421f064ed864be32
+================================================================================
+-->
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Scientific and Graphing Calculator - HelperCove (Private, Offline)</title><style>
+/* ===== ZONE 2 START: CSS (system fonts, high contrast) ===== */
+:root{color-scheme:light;--bg:#ffffff;--ink:#111111;--muted:#404040;--line:#111111;--link:#0849b8;--accent:#111111;--on-accent:#ffffff;--focus:#0849b8;--logo-wave:#ffffff;--ok:#0d6330;--err:#a8201a;--warn:#9c3d00;--c-pdf:#a8201a;--on-pdf:#ffffff;--c-img:#0849b8;--on-img:#ffffff;--c-av:#0d6330;--on-av:#ffffff;--c-text:#1f1f1f;--on-text:#ffffff;--c-money:#ffc21a;--on-money:#000000;--c-work:#9c3d00;--on-work:#ffffff;--c-home:#005d66;--on-home:#ffffff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121212;--ink:#ffffff;--muted:#cccccc;--line:#ffffff;--link:#93bbff;--accent:#ffffff;--on-accent:#000000;--focus:#ffc21a;--logo-wave:#000000;--ok:#74dd93;--err:#ff9a92;--warn:#ffc21a;--c-pdf:#ff9a92;--on-pdf:#000000;--c-img:#93bbff;--on-img:#000000;--c-av:#74dd93;--on-av:#000000;--c-text:#e8e8e8;--on-text:#000000;--c-money:#ffc21a;--on-money:#000000;--c-work:#ffa566;--on-work:#000000;--c-home:#63d6e0;--on-home:#000000}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121212;--ink:#ffffff;--muted:#cccccc;--line:#ffffff;--link:#93bbff;--accent:#ffffff;--on-accent:#000000;--focus:#ffc21a;--logo-wave:#000000;--ok:#74dd93;--err:#ff9a92;--warn:#ffc21a;--c-pdf:#ff9a92;--on-pdf:#000000;--c-img:#93bbff;--on-img:#000000;--c-av:#74dd93;--on-av:#000000;--c-text:#e8e8e8;--on-text:#000000;--c-money:#ffc21a;--on-money:#000000;--c-work:#ffa566;--on-work:#000000;--c-home:#63d6e0;--on-home:#000000}
+:root{--body:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--display:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--r:14px;--bw:2px;--max:1120px}
+.hue-pdf{--hue:var(--c-pdf);--on-hue:var(--on-pdf)}
+.hue-img{--hue:var(--c-img);--on-hue:var(--on-img)}
+.hue-av{--hue:var(--c-av);--on-hue:var(--on-av)}
+.hue-text{--hue:var(--c-text);--on-hue:var(--on-text)}
+.hue-money{--hue:var(--c-money);--on-hue:var(--on-money)}
+.hue-work{--hue:var(--c-work);--on-hue:var(--on-work)}
+.hue-home{--hue:var(--c-home);--on-hue:var(--on-home)}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 var(--body);overflow-wrap:break-word}
+a{color:var(--link);text-underline-offset:.18em}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0 0 .5em;text-wrap:balance}
+h1{font-weight:900;letter-spacing:-.02em}
+h2{font-weight:800}
+button,input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:var(--bw) solid var(--line);border-radius:var(--r);min-height:44px}
+input,select,textarea{padding:.45rem .7rem;width:100%}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+input[type=range]{padding:0;border:0;accent-color:var(--accent)}
+input[type=checkbox],input[type=radio]{width:auto;min-height:0}
+button,.pill{cursor:pointer;padding:.5rem 1rem;font-weight:700;border-radius:28px}
+button:disabled{cursor:not-allowed;border-style:dashed;background:var(--bg);color:var(--muted);border-color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;border:var(--bw) solid var(--line);color:var(--ink);text-decoration:none}
+.btn-main{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.actions .btn-main{background:var(--hue);color:var(--on-hue);border-color:var(--hue);min-height:56px;font-size:1.1rem;flex:1 1 220px}
+.hue-money .actions .btn-main{border-color:var(--line)}
+.actions .btn-main:disabled{background:var(--bg);color:var(--muted);border-color:var(--muted)}
+button:hover,.pill:hover,summary:hover{text-decoration:underline;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.skip{position:absolute;left:8px;top:-90px;background:var(--bg);color:var(--ink);border:3px solid var(--ink);padding:.6rem 1rem;z-index:9;font-weight:700}
+.skip:focus{top:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding-inline:16px}
+.head{border-bottom:2px solid var(--line)}
+.head .wrap{display:flex;align-items:center;gap:.5rem .9rem;flex-wrap:wrap;padding-block:12px}
+.brand{display:flex;align-items:center;gap:.55rem;font:800 1.3rem/1 var(--display);color:inherit;text-decoration:none;margin-right:auto}
+.head nav a{color:inherit;font-weight:600}
+@media(max-width:420px){.head .wrap{gap:8px}.brand{font-size:1.1rem;gap:.35rem}.brand svg{width:26px;height:26px}.head button{padding-inline:.6rem}.head nav a{font-size:.92rem}}
+.band{background:var(--hue);color:var(--on-hue);padding-block:24px;margin-bottom:24px}
+.band h1{margin:0 0 .2em;font-size:clamp(1.7rem,6vw,2.8rem)}
+.band p{margin:0;font-size:1.1rem}
+.band a{color:inherit;font-weight:700}
+.band :focus-visible{outline-color:var(--on-hue)}
+.controls{border:3px solid var(--line);border-radius:var(--r);padding:16px}
+.stage{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+.fields{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.fields>*{min-width:0}
+.fields .full{grid-column:1/-1}
+label,.lab{display:block;font-weight:700;margin-bottom:.25rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-width:56px;padding-inline:.6rem}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.note{color:var(--muted);font-size:.92rem}
+.status{margin:.25rem 0 .75rem;min-height:1.4em}
+.status.ok{color:var(--ok)}
+.status.err{color:var(--err);font-weight:700}
+.warn{color:var(--warn);font-weight:700}
+.keep{border:3px solid var(--line);border-radius:var(--r);padding:16px;margin-top:28px;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+.keep p{margin:0}
+.keep h2{margin:0;font-size:1.2rem}
+.get{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.inspect{font-size:.85rem}
+.prose{max-width:68ch;margin-top:32px}
+.prose table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;vertical-align:top;padding:.5rem .6rem .5rem 0;border-bottom:1px solid var(--line)}
+details{border:var(--bw) solid var(--line);border-radius:var(--r);margin-bottom:10px}
+summary{cursor:pointer;padding:.75rem .9rem;font-weight:700;min-height:44px}
+details>p{margin:0;padding:0 .9rem .9rem;max-width:68ch}
+.foot{margin-top:40px;padding-block:24px 32px;border-top:var(--bw) solid var(--line)}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+/* Page-specific CSS (shared variables only) */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.panel h2{font-size:1.25rem;margin-top:22px}
+.panel h2:first-child{margin-top:0}
+.preview{font:700 1.3rem/1.3 var(--display);margin:.5rem 0;overflow-wrap:anywhere;min-height:1.7em}
+.preview.is-hint{font-weight:400;font-size:.95rem;color:var(--muted)}
+.preview.is-error{color:var(--err);font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:12px 0}
+.row label{margin:0}
+.row select{width:auto;min-width:96px}
+.row input[readonly]{flex:1 1 240px;width:auto;min-width:0}
+.keypad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0}
+@media(min-width:520px){.keypad{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.keypad .key{padding:.35rem .2rem;font-weight:700;font-size:.92rem;border-radius:10px;min-height:44px}
+.history-list{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.history-list li{display:flex;gap:8px;align-items:stretch;min-width:0}
+.hist-btn{flex:1 1 auto;min-width:0;text-align:left;border-radius:10px;font-weight:600;padding:.5rem .7rem;overflow-wrap:anywhere}
+.hist-angle{display:inline-flex;align-items:center;padding:0 .5rem;border:2px solid var(--line);border-radius:10px;font-size:.8rem;font-weight:700}
+.empty-note{margin:.4rem 0;color:var(--muted)}
+.fn-list{display:grid;gap:10px}
+.fn-row{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:6px 8px;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.fn-row:last-child{border-bottom:0;padding-bottom:0}
+.fn-swatch{width:16px;height:16px;border:2px solid var(--line);border-radius:4px;display:inline-block}
+.fn-label{margin:0;font-weight:700}
+.fn-row .check-line{display:inline-flex;align-items:center;gap:4px;margin:0;font-weight:600;font-size:.9rem}
+.fn-err{grid-column:1/-1;margin:0;color:var(--err);font-weight:700;font-size:.9rem}
+.canvas-wrap{border:3px solid var(--line);border-radius:var(--r);overflow:hidden;background:#ffffff;margin:12px 0}
+.canvas-wrap canvas{display:block;width:100%;height:360px;max-width:100%;touch-action:none;cursor:crosshair}
+.canvas-wrap canvas.grabbing{cursor:grabbing}
+@media(max-width:520px){.canvas-wrap canvas{height:280px}}
+.window-grid,.table-controls{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr));margin:12px 0}
+.window-grid>*,.table-controls>*{min-width:0}
+.table-controls .row{grid-column:1/-1;margin:0}
+.trace{margin:.6rem 0;font-weight:600;white-space:pre-line;overflow-wrap:anywhere}
+#rootsOut{white-space:pre-line;overflow-wrap:anywhere}
+.table-wrap{overflow-x:auto;max-width:100%;margin-top:8px}
+.data-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.data-table th,.data-table td{border-bottom:1px solid var(--line);padding:.4rem .5rem;text-align:left;white-space:nowrap}
+.data-table td.num{font-variant-numeric:tabular-nums}
+.examples{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.help-list li{margin-bottom:.4rem}
+.print-view{display:none}
+@media print{
+body{background:#ffffff;color:#111111}
+.skip,.head,.band,.controls,.keep,.prose,.foot{display:none!important}
+.print-view{display:block!important}
+.print-view h1{font-size:1.6rem}
+.print-view .pl-graph{max-width:100%;height:auto;border:1px solid #111111}
+.print-view table{width:100%;border-collapse:collapse;font-size:.85rem}
+.print-view th,.print-view td{border:1px solid #111111;padding:.25rem .4rem;text-align:left}
+.print-note{font-size:.85rem}
+}
+/* ===== ZONE 2 END ===== */
+</style></head><body class="tool hue-work"><a class="skip" href="#main">Skip to content</a><header class="head"><div class="wrap"><a class="brand" href="index.html" data-home><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" rx="7" fill="currentColor"/><path d="M7 21c3-8 7-8 9-2s6 6 9-3" fill="none" stroke="var(--logo-wave)" stroke-width="3" stroke-linecap="round"/></svg><span>HelperCove</span></a><nav aria-label="Site" data-web-only><a href="index.html">All tools</a></nav><button type="button" id="themeBtn" aria-label="Switch to dark theme"><span id="themeLabel">Dark</span></button></div></header><main id="main" tabindex="-1"><div class="band"><div class="wrap"><p><a href="index.html#math" data-category>Math and time</a></p><h1>Scientific and Graphing Calculator</h1><p>A numeric calculator with memory keys and history, plus a graph of up to four functions of x. Runs on your device.</p></div></div><div class="wrap"><section class="stage" aria-label="Tool workspace"><div class="controls"><p id="status" class="status" role="status" aria-live="polite"></p><nav class="tabs" role="tablist" aria-label="Calculator sections"><button type="button" class="tab" role="tab" id="tab-calculator" aria-selected="true" aria-controls="panel-calculator" data-tab="calculator" tabindex="0">Calculator</button><button type="button" class="tab" role="tab" id="tab-graphing" aria-selected="false" aria-controls="panel-graphing" data-tab="graphing" tabindex="-1">Graphing</button><button type="button" class="tab" role="tab" id="tab-help" aria-selected="false" aria-controls="panel-help" data-tab="help" tabindex="-1">Help</button></nav><section id="panel-calculator" class="panel" role="tabpanel" aria-labelledby="tab-calculator"><label for="calcInput">Expression</label><input type="text" id="calcInput" placeholder="e.g. 2 + 3 * sin(45)" autocomplete="off" spellcheck="false" enterkeyhint="done" aria-describedby="calcPreview"><p id="calcPreview" class="preview is-hint" aria-live="polite">Live result preview appears here as you type.</p><div class="row"><label for="angleMode">Angle</label><select id="angleMode"><option value="DEG">DEG</option><option value="RAD">RAD</option></select><span id="memReadout" class="note">Memory: 0</span></div><div class="row chips" role="group" aria-label="Memory keys"><button type="button" id="memClear">MC</button><button type="button" id="memRecall">MR</button><button type="button" id="memAdd">M+</button><button type="button" id="memSub">M&minus;</button></div><div id="keypad" class="keypad" role="group" aria-label="Calculator keys"></div><div class="actions"><button type="button" id="calcEquals" class="btn-main">=</button><button type="button" id="calcClear">Clear</button><button type="button" id="calcBackspace">Backspace</button></div><h2>History</h2><p id="historyEmpty" class="empty-note">No calculations yet. Press Enter or = to save a result here.</p><ul id="historyList" class="history-list"></ul><div class="actions"><button type="button" id="clearHistory">Clear history</button></div><p class="note">History keeps the last 50 calculations until you close or reload the page. Click a history item to load it again.</p></section><section id="panel-graphing" class="panel" role="tabpanel" aria-labelledby="tab-graphing" hidden><h2>Functions of x</h2><div class="fn-list"><div class="fn-row"><span class="fn-swatch" id="fn1swatch" aria-hidden="true"></span><label class="fn-label" for="fn1">y =</label><input type="text" id="fn1" value="x^2" placeholder="x^2 - 4" autocomplete="off" spellcheck="false" aria-label="Function 1 expression"><label class="check-line" for="fn1on"><input type="checkbox" id="fn1on" checked> Show</label><p class="fn-err" id="fn1err" role="alert" hidden></p></div><div class="fn-row"><span class="fn-swatch" id="fn2swatch" aria-hidden="true"></span><label class="fn-label" for="fn2">y =</label><input type="text" id="fn2" value="" placeholder="sin(x)" autocomplete="off" spellcheck="false" aria-label="Function 2 expression"><label class="check-line" for="fn2on"><input type="checkbox" id="fn2on"> Show</label><p class="fn-err" id="fn2err" role="alert" hidden></p></div><div class="fn-row"><span class="fn-swatch" id="fn3swatch" aria-hidden="true"></span><label class="fn-label" for="fn3">y =</label><input type="text" id="fn3" value="" placeholder="2*x + 1" autocomplete="off" spellcheck="false" aria-label="Function 3 expression"><label class="check-line" for="fn3on"><input type="checkbox" id="fn3on"> Show</label><p class="fn-err" id="fn3err" role="alert" hidden></p></div><div class="fn-row"><span class="fn-swatch" id="fn4swatch" aria-hidden="true"></span><label class="fn-label" for="fn4">y =</label><input type="text" id="fn4" value="" placeholder="exp(x/3)" autocomplete="off" spellcheck="false" aria-label="Function 4 expression"><label class="check-line" for="fn4on"><input type="checkbox" id="fn4on"> Show</label><p class="fn-err" id="fn4err" role="alert" hidden></p></div></div><div class="canvas-wrap"><canvas id="graphCanvas" width="800" height="360" role="img" aria-label="Graph of the enabled functions of x"></canvas></div><div class="actions"><button type="button" id="zoomIn" class="btn-main">Zoom in</button><button type="button" id="zoomOut">Zoom out</button><button type="button" id="resetView">Reset view</button><button type="button" id="exportPng">Export PNG</button><button type="button" id="printGraph">Print graph &amp; table</button><button type="button" id="shareLink">Copy share link</button></div><div class="row"><label for="shareOut">Share link</label><input type="text" id="shareOut" readonly placeholder="Press Copy share link to make one"></div><div class="window-grid"><div><label for="winXmin">x min</label><input type="number" id="winXmin" step="any" value="-10"></div><div><label for="winXmax">x max</label><input type="number" id="winXmax" step="any" value="10"></div><div><label for="winYmin">y min</label><input type="number" id="winYmin" step="any" value="-10"></div><div><label for="winYmax">y max</label><input type="number" id="winYmax" step="any" value="10"></div></div><div class="actions"><button type="button" id="applyWindow">Apply window</button></div><p id="traceReadout" class="trace" aria-live="polite">Trace: move the pointer over a curve to read x and y.</p><p class="note">Drag the graph to pan. Scroll or use Zoom in and Zoom out to change the window. Trace values are numeric readouts.</p><h2>Table of values (numeric estimate)</h2><div class="table-controls"><div><label for="tableStart">x start</label><input type="number" id="tableStart" step="any" value="-5"></div><div><label for="tableEnd">x end</label><input type="number" id="tableEnd" step="any" value="5"></div><div><label for="tableStep">Step</label><input type="number" id="tableStep" step="any" value="1"></div><div class="row"><button type="button" id="buildTable">Build table</button><button type="button" id="copyCsv">Copy table CSV</button></div></div><p id="tableMsg" class="note" role="status" aria-live="polite"></p><div id="tableWrap" class="table-wrap"><table class="data-table"><thead><tr id="tableHead"></tr></thead><tbody id="tableBody"></tbody></table></div><h2>Root scan (numeric estimate)</h2><div class="actions"><button type="button" id="findRoots">Find roots in current window</button></div><p id="rootsOut" class="note" role="status" aria-live="polite"></p><p class="note">The root scan looks for sign changes across the current x range and refines each one. It is a numeric estimate only. It can miss a root that only touches the axis, and it does not show algebra steps.</p></section><section id="panel-help" class="panel" role="tabpanel" aria-labelledby="tab-help" hidden><h2>Notation help</h2><ul class="help-list"><li>Operators: <code>+ - * / ^ ( )</code>, constants <code>pi</code> and <code>e</code>, factorial <code>!</code>, percent <code>%</code> (divides by 100).</li><li>Functions: <code>sin cos tan asin acos atan ln log10 log2 sqrt cbrt abs exp floor ceil round</code>. <code>log</code> is an alias for <code>log10</code>. Functions need parentheses, for example <code>sin(x)</code>.</li><li>Implicit multiplication is not supported. Write <code>2*x</code>, not <code>2x</code> or <code>2(x+1)</code>.</li><li>Powers run before unary minus, so <code>-2^2</code> means <code>-(2^2) = -4</code>. Use <code>(-2)^2 = 4</code> for a negative base.</li><li>DEG or RAD changes the input for sin, cos, and tan and the output for asin, acos, and atan.</li><li>Factorial works for whole numbers from 0 to 170.</li><li>Calculator results are numeric only. There is no symbolic simplification and no step-by-step solver.</li><li>In graphing mode, use <code>x</code> as the variable and write <code>y =</code> or <code>f(x) =</code> if you like; both prefixes are accepted.</li><li>Trace values, the table of values, and the root scan are numeric estimates.</li></ul><h2>Calculator examples</h2><div class="examples"><button type="button" data-calc-example="2 + 3 * 4">2 + 3 * 4</button><button type="button" data-calc-example="sin(30)">sin(30)</button><button type="button" data-calc-example="2^10">2^10</button><button type="button" data-calc-example="5!">5!</button><button type="button" data-calc-example="sqrt(144)">sqrt(144)</button><button type="button" data-calc-example="ln(e^3)">ln(e^3)</button></div><h2>Graph examples</h2><div class="examples"><button type="button" data-graph-example="2*x + 1">Linear: 2*x + 1</button><button type="button" data-graph-example="x^2 - 4">Parabola: x^2 - 4</button><button type="button" data-graph-example="sin(x)">Sine: sin(x)</button><button type="button" data-graph-example="2^x">Exponential: 2^x</button></div><p class="note">Graph examples replace Function 1 and turn it on. You can edit or add up to four functions.</p></section></div></section><div class="keep" data-web-only><div><h2>Keep a copy</h2><p>One file. Works without internet.</p><p class="note">Running v2.0.0 &mdash; check helpercove.com for updates.</p></div><div class="get"><a class="pill" href="graphing-calculator.html" download="helpercove-graphing-calculator.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>Download this tool</a><a class="inspect" href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/src/graphing-calculator.html" rel="noopener noreferrer">Inspect Annotated Source</a></div></div><section class="prose" aria-labelledby="guide-heading"><h2 id="guide-heading">How this calculator and grapher works</h2><p>Type an expression in the Calculator tab for a live numeric result. Copy 0.3 is shown from 0.1 + 0.2, so common floating-point noise is hidden. Press Enter or = to save the calculation to history. MC, MR, M+, and M&minus; work like a simple calculator memory. DEG or RAD changes trigonometric functions. In the Graphing tab, enter up to four functions of x. Drag to pan, zoom with the buttons or the wheel, and hover or move the pointer near a curve to trace it. Build a table of values for any x range and step, copy the table as CSV, or print the graph and table together. Export the graph as a PNG or copy a link that restores the functions and window. The parser is our own numeric parser: it never runs text as code, and it does not do symbolic algebra or show solving steps.</p><h3>Numeric results and limits</h3><ul><li>Results are rounded to about 10 significant digits. Very large or very small results use exponent form.</li><li>History keeps the last 50 calculations in memory until you reload or close the page.</li><li>A graph holds up to four functions of x. Window values must stay between -1,000,000,000 and 1,000,000,000.</li><li>A table of values holds up to 1000 rows. A larger range or smaller step shows an error instead.</li><li>Factorial works for whole numbers from 0 to 170. Division by zero, even roots of negative numbers, and logarithms of zero or negative numbers show a clear error.</li><li>The root scan looks for sign changes and lists at most 20 roots per function. It can miss a root that only touches the axis.</li></ul><h3>Privacy and saved copies</h3><p>All calculation and graphing happens on your device in this browser. The page stores nothing: history, memory keys, functions, and window settings stay in memory and reset when you reload or close the page. The <strong>Copy share link</strong> button puts the functions, window, and angle mode into the page address after a <code>#</code> mark; the page reads that address on load to restore the graph, and nothing is sent to a server. A saved copy made with <strong>Download this tool</strong> runs offline and makes no network requests.</p><p class="disclaimer"><strong>Estimate only.</strong> This tool performs numeric calculation and plotting on the values you enter. Trace values, the table of values, and the root scan are numeric estimates only. It is a general helper, not professional advice. Verify important values before you rely on them.</p></section></div></main><div id="printView" class="print-view"></div><footer class="foot"><div class="wrap"><p><a href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/audit/graphing-calculator/AUDIT.md" rel="noopener noreferrer">View Audit Ledger</a></p><details><summary>Verify privacy</summary><p>Press F12 &rarr; Network &rarr; run the tool &rarr; confirm 0 requests. The browser itself blocks any network call (connect-src 'none'). You can disconnect Wi-Fi and it still works.</p></details><details><summary>Support HelperCove (optional, no ads)</summary><p>Free public utility software. Support is optional: <a href="https://ko-fi.com/helpercove" rel="noopener noreferrer">Ko-fi</a>, <a href="https://github.com/sponsors/HelperCove" rel="noopener noreferrer">GitHub Sponsors</a>, or <a href="https://opencollective.com/helpercove" rel="noopener noreferrer">Open Collective</a>. No popups, no account walls.</p></details></div></footer><script>
+"use strict";
+const MAX_FUNCTIONS = 4;
+const HISTORY_MAX = 50;
+const TABLE_MAX_ROWS = 1000;
+const WINDOW_LIMIT = 1e9;
+const MIN_WINDOW_SPAN = 1e-9;
+const FACTORIAL_MAX = 170;
+const ROOT_MAX = 20;
+const ROOT_SAMPLES = 400;
+const ROOT_SAMPLES_MIN = 40;
+const ROOT_SAMPLES_MAX = 2000;
+const ROOT_BISECT_STEPS = 80;
+const ROOT_AXIS_TOL = 1e-6;
+const ROOT_DEDUPE = 1e-7;
+const CURVE_WIDTH_MIN = 50;
+const CURVE_WIDTH_MAX = 4000;
+const CURVE_BIG_FACTOR = 1e6;
+const CURVE_JUMP_FACTOR = 4;
+const TRACE_MAX_DIST = 48;
+const TRACE_MAX_DX = 2;
+const MAX_EXPR_LEN = 200;
+const SHARE_HASH_MAX = 4000;
+const MAX_RESULT_LEN = 80;
+const DPR_MAX = 2;
+const DRAW_DELAY_MS = 120;
+const TABLE_STEP_EPS = 1e-9;
+const TICK_TARGET_X_PX = 80;
+const TICK_TARGET_Y_PX = 60;
+const TICK_MIN_STEPS_X = 4;
+const TICK_MIN_STEPS_Y = 3;
+const TICK_MARGIN_X_PX = 16;
+const TICK_MARGIN_Y_PX = 12;
+const TICK_EPS = 1e-9;
+const SIZE_DIGITS = 10;
+const TRACE_DIGITS = 6;
+const TICK_DIGITS = 6;
+const EXP_HIGH = 1e12;
+const EXP_LOW = 1e-9;
+const GRAPH_BG = "#ffffff";
+const GRAPH_GRID = "#cccccc";
+const GRAPH_AXIS = "#111111";
+const GRAPH_TICK_INK = "#333333";
+const GRAPH_LABEL_BG = "rgba(255,255,255,0.94)";
+const GRAPH_LABEL_EDGE = "#666666";
+const GRAPH_LABEL_INK = "#111111";
+const GRAPH_FONT = 'system-ui, "Segoe UI", Roboto, sans-serif';
+const PNG_WIDTH = 1200;
+const PNG_HEIGHT = 800;
+const PRINT_WIDTH = 1200;
+const PRINT_HEIGHT = 800;
+const COLORS = Object.freeze(["#005d66", "#a33a00", "#0849b8", "#0d6330"]);
+const DEFAULT_WINDOW = Object.freeze({ xmin: -10, xmax: 10, ymin: -10, ymax: 10 });
+const DEFAULT_TABLE = Object.freeze({ start: -5, end: 5, step: 1 });
+const MSG = {
+errEnter: "Enter an expression.",
+errTooLong: "That expression is too long. Keep it under 200 characters.",
+errUnexpectedChar: (ch) => 'Unexpected character "' + ch + '".',
+errUnexpectedEnd: "Unexpected end of expression.",
+errUnexpectedClose: "Unexpected closing parenthesis.",
+errImplicit: "Implicit multiplication is not supported. Use * between values.",
+errUnexpectedToken: (raw) => 'Unexpected token "' + raw + '".',
+errEmptyParens: "Empty parentheses.",
+errUnclosed: "Unclosed parenthesis.",
+errFnParens: (name) => "Function " + name + " needs parentheses, for example " + name + "(x).",
+errUnknownFn: (raw) => 'Unknown function "' + raw + '".',
+errXOnlyGraph: "x is only available in graphing mode.",
+errUnknownVar: (raw) => 'Unknown variable "' + raw + '". Use x as the variable.',
+errUnknownName: (raw) => 'Unknown name "' + raw + '".',
+errTanUndefined: "tan is undefined at this angle.",
+errAsinRange: "asin input must be between -1 and 1.",
+errAcosRange: "acos input must be between -1 and 1.",
+errLnPositive: "ln needs a positive number.",
+errLog10Positive: "log10 needs a positive number.",
+errLog2Positive: "log2 needs a positive number.",
+errSqrtNegative: "sqrt of a negative number.",
+errVarUnavailable: "Variable value is not available.",
+errFactorial: "Factorial needs a whole number from 0 to 170.",
+errDivideZero: "Divide by zero.",
+errNegFractional: "Negative base with a fractional exponent is not a real number.",
+errUnsupportedOp: "Unsupported operator.",
+errUnsupportedExpr: "Unsupported expression.",
+errNotReal: "Result is not a real number.",
+errTooLarge: "Result is too large.",
+errEvaluate: "Could not evaluate the expression.",
+errReadFunction: "Could not read the function.",
+errWindowNumbers: "Window values must be numbers.",
+errWindowLimit: "Window values must be between -1,000,000,000 and 1,000,000,000.",
+errWindowOrder: "Each maximum must be greater than its minimum.",
+errWindowSmall: "Window range is too small.",
+errRootsNoFunction: "Enter a function first.",
+errWindowInvalid: "Window is not valid.",
+errTableNumbers: "Start, end, and step must be numbers.",
+errTableStep: "Step must be greater than zero.",
+errTableOrder: "End x must be greater than or equal to start x.",
+errTableLimit: "Table x values must be between -1,000,000,000 and 1,000,000,000.",
+errTableRows: (max) => "That range and step give more than " + max + " rows. Use a larger step.",
+traceHint: "Trace: move the pointer over a curve to read x and y.",
+traceNoFunction: "Add an enabled function to trace.",
+traceNoCurve: "No curve near the pointer. Move closer to a line.",
+tracePanHint: "Drag to pan. Release, then move the pointer near a curve to trace.",
+traceLine: (n, x, y) => "f" + n + ": x = " + x + ", y = " + y + " (numeric readout)",
+traceLabel: (n, x, y) => "f" + n + ": x = " + x + ", y = " + y,
+previewHint: "Live result preview appears here as you type.",
+previewResult: (r) => "= " + r,
+enterFirst: "Enter an expression first.",
+cleared: "Cleared.",
+memoryCleared: "Memory cleared.",
+memoryReadout: (r) => "Memory: " + r,
+memoryRecalled: (t) => "Recalled " + t + " from memory.",
+memoryTooLarge: "Memory value was too large and was reset to 0.",
+memoryDone: (r) => "Memory: " + r + ".",
+historyLoaded: "Loaded expression from history.",
+historyCleared: "History cleared.",
+historyLoadTitle: "Load this expression",
+angleMode: (a) => "Angle mode: " + a + ".",
+zoomLimit: "Zoom limit reached.",
+zoomedIn: "Zoomed in.",
+zoomedOut: "Zoomed out.",
+viewReset: "View reset to x and y from -10 to 10.",
+windowApplied: "Window applied.",
+tableNoFunction: "No enabled functions yet. Enter a function above to build a table.",
+tableAddFunction: "Add an enabled function to build a table.",
+tableRowsShown: (n) => n + (n === 1 ? " row" : " rows") + " shown. Values are rounded to about 10 significant digits.",
+tableBuilt: "Table built.",
+tableCopyNoFunction: "Add an enabled function to copy a table.",
+tableCopied: "Table CSV copied to clipboard.",
+tableCopyFail: "Could not copy the table CSV.",
+rootsNoFunction: "Add an enabled function first.",
+rootsTitle: "Numeric estimate (sign-change scan in the current window):",
+rootsNone: (n) => "f" + n + ": No sign change found in the current window.",
+rootsLine: (n, parts, cut) => "f" + n + ": " + parts + (cut ? " (first 20 shown)" : ""),
+rootsDone: "Root scan finished (numeric estimate).",
+rootsNoSign: "Root scan found no sign changes.",
+insertLabel: (label) => "Insert " + label,
+exportDone: (name) => "Exported " + name + ".",
+shareCopied: "Share link copied to clipboard.",
+shareRestored: "Restored the shared graph from the link.",
+shareNotCopied: "Could not copy automatically. The link is in the Share link box.",
+printOpening: "Opening print dialog with the graph and table.",
+printTitle: "Function Graph",
+printWindow: (a, b, c, d, m) => "Window: x from " + a + " to " + b + ", y from " + c + " to " + d + ". Angle mode: " + m + ".",
+printGraphAlt: "Graph of the current functions",
+printTableTitle: "Table of Values",
+printNoFunctions: "No enabled functions.",
+printNoRows: "No table rows for the current range and step.",
+printEstimateNote: "Graph, trace readout, and root scan are numeric estimates only. Values are rounded to about 10 significant digits.",
+exampleLoaded: (e) => "Loaded example: " + e,
+exampleGraphLoaded: (e) => "Loaded example: y = " + e,
+resultUndefined: "Undefined",
+generalNote: "For general information only. Not professional advice. Verify important values before you rely on them.",
+};
+class CalcError extends Error {}
+const FUNC_NAMES = new Set([
+"sin", "cos", "tan", "asin", "acos", "atan",
+"ln", "log10", "log", "log2", "sqrt", "cbrt", "abs", "exp",
+"floor", "ceil", "round",
+]);
+function normalizeInputText(input) {
+return String(input == null ? "" : input)
+.replace(/\u00d7/g, "*")
+.replace(/\u00f7/g, "/")
+.replace(/\u2212/g, "-")
+.replace(/\u03c0/g, "pi")
+.replace(/\u00b2/g, "^2")
+.replace(/\u00b3/g, "^3");
+}
+function tokenize(src) {
+const s = normalizeInputText(src);
+const tokens = [];
+let i = 0;
+while (i < s.length) {
+const ch = s[i];
+if (/\s/.test(ch)) { i++; continue; }
+if (/[0-9.]/.test(ch)) {
+const m = /^(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?/.exec(s.slice(i));
+if (!m) throw new CalcError(MSG.errUnexpectedChar(ch));
+tokens.push({ type: "num", value: Number(m[0]), raw: m[0] });
+i += m[0].length;
+continue;
+}
+if (/[A-Za-z_]/.test(ch)) {
+const m = /^[A-Za-z_][A-Za-z0-9_]*/.exec(s.slice(i));
+tokens.push({ type: "ident", value: m[0], raw: m[0] });
+i += m[0].length;
+continue;
+}
+if ("+-*/^!%(),".indexOf(ch) !== -1) {
+tokens.push({ type: "op", value: ch, raw: ch });
+i++;
+continue;
+}
+throw new CalcError(MSG.errUnexpectedChar(ch));
+}
+tokens.push({ type: "eof", value: "", raw: "" });
+return tokens;
+}
+function peekToken(p) { return p.tokens[p.pos]; }
+function isOpToken(t, v) { return t.type === "op" && t.value === v; }
+function unexpectedToken(p, t) {
+if (t.type === "eof") return new CalcError(MSG.errUnexpectedEnd);
+if (isOpToken(t, ")")) return new CalcError(MSG.errUnexpectedClose);
+const prev = p.tokens[p.pos - 1];
+if (prev && (prev.type === "num" || prev.type === "ident" || isOpToken(prev, ")"))) {
+return new CalcError(MSG.errImplicit);
+}
+return new CalcError(MSG.errUnexpectedToken(t.raw));
+}
+function parsePrimary(p) {
+const t = peekToken(p);
+if (t.type === "num") { p.pos++; return { type: "num", value: t.value }; }
+if (isOpToken(t, "(")) {
+p.pos++;
+if (isOpToken(peekToken(p), ")")) throw new CalcError(MSG.errEmptyParens);
+const inner = parseExpr(p);
+const c = peekToken(p);
+if (!isOpToken(c, ")")) {
+if (c.type === "eof") throw new CalcError(MSG.errUnclosed);
+throw unexpectedToken(p, c);
+}
+p.pos++;
+return inner;
+}
+if (t.type === "ident") {
+p.pos++;
+const raw = t.value;
+const name = raw.toLowerCase();
+const nt = peekToken(p);
+if (FUNC_NAMES.has(name)) {
+if (!isOpToken(nt, "(")) throw new CalcError(MSG.errFnParens(name));
+p.pos++;
+if (isOpToken(peekToken(p), ")")) throw new CalcError(MSG.errEmptyParens);
+const arg = parseExpr(p);
+const c = peekToken(p);
+if (!isOpToken(c, ")")) {
+if (c.type === "eof") throw new CalcError(MSG.errUnclosed);
+throw unexpectedToken(p, c);
+}
+p.pos++;
+return { type: "call", name, arg };
+}
+if (isOpToken(nt, "(")) throw new CalcError(MSG.errUnknownFn(raw));
+if (name === "pi") return { type: "const", name: "pi" };
+if (name === "e") return { type: "const", name: "e" };
+if (name === "x") {
+if (!p.allowX) throw new CalcError(MSG.errXOnlyGraph);
+return { type: "var", name: "x" };
+}
+throw new CalcError(p.allowX ? MSG.errUnknownVar(raw) : MSG.errUnknownName(raw));
+}
+if (t.type === "eof") throw new CalcError(MSG.errUnexpectedEnd);
+throw unexpectedToken(p, t);
+}
+function parsePostfix(p) {
+let node = parsePrimary(p);
+while (true) {
+const t = peekToken(p);
+if (isOpToken(t, "!") || isOpToken(t, "%")) {
+p.pos++;
+node = { type: "post", op: t.value, arg: node };
+} else break;
+}
+return node;
+}
+function parsePower(p) {
+const base = parsePostfix(p);
+const t = peekToken(p);
+if (isOpToken(t, "^")) {
+p.pos++;
+return { type: "bin", op: "^", left: base, right: parseUnary(p) };
+}
+return base;
+}
+function parseUnary(p) {
+const t = peekToken(p);
+if (isOpToken(t, "+") || isOpToken(t, "-")) {
+p.pos++;
+return { type: "un", op: t.value, arg: parseUnary(p) };
+}
+return parsePower(p);
+}
+function parseTerm(p) {
+let node = parseUnary(p);
+while (true) {
+const t = peekToken(p);
+if (isOpToken(t, "*") || isOpToken(t, "/")) {
+p.pos++;
+node = { type: "bin", op: t.value, left: node, right: parseUnary(p) };
+} else break;
+}
+return node;
+}
+function parseExpr(p) {
+let node = parseTerm(p);
+while (true) {
+const t = peekToken(p);
+if (isOpToken(t, "+") || isOpToken(t, "-")) {
+p.pos++;
+node = { type: "bin", op: t.value, left: node, right: parseTerm(p) };
+} else break;
+}
+return node;
+}
+function parseExpression(src, options) {
+const allowX = Boolean(options && options.allowX === true);
+if (String(src == null ? "" : src).length > MAX_EXPR_LEN) throw new CalcError(MSG.errTooLong);
+const p ={ tokens: tokenize(src), pos: 0, allowX };
+if (p.tokens[0].type === "eof") throw new CalcError(MSG.errEnter);
+const ast = parseExpr(p);
+const rest = peekToken(p);
+if (rest.type !== "eof") throw unexpectedToken(p, rest);
+return ast;
+}
+function evalCall(name, v, angle) {
+const deg = angle !== "RAD";
+const toRad = deg ? (v * Math.PI) / 180 : v;
+const fromRad = (r) => (deg ? (r * 180) / Math.PI : r);
+switch (name) {
+case "sin": return Math.sin(toRad);
+case "cos": return Math.cos(toRad);
+case "tan": {
+if (Math.abs(Math.cos(toRad)) < 1e-12) throw new CalcError(MSG.errTanUndefined);
+return Math.tan(toRad);
+}
+case "asin":
+if (v < -1 || v > 1) throw new CalcError(MSG.errAsinRange);
+return fromRad(Math.asin(v));
+case "acos":
+if (v < -1 || v > 1) throw new CalcError(MSG.errAcosRange);
+return fromRad(Math.acos(v));
+case "atan": return fromRad(Math.atan(v));
+case "ln":
+if (v <= 0) throw new CalcError(MSG.errLnPositive);
+return Math.log(v);
+case "log10":
+case "log":
+if (v <= 0) throw new CalcError(MSG.errLog10Positive);
+return Math.log10(v);
+case "log2":
+if (v <= 0) throw new CalcError(MSG.errLog2Positive);
+return Math.log2(v);
+case "sqrt":
+if (v < 0) throw new CalcError(MSG.errSqrtNegative);
+return Math.sqrt(v);
+case "cbrt": return Math.cbrt(v);
+case "abs": return Math.abs(v);
+case "exp": return Math.exp(v);
+case "floor": return Math.floor(v);
+case "ceil": return Math.ceil(v);
+case "round": return Math.round(v);
+default: throw new CalcError(MSG.errUnknownFn(name));
+}
+}
+function evalNode(node, angle, vars) {
+switch (node.type) {
+case "num": return node.value;
+case "const": return node.name === "pi" ? Math.PI : Math.E;
+case "var": {
+const v = vars ? vars[node.name] : undefined;
+if (typeof v !== "number" || !Number.isFinite(v)) throw new CalcError(MSG.errVarUnavailable);
+return v;
+}
+case "un": {
+const v = evalNode(node.arg, angle, vars);
+return node.op === "-" ? -v : v;
+}
+case "post": {
+const v = evalNode(node.arg, angle, vars);
+if (node.op === "%") return v / 100;
+if (!Number.isInteger(v) || v < 0 || v > FACTORIAL_MAX) throw new CalcError(MSG.errFactorial);
+let f = 1;
+for (let i = 2; i <= v; i++) f *= i;
+return f;
+}
+case "bin": {
+const a = evalNode(node.left, angle, vars);
+const b = evalNode(node.right, angle, vars);
+if (node.op === "+") return a + b;
+if (node.op === "-") return a - b;
+if (node.op === "*") return a * b;
+if (node.op === "/") {
+if (b === 0) throw new CalcError(MSG.errDivideZero);
+return a / b;
+}
+if (node.op === "^") {
+if (a === 0 && b < 0) throw new CalcError(MSG.errDivideZero);
+if (a < 0 && !Number.isInteger(b)) throw new CalcError(MSG.errNegFractional);
+return Math.pow(a, b);
+}
+throw new CalcError(MSG.errUnsupportedOp);
+}
+case "call": return evalCall(node.name, evalNode(node.arg, angle, vars), angle);
+}
+throw new CalcError(MSG.errUnsupportedExpr);
+}
+function finalizeValue(v) {
+if (typeof v !== "number" || Number.isNaN(v)) throw new CalcError(MSG.errNotReal);
+if (!Number.isFinite(v)) throw new CalcError(MSG.errTooLarge);
+return Object.is(v, -0) ? 0 : v;
+}
+function evaluate(expr, options) {
+const opt = options || {};
+const angle = opt.angle === "RAD" ? "RAD" : "DEG";
+const text = String(expr == null ? "" : expr).trim();
+if (!text) return { ok: false, error: MSG.errEnter };
+try {
+const ast = parseExpression(text, { allowX: Boolean(opt.allowX) });
+return { ok: true, value: finalizeValue(evalNode(ast, angle, opt.vars || {})) };
+} catch (err) {
+if (err instanceof CalcError) return { ok: false, error: err.message };
+return { ok: false, error: MSG.errEvaluate };
+}
+}
+function compile(expr) {
+const text = String(expr == null ? "" : expr).trim();
+if (!text) return null;
+const ast = parseExpression(text, { allowX: true });
+return (x, angle) => {
+try {
+return finalizeValue(evalNode(ast, angle === "RAD" ? "RAD" : "DEG", { x }));
+} catch (err) {
+return null;
+}
+};
+}
+function formatResult(value) {
+if (typeof value !== "number" || !Number.isFinite(value)) return MSG.resultUndefined;
+const v = Object.is(value, -0) ? 0 : value;
+if (v === 0) return "0";
+const a = Math.abs(v);
+let s;
+if (a >= EXP_HIGH || a < EXP_LOW) {
+s = v.toExponential(SIZE_DIGITS - 1);
+s = s.replace(/(\.\d*?)0+e/, "$1e").replace(/\.e/, "e");
+} else {
+s = v.toPrecision(SIZE_DIGITS);
+if (s.indexOf("e") !== -1) {
+s = s.replace(/(\.\d*?)0+e/, "$1e").replace(/\.e/, "e");
+} else if (s.indexOf(".") !== -1) {
+s = s.replace(/0+$/, "").replace(/\.$/, "");
+}
+}
+return s;
+}
+function normalizeFunction(text) {
+let s = normalizeInputText(text).trim();
+s = s.replace(/^(?:y|f\s*\(\s*x\s*\))\s*=\s*/i, "").trim();
+return s;
+}
+function validateFunction(text) {
+const expr = normalizeFunction(text);
+if (!expr) return { ok: true, expr: "", empty: true };
+try {
+parseExpression(expr, { allowX: true });
+return { ok: true, expr };
+} catch (err) {
+return { ok: false, expr, error: err instanceof CalcError ? err.message : MSG.errReadFunction };
+}
+}
+function sanitizeHistory(raw) {
+if (!Array.isArray(raw)) return [];
+return raw
+.filter((e) => e && typeof e === "object" && typeof e.expr === "string" && typeof e.result === "string")
+.slice(0, HISTORY_MAX)
+.map((e) => ({
+expr: e.expr.slice(0, MAX_EXPR_LEN),
+result: e.result.slice(0, MAX_RESULT_LEN),
+angle: e.angle === "RAD" ? "RAD" : "DEG",
+}));
+}
+function addHistory(list, entry, max) {
+const arr = sanitizeHistory(list);
+const expr = entry && typeof entry.expr === "string" ? entry.expr.slice(0, MAX_EXPR_LEN) : "";
+const result = entry && typeof entry.result === "string" ? entry.result.slice(0, MAX_RESULT_LEN) : "";
+arr.unshift({ expr, result, angle: entry && entry.angle === "RAD" ? "RAD" : "DEG" });
+return arr.slice(0, Math.max(1, Number(max) || HISTORY_MAX));
+}
+function createDefaultState() {
+return {
+angle: "DEG",
+memory: 0,
+history: [],
+functions: [
+{ expr: "x^2", on: true, color: COLORS[0] },
+{ expr: "", on: false, color: COLORS[1] },
+{ expr: "", on: false, color: COLORS[2] },
+{ expr: "", on: false, color: COLORS[3] },
+],
+window: { xmin: DEFAULT_WINDOW.xmin, xmax: DEFAULT_WINDOW.xmax, ymin: DEFAULT_WINDOW.ymin, ymax: DEFAULT_WINDOW.ymax },
+table: { start: DEFAULT_TABLE.start, end: DEFAULT_TABLE.end, step: DEFAULT_TABLE.step },
+};
+}
+function createFunctionSlots(list) {
+const out = [];
+for (let i = 0; i < MAX_FUNCTIONS; i++) {
+const item = Array.isArray(list) ? list[i] : null;
+let expr = "";
+let on = false;
+if (typeof item === "string") {
+expr = item;
+on = Boolean(expr.trim());
+} else if (item && typeof item === "object") {
+expr = typeof item.expr === "string" ? item.expr : "";
+on = item.on === undefined ? Boolean(expr.trim()) : Boolean(item.on);
+}
+out.push({ expr: expr.replace(/[\u0000-\u001f]/g, "").slice(0, MAX_EXPR_LEN), on, color: COLORS[i] });
+}
+return out;
+}
+function normalizeWindow(w) {
+const nums = [w && w.xmin, w && w.xmax, w && w.ymin, w && w.ymax].map(Number);
+if (nums.some((n) => !Number.isFinite(n))) return { ok: false, error: MSG.errWindowNumbers };
+const xmin = nums[0];
+const xmax = nums[1];
+const ymin = nums[2];
+const ymax = nums[3];
+if (Math.abs(xmin) > WINDOW_LIMIT || Math.abs(xmax) > WINDOW_LIMIT || Math.abs(ymin) > WINDOW_LIMIT || Math.abs(ymax) > WINDOW_LIMIT) {
+return { ok: false, error: MSG.errWindowLimit };
+}
+if (!(xmax > xmin) || !(ymax > ymin)) return { ok: false, error: MSG.errWindowOrder };
+if (xmax - xmin < MIN_WINDOW_SPAN || ymax - ymin < MIN_WINDOW_SPAN) return { ok: false, error: MSG.errWindowSmall };
+return { ok: true, window: { xmin, xmax, ymin, ymax } };
+}
+function normalizeWindowSafe(w) {
+const r = normalizeWindow(w);
+return r.ok ? r.window : null;
+}
+function zoomWindow(win, factor, cx, cy) {
+const w = normalizeWindowSafe(win);
+const f = Number(factor);
+if (!w || !Number.isFinite(f) || f <= 0) return null;
+const xspan = (w.xmax - w.xmin) * f;
+const yspan = (w.ymax - w.ymin) * f;
+if (xspan < MIN_WINDOW_SPAN || yspan < MIN_WINDOW_SPAN) return null;
+if (xspan > 2 * WINDOW_LIMIT || yspan > 2 * WINDOW_LIMIT) return null;
+const px = Number.isFinite(Number(cx)) ? Number(cx) : (w.xmin + w.xmax) / 2;
+const py = Number.isFinite(Number(cy)) ? Number(cy) : (w.ymin + w.ymax) / 2;
+const tx = (px - w.xmin) / (w.xmax - w.xmin);
+const ty = (py - w.ymin) / (w.ymax - w.ymin);
+const out = {
+xmin: px - xspan * tx,
+xmax: px + xspan * (1 - tx),
+ymin: py - yspan * ty,
+ymax: py + yspan * (1 - ty),
+};
+const check = normalizeWindow(out);
+return check.ok ? check.window : null;
+}
+function panWindow(win, dxWorld, dyWorld) {
+const w = normalizeWindowSafe(win);
+const dx = Number(dxWorld);
+const dy = Number(dyWorld);
+if (!w || !Number.isFinite(dx) || !Number.isFinite(dy)) return null;
+const out = { xmin: w.xmin + dx, xmax: w.xmax + dx, ymin: w.ymin + dy, ymax: w.ymax + dy };
+const check = normalizeWindow(out);
+return check.ok ? check.window : null;
+}
+function worldToPixel(win, width, height, x, y) {
+const w = normalizeWindowSafe(win);
+if (!w) return null;
+return {
+px: ((x - w.xmin) / (w.xmax - w.xmin)) * width,
+py: height - ((y - w.ymin) / (w.ymax - w.ymin)) * height,
+};
+}
+function pixelToWorld(win, width, height, px, py) {
+const w = normalizeWindowSafe(win);
+if (!w) return null;
+return {
+x: w.xmin + (px / width) * (w.xmax - w.xmin),
+y: w.ymin + ((height - py) / height) * (w.ymax - w.ymin),
+};
+}
+function niceStep(span, target) {
+const s = Number(span);
+const t = Math.max(1, Number(target) || 8);
+if (!Number.isFinite(s) || s <= 0) return 1;
+const raw = s / t;
+const pow = Math.pow(10, Math.floor(Math.log10(raw)));
+const n = raw / pow;
+const mult = n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10;
+return Number((mult * pow).toPrecision(12));
+}
+function sampleCurve(expr, win, pixelWidth, angle) {
+let fn;
+try { fn = compile(expr); } catch (err) { return []; }
+if (!fn) return [];
+const w = normalizeWindowSafe(win);
+if (!w) return [];
+const width = Math.max(CURVE_WIDTH_MIN, Math.min(CURVE_WIDTH_MAX, Math.floor(Number(pixelWidth) || 800)));
+const n = width * 2;
+const xspan = w.xmax - w.xmin;
+const yspan = w.ymax - w.ymin;
+const bigLimit = Math.max(Math.abs(w.ymin), Math.abs(w.ymax), yspan) * CURVE_BIG_FACTOR + 1e12;
+const jumpLimit = yspan * CURVE_JUMP_FACTOR;
+const segs = [];
+let cur = [];
+let prev = null;
+const flush = () => {
+if (cur.length) segs.push(cur);
+cur = [];
+};
+for (let i = 0; i <= n; i++) {
+const x = w.xmin + (xspan * i) / n;
+const y = fn(x, angle === "RAD" ? "RAD" : "DEG");
+if (y === null || !Number.isFinite(y) || Math.abs(y) > bigLimit) {
+prev = null;
+flush();
+continue;
+}
+if (prev && Math.abs(y - prev.y) > jumpLimit) {
+const mx = (x + prev.x) / 2;
+const my = fn(mx, angle === "RAD" ? "RAD" : "DEG");
+if (my === null || !Number.isFinite(my) || Math.abs(my - (y + prev.y) / 2) > yspan * 2) {
+flush();
+cur.push({ x, y });
+prev = { x, y };
+continue;
+}
+}
+cur.push({ x, y });
+prev = { x, y };
+}
+flush();
+return segs;
+}
+function traceNearest(expressions, win, width, height, px, py, angle, maxDist) {
+const w = normalizeWindowSafe(win);
+if (!w) return null;
+const pw = Number(width);
+const ph = Number(height);
+const x0 = Number(px);
+const y0 = Number(py);
+if (!(pw > 0 && ph > 0) || !Number.isFinite(x0) || !Number.isFinite(y0)) return null;
+const list = Array.isArray(expressions) ? expressions : [];
+const limit = Number.isFinite(Number(maxDist)) ? Number(maxDist) : TRACE_MAX_DIST;
+let best = null;
+for (let idx = 0; idx < list.length; idx++) {
+const expr = list[idx];
+if (!expr) continue;
+let fn;
+try { fn = compile(expr); } catch (err) { continue; }
+if (!fn) continue;
+for (let dx = -TRACE_MAX_DX; dx <= TRACE_MAX_DX; dx++) {
+const cx = x0 + dx;
+if (cx < 0 || cx > pw) continue;
+const x = w.xmin + (cx / pw) * (w.xmax - w.xmin);
+const y = fn(x, angle === "RAD" ? "RAD" : "DEG");
+if (y === null || !Number.isFinite(y)) continue;
+const yy = ph - ((y - w.ymin) / (w.ymax - w.ymin)) * ph;
+const dist = Math.hypot(cx - x0, yy - y0);
+if (!best || dist < best.dist) best = { index: idx, x, y, px: cx, py: yy, dist };
+}
+}
+if (!best || best.dist > limit) return null;
+return best;
+}
+function findRoots(expr, win, angle, samples) {
+let fn;
+try { fn = compile(expr); } catch (err) {
+return { ok: false, error: err instanceof CalcError ? err.message : MSG.errReadFunction };
+}
+if (!fn) return { ok: false, error: MSG.errRootsNoFunction };
+const w = normalizeWindowSafe(win);
+if (!w) return { ok: false, error: MSG.errWindowInvalid };
+const n = Math.max(ROOT_SAMPLES_MIN, Math.min(ROOT_SAMPLES_MAX, Math.floor(Number(samples) || ROOT_SAMPLES)));
+const span = w.xmax - w.xmin;
+const yspan = w.ymax - w.ymin;
+const big = Math.max(1, yspan) * 1e4;
+const gap = Math.max(ROOT_DEDUPE, span * 1e-6);
+const tol = Math.max(1e-10, span * 1e-12);
+const roots = [];
+const pushRoot = (x) => {
+if (roots.some((r) => Math.abs(r - x) < gap)) return;
+roots.push(x);
+};
+let prevX = w.xmin;
+let prevY = fn(prevX, angle);
+for (let i = 1; i <= n; i++) {
+const x = w.xmin + (span * i) / n;
+const y = fn(x, angle);
+if (y === 0) pushRoot(x);
+if (prevY !== null && y !== null && Math.sign(prevY) !== Math.sign(y)) {
+if (Math.abs(prevY) <= big && Math.abs(y) <= big) {
+let a = prevX;
+let b = x;
+let fa = prevY;
+for (let k = 0; k < ROOT_BISECT_STEPS; k++) {
+const m = (a + b) / 2;
+const fm = fn(m, angle);
+if (fm === null) break;
+if (Math.abs(fm) < 1e-12 || b - a < tol) { a = m; b = m; break; }
+if (Math.sign(fm) === Math.sign(fa)) { a = m; fa = fm; } else { b = m; }
+}
+const root = (a + b) / 2;
+const fr = fn(root, angle);
+if (fr !== null && Math.abs(fr) < Math.max(ROOT_AXIS_TOL, yspan * ROOT_DEDUPE)) pushRoot(root);
+}
+}
+prevX = x;
+prevY = y;
+}
+roots.sort((p, q) => p - q);
+return { ok: true, roots: roots.slice(0, ROOT_MAX), truncated: roots.length > ROOT_MAX };
+}
+function tableValues(expressions, xStart, xEnd, step, angle) {
+const list = (Array.isArray(expressions) ? expressions : [])
+.map((e) => (typeof e === "string" ? e.trim() : String((e && e.expr) || "").trim()))
+.filter(Boolean);
+const start = Number(xStart);
+const end = Number(xEnd);
+const inc = Number(step);
+if (!Number.isFinite(start) || !Number.isFinite(end) || !Number.isFinite(inc)) return { ok: false, error: MSG.errTableNumbers };
+if (!(inc > 0)) return { ok: false, error: MSG.errTableStep };
+if (end < start) return { ok: false, error: MSG.errTableOrder };
+if (Math.abs(start) > WINDOW_LIMIT || Math.abs(end) > WINDOW_LIMIT) return { ok: false, error: MSG.errTableLimit };
+const count = Math.floor((end - start) / inc + TABLE_STEP_EPS) + 1;
+if (count > TABLE_MAX_ROWS) return { ok: false, error: MSG.errTableRows(TABLE_MAX_ROWS) };
+if (!list.length) return { ok: true, rows: [], count: 0, empty: true };
+const mode = angle === "RAD" ? "RAD" : "DEG";
+const fns = list.map((expr) => { try { return compile(expr); } catch (err) { return null; } });
+const rows = [];
+for (let i = 0; i < count; i++) {
+const x = Number((start + i * inc).toPrecision(12));
+const values = fns.map((fn) => {
+if (!fn) return null;
+const v = fn(x, mode);
+return v === null || !Number.isFinite(v) ? null : v;
+});
+rows.push({ x, values });
+}
+return { ok: true, rows, count };
+}
+function tableToCSV(rows, headers) {
+const cell = (s) => {
+const t = String(s == null ? "" : s);
+return /[",\r\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t;
+};
+const lines = [["x"].concat((headers || []).map((h) => String(h))).map(cell).join(",")];
+for (const row of rows || []) {
+const vals = (row.values || []).map((v) => (v === null || v === undefined || !Number.isFinite(v) ? "" : formatResult(v)));
+lines.push([formatResult(row.x)].concat(vals).map(cell).join(","));
+}
+return lines.join("\n");
+}
+function buildShareHash(state) {
+const slots = createFunctionSlots(state && state.functions ? state.functions : []);
+const w = normalizeWindowSafe(state && state.window) || DEFAULT_WINDOW;
+const payload = {
+v: 1,
+f: slots.map((s) => ({ e: s.expr, on: s.on })),
+w: [w.xmin, w.xmax, w.ymin, w.ymax],
+a: state && state.angle === "RAD" ? "RAD" : "DEG",
+};
+return "#graph=" + encodeURIComponent(JSON.stringify(payload));
+}
+function parseShareHash(hash) {
+if (typeof hash !== "string" || hash.length > SHARE_HASH_MAX) return null;
+const m =/(?:^|[#&?])graph=([^&]+)/.exec(hash);
+if (!m) return null;
+let obj;
+try { obj = JSON.parse(decodeURIComponent(m[1])); } catch (err) { return null; }
+if (!obj || typeof obj !== "object" || !Array.isArray(obj.f) || !Array.isArray(obj.w) || obj.w.length !== 4) return null;
+if (obj.f.length > MAX_FUNCTIONS) return null;
+const items = obj.f.map((item) => {
+if (!item || typeof item !== "object" || typeof item.e !== "string" || item.e.length > MAX_EXPR_LEN) return null;
+return { expr: item.e, on: item.on !== false };
+});
+if (items.some((x) => x === null)) return null;
+const functions = createFunctionSlots(items);
+for (const s of functions) {
+if (s.expr.trim()) {
+const v = validateFunction(s.expr);
+if (!v.ok) return null;
+s.expr = v.expr;
+} else {
+s.expr = "";
+s.on = false;
+}
+}
+const nw = normalizeWindow({ xmin: Number(obj.w[0]), xmax: Number(obj.w[1]), ymin: Number(obj.w[2]), ymax: Number(obj.w[3]) });
+if (!nw.ok) return null;
+return { ok: true, functions, window: nw.window, angle: obj.a === "RAD" ? "RAD" : "DEG" };
+}
+const $ = (id) => document.getElementById(id);
+let state = createDefaultState();
+let startTab = "calculator";
+const shared = parseShareHash(location.hash);
+if (shared) {
+state.functions = shared.functions;
+state.window = shared.window;
+state.angle = shared.angle;
+startTab = "graphing";
+}
+function setStatus(msg) { $("status").textContent = msg; }
+const tabs = Array.from(document.querySelectorAll(".tab"));
+const panels = { calculator: $("panel-calculator"), graphing: $("panel-graphing"), help: $("panel-help") };
+function switchTab(name) {
+if (!panels[name]) return;
+tabs.forEach((t) => {
+const active = t.dataset.tab === name;
+t.classList.toggle("is-active", active);
+t.setAttribute("aria-selected", active ? "true" : "false");
+t.tabIndex = active ? 0 : -1;
+});
+Object.keys(panels).forEach((key) => { panels[key].hidden = key !== name; });
+if (name === "graphing") requestAnimationFrame(() => drawGraph());
+if (name === "calculator") updatePreview();
+}
+function onTabKey(e) {
+if (["ArrowLeft", "ArrowRight", "Home", "End"].indexOf(e.key) === -1) return;
+e.preventDefault();
+const idx = tabs.indexOf(e.currentTarget);
+let next = idx;
+if (e.key === "ArrowLeft") next = (idx - 1 + tabs.length) % tabs.length;
+if (e.key === "ArrowRight") next = (idx + 1) % tabs.length;
+if (e.key === "Home") next = 0;
+if (e.key === "End") next = tabs.length - 1;
+const target = tabs[next];
+switchTab(target.dataset.tab);
+target.focus();
+}
+const KEYS = [
+["7", "7"], ["8", "8"], ["9", "9"], ["/", "/"], ["(", "("], [")", ")"],
+["4", "4"], ["5", "5"], ["6", "6"], ["*", "*"], ["^", "^"], ["!", "!"],
+["1", "1"], ["2", "2"], ["3", "3"], ["-", "-"], ["%", "%"], ["\u03c0", "pi"],
+["0", "0"], [".", "."], ["+", "+"], ["e", "e"], ["x\u00b2", "^2"], ["\u221a", "sqrt("],
+["sin", "sin("], ["cos", "cos("], ["tan", "tan("], ["ln", "ln("], ["log10", "log10("], ["abs", "abs("],
+["asin", "asin("], ["acos", "acos("], ["atan", "atan("], ["log2", "log2("], ["cbrt", "cbrt("], ["exp", "exp("],
+["floor", "floor("], ["ceil", "ceil("], ["round", "round("],
+];
+function buildKeypad() {
+const keypad = $("keypad");
+KEYS.forEach((pair) => {
+const b = document.createElement("button");
+b.type = "button";
+b.className = "key";
+b.dataset.ins = pair[1];
+b.textContent = pair[0];
+b.setAttribute("aria-label", MSG.insertLabel(pair[0]));
+keypad.appendChild(b);
+});
+}
+const calcInput = $("calcInput");
+const calcPreview = $("calcPreview");
+const angleMode = $("angleMode");
+const memReadout = $("memReadout");
+const historyList = $("historyList");
+const historyEmpty = $("historyEmpty");
+function updatePreview() {
+const expr = calcInput.value;
+if (!expr.trim()) {
+calcPreview.textContent = MSG.previewHint;
+calcPreview.classList.remove("is-error");
+calcPreview.classList.add("is-hint");
+return;
+}
+const res = evaluate(expr, { angle: state.angle });
+if (res.ok) {
+calcPreview.textContent = MSG.previewResult(formatResult(res.value));
+calcPreview.classList.remove("is-error", "is-hint");
+} else {
+calcPreview.textContent = res.error;
+calcPreview.classList.remove("is-hint");
+calcPreview.classList.add("is-error");
+}
+}
+function insertAtCursor(text) {
+const start = typeof calcInput.selectionStart === "number" ? calcInput.selectionStart : calcInput.value.length;
+const end = typeof calcInput.selectionEnd === "number" ? calcInput.selectionEnd : calcInput.value.length;
+calcInput.value = calcInput.value.slice(0, start) + text + calcInput.value.slice(end);
+const pos = start + text.length;
+try {
+calcInput.focus();
+calcInput.setSelectionRange(pos, pos);
+} catch (err) {   }
+updatePreview();
+}
+function handleEvaluate() {
+const expr = calcInput.value.trim();
+if (!expr) {
+updatePreview();
+setStatus(MSG.enterFirst);
+return;
+}
+const res = evaluate(expr, { angle: state.angle });
+if (!res.ok) {
+updatePreview();
+setStatus(res.error);
+return;
+}
+const result = formatResult(res.value);
+state.history = addHistory(state.history, { expr, result, angle: state.angle });
+renderHistory();
+calcPreview.textContent = MSG.previewResult(result);
+calcPreview.classList.remove("is-error", "is-hint");
+setStatus(expr + " = " + result);
+}
+function renderHistory() {
+historyList.textContent = "";
+historyEmpty.hidden = state.history.length > 0;
+state.history.forEach((h, i) => {
+const li = document.createElement("li");
+const btn = document.createElement("button");
+btn.type = "button";
+btn.className = "hist-btn";
+btn.dataset.histIndex = String(i);
+btn.textContent = h.expr + " = " + h.result;
+btn.title = MSG.historyLoadTitle;
+const badge = document.createElement("span");
+badge.className = "hist-angle";
+badge.textContent = h.angle;
+li.appendChild(btn);
+li.appendChild(badge);
+historyList.appendChild(li);
+});
+}
+function updateMem() { memReadout.textContent = MSG.memoryReadout(formatResult(state.memory)); }
+function memoryAdd(sign) {
+const expr = calcInput.value.trim();
+if (!expr) {
+setStatus(MSG.enterFirst);
+return;
+}
+const res = evaluate(expr, { angle: state.angle });
+if (!res.ok) {
+updatePreview();
+setStatus(res.error);
+return;
+}
+const next = state.memory + sign * res.value;
+if (!Number.isFinite(next)) {
+state.memory = 0;
+setStatus(MSG.memoryTooLarge);
+} else {
+state.memory = next;
+setStatus(MSG.memoryDone(formatResult(state.memory)));
+}
+updateMem();
+}
+tabs.forEach((t) => {
+t.addEventListener("click", () => switchTab(t.dataset.tab));
+t.addEventListener("keydown", onTabKey);
+});
+calcInput.addEventListener("input", updatePreview);
+calcInput.addEventListener("keydown", (e) => {
+if (e.key === "Enter") {
+e.preventDefault();
+handleEvaluate();
+} else if (e.key === "Escape") {
+calcInput.value = "";
+updatePreview();
+}
+});
+$("keypad").addEventListener("click", (e) => {
+const btn = e.target.closest("button.key");
+if (!btn) return;
+insertAtCursor(btn.dataset.ins);
+});
+$("calcClear").addEventListener("click", () => {
+calcInput.value = "";
+updatePreview();
+try { calcInput.focus(); } catch (err) {   }
+setStatus(MSG.cleared);
+});
+$("calcBackspace").addEventListener("click", () => {
+const start = typeof calcInput.selectionStart === "number" ? calcInput.selectionStart : calcInput.value.length;
+const end = typeof calcInput.selectionEnd === "number" ? calcInput.selectionEnd : calcInput.value.length;
+if (start === end && start > 0) {
+calcInput.value = calcInput.value.slice(0, start - 1) + calcInput.value.slice(end);
+try { calcInput.setSelectionRange(start - 1, start - 1); } catch (err) {   }
+} else if (start !== end) {
+calcInput.value = calcInput.value.slice(0, start) + calcInput.value.slice(end);
+try { calcInput.setSelectionRange(start, start); } catch (err) {   }
+}
+updatePreview();
+});
+$("calcEquals").addEventListener("click", handleEvaluate);
+$("memClear").addEventListener("click", () => {
+state.memory = 0;
+updateMem();
+setStatus(MSG.memoryCleared);
+});
+$("memRecall").addEventListener("click", () => {
+const text = formatResult(state.memory);
+insertAtCursor(text);
+setStatus(MSG.memoryRecalled(text));
+});
+$("memAdd").addEventListener("click", () => memoryAdd(1));
+$("memSub").addEventListener("click", () => memoryAdd(-1));
+historyList.addEventListener("click", (e) => {
+const btn = e.target.closest("button[data-hist-index]");
+if (!btn) return;
+const item = state.history[Number(btn.dataset.histIndex)];
+if (!item) return;
+calcInput.value = item.expr;
+updatePreview();
+try { calcInput.focus(); } catch (err) {   }
+setStatus(MSG.historyLoaded);
+});
+$("clearHistory").addEventListener("click", () => {
+state.history = [];
+renderHistory();
+setStatus(MSG.historyCleared);
+});
+const fnInputs = [1, 2, 3, 4].map((n) => ({
+input: $("fn" + n),
+on: $("fn" + n + "on"),
+err: $("fn" + n + "err"),
+swatch: $("fn" + n + "swatch"),
+}));
+const graphCanvas = $("graphCanvas");
+const traceReadout = $("traceReadout");
+const rootsOut = $("rootsOut");
+let tracePoint = null;
+function syncFunctionInputs() {
+fnInputs.forEach((fn, i) => {
+const item = state.functions[i];
+fn.input.value = item.expr;
+fn.on.checked = Boolean(item.on);
+fn.swatch.style.background = COLORS[i];
+validateFn(i);
+});
+}
+function validateFn(i) {
+const raw = fnInputs[i].input.value;
+state.functions[i].expr = raw.slice(0, MAX_EXPR_LEN);
+const v = validateFunction(raw);
+if (!v.ok) {
+fnInputs[i].err.textContent = v.error;
+fnInputs[i].err.hidden = false;
+fnInputs[i].input.setAttribute("aria-invalid", "true");
+return null;
+}
+fnInputs[i].err.textContent = "";
+fnInputs[i].err.hidden = true;
+fnInputs[i].input.removeAttribute("aria-invalid");
+return v.expr;
+}
+function activeFunctions() {
+const out = [];
+for (let i = 0; i < MAX_FUNCTIONS; i++) {
+if (!fnInputs[i].on.checked) continue;
+const v = validateFunction(fnInputs[i].input.value);
+if (v.ok && v.expr) out.push({ index: i, expr: v.expr });
+}
+return out;
+}
+function fmtTick(v) { return formatResult(Number(Number(v).toPrecision(TICK_DIGITS))); }
+function fmtTrace(v) { return formatResult(Number(Number(v).toPrecision(TRACE_DIGITS))); }
+function fmtInput(v) { return String(Number(Number(v).toPrecision(SIZE_DIGITS))); }
+function drawGrid(ctx, win, w, h, xstep, ystep) {
+ctx.lineWidth = 1;
+ctx.strokeStyle = GRAPH_GRID;
+ctx.beginPath();
+for (let k = Math.ceil(win.xmin / xstep - TICK_EPS); k * xstep <= win.xmax + xstep * TICK_EPS; k++) {
+const x = k * xstep;
+if (Math.abs(x) < xstep * TICK_EPS) continue;
+const p = worldToPixel(win, w, h, x, win.ymin);
+if (!p) continue;
+ctx.moveTo(p.px + 0.5, 0);
+ctx.lineTo(p.px + 0.5, h);
+}
+for (let k = Math.ceil(win.ymin / ystep - TICK_EPS); k * ystep <= win.ymax + ystep * TICK_EPS; k++) {
+const y = k * ystep;
+if (Math.abs(y) < ystep * TICK_EPS) continue;
+const p = worldToPixel(win, w, h, win.xmin, y);
+if (!p) continue;
+ctx.moveTo(0, p.py + 0.5);
+ctx.lineTo(w, p.py + 0.5);
+}
+ctx.stroke();
+}
+function drawAxes(ctx, win, w, h) {
+ctx.strokeStyle = GRAPH_AXIS;
+ctx.lineWidth = 1.5;
+ctx.beginPath();
+const zx = worldToPixel(win, w, h, 0, win.ymin);
+const zy = worldToPixel(win, w, h, win.xmin, 0);
+if (zx && zx.px >= 0 && zx.px <= w) { ctx.moveTo(zx.px, 0); ctx.lineTo(zx.px, h); }
+if (zy && zy.py >= 0 && zy.py <= h) { ctx.moveTo(0, zy.py); ctx.lineTo(w, zy.py); }
+ctx.stroke();
+}
+function drawTicks(ctx, win, w, h, xstep, ystep) {
+ctx.font = "12px " + GRAPH_FONT;
+ctx.fillStyle = GRAPH_TICK_INK;
+ctx.textAlign = "center";
+ctx.textBaseline = "bottom";
+const zx = worldToPixel(win, w, h, 0, win.ymin);
+const zy = worldToPixel(win, w, h, win.xmin, 0);
+const zeroX = zx ? zx.px : w;
+const zeroY = zy ? zy.py : h;
+const labelY = Math.min(h - 3, Math.max(14, zeroY + 14));
+for (let k = Math.ceil(win.xmin / xstep - TICK_EPS); k * xstep <= win.xmax + xstep * TICK_EPS; k++) {
+const x = k * xstep;
+if (Math.abs(x) < xstep * TICK_EPS) continue;
+const p = worldToPixel(win, w, h, x, win.ymin);
+if (!p || p.px < TICK_MARGIN_X_PX || p.px > w - TICK_MARGIN_X_PX) continue;
+ctx.fillText(fmtTick(x), p.px, labelY);
+}
+ctx.textAlign = "right";
+ctx.textBaseline = "middle";
+const labelX = Math.min(w - 4, Math.max(34, zeroX - 6));
+for (let k = Math.ceil(win.ymin / ystep - TICK_EPS); k * ystep <= win.ymax + ystep * TICK_EPS; k++) {
+const y = k * ystep;
+if (Math.abs(y) < ystep * TICK_EPS) continue;
+const p = worldToPixel(win, w, h, win.xmin, y);
+if (!p || p.py < 10 || p.py > h - TICK_MARGIN_Y_PX) continue;
+ctx.fillText(fmtTick(y), labelX, p.py);
+}
+}
+function drawCurves(ctx, win, w, h) {
+const fns = activeFunctions();
+ctx.save();
+ctx.beginPath();
+ctx.rect(0, 0, w, h);
+ctx.clip();
+fns.forEach((f) => {
+const segs = sampleCurve(f.expr, win, w, state.angle);
+ctx.strokeStyle = COLORS[f.index];
+ctx.fillStyle = COLORS[f.index];
+ctx.lineWidth = 2;
+ctx.lineJoin = "round";
+ctx.lineCap = "round";
+segs.forEach((seg) => {
+if (seg.length === 1) {
+const p = worldToPixel(win, w, h, seg[0].x, seg[0].y);
+if (p) { ctx.beginPath(); ctx.arc(p.px, p.py, 2, 0, Math.PI * 2); ctx.fill(); }
+return;
+}
+ctx.beginPath();
+seg.forEach((pt, idx) => {
+const p = worldToPixel(win, w, h, pt.x, pt.y);
+if (!p) return;
+if (idx === 0) ctx.moveTo(p.px, p.py);
+else ctx.lineTo(p.px, p.py);
+});
+ctx.stroke();
+});
+});
+ctx.restore();
+}
+function drawTraceMarker(ctx, win, w, h) {
+if (!tracePoint) return;
+const wp = worldToPixel(win, w, h, tracePoint.x, tracePoint.y);
+if (!wp) return;
+ctx.beginPath();
+ctx.arc(wp.px, wp.py, 5, 0, Math.PI * 2);
+ctx.fillStyle = COLORS[tracePoint.index];
+ctx.fill();
+ctx.lineWidth = 2;
+ctx.strokeStyle = GRAPH_AXIS;
+ctx.stroke();
+const txt = MSG.traceLabel(tracePoint.index + 1, fmtTrace(tracePoint.x), fmtTrace(tracePoint.y));
+ctx.font = "600 13px " + GRAPH_FONT;
+const tw = ctx.measureText(txt).width;
+let bx = wp.px + 10;
+if (bx + tw + 10 > w) bx = Math.max(4, wp.px - tw - 14);
+let by = wp.py - 26;
+if (by < 4) by = wp.py + 12;
+if (by + 22 > h) by = h - 26;
+ctx.fillStyle = GRAPH_LABEL_BG;
+ctx.fillRect(bx - 4, by - 2, tw + 8, 20);
+ctx.strokeStyle = GRAPH_LABEL_EDGE;
+ctx.lineWidth = 1;
+ctx.strokeRect(bx - 4, by - 2, tw + 8, 20);
+ctx.fillStyle = GRAPH_LABEL_INK;
+ctx.textAlign = "left";
+ctx.textBaseline = "middle";
+ctx.fillText(txt, bx, by + 8);
+}
+function drawGraphTo(canvas, cssW, cssH, includeTrace) {
+if (!(cssW > 0 && cssH > 0)) return;
+const dpr = canvas.__dpr || 1;
+canvas.width = Math.max(1, Math.round(cssW * dpr));
+canvas.height = Math.max(1, Math.round(cssH * dpr));
+const ctx = canvas.getContext("2d");
+if (!ctx) return;
+ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+ctx.fillStyle = GRAPH_BG;
+ctx.fillRect(0, 0, cssW, cssH);
+const win = state.window;
+const xspan = win.xmax - win.xmin;
+const yspan = win.ymax - win.ymin;
+const xstep = niceStep(xspan, Math.max(TICK_MIN_STEPS_X, Math.floor(cssW / TICK_TARGET_X_PX)));
+const ystep = niceStep(yspan, Math.max(TICK_MIN_STEPS_Y, Math.floor(cssH / TICK_TARGET_Y_PX)));
+drawGrid(ctx, win, cssW, cssH, xstep, ystep);
+drawAxes(ctx, win, cssW, cssH);
+drawTicks(ctx, win, cssW, cssH, xstep, ystep);
+drawCurves(ctx, win, cssW, cssH);
+if (includeTrace !== false) drawTraceMarker(ctx, win, cssW, cssH);
+}
+function drawGraph() {
+if (panels.graphing.hidden) return;
+const w = graphCanvas.clientWidth;
+const h = graphCanvas.clientHeight;
+if (!(w > 0 && h > 0)) return;
+graphCanvas.__dpr = Math.min(window.devicePixelRatio || 1, DPR_MAX);
+drawGraphTo(graphCanvas, w, h, true);
+}
+function updateWindowInputs() {
+$("winXmin").value = fmtInput(state.window.xmin);
+$("winXmax").value = fmtInput(state.window.xmax);
+$("winYmin").value = fmtInput(state.window.ymin);
+$("winYmax").value = fmtInput(state.window.ymax);
+}
+function applyWindow(newWin, message) {
+const nw = normalizeWindow(newWin);
+if (!nw.ok) {
+setStatus(nw.error);
+return false;
+}
+state.window = nw.window;
+tracePoint = null;
+traceReadout.textContent = MSG.traceHint;
+rootsOut.textContent = "";
+updateWindowInputs();
+drawGraph();
+if (message) setStatus(message);
+return true;
+}
+function zoomBy(factor) {
+const cx = (state.window.xmin + state.window.xmax) / 2;
+const cy = (state.window.ymin + state.window.ymax) / 2;
+const nw = zoomWindow(state.window, factor, cx, cy);
+if (!nw) {
+setStatus(MSG.zoomLimit);
+return;
+}
+applyWindow(nw, factor < 1 ? MSG.zoomedIn : MSG.zoomedOut);
+}
+let drawTimer = null;
+let rafPending = false;
+function scheduleDraw() {
+clearTimeout(drawTimer);
+drawTimer = setTimeout(() => {
+drawGraph();
+buildTable(true);
+}, DRAW_DELAY_MS);
+}
+function drawSoon() {
+if (rafPending) return;
+rafPending = true;
+requestAnimationFrame(() => {
+rafPending = false;
+drawGraph();
+});
+}
+function traceAt(px, py) {
+const fns = activeFunctions();
+if (!fns.length) {
+tracePoint = null;
+traceReadout.textContent = MSG.traceNoFunction;
+drawGraph();
+return;
+}
+const w = graphCanvas.clientWidth;
+const h = graphCanvas.clientHeight;
+const hit = traceNearest(fns.map((f) => f.expr), state.window, w, h, px, py, state.angle);
+if (!hit) {
+tracePoint = null;
+traceReadout.textContent = MSG.traceNoCurve;
+drawGraph();
+return;
+}
+const f = fns[hit.index];
+tracePoint = { index: f.index, x: hit.x, y: hit.y };
+traceReadout.textContent = MSG.traceLine(f.index + 1, fmtTrace(hit.x), fmtTrace(hit.y));
+drawGraph();
+}
+let drag = null;
+function endDrag(e) {
+if (!drag || (e && drag.id !== e.pointerId)) return;
+drag = null;
+graphCanvas.classList.remove("grabbing");
+}
+angleMode.addEventListener("change", () => {
+state.angle = angleMode.value === "RAD" ? "RAD" : "DEG";
+updatePreview();
+scheduleDraw();
+setStatus(MSG.angleMode(state.angle));
+});
+fnInputs.forEach((fn, i) => {
+fn.input.addEventListener("input", () => {
+validateFn(i);
+scheduleDraw();
+});
+fn.on.addEventListener("change", () => {
+state.functions[i].on = fn.on.checked;
+validateFn(i);
+scheduleDraw();
+});
+});
+graphCanvas.addEventListener("pointerdown", (e) => {
+if (e.button !== undefined && e.button !== 0) return;
+drag = { id: e.pointerId, x: e.clientX, y: e.clientY, win: { xmin: state.window.xmin, xmax: state.window.xmax, ymin: state.window.ymin, ymax: state.window.ymax } };
+tracePoint = null;
+rootsOut.textContent = "";
+traceReadout.textContent = MSG.tracePanHint;
+if (graphCanvas.setPointerCapture && e.pointerId !== undefined) {
+try { graphCanvas.setPointerCapture(e.pointerId); } catch (err) {   }
+}
+graphCanvas.classList.add("grabbing");
+});
+graphCanvas.addEventListener("pointermove", (e) => {
+if (drag && drag.id === e.pointerId) {
+const w = graphCanvas.clientWidth;
+const h = graphCanvas.clientHeight;
+if (w > 0 && h > 0) {
+const dxPx = e.clientX - drag.x;
+const dyPx = e.clientY - drag.y;
+const dxWorld = -(dxPx / w) * (drag.win.xmax - drag.win.xmin);
+const dyWorld = (dyPx / h) * (drag.win.ymax - drag.win.ymin);
+const nw = panWindow(drag.win, dxWorld, dyWorld);
+if (nw) {
+state.window = nw;
+updateWindowInputs();
+drawSoon();
+}
+}
+return;
+}
+if (panels.graphing.hidden) return;
+const rect = graphCanvas.getBoundingClientRect();
+if (!(rect.width > 0) || !(rect.height > 0)) return;
+const px = ((e.clientX - rect.left) / rect.width) * graphCanvas.clientWidth;
+const py = ((e.clientY - rect.top) / rect.height) * graphCanvas.clientHeight;
+traceAt(px, py);
+});
+graphCanvas.addEventListener("pointerup", endDrag);
+graphCanvas.addEventListener("pointercancel", endDrag);
+graphCanvas.addEventListener("pointerleave", () => {
+if (drag) return;
+tracePoint = null;
+traceReadout.textContent = MSG.traceHint;
+drawGraph();
+});
+graphCanvas.addEventListener("wheel", (e) => {
+if (panels.graphing.hidden) return;
+e.preventDefault();
+const rect = graphCanvas.getBoundingClientRect();
+const w = graphCanvas.clientWidth;
+const h = graphCanvas.clientHeight;
+if (!(rect.width > 0 && rect.height > 0 && w > 0 && h > 0)) return;
+const px = ((e.clientX - rect.left) / rect.width) * w;
+const py = ((e.clientY - rect.top) / rect.height) * h;
+const world = pixelToWorld(state.window, w, h, px, py);
+if (!world) return;
+const nw = zoomWindow(state.window, e.deltaY < 0 ? 0.85 : 1 / 0.85, world.x, world.y);
+if (nw) applyWindow(nw, "");
+}, { passive: false });
+$("zoomIn").addEventListener("click", () => zoomBy(0.8));
+$("zoomOut").addEventListener("click", () => zoomBy(1.25));
+$("resetView").addEventListener("click", () => {
+applyWindow({ xmin: DEFAULT_WINDOW.xmin, xmax: DEFAULT_WINDOW.xmax, ymin: DEFAULT_WINDOW.ymin, ymax: DEFAULT_WINDOW.ymax }, MSG.viewReset);
+});
+$("applyWindow").addEventListener("click", () => {
+applyWindow({
+xmin: Number($("winXmin").value),
+xmax: Number($("winXmax").value),
+ymin: Number($("winYmin").value),
+ymax: Number($("winYmax").value),
+}, MSG.windowApplied);
+});
+let lastTable = { headers: [], rows: [] };
+function buildTable(quiet) {
+const start = $("tableStart").value;
+const end = $("tableEnd").value;
+const step = $("tableStep").value;
+const msg = $("tableMsg");
+const headRow = $("tableHead");
+const body = $("tableBody");
+const fns = activeFunctions();
+if (!fns.length) {
+lastTable = { headers: [], rows: [] };
+headRow.textContent = "";
+body.textContent = "";
+msg.textContent = MSG.tableNoFunction;
+if (!quiet) setStatus(MSG.tableAddFunction);
+return false;
+}
+const res = tableValues(fns.map((f) => f.expr), start, end, step, state.angle);
+if (!res.ok) {
+lastTable = { headers: [], rows: [] };
+headRow.textContent = "";
+body.textContent = "";
+msg.textContent = res.error;
+if (!quiet) setStatus(res.error);
+return false;
+}
+const headers = fns.map((f) => "f" + (f.index + 1) + ": " + f.expr);
+lastTable = { headers, rows: res.rows };
+headRow.textContent = "";
+const th0 = document.createElement("th");
+th0.textContent = "x";
+headRow.appendChild(th0);
+headers.forEach((h) => {
+const th = document.createElement("th");
+th.textContent = h;
+headRow.appendChild(th);
+});
+body.textContent = "";
+res.rows.forEach((row) => {
+const tr = document.createElement("tr");
+const td0 = document.createElement("td");
+td0.className = "num";
+td0.textContent = formatResult(row.x);
+tr.appendChild(td0);
+row.values.forEach((v) => {
+const td = document.createElement("td");
+td.className = "num";
+td.textContent = v === null ? "undefined" : formatResult(v);
+tr.appendChild(td);
+});
+body.appendChild(tr);
+});
+msg.textContent = MSG.tableRowsShown(res.rows.length);
+return true;
+}
+async function copyText(text) {
+try {
+if (navigator.clipboard && navigator.clipboard.writeText) {
+await navigator.clipboard.writeText(text);
+return true;
+}
+} catch (err) {   }
+try {
+const ta = document.createElement("textarea");
+ta.value = text;
+ta.setAttribute("readonly", "");
+ta.style.position = "fixed";
+ta.style.left = "-9999px";
+document.body.appendChild(ta);
+ta.select();
+const ok = document.execCommand("copy");
+ta.remove();
+return ok;
+} catch (err) {
+return false;
+}
+}
+$("buildTable").addEventListener("click", () => {
+state.table = {
+start: Number($("tableStart").value),
+end: Number($("tableEnd").value),
+step: Number($("tableStep").value),
+};
+if (buildTable(false)) setStatus(MSG.tableBuilt);
+});
+$("copyCsv").addEventListener("click", async () => {
+if (!activeFunctions().length) {
+setStatus(MSG.tableCopyNoFunction);
+return;
+}
+if (!buildTable(false)) return;
+const csv = tableToCSV(lastTable.rows, lastTable.headers);
+const done = await copyText(csv);
+setStatus(done ? MSG.tableCopied : MSG.tableCopyFail);
+});
+$("findRoots").addEventListener("click", () => {
+const fns = activeFunctions();
+if (!fns.length) {
+rootsOut.textContent = MSG.rootsNoFunction;
+setStatus(MSG.rootsNoFunction);
+return;
+}
+const lines = [MSG.rootsTitle];
+let any = false;
+fns.forEach((f) => {
+const res = findRoots(f.expr, state.window, state.angle);
+if (!res.ok) {
+lines.push(("f" + (f.index + 1)) + ": " + res.error);
+return;
+}
+if (!res.roots.length) {
+lines.push(MSG.rootsNone(f.index + 1));
+return;
+}
+any = true;
+const parts = res.roots.map((r) => "x \u2248 " + formatResult(Number(r.toPrecision(8)))).join(", ");
+lines.push(MSG.rootsLine(f.index + 1, parts, res.truncated));
+});
+rootsOut.textContent = lines.join("\n");
+setStatus(any ? MSG.rootsDone : MSG.rootsNoSign);
+});
+function dateStamp() {
+const d = new Date();
+const p = (n) => String(n).padStart(2, "0");
+return String(d.getFullYear()) + p(d.getMonth() + 1) + p(d.getDate());
+}
+$("exportPng").addEventListener("click", () => {
+const c = document.createElement("canvas");
+c.__dpr = 1;
+drawGraphTo(c, PNG_WIDTH, PNG_HEIGHT, false);
+const name = "graph-" + dateStamp() + ".png";
+const finish = (url, revoke) => {
+const a = document.createElement("a");
+a.href = url;
+a.download = name;
+document.body.appendChild(a);
+a.click();
+a.remove();
+if (revoke) setTimeout(() => URL.revokeObjectURL(url), 2000);
+setStatus(MSG.exportDone(name));
+};
+if (c.toBlob) {
+c.toBlob((blob) => {
+if (blob) finish(URL.createObjectURL(blob), true);
+else finish(c.toDataURL("image/png"), false);
+}, "image/png");
+} else {
+finish(c.toDataURL("image/png"), false);
+}
+});
+$("shareLink").addEventListener("click", async () => {
+const url = location.href.split("#")[0] + buildShareHash(state);
+$("shareOut").value = url;
+const ok = await copyText(url);
+setStatus(ok ? MSG.shareCopied : MSG.shareNotCopied);
+});
+$("shareOut").addEventListener("focus", () => { $("shareOut").select(); });
+function makeEl(tag, cls, text) {
+const node = document.createElement(tag);
+if (cls) node.className = cls;
+if (text !== undefined) node.textContent = text;
+return node;
+}
+$("printGraph").addEventListener("click", () => {
+const pv = $("printView");
+pv.textContent = "";
+pv.appendChild(makeEl("h1", "", MSG.printTitle));
+pv.appendChild(makeEl("p", "pl-meta", MSG.printWindow(fmtInput(state.window.xmin), fmtInput(state.window.xmax), fmtInput(state.window.ymin), fmtInput(state.window.ymax), state.angle)));
+const c = document.createElement("canvas");
+c.__dpr = 1;
+drawGraphTo(c, PRINT_WIDTH, PRINT_HEIGHT, false);
+const img = document.createElement("img");
+img.src = c.toDataURL("image/png");
+img.alt = MSG.printGraphAlt;
+img.className = "pl-graph";
+pv.appendChild(img);
+pv.appendChild(makeEl("h2", "", MSG.printTableTitle));
+const fns = activeFunctions();
+if (fns.length) {
+const res = tableValues(fns.map((f) => f.expr), $("tableStart").value, $("tableEnd").value, $("tableStep").value, state.angle);
+if (res.ok && res.rows.length) {
+const table = makeEl("table");
+const thead = makeEl("thead");
+const hr = makeEl("tr");
+["x"].concat(fns.map((f) => "f" + (f.index + 1) + ": " + f.expr)).forEach((t) => { hr.appendChild(makeEl("th", "", t)); });
+thead.appendChild(hr);
+table.appendChild(thead);
+const tbody = makeEl("tbody");
+res.rows.forEach((row) => {
+const tr = makeEl("tr");
+tr.appendChild(makeEl("td", "num", formatResult(row.x)));
+row.values.forEach((v) => { tr.appendChild(makeEl("td", "num", v === null ? "undefined" : formatResult(v))); });
+tbody.appendChild(tr);
+});
+table.appendChild(tbody);
+pv.appendChild(table);
+} else {
+pv.appendChild(makeEl("p", "", res.ok ? MSG.printNoRows : res.error));
+}
+} else {
+pv.appendChild(makeEl("p", "", MSG.printNoFunctions));
+}
+pv.appendChild(makeEl("p", "print-note", MSG.printEstimateNote));
+pv.appendChild(makeEl("p", "print-note", MSG.generalNote));
+setStatus(MSG.printOpening);
+window.print();
+});
+document.addEventListener("click", (e) => {
+const cb = e.target.closest("[data-calc-example]");
+if (cb) {
+const expr = cb.dataset.calcExample;
+calcInput.value = expr;
+switchTab("calculator");
+updatePreview();
+try { calcInput.focus(); } catch (err) {   }
+setStatus(MSG.exampleLoaded(expr));
+return;
+}
+const gb = e.target.closest("[data-graph-example]");
+if (gb) {
+const expr = gb.dataset.graphExample;
+fnInputs[0].input.value = expr;
+fnInputs[0].on.checked = true;
+state.functions[0].expr = expr;
+state.functions[0].on = true;
+validateFn(0);
+switchTab("graphing");
+requestAnimationFrame(() => { drawGraph(); buildTable(true); });
+setStatus(MSG.exampleGraphLoaded(expr));
+}
+});
+window.addEventListener("resize", () => { drawGraph(); });
+if (typeof ResizeObserver === "function") {
+try {
+const ro = new ResizeObserver(() => { drawGraph(); });
+ro.observe(graphCanvas.parentElement);
+} catch (err) {   }
+}
+buildKeypad();
+syncFunctionInputs();
+renderHistory();
+updateMem();
+angleMode.value = state.angle;
+updateWindowInputs();
+$("tableStart").value = fmtInput(state.table.start);
+$("tableEnd").value = fmtInput(state.table.end);
+$("tableStep").value = fmtInput(state.table.step);
+switchTab(startTab);
+buildTable(true);
+updatePreview();
+if (shared) setStatus(MSG.shareRestored);
+if (startTab === "graphing") requestAnimationFrame(() => drawGraph());
+document.body.dataset.ready = "1";
+function applyTheme(theme) {
+document.documentElement.dataset.theme = theme;
+document.getElementById("themeBtn").setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
+document.getElementById("themeLabel").textContent = theme === "dark" ? "Light" : "Dark";
+}
+(function initTheme() {
+var choice = null;
+var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+applyTheme(mq && mq.matches ? "dark" : "light");
+if (mq) {
+var followSystem = function (ev) { if (!choice) applyTheme(ev.matches ? "dark" : "light"); };
+if (mq.addEventListener) mq.addEventListener("change", followSystem);
+else if (mq.addListener) mq.addListener(followSystem);
+}
+document.getElementById("themeBtn").addEventListener("click", function () {
+var current = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+choice = current === "dark" ? "light" : "dark";
+applyTheme(choice);
+});
+})();
+(function hideWebOnlyOnFile() {
+if (location.protocol !== "file:") return;
+document.querySelectorAll("[data-web-only]").forEach(function (el) { el.hidden = true; });
+document.querySelectorAll(".brand, a[data-category]").forEach(function (a) { a.removeAttribute("href"); });
+})();
+</script></body></html>

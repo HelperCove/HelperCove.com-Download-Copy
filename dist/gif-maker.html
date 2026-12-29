@@ -1,0 +1,1361 @@
+<!--
+================================================================================
+ZONE 1: METADATA & AUDIT RECEIPT (HelperCove v2)
+Tool Name:        GIF Maker
+Tool Slug:        gif-maker
+Version:          2.0.0
+License:          GNU AGPL-3.0 (Public Utility - Zero Ads, Zero Tracking)
+Formula/Source:   Own GIF89a + LZW encoder with a median-cut global palette (no library); ported from the live HelperCove GIF Maker
+CSP profile:      P0 (connect-src 'none')
+Model(s):         none
+Audit Receipt:
+  Builder+Annotator: Freebuff (Step 1 BUILDER / SELF_SMOKE)  2026-12-26  reports/review/gif-maker-build.md
+  Lead:      pending  2026-12-26  pending  findings n / fixed n / accepted n
+  Security:  pending  2026-12-26  pending  rounds n
+  QA:        pending  2026-12-26  pending  Big5 pending  Fallback n/a
+  Fix rounds: n/a    Final sign-off: pending 2026-12-26
+SHA-256 (dist):   e23e0fd30caace2d6f159172d78beceedc28278819a866994a9b684c6c196ba1
+================================================================================
+-->
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>GIF Maker - Create Animated GIFs - HelperCove (Private, Offline)</title><style>
+/* ===== ZONE 2 START: CSS (system fonts, high contrast) ===== */
+:root{color-scheme:light;--bg:#ffffff;--ink:#111111;--muted:#404040;--line:#111111;--link:#0849b8;--accent:#111111;--on-accent:#ffffff;--focus:#0849b8;--logo-wave:#ffffff;--ok:#0d6330;--err:#a8201a;--warn:#9c3d00;--c-pdf:#a8201a;--on-pdf:#ffffff;--c-img:#0849b8;--on-img:#ffffff;--c-av:#0d6330;--on-av:#ffffff;--c-text:#1f1f1f;--on-text:#ffffff;--c-money:#ffc21a;--on-money:#000000;--c-work:#9c3d00;--on-work:#ffffff;--c-home:#005d66;--on-home:#ffffff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121212;--ink:#ffffff;--muted:#cccccc;--line:#ffffff;--link:#93bbff;--accent:#ffffff;--on-accent:#000000;--focus:#ffc21a;--logo-wave:#000000;--ok:#74dd93;--err:#ff9a92;--warn:#ffc21a;--c-pdf:#ff9a92;--on-pdf:#000000;--c-img:#93bbff;--on-img:#000000;--c-av:#74dd93;--on-av:#000000;--c-text:#e8e8e8;--on-text:#000000;--c-money:#ffc21a;--on-money:#000000;--c-work:#ffa566;--on-work:#000000;--c-home:#63d6e0;--on-home:#000000}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121212;--ink:#ffffff;--muted:#cccccc;--line:#ffffff;--link:#93bbff;--accent:#ffffff;--on-accent:#000000;--focus:#ffc21a;--logo-wave:#000000;--ok:#74dd93;--err:#ff9a92;--warn:#ffc21a;--c-pdf:#ff9a92;--on-pdf:#000000;--c-img:#93bbff;--on-img:#000000;--c-av:#74dd93;--on-av:#000000;--c-text:#e8e8e8;--on-text:#000000;--c-money:#ffc21a;--on-money:#000000;--c-work:#ffa566;--on-work:#000000;--c-home:#63d6e0;--on-home:#000000}
+:root{--body:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--display:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--r:14px;--bw:2px;--max:1120px}
+.hue-pdf{--hue:var(--c-pdf);--on-hue:var(--on-pdf)}
+.hue-img{--hue:var(--c-img);--on-hue:var(--on-img)}
+.hue-av{--hue:var(--c-av);--on-hue:var(--on-av)}
+.hue-text{--hue:var(--c-text);--on-hue:var(--on-text)}
+.hue-money{--hue:var(--c-money);--on-hue:var(--on-money)}
+.hue-work{--hue:var(--c-work);--on-hue:var(--on-work)}
+.hue-home{--hue:var(--c-home);--on-hue:var(--on-home)}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 var(--body);overflow-wrap:break-word}
+a{color:var(--link);text-underline-offset:.18em}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0 0 .5em;text-wrap:balance}
+h1{font-weight:900;letter-spacing:-.02em}
+h2{font-weight:800}
+button,input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:var(--bw) solid var(--line);border-radius:var(--r);min-height:44px}
+input,select,textarea{padding:.45rem .7rem;width:100%}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+input[type=range]{padding:0;border:0;accent-color:var(--accent)}
+input[type=checkbox],input[type=radio]{width:auto;min-height:0}
+button,.pill{cursor:pointer;padding:.5rem 1rem;font-weight:700;border-radius:28px}
+button:disabled{cursor:not-allowed;border-style:dashed;background:var(--bg);color:var(--muted);border-color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;border:var(--bw) solid var(--line);color:var(--ink);text-decoration:none}
+.btn-main{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.actions .btn-main{background:var(--hue);color:var(--on-hue);border-color:var(--hue);min-height:56px;font-size:1.1rem;flex:1 1 220px}
+.hue-money .actions .btn-main{border-color:var(--line)}
+.actions .btn-main:disabled{background:var(--bg);color:var(--muted);border-color:var(--muted)}
+button:hover,.pill:hover,summary:hover{text-decoration:underline;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.skip{position:absolute;left:8px;top:-90px;background:var(--bg);color:var(--ink);border:3px solid var(--ink);padding:.6rem 1rem;z-index:9;font-weight:700}
+.skip:focus{top:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding-inline:16px}
+.head{border-bottom:2px solid var(--line)}
+.head .wrap{display:flex;align-items:center;gap:.5rem .9rem;flex-wrap:wrap;padding-block:12px}
+.brand{display:flex;align-items:center;gap:.55rem;font:800 1.3rem/1 var(--display);color:inherit;text-decoration:none;margin-right:auto}
+.head nav a{color:inherit;font-weight:600}
+@media(max-width:420px){.head .wrap{gap:8px}.brand{font-size:1.1rem;gap:.35rem}.brand svg{width:26px;height:26px}.head button{padding-inline:.6rem}.head nav a{font-size:.92rem}}
+.band{background:var(--hue);color:var(--on-hue);padding-block:24px;margin-bottom:24px}
+.band h1{margin:0 0 .2em;font-size:clamp(2rem,7vw,3rem)}
+.band p{margin:0;font-size:1.1rem}
+.band a{color:inherit;font-weight:700}
+.band :focus-visible{outline-color:var(--on-hue)}
+.controls{border:3px solid var(--line);border-radius:var(--r);padding:16px}
+.stage{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.stage.two{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}}
+.fields{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.fields>*{min-width:0}
+.fields .full{grid-column:1/-1}
+label,.lab{display:block;font-weight:700;margin-bottom:.25rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-width:56px;padding-inline:.6rem}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.note{color:var(--muted);font-size:.92rem}
+.status.ok{color:var(--ok)}
+.status.err{color:var(--err);font-weight:700}
+.warn{color:var(--warn);font-weight:700}
+.keep{border:3px solid var(--line);border-radius:var(--r);padding:16px;margin-top:28px;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+.keep p{margin:0}
+.keep h2{margin:0;font-size:1.2rem}
+.get{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.inspect{font-size:.85rem}
+.prose{max-width:68ch;margin-top:32px}
+.prose table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;vertical-align:top;padding:.5rem .6rem .5rem 0;border-bottom:1px solid var(--line)}
+details{border:var(--bw) solid var(--line);border-radius:var(--r);margin-bottom:10px}
+summary{cursor:pointer;padding:.75rem .9rem;font-weight:700;min-height:44px}
+details>p{margin:0;padding:0 .9rem .9rem;max-width:68ch}
+.foot{margin-top:40px;padding-block:24px 32px;border-top:var(--bw) solid var(--line)}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+/* Page-specific CSS (shared variables only) */
+.status{margin-top:.75rem;min-height:1.4em}
+.gm-drop{border:2px dashed var(--line);border-radius:var(--r);padding:14px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.gm-drop.is-dragover{border-style:solid;border-color:var(--hue)}
+.gm-drop-copy{display:flex;flex-direction:column;gap:.2rem;min-width:0}
+.gm-drop-hint{color:var(--muted);font-size:.92rem}
+.gm-preview{border:2px solid var(--line);border-radius:var(--r);padding:10px;display:flex;align-items:center;justify-content:center;min-height:180px;margin-top:14px}
+.gm-preview img{max-width:100%;height:auto;display:block;border-radius:6px}
+.gm-placeholder{display:flex;flex-direction:column;gap:.3rem;color:var(--muted);text-align:center;font-size:.95rem}
+.gm-placeholder strong{color:var(--ink)}
+.gm-info{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;margin:12px 0 0;padding:0}
+.gm-info div{border:2px solid var(--line);border-radius:10px;padding:6px 8px;min-width:0}
+.gm-info dt{font-size:.82rem;color:var(--muted);font-weight:700}
+.gm-info dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.gm-summary{margin:.6rem 0 0;font-weight:600;overflow-wrap:anywhere}
+.gm-grid{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.gm-grid>*{min-width:0}
+@media(max-width:560px){.gm-grid{grid-template-columns:minmax(0,1fr)}}
+.gm-field{min-width:0}
+.gm-help{display:block;color:var(--muted);font-size:.88rem;margin-top:.2rem}
+.gm-check{display:flex;align-items:center;gap:.5rem;font-weight:700;margin:0}
+.gm-check input{width:auto;flex:none}
+.gm-frames-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin-top:20px}
+.gm-frames-head h2{margin:0;font-size:1.15rem}
+.gm-badge{display:inline-block;border:2px solid var(--line);border-radius:20px;padding:0 .55rem;font-size:.88rem;font-weight:700}
+.gm-empty{color:var(--muted);margin:.5rem 0 0}
+.gm-frames{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.gm-frame{border:2px solid var(--line);border-radius:var(--r);padding:10px;display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px 12px;align-items:start}
+@media(max-width:560px){.gm-frame{grid-template-columns:minmax(0,1fr)}}
+.gm-thumb{width:64px;height:48px;object-fit:contain;border:2px solid var(--line);border-radius:8px;background:var(--bg)}
+.gm-frame-meta{display:flex;flex-direction:column;gap:.25rem;min-width:0}
+.gm-frame-name{font-weight:700;overflow-wrap:anywhere}
+.gm-frame-sub{color:var(--muted);font-size:.9rem;overflow-wrap:anywhere}
+.gm-frame-delay-wrap{display:flex;align-items:center;gap:.5rem;margin-top:.2rem;flex-wrap:wrap}
+.gm-frame-delay-wrap input{max-width:130px}
+.gm-frame-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.gm-frame-actions button{min-height:44px;padding:.35rem .75rem;font-size:.95rem}
+.gm-controls h2{font-size:1.2rem}
+/* ===== ZONE 2 END ===== */
+</style></head><body class="tool hue-img"><a class="skip" href="#main">Skip to content</a><header class="head"><div class="wrap"><a class="brand" href="index.html" data-home><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" rx="7" fill="currentColor"/><path d="M7 21c3-8 7-8 9-2s6 6 9-3" fill="none" stroke="var(--logo-wave)" stroke-width="3" stroke-linecap="round"/></svg><span>HelperCove</span></a><nav aria-label="Site" data-web-only><a href="index.html">All tools</a></nav><button type="button" id="themeBtn" aria-label="Switch to dark theme"><span id="themeLabel">Dark</span></button></div></header><main id="main" tabindex="-1"><div class="band"><div class="wrap"><p><a href="index.html#img" data-category>Images and design</a></p><h1>GIF Maker</h1><p>Turn PNG, JPG, WebP, or GIF images into an animated GIF. Nothing uploads; no watermark.</p></div></div><div class="wrap"><section class="stage two" aria-label="GIF maker workspace"><div class="controls"><div class="gm-drop" id="dropzone"><div class="gm-drop-copy"><strong>Drop images here</strong><span class="gm-drop-hint">PNG, JPG, WebP, or GIF · 1 to 100 frames · files stay on this device.</span></div><div><button type="button" id="chooseBtn">Choose Images</button></div><input type="file" id="fileInput" class="sr" accept="image/png,image/jpeg,image/webp,image/gif" multiple aria-label="Add images (PNG, JPG, WebP, or GIF)"></div><p id="statusLine" class="status" role="status" aria-live="polite"></p><div class="gm-preview"><img id="previewImg" alt="Preview of the encoded animated GIF" hidden><div id="previewEmpty" class="gm-placeholder"><strong>No GIF yet</strong><span>Add images, then the encoded GIF preview appears here. Animated GIF inputs use their first frame only.</span></div></div><dl class="gm-info" aria-label="Output summary"><div><dt>Size</dt><dd id="outDims">—</dd></div><div><dt>Frames</dt><dd id="outFrames">—</dd></div><div><dt>Delay</dt><dd id="outDelay">—</dd></div><div><dt>Loop</dt><dd id="outLoop">—</dd></div><div><dt>File</dt><dd id="outSize">—</dd></div></dl><p id="outputSummary" class="gm-summary">Add one or more images to make a GIF.</p><div class="actions"><button type="button" id="createBtn" class="btn-main">Create GIF</button><button type="button" id="downloadBtn" disabled>Download GIF</button><button type="button" id="cancelBtn" hidden>Cancel</button><button type="button" id="resetBtn">Reset</button></div><div class="gm-frames-head"><h2>Frames <span id="frameCountBadge" class="gm-badge">0 / 100</span></h2><span class="gm-help">Drag-and-drop adds more images. Use ↑ ↓ to reorder.</span></div><p id="framesEmpty" class="gm-empty">No frames yet. Add images to build your animation.</p><ol id="frameList" class="gm-frames" aria-label="GIF frames" hidden></ol></div><div class="controls gm-controls"><h2>GIF settings</h2><div class="gm-grid"><div class="gm-field"><label for="delayPreset">Frame delay preset</label><select id="delayPreset"><option value="50">50 ms (fast)</option><option value="100">100 ms</option><option value="200" selected>200 ms (default)</option><option value="500">500 ms</option><option value="1000">1000 ms (slow)</option><option value="custom">Custom</option></select></div><div class="gm-field"><label for="delayUniform">Frame delay (ms)</label><input type="number" id="delayUniform" min="20" max="10000" step="10" value="200" inputmode="numeric"><span class="gm-help">20 to 10,000 ms. GIF stores 10 ms steps.</span></div><div class="gm-field"><label class="gm-check" for="perFrameToggle"><input type="checkbox" id="perFrameToggle"> Set delays per frame</label><span class="gm-help">Shows a delay box on each frame in the list.</span></div><div class="gm-field"><label for="loopCount">Loop count (0–100)</label><input type="number" id="loopCount" min="0" max="100" step="1" value="0" inputmode="numeric"><span class="gm-help">0 = loop forever, 1 = play once.</span></div><div class="gm-field"><label for="widthSelect">Output width</label><select id="widthSelect"><option value="320">320 px</option><option value="480">480 px</option><option value="640" selected>640 px (default)</option><option value="960">960 px</option><option value="original">Original (long edge ≤ 1920 px)</option></select><span class="gm-help">Never upscales smaller images.</span></div><div class="gm-field"><label for="fitSelect">Fit</label><select id="fitSelect"><option value="contain" selected>Contain (letterbox with background)</option><option value="cover">Cover (center-crop)</option></select></div><div class="gm-field"><label for="bgColor">Background color</label><input type="color" id="bgColor" value="#ffffff"><span class="gm-help">Used for letterbox padding when transparency is off.</span></div><div class="gm-field"><label class="gm-check" for="transparentBg"><input type="checkbox" id="transparentBg"> Transparent background</label><span class="gm-help">Letterbox padding and transparent pixels become see-through.</span></div><div class="gm-field"><label class="gm-check" for="ditherCheck"><input type="checkbox" id="ditherCheck"> Dithering (Floyd–Steinberg)</label><span class="gm-help">Smoother gradients; can make the file larger.</span></div></div></div></section><div class="keep" data-web-only><div><h2>Keep a copy</h2><p>One file. Works without internet.</p><p class="note">Running v2.0.0 — check helpercove.com for updates.</p></div><div class="get"><a class="pill" href="gif-maker.html" download="helpercove-gif-maker.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>Download this tool</a><a class="inspect" href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/src/gif-maker.html" rel="noopener noreferrer">Inspect Annotated Source</a></div></div><div class="prose"><h2>How to make an animated GIF</h2><ol><li><strong>Add images:</strong> drop PNG, JPG, WebP, or GIF files on the box, or click <strong>Choose Images</strong>. Add 1 to 100 frames in the order you want.</li><li><strong>Arrange frames:</strong> use <strong>↑</strong> and <strong>↓</strong> to reorder, <strong>Duplicate</strong> to repeat a frame, or <strong>Remove</strong> to delete one from the list.</li><li><strong>Set the timing:</strong> pick a frame delay from 20 to 10,000 ms, or turn on <strong>Set delays per frame</strong>. Loop count 0 loops forever, 1 plays once.</li><li><strong>Choose the look:</strong> output width, Contain or Cover fit, background color, optional transparent background, and optional dithering.</li><li><strong>Create and download:</strong> the preview updates after each change, or click <strong>Create GIF</strong>. When it looks right, click <strong>Download GIF</strong>.</li></ol><h2>Frame timing, size, and limits</h2><table><thead><tr><th scope="col">Setting</th><th scope="col">Limit</th></tr></thead><tbody><tr><td>Frames</td><td>1 to 100 images (PNG, JPG, WebP, or GIF; an animated GIF input uses its first frame only)</td></tr><tr><td>Total pixels</td><td>frames × width × height ≤ 100,000,000</td></tr><tr><td>Frame delay</td><td>20 to 10,000 ms; rounded to 10 ms steps (25 ms is stored as 30 ms)</td></tr><tr><td>Loop count</td><td>0 to 100 (0 = forever, 1 = play once, 2 to 100 = repeat count)</td></tr><tr><td>Output width</td><td>320, 480, 640, 960 px, or Original (long edge up to 1,920 px). Never upscales</td></tr><tr><td>Colors</td><td>One global palette of up to 256 colors; index 255 is kept for transparency when it is on</td></tr><tr><td>File size</td><td>The tool warns when the GIF is over 50 MB; lower the width or use fewer frames</td></tr></tbody></table><p><strong>Contain vs Cover:</strong> Contain fits the whole image inside the canvas and pads the rest with the background color (or transparency). Cover fills the canvas and crops the center.</p><p><strong>Privacy:</strong> images are opened from your device and never uploaded. Decoding, palette building, GIF encoding, and download all run in this browser. The exported GIF has no watermark or HelperCove branding.</p></div><div class="prose"><details><summary>Are my images uploaded to make the GIF?</summary><p>No. Frames are decoded, resized, quantized, and encoded entirely in your browser; nothing is sent to a server.</p></details><details><summary>Why is my GIF larger or smaller than expected?</summary><p>GIF is limited to 256 colors, and file size grows with frame count, dimensions, and detail; lower the width, use fewer frames, or turn dithering off.</p></details><details><summary>How does looping work?</summary><p>Choose loop forever (0), play once (1), or a repeat count up to 100; each decides whether a looping extension is written into the GIF.</p></details><details><summary>Which image formats can I use as frames?</summary><p>You can add PNG, JPG, WebP, and GIF images. If a GIF contains animation, only its first frame is used.</p></details></div></div></main><footer class="foot"><div class="wrap"><p><a href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/audit/gif-maker/AUDIT.md" rel="noopener noreferrer">View Audit Ledger</a></p><details><summary>Verify privacy</summary><p>Press F12 &rarr; Network &rarr; add images &rarr; confirm 0 requests. The browser itself blocks any network call (connect-src 'none'). You can disconnect Wi-Fi and it still works.</p></details><details><summary>Support HelperCove (optional, no ads)</summary><p>Free public utility software. Support is optional: GitHub Sponsors or Ko-fi. No popups, no account walls.</p></details></div></footer><script>
+"use strict";
+const MAX_FRAMES = 100;
+const MAX_PIXELS = 100000000;
+const MAX_ORIGINAL_EDGE = 1920;
+const MIN_LOOP = 0;
+const MAX_LOOP = 100;
+const DELAY_MIN_MS = 20;
+const DELAY_MAX_MS = 10000;
+const DELAY_STEP_MS = 10;
+const DELAY_MIN_CS = 2;
+const DELAY_MAX_CS = 1000;
+const WARN_BYTES = 50 * 1024 * 1024;
+const TRANSPARENT_INDEX = 255;
+const PALETTE_MAX = 256;
+const PALETTE_MAX_TRANSPARENT = 255;
+const HIST_SIZE = 32768;
+const DEFAULT_MAX_SAMPLES = 150000;
+const SMALL_TOTAL_PIXELS = 2000000;
+const ALPHA_OPAQUE = 128;
+const DEBOUNCE_MS = 260;
+const DEFAULT_DELAY_MS = 200;
+const DEFAULT_WIDTH = "640";
+const DEFAULT_LOOP = 0;
+const DEFAULT_BG = "#ffffff";
+const DELAY_PRESETS = ["50", "100", "200", "500", "1000"];
+const WIDTH_OPTIONS = ["320", "480", "640", "960", "original"];
+const ACCEPTED_TYPES = ["image/png", "image/jpeg", "image/webp", "image/gif"];
+const ACCEPTED_EXT = /\.(png|jpe?g|webp|gif)$/i;
+const ERR_JOIN = " · ";
+const MAX_FILE_BYTES = 25 * 1024 * 1024;
+const MAX_SOURCE_PIXELS = 50000000;
+const MAX_TOTAL_SOURCE_PIXELS = 200000000;
+const MSG = {
+addFirst: "Add one or more images to make a GIF.",
+noFrames: "Add at least one image",
+maxFrames: "Maximum 100 frames",
+loopWhole: "Loop count must be a whole number from 0 to 100.",
+loopRange: "Loop count must be between 0 and 100.",
+planPixels: "Reduce frames or width",
+sampling: "Sampling frame {i} of {n}…",
+encoding: "Encoding frame {i} of {n}…",
+ready: "GIF ready.",
+readyWarn: " The GIF is over 50 MB — reduce frames or width for a smaller file.",
+cancelled: "Cancelled. The previous preview is unchanged.",
+resetDone: "Reset done. Add images to start again.",
+failed: "Could not create the GIF: {msg}. The previous preview is unchanged.",
+download: "Download started: {name}",
+imageAddedOne: " image added.",
+imagesAddedMany: " images added.",
+errNotImage: "{name}: not a PNG, JPG, WebP, or GIF image",
+errBadImage: "{name}: could not be read as an image",
+errNoSize: "{name}: could not read image size",
+errTooBig: "{name}: image is too large (max 25 MB and 50 million pixels per image)",
+errTotalBig: "{name}: too many image pixels in total, remove some frames first",
+summaryReady: "GIF ready: {w} × {h} px, {n} frames, {delay}, {loop}, {size}.",
+summaryPerFrameDelay: "per-frame delays",
+summaryDelay: "delay {ms} ms",
+outPerFrame: "Per frame",
+outDelay: "{ms} ms",
+frameAlt: "Frame {i}: {name}",
+frameTitle: "{i}. {name}",
+frameMeta: "{w} × {h} px · {delay}",
+frameDelay: "Delay {ms} ms",
+frameDelayStored: "Delay {ms} ms (stored as {stored} ms)",
+delayLabel: "Delay (ms)",
+ariaDelay: "Delay in milliseconds for frame {i}",
+moveUp: "Move frame {i} up",
+moveDown: "Move frame {i} down",
+duplicate: "Duplicate frame {i}",
+remove: "Remove frame {i}",
+btnUp: "↑",
+btnDown: "↓",
+btnDuplicate: "Duplicate",
+btnRemove: "Remove",
+loopForever: "Loop forever",
+loopOnce: "Play once",
+loopRepeat: "Repeat {n} times",
+oneFrame: " frame",
+manyFrames: " frames",
+dash: "—",
+errNoPalette: "No palette could be built from the images",
+errRgbaShort: "RGBA frame data is too short.",
+errPaletteEmpty: "Palette is empty.",
+errGifDims: "GIF dimensions are out of range.",
+errGifFrames: "At least one frame is required for a GIF.",
+errGifPixels: "GIF frame {i} has the wrong pixel count.",
+errUnknown: "unknown error"
+};
+function fillMsg(template, values) {
+var out = String(template);
+var vals = values || {};
+var keys = Object.keys(vals);
+for (var i = 0; i < keys.length; i++) {
+out = out.split("{" + keys[i] + "}").join(String(vals[keys[i]]));
+}
+return out;
+}
+function clamp(value, min, max) {
+value = Number(value);
+if (!isFinite(value)) value = min;
+return Math.min(max, Math.max(min, value));
+}
+function pad(value, width) {
+var text = String(value);
+while (text.length < width) text = "0" + text;
+return text;
+}
+function containRect(srcW, srcH, boxW, boxH) {
+srcW = Math.max(1, Number(srcW) || 1);
+srcH = Math.max(1, Number(srcH) || 1);
+boxW = Math.max(1, Number(boxW) || 1);
+boxH = Math.max(1, Number(boxH) || 1);
+var scale = Math.min(boxW / srcW, boxH / srcH);
+var w = Math.max(1, Math.round(srcW * scale));
+var h = Math.max(1, Math.round(srcH * scale));
+return { x: Math.round((boxW - w) / 2), y: Math.round((boxH - h) / 2), w: w, h: h };
+}
+function coverSourceRect(srcW, srcH, outW, outH) {
+srcW = Math.max(1, Number(srcW) || 1);
+srcH = Math.max(1, Number(srcH) || 1);
+outW = Math.max(1, Number(outW) || 1);
+outH = Math.max(1, Number(outH) || 1);
+var sw, sh;
+if (srcW / srcH > outW / outH) {
+sh = srcH;
+sw = Math.max(1, Math.round(srcH * outW / outH));
+} else {
+sw = srcW;
+sh = Math.max(1, Math.round(srcW * outH / outW));
+}
+sw = Math.min(sw, srcW);
+sh = Math.min(sh, srcH);
+return { sx: Math.round((srcW - sw) / 2), sy: Math.round((srcH - sh) / 2), sw: sw, sh: sh };
+}
+function frameOutputSize(srcW, srcH, targetWidth) {
+srcW = Math.max(1, Math.round(Number(srcW) || 1));
+srcH = Math.max(1, Math.round(Number(srcH) || 1));
+var cap;
+if (targetWidth === "original" || targetWidth === undefined || targetWidth === null || targetWidth === "") {
+cap = MAX_ORIGINAL_EDGE;
+} else {
+cap = Number(targetWidth);
+if (!isFinite(cap) || cap < 1) cap = MAX_ORIGINAL_EDGE;
+}
+var scale = Math.min(1, cap / Math.max(srcW, srcH));
+return { w: Math.max(1, Math.round(srcW * scale)), h: Math.max(1, Math.round(srcH * scale)) };
+}
+function padCsFromMs(delayMs) {
+return clamp(Math.round((Number(delayMs) || 0) / DELAY_STEP_MS), DELAY_MIN_CS, DELAY_MAX_CS);
+}
+function delayToCs(delayMs) {
+return padCsFromMs(delayMs);
+}
+function delayMsFromCs(cs) {
+return padCsFromMs(cs * DELAY_STEP_MS) * DELAY_STEP_MS;
+}
+function clampDelayMs(ms) {
+return padCsFromMs(ms) * DELAY_STEP_MS;
+}
+function loopExtensionBytes(loop) {
+loop = Number(loop);
+if (!isFinite(loop)) loop = 0;
+loop = clamp(Math.round(loop), 0, 65535);
+if (loop === 1) return new Uint8Array(0);
+return new Uint8Array([
+0x21, 0xFF, 0x0B,
+0x4E, 0x45, 0x54, 0x53, 0x43, 0x41, 0x50, 0x45, 0x32, 0x2E, 0x30,
+0x03, 0x01, loop & 0xFF, (loop >> 8) & 0xFF, 0x00
+]);
+}
+function clampLoops(value) {
+if (value === "" || value === null || value === undefined) throw new Error(MSG.loopWhole);
+var n = Number(value);
+if (!isFinite(n) || Math.floor(n) !== n) throw new Error(MSG.loopWhole);
+if (n < MIN_LOOP || n > MAX_LOOP) throw new Error(MSG.loopRange);
+return n;
+}
+function validateFrames(frames) {
+if (!Array.isArray(frames) || frames.length < 1) return { ok: false, error: MSG.noFrames };
+if (frames.length > MAX_FRAMES) return { ok: false, error: MSG.maxFrames };
+return { ok: true };
+}
+function planGif(options) {
+options = options || {};
+var frameCount = Math.max(0, Math.round(Number(options.frameCount) || 0));
+var width = Math.max(0, Math.round(Number(options.width) || 0));
+var height = Math.max(0, Math.round(Number(options.height) || 0));
+var pixels = frameCount * width * height;
+if (width < 1 || height < 1 || frameCount < 1) {
+return { ok: false, pixels: pixels, error: MSG.noFrames };
+}
+if (pixels > MAX_PIXELS) {
+return { ok: false, pixels: pixels, error: MSG.planPixels };
+}
+return { ok: true, pixels: pixels };
+}
+function sampleStrides(frameCount, width, height) {
+var totalPixels = frameCount * width * height;
+var minStride = totalPixels <= SMALL_TOTAL_PIXELS ? 1 : 4;
+var globalStride = Math.max(minStride, Math.ceil(totalPixels / DEFAULT_MAX_SAMPLES));
+var framePixels = width * height;
+var sampleStride = Math.max(1, Math.min(globalStride, framePixels));
+return { totalPixels: totalPixels, minStride: minStride, globalStride: globalStride, sampleStride: sampleStride };
+}
+function gifFileName(date) {
+var d = date instanceof Date ? date : new Date();
+if (isNaN(d.getTime())) d = new Date();
+return "helpercove-gif-" + pad(d.getUTCFullYear(), 4) + pad(d.getUTCMonth() + 1, 2) + pad(d.getUTCDate(), 2) +
+"-" + pad(d.getUTCHours(), 2) + pad(d.getUTCMinutes(), 2) + ".gif";
+}
+function formatBytes(bytes) {
+var value = Math.max(0, Number(bytes) || 0);
+if (value < 1024) return Math.round(value) + " B";
+if (value < 1024 * 1024) return (value / 1024).toFixed(1) + " KB";
+return (value / (1024 * 1024)).toFixed(2) + " MB";
+}
+function loopLabel(loop) {
+if (loop === 0) return MSG.loopForever;
+if (loop === 1) return MSG.loopOnce;
+return fillMsg(MSG.loopRepeat, { n: loop });
+}
+function normalizeHexColor(value) {
+var text = String(value || "").trim().replace(/^#/, "");
+if (/^[0-9a-fA-F]{3}$/.test(text)) {
+text = text[0] + text[0] + text[1] + text[1] + text[2] + text[2];
+}
+if (!/^[0-9a-fA-F]{6}$/.test(text)) return null;
+return [parseInt(text.slice(0, 2), 16), parseInt(text.slice(2, 4), 16), parseInt(text.slice(4, 6), 16)];
+}
+function hexColorString(value) {
+var rgb = normalizeHexColor(value);
+if (!rgb) return "#FFFFFF";
+function h(n) { return pad(n.toString(16).toUpperCase(), 2); }
+return "#" + h(rgb[0]) + h(rgb[1]) + h(rgb[2]);
+}
+function createHistogram() {
+return {
+n: new Float64Array(HIST_SIZE),
+r: new Float64Array(HIST_SIZE),
+g: new Float64Array(HIST_SIZE),
+b: new Float64Array(HIST_SIZE),
+total: 0
+};
+}
+function binKey(r, g, b) {
+return ((r >> 3) << 10) | ((g >> 3) << 5) | (b >> 3);
+}
+function addPixelsToHistogram(hist, rgba, stride, phase) {
+stride = Math.max(1, Math.round(Number(stride) || 1));
+phase = Math.max(0, Math.round(Number(phase) || 0)) % stride;
+var count = rgba.length >> 2;
+for (var i = phase; i < count; i += stride) {
+var j = i << 2;
+if (rgba[j + 3] < ALPHA_OPAQUE) continue;
+var r = rgba[j], g = rgba[j + 1], b = rgba[j + 2];
+var key = binKey(r, g, b);
+hist.n[key] += 1;
+hist.r[key] += r;
+hist.g[key] += g;
+hist.b[key] += b;
+hist.total += 1;
+}
+}
+function makeColorEntry(hist, key) {
+var count = hist.n[key];
+var r = hist.r[key] / count;
+var g = hist.g[key] / count;
+var b = hist.b[key] / count;
+return { key: key, count: count, r: r, g: g, b: b };
+}
+function boxBounds(entries) {
+var rMin = 255, rMax = 0, gMin = 255, gMax = 0, bMin = 255, bMax = 0;
+for (var i = 0; i < entries.length; i++) {
+var e = entries[i];
+if (e.r < rMin) rMin = e.r;
+if (e.r > rMax) rMax = e.r;
+if (e.g < gMin) gMin = e.g;
+if (e.g > gMax) gMax = e.g;
+if (e.b < bMin) bMin = e.b;
+if (e.b > bMax) bMax = e.b;
+}
+return { rMin: rMin, rMax: rMax, gMin: gMin, gMax: gMax, bMin: bMin, bMax: bMax };
+}
+function boxScore(bounds) {
+return Math.max(bounds.rMax - bounds.rMin, bounds.gMax - bounds.gMin, bounds.bMax - bounds.bMin);
+}
+function splitBox(entries, bounds) {
+var channel = "r";
+var range = bounds.rMax - bounds.rMin;
+if (bounds.gMax - bounds.gMin > range) { channel = "g"; range = bounds.gMax - bounds.gMin; }
+if (bounds.bMax - bounds.bMin > range) { channel = "b"; range = bounds.bMax - bounds.bMin; }
+var sorted = entries.slice().sort(function (a, b) { return a[channel] - b[channel]; });
+var totalWeight = 0;
+for (var i = 0; i < sorted.length; i++) totalWeight += sorted[i].count;
+var half = totalWeight / 2;
+var acc = 0;
+var cut = 1;
+for (var k = 0; k < sorted.length - 1; k++) {
+acc += sorted[k].count;
+cut = k + 1;
+if (acc >= half) break;
+}
+if (cut < 1) cut = 1;
+if (cut > sorted.length - 1) cut = sorted.length - 1;
+return [sorted.slice(0, cut), sorted.slice(cut)];
+}
+function paletteFromHistogram(hist, maxColors) {
+maxColors = clamp(Math.round(Number(maxColors) || 0), 1, PALETTE_MAX);
+var entries = [];
+for (var key = 0; key < HIST_SIZE; key++) {
+if (hist.n[key] > 0) entries.push(makeColorEntry(hist, key));
+}
+if (!entries.length) return [[0, 0, 0]];
+var boxes = [{ entries: entries, bounds: boxBounds(entries) }];
+while (boxes.length < maxColors) {
+var pick = -1;
+var bestScore = -1;
+for (var i = 0; i < boxes.length; i++) {
+var box = boxes[i];
+if (box.entries.length < 2) continue;
+var score = boxScore(box.bounds);
+if (score > bestScore) { bestScore = score; pick = i; }
+}
+if (pick < 0) break;
+var target = boxes[pick];
+var halves = splitBox(target.entries, target.bounds);
+if (!halves[0].length || !halves[1].length) break;
+boxes.splice(pick, 1,
+{ entries: halves[0], bounds: boxBounds(halves[0]) },
+{ entries: halves[1], bounds: boxBounds(halves[1]) }
+);
+}
+var colors = [];
+for (var b = 0; b < boxes.length; b++) {
+var list = boxes[b].entries;
+var weight = 0, sr = 0, sg = 0, sb = 0;
+for (var j = 0; j < list.length; j++) {
+weight += list[j].count;
+sr += list[j].r * list[j].count;
+sg += list[j].g * list[j].count;
+sb += list[j].b * list[j].count;
+}
+if (weight > 0) {
+colors.push([
+clamp(Math.round(sr / weight), 0, 255),
+clamp(Math.round(sg / weight), 0, 255),
+clamp(Math.round(sb / weight), 0, 255)
+]);
+}
+}
+return colors.length ? colors : [[0, 0, 0]];
+}
+function paletteToBytes(colors) {
+var out = new Uint8Array(PALETTE_MAX * 3);
+var n = Math.min(PALETTE_MAX, colors.length);
+for (var i = 0; i < n; i++) {
+out[i * 3] = clamp(Math.round(colors[i][0]), 0, 255);
+out[i * 3 + 1] = clamp(Math.round(colors[i][1]), 0, 255);
+out[i * 3 + 2] = clamp(Math.round(colors[i][2]), 0, 255);
+}
+return out;
+}
+function defaultPaletteBytes() {
+var out = new Uint8Array(PALETTE_MAX * 3);
+for (var i = 0; i < PALETTE_MAX; i++) {
+var v = i;
+out[i * 3] = v;
+out[i * 3 + 1] = v;
+out[i * 3 + 2] = v;
+}
+return out;
+}
+function nearestColor(r, g, b, colors, cache) {
+var key = binKey(r, g, b);
+var cached = cache[key];
+if (cached >= 0 && cached < colors.length) return cached;
+var best = 0;
+var bestDist = Infinity;
+for (var i = 0; i < colors.length; i++) {
+var c = colors[i];
+var dr = r - c[0], dg = g - c[1], db = b - c[2];
+var dist = dr * dr + dg * dg + db * db;
+if (dist < bestDist) {
+bestDist = dist;
+best = i;
+if (dist === 0) break;
+}
+}
+if (cache[key] < 0) cache[key] = best;
+return best;
+}
+function mapFrame(rgba, width, height, colors, opts) {
+opts = opts || {};
+width = Math.round(Number(width) || 0);
+height = Math.round(Number(height) || 0);
+var count = width * height;
+if (!rgba || rgba.length < count * 4) throw new Error(MSG.errRgbaShort);
+if (!colors || !colors.length) throw new Error(MSG.errPaletteEmpty);
+var transparent = !!opts.transparent;
+var tIndex = opts.transparentIndex === undefined ? TRANSPARENT_INDEX : opts.transparentIndex;
+var dither = !!opts.dither;
+var cache = new Int16Array(HIST_SIZE);
+for (var c = 0; c < HIST_SIZE; c++) cache[c] = -1;
+var out = new Uint8Array(count);
+if (!dither) {
+for (var i = 0, j = 0; i < count; i++, j += 4) {
+if (transparent && rgba[j + 3] < ALPHA_OPAQUE) { out[i] = tIndex; continue; }
+out[i] = nearestColor(rgba[j], rgba[j + 1], rgba[j + 2], colors, cache);
+}
+return out;
+}
+var curR = new Float32Array(width + 2);
+var curG = new Float32Array(width + 2);
+var curB = new Float32Array(width + 2);
+var nextR = new Float32Array(width + 2);
+var nextG = new Float32Array(width + 2);
+var nextB = new Float32Array(width + 2);
+for (var y = 0; y < height; y++) {
+var rowStart = y * width;
+for (var x = 0; x < width; x++) {
+var idx = rowStart + x;
+var p = idx << 2;
+if (transparent && rgba[p + 3] < ALPHA_OPAQUE) {
+out[idx] = tIndex;
+continue;
+}
+var r = clamp(rgba[p] + curR[x + 1], 0, 255);
+var g = clamp(rgba[p + 1] + curG[x + 1], 0, 255);
+var b = clamp(rgba[p + 2] + curB[x + 1], 0, 255);
+var ci = nearestColor(Math.round(r), Math.round(g), Math.round(b), colors, cache);
+out[idx] = ci;
+var col = colors[ci];
+var er = r - col[0], eg = g - col[1], eb = b - col[2];
+curR[x + 2] += er * 7 / 16; curG[x + 2] += eg * 7 / 16; curB[x + 2] += eb * 7 / 16;
+nextR[x] += er * 3 / 16; nextG[x] += eg * 3 / 16; nextB[x] += eb * 3 / 16;
+nextR[x + 1] += er * 5 / 16; nextG[x + 1] += eg * 5 / 16; nextB[x + 1] += eb * 5 / 16;
+nextR[x + 2] += er * 1 / 16; nextG[x + 2] += eg * 1 / 16; nextB[x + 2] += eb * 1 / 16;
+}
+var tR = curR; curR = nextR; nextR = tR;
+var tG = curG; curG = nextG; nextG = tG;
+var tB = curB; curB = nextB; nextB = tB;
+nextR.fill(0); nextG.fill(0); nextB.fill(0);
+}
+return out;
+}
+function lzwEncode(indices, minCodeSize) {
+minCodeSize = minCodeSize || 8;
+var clearCode = 1 << minCodeSize;
+var eoiCode = clearCode + 1;
+var codeSize = minCodeSize + 1;
+var nextCode = eoiCode + 1;
+var dict = new Map();
+var bytes = [];
+var bitBuffer = 0;
+var bitCount = 0;
+function emit(code) {
+bitBuffer |= code << bitCount;
+bitCount += codeSize;
+while (bitCount >= 8) {
+bytes.push(bitBuffer & 0xFF);
+bitBuffer >>>= 8;
+bitCount -= 8;
+}
+}
+emit(clearCode);
+if (indices.length) {
+var current = indices[0];
+for (var i = 1; i < indices.length; i++) {
+var k = indices[i];
+var key = (current << 8) | k;
+var found = dict.get(key);
+if (found !== undefined) {
+current = found;
+} else {
+emit(current);
+if (nextCode < 4096) {
+dict.set(key, nextCode);
+nextCode++;
+if (nextCode > (1 << codeSize) && codeSize < 12) codeSize++;
+} else {
+emit(clearCode);
+dict.clear();
+nextCode = eoiCode + 1;
+codeSize = minCodeSize + 1;
+}
+current = k;
+}
+}
+emit(current);
+emit(eoiCode);
+} else {
+emit(eoiCode);
+}
+if (bitCount > 0) bytes.push(bitBuffer & 0xFF);
+var blockBytes = [];
+for (var offset = 0; offset < bytes.length; offset += 255) {
+var end = Math.min(bytes.length, offset + 255);
+blockBytes.push(end - offset);
+for (var b = offset; b < end; b++) blockBytes.push(bytes[b]);
+}
+blockBytes.push(0);
+return new Uint8Array(blockBytes);
+}
+function writeU16(list, value) {
+list.push(value & 0xFF, (value >> 8) & 0xFF);
+}
+function pushString(list, text) {
+for (var i = 0; i < text.length; i++) list.push(text.charCodeAt(i));
+}
+function pushBytes(list, bytes) {
+for (var i = 0; i < bytes.length; i++) list.push(bytes[i]);
+}
+function paletteFromOption(palette) {
+if (!palette) return defaultPaletteBytes();
+if (palette instanceof Uint8Array) {
+if (palette.length === 768) return palette;
+if (palette.length === 3 * 256) return palette;
+}
+if (Array.isArray(palette)) {
+if (palette.length && Array.isArray(palette[0])) return paletteToBytes(palette);
+if (palette.length === 768) return new Uint8Array(palette);
+}
+return defaultPaletteBytes();
+}
+function encodeGif(options) {
+options = options || {};
+var width = Math.round(Number(options.width) || 0);
+var height = Math.round(Number(options.height) || 0);
+var frames = options.frames || [];
+var loop = options.loop === undefined ? 0 : Number(options.loop);
+if (!isFinite(loop)) loop = 0;
+loop = clamp(Math.round(loop), 0, 65535);
+if (width < 1 || height < 1 || width > 65535 || height > 65535) throw new Error(MSG.errGifDims);
+if (!Array.isArray(frames) || !frames.length) throw new Error(MSG.errGifFrames);
+var palette = paletteFromOption(options.palette);
+var out = [];
+pushString(out, "GIF89a");
+writeU16(out, width);
+writeU16(out, height);
+out.push(0xF7, 0, 0);
+pushBytes(out, palette);
+pushBytes(out, loopExtensionBytes(loop));
+frames.forEach(function (frame, index) {
+var indices = frame && frame.indices;
+if (!indices || indices.length !== width * height) {
+throw new Error(fillMsg(MSG.errGifPixels, { i: index + 1 }));
+}
+var delayCs = padCsFromMs(frame.delayMs === undefined ? DEFAULT_DELAY_MS : frame.delayMs);
+var hasTransparent = frame.transparentIndex !== undefined && frame.transparentIndex !== null;
+var transIndex = hasTransparent ? clamp(Math.round(frame.transparentIndex), 0, 255) : 0;
+var disposal = frame.disposal === undefined ? (hasTransparent ? 2 : 1) : clamp(Math.round(frame.disposal), 0, 7);
+var packed = ((disposal & 7) << 2) | (hasTransparent ? 1 : 0);
+out.push(0x21, 0xF9, 0x04, packed);
+writeU16(out, delayCs);
+out.push(transIndex, 0x00);
+out.push(0x2C);
+writeU16(out, 0);
+writeU16(out, 0);
+writeU16(out, width);
+writeU16(out, height);
+out.push(0x00);
+out.push(8);
+pushBytes(out, lzwEncode(indices, 8));
+});
+out.push(0x3B);
+return new Uint8Array(out);
+}
+const state = {
+frames: [],
+nextId: 1,
+resultBlob: null,
+resultUrl: null,
+encoding: false,
+token: 0,
+debounce: null,
+perFrame: false
+};
+const el = {};
+function byId(id) {
+return document.getElementById(id);
+}
+function cacheEls() {
+["fileInput", "chooseBtn", "dropzone", "frameList", "framesEmpty", "frameCountBadge",
+"statusLine", "delayUniform", "delayPreset", "perFrameToggle", "loopCount",
+"widthSelect", "fitSelect", "bgColor", "transparentBg", "ditherCheck",
+"createBtn", "downloadBtn", "cancelBtn", "resetBtn", "previewImg", "previewEmpty",
+"outDims", "outFrames", "outDelay", "outLoop", "outSize", "outputSummary"
+].forEach(function (id) { el[id] = byId(id); });
+}
+function setStatus(text, kind) {
+if (!el.statusLine) return;
+el.statusLine.textContent = text || "";
+el.statusLine.className = "status" + (kind ? " " + kind : "");
+}
+function nextTick() {
+return new Promise(function (resolve) { setTimeout(resolve, 0); });
+}
+function isAcceptedImage(file) {
+if (!file) return false;
+var type = String(file.type || "").toLowerCase();
+if (ACCEPTED_TYPES.indexOf(type) >= 0) return true;
+if (!type && ACCEPTED_EXT.test(String(file.name || ""))) return true;
+return ACCEPTED_EXT.test(String(file.name || "")) && (type === "" || type.indexOf("image/") === 0);
+}
+function decodeImage(file) {
+if (typeof createImageBitmap === "function") {
+return createImageBitmap(file).then(function (bitmap) {
+return {
+source: bitmap,
+width: bitmap.width,
+height: bitmap.height,
+close: function () { if (bitmap && bitmap.close) bitmap.close(); }
+};
+}).catch(function () { return decodeWithImg(file); });
+}
+return decodeWithImg(file);
+}
+function decodeWithImg(file) {
+return new Promise(function (resolve, reject) {
+var url = URL.createObjectURL(file);
+var img = new Image();
+img.onload = function () {
+resolve({
+source: img,
+width: img.naturalWidth || img.width,
+height: img.naturalHeight || img.height,
+close: function () { URL.revokeObjectURL(url); }
+});
+};
+img.onerror = function () {
+URL.revokeObjectURL(url);
+reject(new Error(MSG.errBadImage));
+};
+img.src = url;
+});
+}
+function readHeaderSize(file, full) {
+return (full ? file : file.slice(0, 1048576)).arrayBuffer().then(function (buf) {
+var b = new Uint8Array(buf), n = b.length, i;
+function be32(o) { return ((b[o] << 24) >>> 0) + (b[o + 1] << 16) + (b[o + 2] << 8) + b[o + 3]; }
+function le16(o) { return b[o] | (b[o + 1] << 8); }
+function tag(o, s) { for (var k = 0; k < s.length; k++) { if (b[o + k] !== s.charCodeAt(k)) return false; } return true; }
+if (n >= 24 && b[0] === 0x89 && tag(1, "PNG")) return { w: be32(16), h: be32(20) };
+if (n >= 13 && tag(0, "GIF8")) {
+var gw = le16(6), gh = le16(8), p = 13, c, s, trunc = false;
+if (b[10] & 0x80) p += 3 * (1 << ((b[10] & 7) + 1));
+var skipSub = function () {
+while (true) {
+if (p >= n) { trunc = true; return; }
+s = b[p++];
+if (s === 0) return;
+p += s;
+}
+};
+while (!trunc) {
+if (p >= n) { trunc = true; break; }
+c = b[p];
+if (c === 0x3b) break;
+if (c === 0x21) { p += 2; skipSub(); continue; }
+if (c !== 0x2c) return null;
+if (p + 10 > n) { trunc = true; break; }
+gw = Math.max(gw, le16(p + 5));
+gh = Math.max(gh, le16(p + 7));
+var fl = b[p + 9];
+p += 10 + ((fl & 0x80) ? 3 * (1 << ((fl & 7) + 1)) : 0) + 1;
+skipSub();
+}
+if (trunc && p > n) trunc = true;
+if (trunc && !full && file.size > n) return readHeaderSize(file, true);
+return trunc ? null : { w: gw, h: gh };
+}
+if (n >= 30 && tag(0, "RIFF") && tag(8, "WEBP")) {
+if (tag(12, "VP8X")) return { w: 1 + (b[24] | (b[25] << 8) | (b[26] << 16)), h: 1 + (b[27] | (b[28] << 8) | (b[29] << 16)) };
+if (tag(12, "VP8L")) return { w: 1 + (le16(21) & 0x3fff), h: 1 + (((b[22] >> 6) | (b[23] << 2) | (b[24] << 10)) & 0x3fff) };
+if (tag(12, "VP8 ")) return { w: le16(26) & 0x3fff, h: le16(28) & 0x3fff };
+return null;
+}
+if (n >= 4 && b[0] === 0xff && b[1] === 0xd8) {
+i = 2;
+while (i + 9 < n) {
+if (b[i] !== 0xff) { i++; continue; }
+var m = b[i + 1];
+if (m === 0xff) { i++; continue; }
+if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc) {
+return { w: (b[i + 7] << 8) | b[i + 8], h: (b[i + 5] << 8) | b[i + 6] };
+}
+i += 2 + ((b[i + 2] << 8) | b[i + 3]);
+}
+}
+return null;
+});
+}
+function addFiles(fileList) {
+var files = Array.prototype.slice.call(fileList || []);
+if (!files.length) return;
+var chain = Promise.resolve();
+var errors = [];
+files.forEach(function (file) {
+chain = chain.then(function () {
+if (state.frames.length >= MAX_FRAMES) {
+errors.push(MSG.maxFrames);
+return;
+}
+if (!isAcceptedImage(file)) {
+errors.push(fillMsg(MSG.errNotImage, { name: file.name }));
+return;
+}
+if (file.size > MAX_FILE_BYTES) {
+errors.push(fillMsg(MSG.errTooBig, { name: file.name }));
+return;
+}
+return readHeaderSize(file).catch(function () { return null; }).then(function (hs) {
+if (!hs || !hs.w || !hs.h) {
+errors.push(fillMsg(MSG.errBadImage, { name: file.name }));
+return null;
+}
+if (hs.w * hs.h > MAX_SOURCE_PIXELS) {
+errors.push(fillMsg(MSG.errTooBig, { name: file.name }));
+return null;
+}
+return decodeImage(file);
+}).then(function (decoded) {
+if (!decoded) return;
+if (!decoded.width || !decoded.height) {
+decoded.close();
+errors.push(fillMsg(MSG.errNoSize, { name: file.name }));
+return;
+}
+if (decoded.width * decoded.height > MAX_SOURCE_PIXELS) {
+decoded.close();
+errors.push(fillMsg(MSG.errTooBig, { name: file.name }));
+return;
+}
+if (state.frames.length >= MAX_FRAMES) {
+decoded.close();
+errors.push(MSG.maxFrames);
+return;
+}
+var totalPx = decoded.width * decoded.height;
+state.frames.forEach(function (f) { totalPx += f.width * f.height; });
+if (totalPx > MAX_TOTAL_SOURCE_PIXELS) {
+decoded.close();
+errors.push(fillMsg(MSG.errTotalBig, { name: file.name }));
+return;
+}
+state.frames.push({
+id: state.nextId++,
+name: file.name || "image",
+source: decoded.source,
+width: decoded.width,
+height: decoded.height,
+close: decoded.close,
+thumbUrl: URL.createObjectURL(file),
+delayMs: null
+});
+}).catch(function () {
+errors.push(fillMsg(MSG.errBadImage, { name: file.name }));
+});
+});
+});
+chain.then(function () {
+renderFrames();
+scheduleEncode();
+if (errors.length) {
+var unique = errors.filter(function (msg, idx) { return errors.indexOf(msg) === idx; });
+setStatus(unique.join(ERR_JOIN), "err");
+} else if (state.frames.length) {
+setStatus(state.frames.length + (state.frames.length === 1 ? MSG.imageAddedOne : MSG.imagesAddedMany), "");
+}
+});
+}
+function releaseFrame(frame) {
+if (!frame) return;
+if (frame.thumbUrl) URL.revokeObjectURL(frame.thumbUrl);
+if (frame.close) frame.close();
+}
+function moveFrame(index, delta) {
+var target = index + delta;
+if (target < 0 || target >= state.frames.length) return;
+var item = state.frames.splice(index, 1)[0];
+state.frames.splice(target, 0, item);
+renderFrames();
+scheduleEncode();
+}
+function duplicateFrame(index) {
+if (state.frames.length >= MAX_FRAMES) {
+setStatus(MSG.maxFrames, "err");
+return;
+}
+var src = state.frames[index];
+state.frames.splice(index + 1, 0, {
+id: state.nextId++,
+name: src.name,
+source: src.source,
+width: src.width,
+height: src.height,
+close: function () {},
+thumbUrl: src.thumbUrl,
+delayMs: src.delayMs
+});
+renderFrames();
+scheduleEncode();
+}
+function removeFrame(index) {
+var frame = state.frames[index];
+var srcUsed = state.frames.some(function (f, i) { return i !== index && f.source === frame.source; });
+var thumbUsed = state.frames.some(function (f, i) { return i !== index && f.thumbUrl === frame.thumbUrl; });
+if (!thumbUsed && frame.thumbUrl) URL.revokeObjectURL(frame.thumbUrl);
+if (!srcUsed && frame.close) frame.close();
+state.frames.splice(index, 1);
+renderFrames();
+scheduleEncode();
+}
+function readUniformDelay() {
+var raw = Number(el.delayUniform.value);
+if (!isFinite(raw) || el.delayUniform.value === "") raw = DEFAULT_DELAY_MS;
+return clampDelayMs(raw);
+}
+function getOptions() {
+var perFrame = !!el.perFrameToggle.checked;
+var loop = DEFAULT_LOOP;
+try {
+loop = clampLoops(el.loopCount.value);
+} catch (err) {
+return { error: err.message };
+}
+return {
+perFrame: perFrame,
+uniformDelay: readUniformDelay(),
+loop: loop,
+width: el.widthSelect.value,
+fit: el.fitSelect.value === "cover" ? "cover" : "contain",
+bg: hexColorString(el.bgColor.value),
+transparent: !!el.transparentBg.checked,
+dither: !!el.ditherCheck.checked
+};
+}
+function clampDelayInput() {
+var value = clampDelayMs(el.delayUniform.value === "" ? DEFAULT_DELAY_MS : el.delayUniform.value);
+if (String(el.delayUniform.value) !== String(value)) el.delayUniform.value = String(value);
+return value;
+}
+function drawFrame(ctx, frame, W, H, options) {
+if (options.transparent) ctx.clearRect(0, 0, W, H);
+else {
+ctx.fillStyle = options.bg;
+ctx.fillRect(0, 0, W, H);
+}
+if (options.fit === "cover") {
+var crop = coverSourceRect(frame.width, frame.height, W, H);
+ctx.drawImage(frame.source, crop.sx, crop.sy, crop.sw, crop.sh, 0, 0, W, H);
+} else {
+var rect = containRect(frame.width, frame.height, W, H);
+ctx.drawImage(frame.source, 0, 0, frame.width, frame.height, rect.x, rect.y, rect.w, rect.h);
+}
+}
+function frameDurationText(frame, uniform) {
+if (state.perFrame && frame.delayMs !== null) {
+var ms = clampDelayMs(frame.delayMs);
+return fillMsg(MSG.frameDelayStored, { ms: ms, stored: delayToCs(ms) * DELAY_STEP_MS });
+}
+return fillMsg(MSG.frameDelay, { ms: uniform });
+}
+function renderFrames() {
+if (!el.frameList) return;
+var uniform = readUniformDelay();
+el.frameList.textContent = "";
+el.frameCountBadge.textContent = state.frames.length + " / " + MAX_FRAMES;
+el.framesEmpty.hidden = state.frames.length > 0;
+el.frameList.hidden = state.frames.length === 0;
+state.frames.forEach(function (frame, index) {
+var li = document.createElement("li");
+li.className = "gm-frame";
+li.setAttribute("data-index", String(index));
+var thumb = document.createElement("img");
+thumb.className = "gm-thumb";
+thumb.src = frame.thumbUrl;
+thumb.alt = fillMsg(MSG.frameAlt, { i: index + 1, name: frame.name });
+thumb.width = 64;
+thumb.height = 48;
+li.appendChild(thumb);
+var meta = document.createElement("div");
+meta.className = "gm-frame-meta";
+var title = document.createElement("span");
+title.className = "gm-frame-name";
+title.textContent = fillMsg(MSG.frameTitle, { i: index + 1, name: frame.name });
+meta.appendChild(title);
+var sub = document.createElement("span");
+sub.className = "gm-frame-sub";
+sub.textContent = fillMsg(MSG.frameMeta, { w: frame.width, h: frame.height, delay: frameDurationText(frame, uniform) });
+meta.appendChild(sub);
+if (state.perFrame) {
+var delayWrap = document.createElement("label");
+delayWrap.className = "gm-frame-delay-wrap";
+var delayLabel = document.createElement("span");
+delayLabel.textContent = MSG.delayLabel;
+var delayInput = document.createElement("input");
+delayInput.type = "number";
+delayInput.min = String(DELAY_MIN_MS);
+delayInput.max = String(DELAY_MAX_MS);
+delayInput.step = String(DELAY_STEP_MS);
+delayInput.value = String(frame.delayMs === null ? uniform : frame.delayMs);
+delayInput.setAttribute("aria-label", fillMsg(MSG.ariaDelay, { i: index + 1 }));
+delayInput.addEventListener("change", function () {
+var value = Number(delayInput.value);
+if (!isFinite(value)) value = uniform;
+frame.delayMs = clampDelayMs(value);
+delayInput.value = String(frame.delayMs);
+scheduleEncode();
+});
+delayWrap.appendChild(delayLabel);
+delayWrap.appendChild(delayInput);
+meta.appendChild(delayWrap);
+}
+li.appendChild(meta);
+var actions = document.createElement("div");
+actions.className = "gm-frame-actions";
+function addBtn(label, aria, handler, disabled) {
+var b = document.createElement("button");
+b.type = "button";
+b.className = "gm-btn gm-btn-small";
+b.textContent = label;
+b.setAttribute("aria-label", aria);
+if (disabled) b.disabled = true;
+b.addEventListener("click", handler);
+actions.appendChild(b);
+}
+addBtn(MSG.btnUp, fillMsg(MSG.moveUp, { i: index + 1 }), function () { moveFrame(index, -1); }, index === 0);
+addBtn(MSG.btnDown, fillMsg(MSG.moveDown, { i: index + 1 }), function () { moveFrame(index, 1); }, index === state.frames.length - 1);
+addBtn(MSG.btnDuplicate, fillMsg(MSG.duplicate, { i: index + 1 }), function () { duplicateFrame(index); }, state.frames.length >= MAX_FRAMES);
+addBtn(MSG.btnRemove, fillMsg(MSG.remove, { i: index + 1 }), function () { removeFrame(index); }, false);
+li.appendChild(actions);
+el.frameList.appendChild(li);
+});
+}
+function setOutputInfo(dims, frames, delay, loop, size) {
+el.outDims.textContent = dims;
+el.outFrames.textContent = frames;
+el.outDelay.textContent = delay;
+el.outLoop.textContent = loop;
+el.outSize.textContent = size;
+}
+function updateButtons() {
+el.createBtn.disabled = state.encoding;
+el.cancelBtn.hidden = !state.encoding;
+el.downloadBtn.disabled = !state.resultBlob || state.encoding;
+}
+function clearPreview() {
+if (state.resultUrl) URL.revokeObjectURL(state.resultUrl);
+state.resultUrl = null;
+state.resultBlob = null;
+el.previewImg.hidden = true;
+el.previewImg.removeAttribute("src");
+el.previewEmpty.hidden = false;
+setOutputInfo(MSG.dash, MSG.dash, MSG.dash, MSG.dash, MSG.dash);
+updateButtons();
+}
+function abortEncode() {
+if (!state.encoding) return;
+state.token++;
+state.encoding = false;
+updateButtons();
+setStatus(MSG.cancelled, "");
+}
+function encodeNow() {
+if (state.debounce) { clearTimeout(state.debounce); state.debounce = null; }
+var token = ++state.token;
+var frames = state.frames.slice();
+if (!frames.length) {
+state.encoding = false;
+updateButtons();
+clearPreview();
+el.outputSummary.textContent = MSG.addFirst;
+setStatus(MSG.noFrames, "");
+return;
+}
+var options = getOptions();
+if (options.error) {
+setStatus(options.error, "err");
+return;
+}
+var check = validateFrames(frames);
+if (!check.ok) {
+setStatus(check.error, "err");
+return;
+}
+var sizes = frames.map(function (f) { return frameOutputSize(f.width, f.height, options.width); });
+var W = 1, H = 1;
+sizes.forEach(function (s) { if (s.w > W) W = s.w; if (s.h > H) H = s.h; });
+var plan = planGif({ frameCount: frames.length, width: W, height: H });
+if (!plan.ok) {
+setStatus(plan.error + " — current plan is " + frames.length + " frames at " + W + " × " + H + " px.", "err");
+return;
+}
+var strides = sampleStrides(frames.length, W, H);
+var sampleStride = strides.sampleStride;
+state.encoding = true;
+updateButtons();
+var canvas = document.createElement("canvas");
+canvas.width = W;
+canvas.height = H;
+var ctx = canvas.getContext("2d", { willReadFrequently: true });
+var hist = createHistogram();
+var gifFrames = [];
+var colors = null;
+var palette = null;
+var uniformCs = delayToCs(options.uniformDelay);
+function renderOne(i) {
+drawFrame(ctx, frames[i], W, H, options);
+return ctx.getImageData(0, 0, W, H).data;
+}
+function cleanupCanvas() {
+ctx.clearRect(0, 0, W, H);
+canvas.width = 0;
+canvas.height = 0;
+}
+var chain = Promise.resolve();
+frames.forEach(function (frame, i) {
+chain = chain.then(function () {
+if (token !== state.token) return;
+setStatus(fillMsg(MSG.sampling, { i: i + 1, n: frames.length }), "");
+var data = renderOne(i);
+addPixelsToHistogram(hist, data, sampleStride, 0);
+return nextTick();
+});
+});
+chain = chain.then(function () {
+if (token !== state.token) return;
+colors = paletteFromHistogram(hist, options.transparent ? PALETTE_MAX_TRANSPARENT : PALETTE_MAX);
+palette = paletteToBytes(colors);
+var sequence = Promise.resolve();
+frames.forEach(function (frame, i) {
+sequence = sequence.then(function () {
+if (token !== state.token) return;
+setStatus(fillMsg(MSG.encoding, { i: i + 1, n: frames.length }), "");
+var data = renderOne(i);
+var indices = mapFrame(data, W, H, colors, {
+dither: options.dither,
+transparent: options.transparent,
+transparentIndex: TRANSPARENT_INDEX
+});
+var delayMs = options.perFrame && frame.delayMs !== null ? frame.delayMs : options.uniformDelay;
+gifFrames.push({
+indices: indices,
+delayMs: delayMs,
+transparentIndex: options.transparent ? TRANSPARENT_INDEX : null
+});
+return nextTick();
+});
+});
+return sequence;
+}).then(function () {
+if (token !== state.token) return;
+if (!colors) throw new Error(MSG.errNoPalette);
+var gif = encodeGif({
+width: W,
+height: H,
+palette: palette,
+loop: options.loop,
+frames: gifFrames
+});
+var blob = new Blob([gif], { type: "image/gif" });
+if (token !== state.token) return;
+if (state.resultUrl) URL.revokeObjectURL(state.resultUrl);
+var url = URL.createObjectURL(blob);
+state.resultBlob = blob;
+state.resultUrl = url;
+el.previewImg.src = url;
+el.previewImg.hidden = false;
+el.previewEmpty.hidden = true;
+var effectiveMs = options.perFrame ? MSG.outPerFrame : fillMsg(MSG.outDelay, { ms: uniformCs * DELAY_STEP_MS });
+var delayNote = options.perFrame ? MSG.summaryPerFrameDelay : fillMsg(MSG.summaryDelay, { ms: uniformCs * DELAY_STEP_MS });
+var loopText = loopLabel(options.loop);
+setOutputInfo(
+W + " × " + H + " px",
+frames.length + (frames.length === 1 ? MSG.oneFrame : MSG.manyFrames),
+effectiveMs,
+loopText,
+formatBytes(blob.size)
+);
+el.outputSummary.textContent = fillMsg(MSG.summaryReady, {
+w: W, h: H, n: frames.length, delay: delayNote, loop: loopText.toLowerCase(), size: formatBytes(blob.size)
+});
+var warn = blob.size > WARN_BYTES ? MSG.readyWarn : "";
+setStatus(MSG.ready + warn, warn ? "warn" : "ok");
+}).catch(function (err) {
+if (token !== state.token) return;
+setStatus(fillMsg(MSG.failed, { msg: (err && err.message ? err.message : MSG.errUnknown) }), "err");
+}).then(function () {
+cleanupCanvas();
+if (token === state.token) {
+state.encoding = false;
+updateButtons();
+}
+});
+}
+function scheduleEncode() {
+if (state.debounce) clearTimeout(state.debounce);
+state.debounce = setTimeout(function () {
+state.debounce = null;
+encodeNow();
+}, DEBOUNCE_MS);
+}
+function downloadResult() {
+if (!state.resultBlob || !state.resultUrl) return;
+var a = document.createElement("a");
+a.href = state.resultUrl;
+a.download = gifFileName(new Date());
+document.body.appendChild(a);
+a.click();
+document.body.removeChild(a);
+setStatus(fillMsg(MSG.download, { name: a.download }), "ok");
+}
+function resetAll() {
+state.token++;
+state.encoding = false;
+if (state.debounce) { clearTimeout(state.debounce); state.debounce = null; }
+state.frames.forEach(releaseFrame);
+state.frames = [];
+clearPreview();
+el.delayUniform.value = String(DEFAULT_DELAY_MS);
+el.delayPreset.value = String(DEFAULT_DELAY_MS);
+el.perFrameToggle.checked = false;
+state.perFrame = false;
+el.loopCount.value = String(DEFAULT_LOOP);
+el.widthSelect.value = DEFAULT_WIDTH;
+el.fitSelect.value = "contain";
+el.bgColor.value = DEFAULT_BG;
+el.transparentBg.checked = false;
+el.ditherCheck.checked = false;
+el.fileInput.value = "";
+renderFrames();
+el.outputSummary.textContent = MSG.addFirst;
+setStatus(MSG.resetDone, "");
+updateButtons();
+}
+function bindEvents() {
+el.chooseBtn.addEventListener("click", function () { el.fileInput.click(); });
+el.fileInput.addEventListener("change", function () {
+addFiles(el.fileInput.files);
+el.fileInput.value = "";
+});
+["dragenter", "dragover"].forEach(function (type) {
+el.dropzone.addEventListener(type, function (ev) {
+ev.preventDefault();
+el.dropzone.classList.add("is-dragover");
+});
+});
+["dragleave", "dragend"].forEach(function (type) {
+el.dropzone.addEventListener(type, function () { el.dropzone.classList.remove("is-dragover"); });
+});
+el.dropzone.addEventListener("drop", function (ev) {
+ev.preventDefault();
+el.dropzone.classList.remove("is-dragover");
+if (ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files.length) addFiles(ev.dataTransfer.files);
+});
+el.delayPreset.addEventListener("change", function () {
+if (el.delayPreset.value !== "custom") el.delayUniform.value = el.delayPreset.value;
+scheduleEncode();
+});
+el.delayUniform.addEventListener("input", function () {
+el.delayPreset.value = DELAY_PRESETS.indexOf(String(el.delayUniform.value)) >= 0 ? String(el.delayUniform.value) : "custom";
+scheduleEncode();
+});
+el.delayUniform.addEventListener("change", function () {
+clampDelayInput();
+renderFrames();
+scheduleEncode();
+});
+el.perFrameToggle.addEventListener("change", function () {
+state.perFrame = !!el.perFrameToggle.checked;
+renderFrames();
+scheduleEncode();
+});
+["loopCount", "widthSelect", "fitSelect", "bgColor", "transparentBg", "ditherCheck"].forEach(function (id) {
+el[id].addEventListener("change", scheduleEncode);
+if (id === "loopCount") el[id].addEventListener("input", scheduleEncode);
+});
+el.createBtn.addEventListener("click", function () {
+renderFrames();
+encodeNow();
+});
+el.downloadBtn.addEventListener("click", downloadResult);
+el.cancelBtn.addEventListener("click", abortEncode);
+el.resetBtn.addEventListener("click", resetAll);
+document.addEventListener("keydown", function (ev) {
+if (ev.key === "Escape" && state.encoding) abortEncode();
+});
+}
+function init() {
+cacheEls();
+state.perFrame = false;
+bindEvents();
+renderFrames();
+updateButtons();
+el.outputSummary.textContent = MSG.addFirst;
+}
+function applyTheme(theme) {
+document.documentElement.dataset.theme = theme;
+document.getElementById("themeBtn").setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
+document.getElementById("themeLabel").textContent = theme === "dark" ? "Light" : "Dark";
+}
+(function initTheme() {
+var choice = null;
+var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+applyTheme(mq && mq.matches ? "dark" : "light");
+if (mq) {
+var followSystem = function (ev) { if (!choice) applyTheme(ev.matches ? "dark" : "light"); };
+if (mq.addEventListener) mq.addEventListener("change", followSystem);
+else if (mq.addListener) mq.addListener(followSystem);
+}
+document.getElementById("themeBtn").addEventListener("click", function () {
+var current = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+choice = current === "dark" ? "light" : "dark";
+applyTheme(choice);
+});
+})();
+(function hideWebOnlyOnFile() {
+if (location.protocol !== "file:") return;
+document.querySelectorAll("[data-web-only]").forEach(function (el2) { el2.hidden = true; });
+document.querySelectorAll(".brand, a[data-category]").forEach(function (a) { a.removeAttribute("href"); });
+})();
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+else init();
+</script></body></html>

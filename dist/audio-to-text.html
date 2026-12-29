@@ -1,0 +1,1357 @@
+<!--
+================================================================================
+ZONE 1: METADATA & AUDIT RECEIPT (HelperCove v2)
+Tool Name:        Audio to Text - Type a Transcript (No AI)
+Tool Slug:        audio-to-text   (AI twin: audio-to-text-ai)
+Version:          2.0.0
+License:          GNU AGPL-3.0 (Public Utility - Zero Ads, Zero Tracking)
+Formula/Source:   Own code (AGPL-3.0, same project). File bytes are decoded with the
+                  Web Audio API (decodeAudioData) and played with AudioBufferSourceNode
+                  so playback works under the P0 policy (no media-src). Timestamp
+                  math follows the SubRip (.srt) format HH:MM:SS,mmm. File
+                  downloads use the shared v2 helper HCImg. No speech
+                  recognition, no model, no network.
+CSP profile:      P0 (connect-src 'none')
+Model(s):         none
+Audit Receipt:
+  Builder+Annotator: Freebuff Desktop (claude-sonnet-4-5)  2026-12-24  reports/review/audio-to-text-build.md
+  Lead:      <model>  <date>  <verdict>  findings n / fixed n / accepted n
+  Security:  <model>  <date>  <verdict>  rounds n
+  QA:        <model>  <date>  <verdict>  Big5 PASS  Fallback n/a
+  Fix rounds: n    Final sign-off: <model> <date>
+SHA-256 (dist):   3c2f343db819f5ca361dba9e615784dd4d11829e1bb7dcea17c4e38498d0e904
+================================================================================
+-->
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Audio to Text - Type a Transcript (No AI) - HelperCove v2 (Private, Offline)</title><meta name="description" content="Play a recording, slow it down, loop a section, jump back and insert timestamps while you type the transcript yourself. No AI, no upload, works offline."><style>
+/* ===== ZONE 2 START: CSS (design B "Signs"; shared block + page CSS) ===== */
+:root{color-scheme:light;--bg:#ffffff;--ink:#111111;--muted:#404040;--line:#111111;--link:#0849b8;--accent:#111111;--on-accent:#ffffff;--focus:#0849b8;--logo-wave:#ffffff;--ok:#0d6330;--err:#a8201a;--warn:#9c3d00;--c-pdf:#a8201a;--on-pdf:#ffffff;--c-img:#0849b8;--on-img:#ffffff;--c-av:#0d6330;--on-av:#ffffff;--c-text:#1f1f1f;--on-text:#ffffff;--c-money:#ffc21a;--on-money:#000000;--c-work:#9c3d00;--on-work:#ffffff;--c-home:#005d66;--on-home:#ffffff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121212;--ink:#ffffff;--muted:#cccccc;--line:#ffffff;--link:#93bbff;--accent:#ffffff;--on-accent:#000000;--focus:#ffc21a;--logo-wave:#000000;--ok:#74dd93;--err:#ff9a92;--warn:#ffc21a;--c-pdf:#ff9a92;--on-pdf:#000000;--c-img:#93bbff;--on-img:#000000;--c-av:#74dd93;--on-av:#000000;--c-text:#e8e8e8;--on-text:#000000;--c-money:#ffc21a;--on-money:#000000;--c-work:#ffa566;--on-work:#000000;--c-home:#63d6e0;--on-home:#000000}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121212;--ink:#ffffff;--muted:#cccccc;--line:#ffffff;--link:#93bbff;--accent:#ffffff;--on-accent:#000000;--focus:#ffc21a;--logo-wave:#000000;--ok:#74dd93;--err:#ff9a92;--warn:#ffc21a;--c-pdf:#ff9a92;--on-pdf:#000000;--c-img:#93bbff;--on-img:#000000;--c-av:#74dd93;--on-av:#000000;--c-text:#e8e8e8;--on-text:#000000;--c-money:#ffc21a;--on-money:#000000;--c-work:#ffa566;--on-work:#000000;--c-home:#63d6e0;--on-home:#000000}
+:root{--body:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--display:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--r:14px;--bw:2px;--max:1120px}
+.hue-pdf{--hue:var(--c-pdf);--on-hue:var(--on-pdf)}
+.hue-img{--hue:var(--c-img);--on-hue:var(--on-img)}
+.hue-av{--hue:var(--c-av);--on-hue:var(--on-av)}
+.hue-text{--hue:var(--c-text);--on-hue:var(--on-text)}
+.hue-money{--hue:var(--c-money);--on-hue:var(--on-money)}
+.hue-work{--hue:var(--c-work);--on-hue:var(--on-work)}
+.hue-home{--hue:var(--c-home);--on-hue:var(--on-home)}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 var(--body);overflow-wrap:break-word}
+a{color:var(--link);text-underline-offset:.18em}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0 0 .5em;text-wrap:balance}
+h1{font-weight:900;letter-spacing:-.02em}
+h2{font-weight:800}
+button,input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:var(--bw) solid var(--line);border-radius:var(--r);min-height:44px}
+input,select,textarea{padding:.45rem .7rem;width:100%}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+input[type=range]{padding:0;border:0;accent-color:var(--accent)}
+input[type=checkbox],input[type=radio]{width:auto;min-height:0}
+button,.pill{cursor:pointer;padding:.5rem 1rem;font-weight:700;border-radius:28px}
+button:disabled{cursor:not-allowed;border-style:dashed;background:var(--bg);color:var(--muted);border-color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;border:var(--bw) solid var(--line);color:var(--ink);text-decoration:none}
+.btn-main{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.actions .btn-main{background:var(--hue);color:var(--on-hue);border-color:var(--hue);min-height:56px;font-size:1.1rem;flex:1 1 220px}
+.hue-money .actions .btn-main{border-color:var(--line)}
+.actions .btn-main:disabled{background:var(--bg);color:var(--muted);border-color:var(--muted)}
+button:hover,.pill:hover,summary:hover{text-decoration:underline;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.skip{position:absolute;left:8px;top:-90px;background:var(--bg);color:var(--ink);border:3px solid var(--ink);padding:.6rem 1rem;z-index:9;font-weight:700}
+.skip:focus{top:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding-inline:16px}
+.head{border-bottom:2px solid var(--line)}
+.head .wrap{display:flex;align-items:center;gap:.5rem .9rem;flex-wrap:wrap;padding-block:12px}
+.brand{display:flex;align-items:center;gap:.55rem;font:800 1.3rem/1 var(--display);color:inherit;text-decoration:none;margin-right:auto}
+.head nav a{color:inherit;font-weight:600}
+@media(max-width:420px){.head .wrap{gap:8px}.brand{font-size:1.1rem;gap:.35rem}.brand svg{width:26px;height:26px}.head button{padding-inline:.6rem}.head nav a{font-size:.92rem}}
+.band{background:var(--hue);color:var(--on-hue);padding-block:24px;margin-bottom:24px}
+.band h1{margin:0 0 .2em;font-size:clamp(2rem,7vw,3rem)}
+.band p{margin:0;font-size:1.1rem}
+.band a{color:inherit;font-weight:700}
+.band :focus-visible{outline-color:var(--on-hue)}
+.controls{border:3px solid var(--line);border-radius:var(--r);padding:16px}
+.stage{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.stage.two{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}}
+.fields{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.fields>*{min-width:0}
+.fields .full{grid-column:1/-1}
+label,.lab{display:block;font-weight:700;margin-bottom:.25rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-width:56px;padding-inline:.6rem}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.note{color:var(--muted);font-size:.92rem}
+.status.ok{color:var(--ok)}
+.status.err{color:var(--err);font-weight:700}
+.warn{color:var(--warn);font-weight:700}
+.keep{border:3px solid var(--line);border-radius:var(--r);padding:16px;margin-top:28px;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+.keep p{margin:0}
+.keep h2{margin:0;font-size:1.2rem}
+.get{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.inspect{font-size:.85rem}
+.prose{max-width:68ch;margin-top:32px}
+.prose table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;vertical-align:top;padding:.5rem .6rem .5rem 0;border-bottom:1px solid var(--line)}
+details{border:var(--bw) solid var(--line);border-radius:var(--r);margin-bottom:10px}
+summary{cursor:pointer;padding:.75rem .9rem;font-weight:700;min-height:44px}
+details>p{margin:0;padding:0 .9rem .9rem;max-width:68ch}
+.foot{margin-top:40px;padding-block:24px 32px;border-top:var(--bw) solid var(--line)}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+/* Page CSS: audio file drop, status tones, progress, text panel. Variables only. */
+.drop{border:3px dashed var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.drop.is-dragover{border-style:solid;border-color:var(--hue)}
+.drop strong{font-size:1.02rem}
+.drop-hint,.file-meta{margin:0;font-size:.92rem;color:var(--muted);overflow-wrap:anywhere}
+.drop-actions{display:flex;flex-wrap:wrap;gap:10px}
+.status{margin:12px 0 0;font-size:.93rem;color:var(--muted);min-height:1.4em;overflow-wrap:anywhere}
+.status.is-success{color:var(--ok)}
+.status.is-warn{color:var(--warn)}
+.status.is-error{color:var(--err);font-weight:700}
+.text-panel{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.text-panel textarea{min-height:260px;resize:vertical}
+.meta{margin:0;font-size:.86rem;color:var(--muted);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.hint{margin:0;font-size:.86rem;color:var(--muted)}
+.privacy-note{margin:14px 0 0;font-size:.88rem;color:var(--muted)}
+@media(max-width:460px){.drop-actions button,.actions button{flex:1 1 100%}}
+.panel{margin-top:14px;border:2px solid var(--line);border-radius:var(--r);padding:12px;display:flex;flex-direction:column;gap:10px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.row label,.row output,.row span{font-size:.92rem;margin-bottom:0}
+.row label{display:inline;font-weight:700}
+.row output{font-weight:800;font-variant-numeric:tabular-nums;min-width:3.2em;text-align:right}
+.row input[type=range]{flex:1 1 120px;min-width:100px}
+.row input[type=number]{width:5.6em}
+.time{font-variant-numeric:tabular-nums;font-weight:700;font-size:.95rem;min-width:4.2em;text-align:center}
+.check{display:inline-flex;align-items:center;gap:.3rem;cursor:pointer;font-weight:600;margin:0}
+.check input{width:1.1rem;height:1.1rem;accent-color:var(--accent)}
+.group-label{font-weight:700}
+.hint kbd{font:inherit;font-weight:700;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:0 .3rem}
+/* ===== ZONE 2 END ===== */
+</style></head><body class="tool hue-av"><a class="skip" href="#main">Skip to content</a><header class="head"><div class="wrap"><a class="brand" href="index.html"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" rx="7" fill="currentColor"/><path d="M7 21c3-8 7-8 9-2s6 6 9-3" fill="none" stroke="var(--logo-wave)" stroke-width="3" stroke-linecap="round"/></svg><span>HelperCove</span></a><nav aria-label="Site" data-web-only><a href="index.html">All tools</a></nav><button type="button" id="themeBtn" aria-label="Switch to dark theme"><span id="themeLabel">Dark</span></button></div></header><main id="main" tabindex="-1"><div class="band"><div class="wrap"><p><a href="index.html#av">Audio and video</a></p><h1>Audio to Text - Type a Transcript</h1><p>No AI: this helps you type a transcript yourself; it does not turn speech into text for you.</p></div></div><div class="wrap"><section class="stage two" id="toolCard" aria-labelledby="toolHeading"><h2 id="toolHeading" class="sr">Audio player and transcript typing workspace</h2><div class="controls"><div class="drop" id="dropzone" tabindex="0" role="group" aria-label="Drop an audio file here or press Enter to choose a file"><strong>Drop an audio file here or choose a file</strong><span class="drop-hint">MP3, WAV, M4A or OGG, up to 100 MB and 1 hour. Files stay on this device.</span><div class="drop-actions"><button type="button" id="chooseBtn">Choose audio</button><button type="button" id="resetBtn">Reset</button></div><input type="file" id="fileInput" class="sr" accept="audio/mpeg,audio/mp3,audio/wav,audio/x-wav,audio/mp4,audio/m4a,audio/ogg,audio/aac,.mp3,.wav,.m4a,.ogg,.oga" tabindex="-1" aria-hidden="true"><p class="file-meta" id="fileMeta" hidden></p></div><p class="status" id="status-msg" role="status" aria-live="polite">Choose an audio file to start.</p><div class="panel" aria-label="Playback controls"><div class="row"><button type="button" id="playBtn" disabled>Play</button><span class="time" id="timeNow" aria-live="off">0:00</span><input type="range" id="seekRange" min="0" max="0" step="0.1" value="0" aria-label="Seek position" disabled><span class="time" id="timeDur">0:00</span></div><div class="row"><label for="speedRange">Speed</label><input type="range" id="speedRange" min="0.25" max="2" step="0.05" value="1" aria-label="Playback speed"><output id="speedOut" for="speedRange">1x</output><label for="jumpInput">Jump back (seconds)</label><input type="number" id="jumpInput" min="1" max="30" step="1" value="5" inputmode="numeric"><button type="button" id="jumpBackBtn" disabled>Jump back</button></div><div class="row"><span class="group-label">Loop a section</span><label class="check"><input type="checkbox" id="loopCheck" disabled> Loop on</label><label for="loopAInput">A</label><input type="text" id="loopAInput" placeholder="0:00" value="0:00" aria-label="Loop start time, minutes:seconds"><button type="button" id="setABtn" disabled>Set A</button><label for="loopBInput">B</label><input type="text" id="loopBInput" placeholder="0:10" value="0:00" aria-label="Loop end time, minutes:seconds"><button type="button" id="setBBtn" disabled>Set B</button></div><p class="hint">Shortcuts while you are not typing: <kbd>Space</kbd> play or pause, <kbd>J</kbd> or <kbd>&larr;</kbd> jump back, <kbd>T</kbd> insert a timestamp. Inside the text box, <kbd>Ctrl</kbd>+<kbd>Enter</kbd> inserts a timestamp.</p></div></div><div class="controls"><div class="text-panel"><label for="textArea">Transcript</label><textarea id="textArea" rows="12" spellcheck="true" placeholder="Type what you hear here. Start a line with a timestamp such as [0:12] when a new cue begins, or use Insert timestamp."></textarea><p class="meta" id="wordCount" aria-live="polite">0 words &middot; 0 characters</p><div class="actions"><button type="button" id="insertTsBtn" disabled>Insert timestamp</button><button type="button" id="copyBtn">Copy text</button><button type="button" class="btn-main" id="run-btn">Download .txt</button><button type="button" id="srtBtn">Download .srt</button><button type="button" id="clearTextBtn">Clear text</button></div></div><p class="privacy-note"><strong>Local only.</strong> The recording is decoded and played by your browser. Your transcript stays in this tab. The page's security policy blocks every network connection.</p></div></section><div class="keep" data-web-only><div><h2>Keep a copy</h2><p>One file. Works without internet.</p><p class="note">Running v2.0.0 — check helpercove.com for updates.</p></div><div class="get"><a class="pill" href="audio-to-text.html" download="helpercove-audio-to-text.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>Download this tool</a><a class="inspect" href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/src/audio-to-text.html" rel="noopener noreferrer">Inspect Annotated Source</a></div></div><section class="prose" aria-label="How to use this tool"><p>Open a recording, slow it down, loop a hard section, jump back a few seconds and insert timestamps while you type what you hear. Then copy or download the text as .txt or .srt.</p><p>100% on your device. Nothing is uploaded. No ads. No tracking. Works offline.</p><p>Need automatic transcription? <a href="audio-to-text-ai.html" data-home>Open the AI version</a> (it downloads a small speech-recognition model once). This page never loads a model.</p><h2>How to use this tool</h2><ol><li><strong>Open a recording.</strong> Drop an MP3, WAV, M4A or OGG file in, or choose a file. The audio is decoded by your browser and never uploaded.</li><li><strong>Play at your pace.</strong> Use the Speed slider from 0.25x to 2x. Press <strong>J</strong> (or <strong>&larr;</strong>) or the <strong>Jump back</strong> button to replay the last few seconds. Set the step from 1 to 30 seconds.</li><li><strong>Loop a hard part.</strong> Set <strong>A</strong> and <strong>B</strong> at the current time (or type times like <code>1:05</code>), then tick <strong>Loop on</strong>. Playback jumps back to A each time it reaches B.</li><li><strong>Type and stamp.</strong> Type what you hear. Use <strong>Insert timestamp</strong> or <strong>T</strong> to add the current time, like <code>[1:05]</code>, at the cursor.</li><li><strong>Save your work.</strong><strong>Copy text</strong>, <strong>Download .txt</strong> for the plain transcript, or <strong>Download .srt</strong> for subtitles built from the timestamp lines.</li></ol><h2>How the .srt file is built</h2><p>Each line that starts with a timestamp like <code>[1:05]</code> or <code>[1:05:20]</code> starts a subtitle cue. Lines below it belong to the same cue, and a blank line ends the cue. A cue runs until the next timestamp; the last cue lasts 3 seconds (or stops at the end of the audio). Text before the first timestamp becomes a cue that starts at 0:00.</p><h2>Size and memory limits</h2><p>This page accepts files up to 100 MB and recordings up to 1 hour long. The browser keeps the decoded sound in memory while the page is open: roughly 0.35 MB per second for stereo audio. On a phone, short recordings under about 20 minutes work best.</p><h2>What this tool does not do</h2><p>This page does not recognise speech. It has no AI model and does not turn audio into text. It is a clear player and a clean typing box for people who write transcripts by hand. If you want automatic transcription, use the <a href="audio-to-text-ai.html" data-home>AI version</a>.</p></section></div></main><footer class="foot"><div class="wrap"><p><a href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/audit/audio-to-text/AUDIT.md" rel="noopener noreferrer">View Audit Ledger</a></p><details><summary>Verify privacy</summary><p>Press <strong>F12</strong> &rarr; open the <strong>Network</strong> tab &rarr; use this tool &rarr; confirm <strong>0 requests</strong> are made. The page sets <code>connect-src 'none'</code> in its Content Security Policy, so the browser blocks any network call. You can also disconnect Wi-Fi and run it offline.</p></details><details><summary>Support HelperCove (optional, no ads)</summary><p>This tool is free public utility software. If it saved you time, you can support ongoing audits on GitHub Sponsors or Ko-fi. No popups, no account walls.</p></details></div></footer><script>
+"use strict";
+const HCImg = (() => {
+"use strict";
+const MiB = 1024 * 1024;
+const LIMITS = Object.freeze({
+maxFileBytes: 50 * MiB,
+maxPixels: 64000000,
+maxCanvasSide: 16384,
+maxCanvasArea: 16700000,
+maxBatchBytes: 256 * MiB,
+maxBatchFiles: 300
+});
+const MIME = Object.freeze({
+jpeg: "image/jpeg", jpg: "image/jpeg", png: "image/png", webp: "image/webp",
+avif: "image/avif", bmp: "image/bmp", gif: "image/gif", ico: "image/x-icon"
+});
+const EXT = Object.freeze({
+jpeg: "jpg", jpg: "jpg", png: "png", webp: "webp", avif: "avif", bmp: "bmp", gif: "gif", ico: "ico"
+});
+const FALLBACK = Object.freeze({ avif: "WebP, JPEG, or PNG", jpeg: "PNG or WebP", webp: "JPEG or PNG" });
+function fail(message, code) {
+const error = new Error(message);
+error.userMessage = message;
+if (code) error.code = code;
+return error;
+}
+function messageOf(error, fallback) {
+if (error && typeof error.userMessage === "string" && error.userMessage) return error.userMessage;
+if (error && typeof error.message === "string" && error.message) return error.message;
+return fallback || "Something went wrong.";
+}
+function nextTick() { return new Promise(function (resolve) { setTimeout(resolve, 0); }); }
+const MEMORY_BUDGET = 256 * MiB;
+let liveBytes = 0;
+const canvasBytes = new WeakMap();
+function reserveBytes(bytes) {
+const n = Math.ceil(Number(bytes) || 0);
+if (n <= 0) return 0;
+if (liveBytes + n > MEMORY_BUDGET) {
+throw fail("Not enough working memory left: this job allows 256 MB of decoded images, canvases and saved outputs at once. Use smaller images or a smaller output size, or clear finished files first.", "memory");
+}
+liveBytes += n;
+return n;
+}
+function releaseBytes(bytes) {
+const n = Math.ceil(Number(bytes) || 0);
+if (n <= 0) return;
+liveBytes = Math.max(0, liveBytes - n);
+}
+function memoryUsed() { return liveBytes; }
+function memoryRemaining() { return Math.max(0, MEMORY_BUDGET - liveBytes); }
+function canon(format) {
+const key = String(format || "").toLowerCase();
+if (key === "jpg") return "jpeg";
+return Object.prototype.hasOwnProperty.call(MIME, key) ? key : "";
+}
+function mimeOf(format) { const key = canon(format); return key ? MIME[key] : null; }
+function extOfFormat(format) { const key = canon(format); return key ? EXT[key] : ""; }
+function labelOf(format) {
+const key = canon(format);
+return key === "jpeg" ? "JPEG" : key === "png" ? "PNG" : key === "webp" ? "WebP" : key === "avif" ? "AVIF" : key === "gif" ? "GIF" : key === "bmp" ? "BMP" : key === "ico" ? "ICO" : String(format || "image");
+}
+function unsupportedHint(format) {
+const key = canon(format);
+return "This browser cannot encode " + labelOf(key) + " images natively here. Choose " + (FALLBACK[key] || "another format") + " instead.";
+}
+function formatBytes(bytes) {
+const value = Number(bytes);
+if (!isFinite(value)) return "0 B";
+const sign = value < 0 ? "-" : "";
+const abs = Math.abs(value);
+if (abs < 1024) return sign + Math.round(abs) + " B";
+const kb = abs / 1024;
+if (kb < 1024) return sign + (kb < 100 ? kb.toFixed(1) : Math.round(kb)) + " KB";
+const mb = kb / 1024;
+if (mb < 1024) return sign + mb.toFixed(1) + " MB";
+return sign + (mb / 1024).toFixed(2) + " GB";
+}
+function extOf(name) {
+const base = String(name == null ? "" : name).split(/[\\/]/).pop();
+const dot = base.lastIndexOf(".");
+return dot > 0 ? base.slice(dot + 1).toLowerCase() : "";
+}
+function baseName(name, fallback) {
+let base = String(name == null ? "" : name).split(/[\\/]/).pop();
+const dot = base.lastIndexOf(".");
+if (dot > 0) base = base.slice(0, dot);
+return base || (fallback || "image");
+}
+function sanitizePart(text) {
+return String(text == null ? "" : text)
+.replace(/[\\/:*?"<>|\u0000-\u001f\u007f]+/g, "-")
+.replace(/\s+/g, " ")
+.trim()
+.replace(/^\.+/, "")
+.replace(/[. ]+$/g, "");
+}
+function sanitizeFileName(name, fallback) {
+const clean = sanitizePart(name);
+return (clean || fallback || "download.bin").slice(0, 140);
+}
+function sanitizeSuffix(value) {
+return String(value == null ? "" : value)
+.replace(/[\\/:*?"<>|\u0000-\u001f\u007f]+/g, "-")
+.replace(/\s+/g, " ")
+.replace(/[. -]+$/g, "")
+.trim();
+}
+function asciiBaseName(name, fallback) {
+const base = baseName(name, "").replace(/[^A-Za-z0-9-]+/g, "-").replace(/-+/g, "-").replace(/^-+|-+$/g, "");
+return base || (fallback || "image");
+}
+function outputName(originalName, suffix, format) {
+const base = sanitizePart(baseName(originalName)) || "image";
+return base + sanitizeSuffix(suffix) + "." + extOfFormat(format);
+}
+function uniqueNames(names) {
+const seen = Object.create(null);
+return (names || []).map(function (raw) {
+const name = String(raw);
+const key = name.toLowerCase();
+if (!seen[key]) { seen[key] = 1; return name; }
+const dot = name.lastIndexOf(".");
+const stem = dot > 0 ? name.slice(0, dot) : name;
+const ext = dot > 0 ? name.slice(dot) : "";
+let count = seen[key];
+let candidate;
+do { count += 1; candidate = stem + " (" + count + ")" + ext; } while (seen[candidate.toLowerCase()]);
+seen[key] = count;
+seen[candidate.toLowerCase()] = 1;
+return candidate;
+});
+}
+function uniqueName(name, used) {
+let candidate = String(name);
+if (!used.has(candidate.toLowerCase())) { used.add(candidate.toLowerCase()); return candidate; }
+const dot = candidate.lastIndexOf(".");
+const stem = dot > 0 ? candidate.slice(0, dot) : candidate;
+const ext = dot > 0 ? candidate.slice(dot) : "";
+let n = 2;
+candidate = stem + "-" + n + ext;
+while (used.has(candidate.toLowerCase())) { n += 1; candidate = stem + "-" + n + ext; }
+used.add(candidate.toLowerCase());
+return candidate;
+}
+function stamp(date) {
+const d = date instanceof Date ? date : new Date();
+const pad = function (n, len) { let s = String(n); while (s.length < len) s = "0" + s; return s; };
+return String(d.getFullYear()) + pad(d.getMonth() + 1, 2) + pad(d.getDate(), 2) + "-" + pad(d.getHours(), 2) + pad(d.getMinutes(), 2);
+}
+function stampedName(prefix, ext, date) {
+return sanitizeFileName(prefix, "helpercove") + "-" + stamp(date) + "." + String(ext || "bin").replace(/^\.+/, "");
+}
+function sniff(input) {
+if (!input) return null;
+const b = input instanceof Uint8Array ? input : new Uint8Array(input);
+if (b.length >= 8 && b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4E && b[3] === 0x47 && b[4] === 0x0D && b[5] === 0x0A && b[6] === 0x1A && b[7] === 0x0A) return "png";
+if (b.length >= 3 && b[0] === 0xFF && b[1] === 0xD8 && b[2] === 0xFF) return "jpeg";
+if (b.length >= 6 && b[0] === 0x47 && b[1] === 0x49 && b[2] === 0x46 && b[3] === 0x38 && (b[4] === 0x37 || b[4] === 0x39) && b[5] === 0x61) return "gif";
+if (b.length >= 2 && b[0] === 0x42 && b[1] === 0x4D) return "bmp";
+if (b.length >= 12 && b[0] === 0x52 && b[1] === 0x49 && b[2] === 0x46 && b[3] === 0x46 && b[8] === 0x57 && b[9] === 0x45 && b[10] === 0x42 && b[11] === 0x50) return "webp";
+if (b.length >= 6 && b[0] === 0x00 && b[1] === 0x00 && b[2] === 0x01 && b[3] === 0x00 && (b[4] !== 0 || b[5] !== 0)) return "ico";
+if (b.length >= 12 && b[4] === 0x66 && b[5] === 0x74 && b[6] === 0x79 && b[7] === 0x70) {
+const stop = Math.min(b.length, 64);
+for (let off = 8; off + 4 <= stop; off += (off === 8 ? 8 : 4)) {
+if (b[off] === 0x61 && b[off + 1] === 0x76 && b[off + 2] === 0x69 && (b[off + 3] === 0x66 || b[off + 3] === 0x73)) return "avif";
+}
+}
+return null;
+}
+function probeAvif(b) {
+if (b.length < 16) return null;
+const view = new DataView(b.buffer, b.byteOffset, b.byteLength);
+let steps = 0;
+function scan(start, end, depth) {
+if (depth > 8) return null;
+let pos = start;
+while (pos + 8 <= end && steps < 20000) {
+steps += 1;
+let size = view.getUint32(pos, false);
+const type = String.fromCharCode(b[pos + 4], b[pos + 5], b[pos + 6], b[pos + 7]);
+let header = 8;
+if (size === 1) {
+if (pos + 16 > end) break;
+const hi = view.getUint32(pos + 8, false);
+size = hi * 4294967296 + view.getUint32(pos + 12, false);
+header = 16;
+} else if (size === 0) {
+size = end - pos;
+}
+if (size < header || pos + size > end) break;
+const cs = pos + header, ce = pos + size;
+if (type === "ispe") {
+if (ce - cs >= 12) {
+const w = view.getUint32(cs + 4, false), h = view.getUint32(cs + 8, false);
+if (w > 0 && h > 0) return { width: w, height: h };
+}
+} else if (type === "meta") {
+if (cs + 4 <= ce) { const found = scan(cs + 4, ce, depth + 1); if (found) return found; }
+} else if (type === "iprp" || type === "ipco") {
+const found = scan(cs, ce, depth + 1);
+if (found) return found;
+}
+pos = ce;
+}
+return null;
+}
+return scan(0, b.length, 0);
+}
+function probeDimensions(input) {
+if (!input) return null;
+const b = input instanceof Uint8Array ? input : new Uint8Array(input);
+const view = function () { return new DataView(b.buffer, b.byteOffset, b.byteLength); };
+if (b.length >= 24 && b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4E && b[3] === 0x47) {
+const v = view();
+return { width: v.getUint32(16, false), height: v.getUint32(20, false) };
+}
+if (b.length >= 10 && b[0] === 0x47 && b[1] === 0x49 && b[2] === 0x46 && b[3] === 0x38) {
+return { width: b[6] | (b[7] << 8), height: b[8] | (b[9] << 8) };
+}
+if (b.length >= 26 && b[0] === 0x42 && b[1] === 0x4D) {
+const v = view();
+return { width: Math.abs(v.getInt32(18, true)), height: Math.abs(v.getInt32(22, true)) };
+}
+if (b.length >= 4 && b[0] === 0xFF && b[1] === 0xD8) {
+let i = 2;
+while (i + 9 < b.length) {
+if (b[i] !== 0xFF) { i += 1; continue; }
+let m = b[i + 1];
+while (m === 0xFF && i + 2 < b.length) { i += 1; m = b[i + 1]; }
+if (m === 0xD8 || m === 0x01 || (m >= 0xD0 && m <= 0xD7)) { i += 2; continue; }
+if (m === 0xD9 || m === 0xDA) break;
+if (i + 3 >= b.length) break;
+const len = (b[i + 2] << 8) | b[i + 3];
+if (len < 2) break;
+if (m >= 0xC0 && m <= 0xCF && m !== 0xC4 && m !== 0xC8 && m !== 0xCC && i + 8 < b.length) {
+return { width: (b[i + 7] << 8) | b[i + 8], height: (b[i + 5] << 8) | b[i + 6] };
+}
+i += 2 + len;
+}
+return null;
+}
+if (b.length >= 30 && b[0] === 0x52 && b[1] === 0x49 && b[2] === 0x46 && b[3] === 0x46 && b[8] === 0x57 && b[9] === 0x45 && b[10] === 0x42 && b[11] === 0x50) {
+const fourcc = String.fromCharCode(b[12], b[13], b[14], b[15]);
+if (fourcc === "VP8X") return { width: 1 + (b[24] | (b[25] << 8) | (b[26] << 16)), height: 1 + (b[27] | (b[28] << 8) | (b[29] << 16)) };
+if (fourcc === "VP8 ") return { width: (b[26] | (b[27] << 8)) & 0x3FFF, height: (b[28] | (b[29] << 8)) & 0x3FFF };
+if (fourcc === "VP8L" && b[20] === 0x2F) {
+const bits = (b[21] | (b[22] << 8) | (b[23] << 16) | (b[24] << 24)) >>> 0;
+return { width: (bits & 0x3FFF) + 1, height: ((bits >>> 14) & 0x3FFF) + 1 };
+}
+return null;
+}
+if (b.length >= 22 && b[0] === 0x00 && b[1] === 0x00 && b[2] === 0x01 && b[3] === 0x00) {
+const count = b[4] | (b[5] << 8);
+if (!count) return null;
+return { width: b[6] === 0 ? 256 : b[6], height: b[7] === 0 ? 256 : b[7] };
+}
+if (b.length >= 12 && b[4] === 0x66 && b[5] === 0x74 && b[6] === 0x79 && b[7] === 0x70) {
+return probeAvif(b);
+}
+return null;
+}
+function looksLikeMarkup(b) {
+if (!b || !b.length) return false;
+let i = 0;
+while (i < b.length && i < 64 && (b[i] === 0x20 || b[i] === 0x09 || b[i] === 0x0A || b[i] === 0x0D)) i += 1;
+if (i >= b.length || b[i] !== 0x3C) return false;
+const rest = String.fromCharCode.apply(null, Array.prototype.slice.call(b, i, Math.min(b.length, i + 16))).toLowerCase();
+return rest.indexOf("<svg") === 0 || rest.indexOf("<?xml") === 0 || rest.indexOf("<!doctype") === 0 || rest.indexOf("<!--") === 0 || rest.indexOf("<html") === 0;
+}
+function makeHandle(image, width, height, name, size, type, close) {
+return { image: image, width: width, height: height, name: name, size: size, type: type, close: close };
+}
+function checkFile(file, opts) {
+opts = opts || {};
+if (!file) return { ok: false, error: "Choose an image first." };
+const maxBytes = Math.min(Number(opts.maxBytes) > 0 ? Number(opts.maxBytes) : LIMITS.maxFileBytes, LIMITS.maxFileBytes);
+const size = Number(file.size);
+if (!isFinite(size) || size <= 0) return { ok: false, error: "That file is empty. Choose another image." };
+if (size > maxBytes) return { ok: false, error: "That image is over " + Math.round(maxBytes / MiB) + " MB. Choose a smaller file." };
+return { ok: true };
+}
+const DEFAULT_ALLOWED = ["jpeg", "png", "webp", "gif", "bmp", "avif", "ico"];
+const HEADER_START_BYTES = 262144;
+const HEADER_MAX_BYTES = 4 * 1024 * 1024;
+async function readHead(file, length) {
+return new Uint8Array(await file.slice(0, Math.min(Number(file.size) || 0, length)).arrayBuffer());
+}
+async function load(file, opts) {
+opts = opts || {};
+const basic = checkFile(file, opts);
+if (!basic.ok) throw fail(basic.error, "bad-file");
+const maxPixels = Math.min(Number(opts.maxPixels) > 0 ? Number(opts.maxPixels) : LIMITS.maxPixels, LIMITS.maxPixels);
+const name = String(file.name || "image");
+const size = Number(file.size) || 0;
+const type = String(file.type || "");
+const allowed = (Array.isArray(opts.allowed) && opts.allowed.length ? opts.allowed : DEFAULT_ALLOWED)
+.map(canon).filter(Boolean);
+if (type.toLowerCase() === "image/svg+xml") throw fail("SVG files are not supported here. Choose a raster image such as JPG, PNG or WebP.", "unsupported-format");
+let head = null;
+try { head = await readHead(file, HEADER_START_BYTES); } catch (e) { head = null; }
+if (!head || !head.length) throw fail("That file is empty. Choose another image.", "bad-file");
+if (looksLikeMarkup(head)) throw fail("SVG and XML files are not supported here. Choose a raster image such as JPG, PNG or WebP.", "unsupported-format");
+const format = sniff(head);
+if (!format) throw fail("This file is not a supported image. Its contents do not match any accepted image format.", "bad-signature");
+if (allowed.indexOf(format) === -1) {
+throw fail(labelOf(format) + " files are not accepted here. Choose " + allowed.map(labelOf).join(", ") + ".", "unsupported-format");
+}
+let dims = probeDimensions(head);
+let readSize = HEADER_START_BYTES;
+while ((!dims || !(dims.width > 0) || !(dims.height > 0)) && (format === "jpeg" || format === "avif") && readSize < HEADER_MAX_BYTES && readSize < size) {
+readSize = Math.min(HEADER_MAX_BYTES, readSize * 4);
+try { head = await readHead(file, readSize); } catch (e) { break; }
+dims = probeDimensions(head);
+}
+head = null;
+if (!dims || !isFinite(dims.width) || !isFinite(dims.height) || !(dims.width > 0) || !(dims.height > 0)) {
+throw fail("Could not read the image size from the file header. The file may be damaged or not a real " + labelOf(format) + " image.", "dimensions");
+}
+if (dims.width > 1000000 || dims.height > 1000000) {
+throw fail("The image header reports an impossible size (" + dims.width + " \u00d7 " + dims.height + "). The file may be damaged.", "dimensions");
+}
+if (dims.width * dims.height > maxPixels) {
+const mp = Math.round(dims.width * dims.height / 100000) / 10;
+throw fail("This image is " + dims.width + " \u00d7 " + dims.height + " (" + mp + " MP), over the " + Math.round(maxPixels / 10000) / 100 + " MP limit for this browser tool. Resize or compress it first.", "too-large");
+}
+let held = reserveBytes(dims.width * dims.height * 4);
+let released = false;
+let bitmap = null;
+let element = null;
+let url = "";
+const releaseHeld = function () { if (!released) { released = true; releaseBytes(held); held = 0; } };
+const close = function () {
+releaseHeld();
+if (bitmap && typeof bitmap.close === "function") { try { bitmap.close(); } catch (e) {   } }
+if (element) { try { element.src = ""; } catch (e2) {   } }
+if (url) { URL.revokeObjectURL(url); url = ""; }
+};
+if (typeof createImageBitmap === "function") {
+try {
+bitmap = await createImageBitmap(file, { imageOrientation: "from-image" });
+} catch (first) {
+try { bitmap = await createImageBitmap(file); } catch (second) { bitmap = null; }
+}
+}
+if (!bitmap) {
+if (typeof Image !== "function" || typeof URL === "undefined") { releaseHeld(); throw fail("Could not decode this image. It may be corrupt or in a format this browser does not support.", "decode"); }
+url = URL.createObjectURL(file);
+element = await new Promise(function (resolve) {
+const img = new Image();
+img.decoding = "async";
+img.onload = function () { resolve(img); };
+img.onerror = function () { resolve(null); };
+img.src = url;
+});
+if (!element) {
+close();
+throw fail("Could not decode this image. It may be corrupt or in a format this browser does not support.", "decode");
+}
+}
+const width = Number(bitmap ? bitmap.width : element.naturalWidth) || 0;
+const height = Number(bitmap ? bitmap.height : element.naturalHeight) || 0;
+if (!(width > 0) || !(height > 0) || !isFinite(width) || !isFinite(height)) {
+close();
+throw fail("Could not read the image size. The file may be damaged.", "dimensions");
+}
+const actual = width * height * 4;
+if (actual > held) {
+try { reserveBytes(actual - held); held = actual; } catch (e) { close(); throw e; }
+} else if (actual < held) {
+releaseBytes(held - actual); held = actual;
+}
+if (width * height > maxPixels) {
+const mp = Math.round(width * height / 100000) / 10;
+close();
+throw fail("This image is " + width + " \u00d7 " + height + " (" + mp + " MP), over the " + Math.round(maxPixels / 10000) / 100 + " MP limit for this browser tool. Resize or compress it first.", "too-large");
+}
+return makeHandle(bitmap || element, width, height, name, size, type, close);
+}
+function fitCanvasSize(width, height, limits) {
+limits = limits || {};
+const maxSide = Math.min(Number(limits.maxSide) > 0 ? Number(limits.maxSide) : LIMITS.maxCanvasSide, LIMITS.maxCanvasSide);
+const maxArea = Math.min(Number(limits.maxArea) > 0 ? Number(limits.maxArea) : LIMITS.maxCanvasArea, LIMITS.maxCanvasArea);
+let w = Math.floor(Number(width) || 0);
+let h = Math.floor(Number(height) || 0);
+if (!(w >= 1) || !(h >= 1)) return { width: 0, height: 0, scaled: false, ok: false };
+if (w <= maxSide && h <= maxSide && w * h <= maxArea) return { width: w, height: h, scaled: false, ok: true };
+const scale = Math.min(maxSide / w, maxSide / h, Math.sqrt(maxArea / (w * h)));
+w = Math.max(1, Math.floor(w * scale));
+h = Math.max(1, Math.floor(h * scale));
+while (w * h > maxArea && h > 1) h -= 1;
+return { width: w, height: h, scaled: true, ok: true };
+}
+function fitsCanvas(width, height) {
+const w = Math.floor(Number(width) || 0);
+const h = Math.floor(Number(height) || 0);
+return w >= 1 && h >= 1 && w <= LIMITS.maxCanvasSide && h <= LIMITS.maxCanvasSide && w * h <= LIMITS.maxCanvasArea;
+}
+function makeCanvas(width, height) {
+const w = Math.floor(Number(width) || 0);
+const h = Math.floor(Number(height) || 0);
+if (!(w >= 1) || !(h >= 1)) throw fail("The image size must be at least 1 \u00d7 1 pixel.", "bad-size");
+if (!fitsCanvas(w, h)) {
+throw fail("An output of " + w + " \u00d7 " + h + " is over the browser canvas limit (" + Math.round(LIMITS.maxCanvasArea / 100000) / 10 + " MP and " + LIMITS.maxCanvasSide.toLocaleString("en-US") + " px per side). Choose a smaller size.", "canvas-limit");
+}
+const bytes = w * h * 4;
+reserveBytes(bytes);
+let canvas;
+try {
+canvas = document.createElement("canvas");
+canvas.width = w;
+canvas.height = h;
+} catch (e) {
+releaseBytes(bytes);
+throw fail("This browser could not create a " + w + " \u00d7 " + h + " canvas. Choose a smaller size.", "canvas-failed");
+}
+canvasBytes.set(canvas, bytes);
+return canvas;
+}
+function freeCanvas(canvas) {
+if (!canvas) return;
+const bytes = canvasBytes.get(canvas);
+if (bytes !== undefined) { canvasBytes.delete(canvas); releaseBytes(bytes); }
+try { canvas.width = 0; canvas.height = 0; } catch (e) {   }
+}
+function drawResized(ctx, source, sx, sy, sw, sh, dx, dy, dw, dh) {
+if (!(sw > 0) || !(sh > 0) || !(dw > 0) || !(dh > 0)) return;
+ctx.imageSmoothingEnabled = true;
+if ("imageSmoothingQuality" in ctx) ctx.imageSmoothingQuality = "high";
+let cur = source, csx = sx, csy = sy, csw = sw, csh = sh;
+let prev = null;
+let guard = 0;
+try {
+while ((csw / dw > 2 || csh / dh > 2) && guard < 12) {
+guard += 1;
+const iw = Math.max(Math.ceil(dw), Math.ceil(csw / 2));
+const ih = Math.max(Math.ceil(dh), Math.ceil(csh / 2));
+if (!(iw < csw || ih < csh)) break;
+const fit = fitCanvasSize(iw, ih);
+if (!fit.ok || fit.scaled) break;
+let temp;
+try { temp = makeCanvas(fit.width, fit.height); } catch (e) { if (e && e.code === "memory") break; throw e; }
+let tctx = null;
+try { tctx = temp.getContext("2d"); } catch (e2) { tctx = null; }
+if (!tctx) { freeCanvas(temp); break; }
+tctx.imageSmoothingEnabled = true;
+if ("imageSmoothingQuality" in tctx) tctx.imageSmoothingQuality = "high";
+tctx.drawImage(cur, csx, csy, csw, csh, 0, 0, fit.width, fit.height);
+if (prev) { freeCanvas(prev); prev = null; }
+prev = temp;
+cur = temp; csx = 0; csy = 0; csw = fit.width; csh = fit.height;
+if (fit.width === dw && fit.height === dh) break;
+}
+ctx.drawImage(cur, csx, csy, csw, csh, dx, dy, dw, dh);
+} finally {
+if (prev) freeCanvas(prev);
+}
+}
+function renderRegion(source, sx, sy, sw, sh, dw, dh, opts) {
+opts = opts || {};
+const canvas = makeCanvas(dw, dh);
+try {
+const ctx = canvas.getContext("2d");
+if (!ctx) throw fail("2D canvas is not available in this browser.", "no-canvas");
+if (opts.background) { ctx.fillStyle = opts.background; ctx.fillRect(0, 0, dw, dh); }
+else ctx.clearRect(0, 0, dw, dh);
+drawResized(ctx, source, sx, sy, sw, sh, 0, 0, dw, dh);
+} catch (error) {
+freeCanvas(canvas);
+throw error;
+}
+return canvas;
+}
+function toBlob(canvas, mime, quality) {
+return new Promise(function (resolve) {
+try {
+if (quality === undefined || quality === null) {
+canvas.toBlob(function (blob) { resolve(blob || null); }, mime);
+} else {
+canvas.toBlob(function (blob) { resolve(blob || null); }, mime, quality);
+}
+} catch (e) { resolve(null); }
+});
+}
+async function encode(canvas, format, quality) {
+const key = canon(format);
+const mime = key ? MIME[key] : "";
+if (!mime) throw fail("Unsupported output format.", "bad-format");
+let q;
+if (key === "jpeg" || key === "webp" || key === "avif") {
+let n = Number(quality);
+if (!isFinite(n)) n = 82;
+if (n > 1) n = n / 100;
+q = Math.min(1, Math.max(0.01, n));
+}
+const blob = await toBlob(canvas, mime, q);
+if (!blob || !blob.size) throw fail("Could not encode this image as " + labelOf(key) + ".", "encode-failed");
+if (blob.type !== mime) throw fail(unsupportedHint(key), "unsupported-format");
+return blob;
+}
+const supportCache = Object.create(null);
+async function supports(format) {
+const key = canon(format);
+if (!key) return false;
+if (typeof supportCache[key] === "boolean") return supportCache[key];
+let ok = false;
+try {
+const c = document.createElement("canvas");
+c.width = 2; c.height = 2;
+const cx = c.getContext("2d");
+if (cx) { cx.fillStyle = "#3366aa"; cx.fillRect(0, 0, 2, 2); }
+const blob = await encode(c, key, 70);
+ok = Boolean(blob && blob.size > 0);
+freeCanvas(c);
+} catch (e) { ok = false; }
+supportCache[key] = ok;
+return ok;
+}
+function supportsAvif() { return supports("avif"); }
+async function reencode(source, width, height, format, quality, opts) {
+opts = opts || {};
+const key = canon(format);
+const sw = Number(opts.sw) > 0 ? Number(opts.sw) : (source.naturalWidth || source.width);
+const sh = Number(opts.sh) > 0 ? Number(opts.sh) : (source.naturalHeight || source.height);
+const sx = Number.isFinite(Number(opts.sx)) ? Number(opts.sx) : 0;
+const sy = Number.isFinite(Number(opts.sy)) ? Number(opts.sy) : 0;
+const background = opts.background !== undefined ? opts.background : (key === "jpeg" ? "#ffffff" : null);
+const canvas = renderRegion(source, sx, sy, sw, sh, width, height, { background: background });
+try {
+const blob = await encode(canvas, key, quality);
+return { blob: blob, width: Math.floor(width), height: Math.floor(height), format: key };
+} finally {
+freeCanvas(canvas);
+}
+}
+async function runQueue(items, worker, opts) {
+opts = opts || {};
+const list = Array.from(items || []);
+const results = [];
+const yieldMs = Number(opts.yieldMs) > 0 ? Number(opts.yieldMs) : 40;
+let lastYield = Date.now();
+for (let i = 0; i < list.length; i++) {
+if (opts.isCancelled && opts.isCancelled()) {
+const skipped = { ok: false, cancelled: true, error: "Canceled before this file." };
+results.push(skipped);
+if (opts.onDone) opts.onDone(i + 1, list.length, list[i], skipped);
+continue;
+}
+if (opts.onStart) opts.onStart(i + 1, list.length, list[i]);
+let outcome;
+try {
+const value = await worker(list[i], i, list.length);
+outcome = { ok: true, value: value };
+} catch (error) {
+outcome = { ok: false, error: messageOf(error, "Could not process this file.") };
+}
+results.push(outcome);
+if (opts.onDone) opts.onDone(i + 1, list.length, list[i], outcome);
+if (Date.now() - lastYield >= yieldMs) { await nextTick(); lastYield = Date.now(); }
+}
+return results;
+}
+async function zipBlobs(entries, opts) {
+opts = opts || {};
+const cancelled = function () { return Boolean(opts.isCancelled && opts.isCancelled()); };
+if (typeof HCZip === "undefined" || !HCZip || typeof HCZip.zip !== "function") {
+throw fail("ZIP support is not loaded in this page.", "no-zip");
+}
+const list = Array.from(entries || []);
+if (!list.length) throw fail("There are no finished files to put in a ZIP yet.", "empty-zip");
+if (list.length > HCZip.MAX_ENTRIES) throw fail("Too many files for one ZIP archive (limit " + HCZip.MAX_ENTRIES + ").", "too-many");
+const used = new Set();
+const packed = [];
+let total = 0;
+for (let i = 0; i < list.length; i++) {
+if (cancelled()) throw fail("Canceled.", "canceled");
+const entry = list[i] || {};
+const blob = entry.blob;
+if (!blob) throw fail("A file in the ZIP has no data.", "bad-entry");
+if (blob.size > HCZip.MAX_STREAM) {
+throw fail('"' + (entry.name || "A file") + '" is over 64 MB, too large for a ZIP entry. Download it on its own.', "too-large");
+}
+total += blob.size;
+if (total > HCZip.MAX_TOTAL) {
+throw fail("The finished files add up to more than 256 MB, too large for one ZIP. Download them one by one, or clear some files first.", "too-large");
+}
+const bytes = new Uint8Array(await blob.arrayBuffer());
+if (cancelled()) throw fail("Canceled.", "canceled");
+packed.push({ name: uniqueName(sanitizeFileName(entry.name || ("file-" + (i + 1) + ".bin")), used), data: bytes });
+}
+const zipBytes = await HCZip.zip(packed, { method: opts.method || "store", onProgress: opts.onProgress });
+if (cancelled()) throw fail("Canceled.", "canceled");
+return new Blob([zipBytes], { type: "application/zip" });
+}
+function saveBlob(blob, filename) {
+if (!blob) return false;
+const url = URL.createObjectURL(blob);
+const link = document.createElement("a");
+link.href = url;
+link.download = sanitizeFileName(filename || "download.bin");
+link.rel = "noopener";
+link.style.display = "none";
+document.body.appendChild(link);
+try { link.click(); } catch (e) {   }
+link.remove();
+setTimeout(function () { URL.revokeObjectURL(url); }, 6000);
+return true;
+}
+return {
+LIMITS: LIMITS, MIME: MIME, EXT: EXT,
+memory: {
+budget: MEMORY_BUDGET, used: memoryUsed, remaining: memoryRemaining,
+reserve: function (bytes) { return reserveBytes(bytes); }, release: releaseBytes
+},
+fail: fail, messageOf: messageOf, nextTick: nextTick,
+canon: canon, mimeOf: mimeOf, extOfFormat: extOfFormat, labelOf: labelOf, unsupportedHint: unsupportedHint,
+formatBytes: formatBytes,
+extOf: extOf, baseName: baseName, sanitizePart: sanitizePart, sanitizeFileName: sanitizeFileName,
+sanitizeSuffix: sanitizeSuffix, asciiBaseName: asciiBaseName, outputName: outputName,
+uniqueNames: uniqueNames, uniqueName: uniqueName, stamp: stamp, stampedName: stampedName,
+sniff: sniff, probeDimensions: probeDimensions, checkFile: checkFile, load: load,
+fitCanvasSize: fitCanvasSize, fitsCanvas: fitsCanvas, makeCanvas: makeCanvas, freeCanvas: freeCanvas,
+drawResized: drawResized, renderRegion: renderRegion, toBlob: toBlob, encode: encode,
+supports: supports, supportsAvif: supportsAvif, reencode: reencode,
+runQueue: runQueue, zipBlobs: zipBlobs, saveBlob: saveBlob
+};
+})();
+var MAX_AUDIO_MB = 100;
+var MAX_AUDIO_BYTES = MAX_AUDIO_MB * 1024 * 1024;
+var MAX_DURATION_SEC = 3600;
+var MIN_SPEED = 0.25;
+var MAX_SPEED = 2;
+var MIN_JUMP_SEC = 1;
+var MAX_JUMP_SEC = 30;
+var DEFAULT_JUMP_SEC = 5;
+var DEFAULT_CUE_SEC = 3;
+var MIN_LOOP_SEC = 0.2;
+var TICK_MS = 100;
+var END_EPSILON_SEC = 0.02;
+var ALLOWED_EXTENSIONS = ["mp3", "wav", "m4a", "ogg", "oga"];
+var ALLOWED_MIME = ["audio/mpeg", "audio/mp3", "audio/wav", "audio/x-wav", "audio/wave", "audio/mp4", "audio/m4a", "audio/x-m4a", "audio/ogg", "audio/aac", "video/mp4", "video/ogg"];
+var MSG = {
+NO_FILE: "Choose an audio file first.",
+NOT_AUDIO: "That file does not look like audio. Choose an MP3, WAV, M4A or OGG file.",
+FILE_EMPTY: "That file is empty. Choose another audio file.",
+FILE_TOO_BIG: "That audio file is over 100 MB. Choose a smaller file.",
+TOO_LONG: "That recording is longer than 1 hour, the limit for this page. Split it or shorten it first.",
+DECODE_FAIL: "Could not play this file. It may be corrupt or not a real audio file.",
+LOADING: "Opening audio locally...",
+READY: "Audio ready. Play it and type what you hear.",
+BAD_TIME: "Use a time like 0:12, 1:05 or 1:02:05 for A and B.",
+LOOP_RANGE: "B must be later than A. Set both times again, then tick Loop on.",
+LOOP_ON: "Loop on. Playback repeats between A and B.",
+LOOP_OFF: "Loop off.",
+LOOP_SET: "Loop times updated.",
+TIME_SET: "Time saved to the list.",
+JUMPED: "Jumped back ",
+TIMESTAMP_ADDED: "Timestamp inserted at the cursor.",
+NO_AUDIO_PLAY: "Choose an audio file before you play or loop.",
+NO_TEXT: "There is no transcript text yet. Type what you hear first.",
+COPIED: "Transcript copied to the clipboard.",
+COPY_FAIL: "Could not copy automatically. Select the text and press Ctrl+C.",
+DOWNLOADED: "Download started: ",
+SRT_EMPTY: "There is no text to build subtitles from.",
+CLEARED: "Transcript cleared.",
+RESET_DONE: "Reset. Choose an audio file to start."
+};
+function clampNumber(value, min, max) {
+var n = Number(value);
+if (!isFinite(n)) return min;
+return Math.min(max, Math.max(min, n));
+}
+function formatClock(seconds) {
+var total = Number(seconds);
+if (!isFinite(total) || total < 0) total = 0;
+total = Math.floor(total);
+var h = Math.floor(total / 3600);
+var m = Math.floor((total % 3600) / 60);
+var s = total % 60;
+var ss = s < 10 ? "0" + s : String(s);
+if (h > 0) return h + ":" + (m < 10 ? "0" + m : m) + ":" + ss;
+return m + ":" + ss;
+}
+function formatSrtTime(seconds) {
+var total = Number(seconds);
+if (!isFinite(total) || total < 0) total = 0;
+var ms = Math.round(total * 1000);
+var h = Math.floor(ms / 3600000);
+var m = Math.floor((ms % 3600000) / 60000);
+var s = Math.floor((ms % 60000) / 1000);
+var milli = ms % 1000;
+var pad2 = function (n) { return n < 10 ? "0" + n : String(n); };
+var pad3 = function (n) { return n < 10 ? "00" + n : n < 100 ? "0" + n : String(n); };
+return pad2(h) + ":" + pad2(m) + ":" + pad2(s) + "," + pad3(milli);
+}
+function parseTimeInput(text) {
+if (typeof text !== "string") return null;
+var t = text.trim();
+if (!t) return null;
+var parts = t.split(":");
+if (parts.length > 3) return null;
+var total = 0;
+for (var i = 0; i < parts.length; i++) {
+var part = parts[i];
+if (!/^\d+$/.test(part)) return null;
+var n = Number(part);
+if (i > 0 && n > 59) return null;
+total = total * 60 + n;
+}
+if (!isFinite(total) || total < 0) return null;
+return total;
+}
+function insertTimestamp(text, start, end, timeSec) {
+var src = typeof text === "string" ? text : "";
+var a = clampNumber(Math.floor(Number(start) || 0), 0, src.length);
+var b = clampNumber(Math.floor(Number(end) || 0), a, src.length);
+var mark = "[" + formatClock(timeSec) + "] ";
+var next = src.slice(0, a) + mark + src.slice(b);
+return { text: next, caret: a + mark.length };
+}
+function wordStats(text) {
+if (typeof text !== "string") return { words: 0, chars: 0 };
+var trimmed = text.trim();
+var words = trimmed ? trimmed.split(/\s+/).length : 0;
+return { words: words, chars: text.length };
+}
+function transcriptFileName(audioName, ext) {
+var suffix = ext === "srt" ? ".srt" : "-transcript.txt";
+var base = HCImg.asciiBaseName(audioName || "", "transcript");
+return HCImg.sanitizeFileName((base || "transcript") + suffix, "transcript" + (ext === "srt" ? ".srt" : ".txt"));
+}
+function validateAudioFile(file) {
+if (!file) return { ok: false, error: MSG.NO_FILE };
+var size = Number(file.size);
+if (!isFinite(size) || size <= 0) return { ok: false, error: MSG.FILE_EMPTY };
+if (size > MAX_AUDIO_BYTES) return { ok: false, error: MSG.FILE_TOO_BIG };
+var type = String(file.type || "").toLowerCase();
+var name = String(file.name || "").toLowerCase();
+var dot = name.lastIndexOf(".");
+var ext = dot >= 0 ? name.slice(dot + 1) : "";
+if (ALLOWED_MIME.indexOf(type) >= 0) return { ok: true, error: "" };
+if ((type === "" || type === "application/octet-stream") && ALLOWED_EXTENSIONS.indexOf(ext) >= 0) return { ok: true, error: "" };
+return { ok: false, error: MSG.NOT_AUDIO };
+}
+function validateLoopRange(aText, bText, duration) {
+var a = parseTimeInput(aText);
+var b = parseTimeInput(bText);
+if (a === null || b === null) return { ok: false, error: MSG.BAD_TIME };
+var dur = Number(duration);
+if (isFinite(dur) && dur > 0) { a = Math.min(a, dur); b = Math.min(b, dur); }
+if (b - a < MIN_LOOP_SEC) return { ok: false, error: MSG.LOOP_RANGE };
+return { ok: true, a: a, b: b };
+}
+function buildSrt(text, duration) {
+if (typeof text !== "string" || !text.trim()) return { ok: false, error: MSG.SRT_EMPTY };
+var dur = Number(duration);
+if (!isFinite(dur) || dur <= 0) dur = 0;
+var lines = text.split(/\r?\n/);
+var raw = [];
+var current = null;
+var stampRe = /^\s*\[(\d{1,2}:\d{2}(?::\d{2})?)\]\s*(.*)$/;
+for (var i = 0; i < lines.length; i++) {
+var line = lines[i];
+var match = stampRe.exec(line);
+if (match) {
+if (current) raw.push(current);
+var startText = parseTimeInput(match[1]);
+current = { start: startText === null ? 0 : startText, parts: match[2] ? [match[2]] : [] };
+} else if (!line.trim()) {
+if (current) { raw.push(current); current = null; }
+} else if (current) {
+current.parts.push(line.trim());
+} else {
+current = { start: 0, parts: [line.trim()] };
+}
+}
+if (current) raw.push(current);
+var cues = [];
+for (var j = 0; j < raw.length; j++) {
+var body = raw[j].parts.join(" ").trim();
+if (!body) continue;
+cues.push({ start: raw[j].start, text: body });
+}
+if (!cues.length) return { ok: false, error: MSG.SRT_EMPTY };
+var out = [];
+for (var k = 0; k < cues.length; k++) {
+var start = Math.max(0, cues[k].start);
+var end = k + 1 < cues.length ? cues[k + 1].start : start + DEFAULT_CUE_SEC;
+if (dur > 0 && end > dur) end = dur;
+if (end <= start) end = start + DEFAULT_CUE_SEC;
+out.push((k + 1) + "\n" + formatSrtTime(start) + " \u002d-> " + formatSrtTime(end) + "\n" + cues[k].text + "\n");
+}
+return { ok: true, value: out.join("\n") };
+}
+function setStatus(message, tone) {
+var el = document.getElementById("status-msg");
+el.textContent = message || "";
+el.className = "status" + (tone ? " is-" + tone : "");
+}
+(function initAudioToText() {
+var E = {
+dropzone: document.getElementById("dropzone"), chooseBtn: document.getElementById("chooseBtn"),
+resetBtn: document.getElementById("resetBtn"), fileInput: document.getElementById("fileInput"),
+fileMeta: document.getElementById("fileMeta"), statusMsg: document.getElementById("status-msg"),
+playBtn: document.getElementById("playBtn"), timeNow: document.getElementById("timeNow"),
+timeDur: document.getElementById("timeDur"), seekRange: document.getElementById("seekRange"),
+speedRange: document.getElementById("speedRange"), speedOut: document.getElementById("speedOut"),
+jumpInput: document.getElementById("jumpInput"), jumpBackBtn: document.getElementById("jumpBackBtn"),
+loopCheck: document.getElementById("loopCheck"), loopAInput: document.getElementById("loopAInput"),
+loopBInput: document.getElementById("loopBInput"), setABtn: document.getElementById("setABtn"),
+setBBtn: document.getElementById("setBBtn"), textArea: document.getElementById("textArea"),
+wordCount: document.getElementById("wordCount"), insertTsBtn: document.getElementById("insertTsBtn"),
+copyBtn: document.getElementById("copyBtn"), downloadBtn: document.getElementById("run-btn"),
+srtBtn: document.getElementById("srtBtn"), clearTextBtn: document.getElementById("clearTextBtn")
+};
+var state = {
+ctx: null, buffer: null, source: null, srcToken: 0, playing: false,
+offset: 0, startedAt: 0, rate: 1, duration: 0, loaded: false,
+name: "", loadSeq: 0, loopA: null, loopB: null, loopOn: false,
+jumpSec: DEFAULT_JUMP_SEC, seeking: false, tickId: 0,
+decoding: false, pendingFile: null
+};
+function ensureContext() {
+if (state.ctx) return state.ctx;
+var Ctor = window.AudioContext || window.webkitAudioContext;
+if (!Ctor) return null;
+try { state.ctx = new Ctor(); } catch (e) { state.ctx = null; }
+return state.ctx;
+}
+function stopSource() {
+state.srcToken += 1;
+if (state.source) {
+try { state.source.onended = null; } catch (e) {   }
+try { state.source.stop(); } catch (e2) {   }
+try { state.source.disconnect(); } catch (e3) {   }
+}
+state.source = null;
+state.playing = false;
+}
+function getPosition() {
+if (!state.loaded) return 0;
+if (!state.playing) return clampNumber(state.offset, 0, state.duration);
+var pos = state.offset + (state.ctx.currentTime - state.startedAt) * state.rate;
+return clampNumber(pos, 0, state.duration);
+}
+function setControlsEnabled(on) {
+E.playBtn.disabled = !on;
+E.seekRange.disabled = !on;
+E.jumpBackBtn.disabled = !on;
+E.loopCheck.disabled = !on;
+E.setABtn.disabled = !on;
+E.setBBtn.disabled = !on;
+E.insertTsBtn.disabled = !on;
+if (!on) E.playBtn.textContent = "Play";
+}
+function refreshPlayback() {
+var pos = getPosition();
+E.timeNow.textContent = formatClock(pos);
+if (!state.seeking && state.loaded) E.seekRange.value = String(pos);
+}
+function updateWordCount() {
+var s = wordStats(E.textArea.value);
+E.wordCount.textContent = s.words + (s.words === 1 ? " word" : " words") + " \u00b7 " + s.chars + (s.chars === 1 ? " character" : " characters");
+}
+function startAt(position) {
+stopSource();
+var ctx = state.ctx;
+if (!ctx || !state.buffer) return;
+var pos = clampNumber(position, 0, state.duration);
+var source = ctx.createBufferSource();
+source.buffer = state.buffer;
+source.playbackRate.value = state.rate;
+source.connect(ctx.destination);
+var token = ++state.srcToken;
+source.onended = function () { if (token === state.srcToken) handleNaturalEnd(); };
+state.source = source;
+state.playing = true;
+state.offset = pos;
+state.startedAt = ctx.currentTime - pos / state.rate;
+try { source.start(0, pos); } catch (e) { state.playing = false; state.source = null; }
+}
+function handleNaturalEnd() {
+state.playing = false;
+state.source = null;
+state.offset = state.duration;
+E.playBtn.textContent = "Play";
+if (state.loopOn && state.loopA !== null && state.loopB !== null && state.loaded) {
+startAt(state.loopA);
+if (state.playing) E.playBtn.textContent = "Pause";
+}
+refreshPlayback();
+}
+async function play() {
+if (!state.loaded) { setStatus(MSG.NO_AUDIO_PLAY, "error"); return; }
+var ctx = ensureContext();
+if (!ctx) { setStatus(MSG.DECODE_FAIL, "error"); return; }
+if (ctx.state === "suspended") { try { await ctx.resume(); } catch (e) {   } }
+if (state.playing) return;
+var pos = getPosition();
+if (pos >= state.duration - END_EPSILON_SEC) pos = state.loopOn && state.loopA !== null ? state.loopA : 0;
+startAt(pos);
+E.playBtn.textContent = state.playing ? "Pause" : "Play";
+refreshPlayback();
+}
+function pause() {
+if (!state.playing) return;
+var pos = getPosition();
+stopSource();
+state.offset = pos;
+E.playBtn.textContent = "Play";
+refreshPlayback();
+}
+async function togglePlay() {
+if (state.playing) pause();
+else await play();
+}
+function seekTo(seconds) {
+if (!state.loaded) return;
+var target = clampNumber(seconds, 0, state.duration);
+if (state.playing) startAt(target);
+else state.offset = target;
+refreshPlayback();
+}
+function tick() {
+if (!state.loaded) return;
+var pos = getPosition();
+if (state.playing && state.loopOn && state.loopA !== null && state.loopB !== null && pos >= state.loopB) {
+startAt(state.loopA);
+E.playBtn.textContent = state.playing ? "Pause" : "Play";
+refreshPlayback();
+return;
+}
+if (!state.seeking) E.seekRange.value = String(pos);
+E.timeNow.textContent = formatClock(pos);
+}
+function releaseBuffer() {
+stopSource();
+state.buffer = null;
+state.loaded = false;
+state.duration = 0;
+state.offset = 0;
+}
+async function decodeAndLoad(file) {
+var check = validateAudioFile(file);
+if (!check.ok) { setStatus(check.error || MSG.NO_FILE, "error"); return; }
+var seq = ++state.loadSeq;
+releaseBuffer();
+state.name = String(file.name || "audio");
+state.loopA = null; state.loopB = null; state.loopOn = false;
+E.loopCheck.checked = false;
+E.seekRange.max = "0"; E.seekRange.value = "0";
+E.timeNow.textContent = "0:00"; E.timeDur.textContent = "0:00";
+E.loopAInput.value = "0:00"; E.loopBInput.value = "0:00";
+E.fileMeta.hidden = true;
+setControlsEnabled(false);
+setStatus(MSG.LOADING, "");
+var ctx = ensureContext();
+if (!ctx) { setStatus(MSG.DECODE_FAIL, "error"); return; }
+var bytes;
+try {
+bytes = await file.arrayBuffer();
+} catch (e) {
+if (seq === state.loadSeq) setStatus(MSG.DECODE_FAIL, "error");
+return;
+}
+if (seq !== state.loadSeq) return;
+var decoded;
+try {
+decoded = await new Promise(function (resolve, reject) {
+var p = ctx.decodeAudioData(bytes, resolve, reject);
+if (p && typeof p.catch === "function") p.catch(reject);
+});
+} catch (e2) {
+if (seq === state.loadSeq) setStatus(MSG.DECODE_FAIL, "error");
+return;
+}
+if (seq !== state.loadSeq) return;
+var dur = Number(decoded && decoded.duration);
+if (!decoded || !isFinite(dur) || dur <= 0) { setStatus(MSG.DECODE_FAIL, "error"); return; }
+if (dur > MAX_DURATION_SEC) { setStatus(MSG.TOO_LONG, "error"); return; }
+state.buffer = decoded;
+state.loaded = true;
+state.duration = dur;
+state.offset = 0;
+E.seekRange.max = String(dur);
+E.timeDur.textContent = formatClock(dur);
+E.loopBInput.value = formatClock(Math.min(dur, 10));
+E.fileMeta.hidden = false;
+E.fileMeta.textContent = "Loaded: " + state.name + " (" + formatClock(dur) + ")";
+setControlsEnabled(true);
+refreshPlayback();
+setStatus(MSG.READY, "success");
+}
+async function loadAudioFile(file) {
+if (state.decoding) {
+state.pendingFile = file;
+state.loadSeq += 1;
+setStatus(MSG.LOADING, "");
+return;
+}
+state.decoding = true;
+try {
+await decodeAndLoad(file);
+} finally {
+state.decoding = false;
+var next = state.pendingFile;
+state.pendingFile = null;
+if (next) loadAudioFile(next);
+}
+}
+function jumpBack() {
+if (!state.loaded) { setStatus(MSG.NO_AUDIO_PLAY, "error"); return; }
+var step = clampNumber(E.jumpInput.value, MIN_JUMP_SEC, MAX_JUMP_SEC);
+state.jumpSec = step;
+E.jumpInput.value = String(step);
+var pos = getPosition();
+seekTo(Math.max(0, pos - step));
+setStatus(MSG.JUMPED + step + " s.", "");
+}
+function applyLoopSetting() {
+if (!E.loopCheck.checked) {
+state.loopOn = false;
+setStatus(MSG.LOOP_OFF, "");
+return;
+}
+if (!state.loaded) { E.loopCheck.checked = false; setStatus(MSG.NO_AUDIO_PLAY, "error"); return; }
+var range = validateLoopRange(E.loopAInput.value, E.loopBInput.value, state.duration);
+if (!range.ok) {
+E.loopCheck.checked = false;
+state.loopOn = false;
+setStatus(range.error, "error");
+return;
+}
+state.loopA = range.a; state.loopB = range.b; state.loopOn = true;
+E.loopAInput.value = formatClock(range.a);
+E.loopBInput.value = formatClock(range.b);
+var now = getPosition();
+if (now < range.a || now >= range.b) seekTo(range.a);
+setStatus(MSG.LOOP_ON, "success");
+}
+function insertTimestampAtCursor() {
+if (!state.loaded) { setStatus(MSG.NO_AUDIO_PLAY, "error"); return; }
+var time = getPosition();
+var result = insertTimestamp(E.textArea.value, E.textArea.selectionStart, E.textArea.selectionEnd, time);
+E.textArea.value = result.text;
+E.textArea.focus();
+E.textArea.setSelectionRange(result.caret, result.caret);
+updateWordCount();
+setStatus(MSG.TIMESTAMP_ADDED, "success");
+}
+async function copyText() {
+var text = E.textArea.value;
+if (!text.trim()) { setStatus(MSG.NO_TEXT, "error"); return; }
+try {
+if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+await navigator.clipboard.writeText(text);
+setStatus(MSG.COPIED, "success");
+return;
+}
+} catch (e) {   }
+E.textArea.focus();
+E.textArea.select();
+setStatus(MSG.COPY_FAIL, "warn");
+}
+function downloadTxt() {
+var text = E.textArea.value;
+if (!text.trim()) { setStatus(MSG.NO_TEXT, "error"); return; }
+var name = transcriptFileName(state.name, "txt");
+HCImg.saveBlob(new Blob([text], { type: "text/plain;charset=utf-8" }), name);
+setStatus(MSG.DOWNLOADED + name, "success");
+}
+function downloadSrt() {
+var built = buildSrt(E.textArea.value, state.loaded ? state.duration : 0);
+if (!built.ok) { setStatus(built.error || MSG.SRT_EMPTY, "error"); return; }
+var name = transcriptFileName(state.name, "srt");
+HCImg.saveBlob(new Blob([built.value], { type: "application/x-subrip;charset=utf-8" }), name);
+setStatus(MSG.DOWNLOADED + name, "success");
+}
+function resetAll() {
+state.loadSeq += 1;
+state.pendingFile = null;
+releaseBuffer();
+state.name = "";
+state.loopA = null; state.loopB = null; state.loopOn = false; state.seeking = false;
+E.fileInput.value = "";
+E.fileMeta.hidden = true;
+E.loopCheck.checked = false;
+E.loopAInput.value = "0:00"; E.loopBInput.value = "0:00";
+E.timeNow.textContent = "0:00"; E.timeDur.textContent = "0:00";
+E.seekRange.max = "0"; E.seekRange.value = "0";
+E.speedRange.value = "1"; state.rate = 1; E.speedOut.textContent = "1x";
+E.jumpInput.value = String(DEFAULT_JUMP_SEC); state.jumpSec = DEFAULT_JUMP_SEC;
+E.textArea.value = "";
+setControlsEnabled(false);
+updateWordCount();
+setStatus(MSG.RESET_DONE, "");
+E.chooseBtn.focus();
+}
+E.chooseBtn.addEventListener("click", function () { E.fileInput.click(); });
+E.resetBtn.addEventListener("click", resetAll);
+E.fileInput.addEventListener("change", function () {
+if (E.fileInput.files && E.fileInput.files[0]) loadAudioFile(E.fileInput.files[0]);
+});
+E.dropzone.addEventListener("keydown", function (event) {
+if (event.target !== E.dropzone) return;
+if (event.key === "Enter" || event.key === " ") { event.preventDefault(); E.fileInput.click(); }
+});
+E.dropzone.addEventListener("dragover", function (event) { event.preventDefault(); E.dropzone.classList.add("is-dragover"); });
+E.dropzone.addEventListener("dragleave", function () { E.dropzone.classList.remove("is-dragover"); });
+E.dropzone.addEventListener("drop", function (event) {
+event.preventDefault();
+E.dropzone.classList.remove("is-dragover");
+var files = event.dataTransfer && event.dataTransfer.files;
+if (files && files[0]) loadAudioFile(files[0]);
+else setStatus(MSG.NO_FILE, "error");
+});
+document.addEventListener("dragover", function (event) { event.preventDefault(); });
+document.addEventListener("drop", function (event) { event.preventDefault(); });
+E.playBtn.addEventListener("click", function () { togglePlay(); });
+E.seekRange.addEventListener("input", function () {
+state.seeking = true;
+var target = clampNumber(E.seekRange.value, 0, state.duration || 0);
+seekTo(target);
+E.timeNow.textContent = formatClock(target);
+});
+E.seekRange.addEventListener("change", function () { state.seeking = false; });
+E.speedRange.addEventListener("input", function () {
+var v = clampNumber(E.speedRange.value, MIN_SPEED, MAX_SPEED);
+if (state.playing && state.ctx) {
+var pos = getPosition();
+state.rate = v;
+if (state.source) state.source.playbackRate.value = v;
+state.offset = pos;
+state.startedAt = state.ctx.currentTime - pos / v;
+} else {
+state.rate = v;
+}
+E.speedOut.textContent = v + "x";
+});
+E.jumpBackBtn.addEventListener("click", jumpBack);
+E.jumpInput.addEventListener("change", function () {
+state.jumpSec = clampNumber(E.jumpInput.value, MIN_JUMP_SEC, MAX_JUMP_SEC);
+E.jumpInput.value = String(state.jumpSec);
+});
+E.setABtn.addEventListener("click", function () {
+if (!state.loaded) { setStatus(MSG.NO_AUDIO_PLAY, "error"); return; }
+E.loopAInput.value = formatClock(getPosition());
+setStatus(MSG.TIME_SET, "");
+});
+E.setBBtn.addEventListener("click", function () {
+if (!state.loaded) { setStatus(MSG.NO_AUDIO_PLAY, "error"); return; }
+E.loopBInput.value = formatClock(getPosition());
+setStatus(MSG.TIME_SET, "");
+});
+E.loopCheck.addEventListener("change", applyLoopSetting);
+E.loopAInput.addEventListener("change", function () { if (E.loopCheck.checked) applyLoopSetting(); });
+E.loopBInput.addEventListener("change", function () { if (E.loopCheck.checked) applyLoopSetting(); });
+E.textArea.addEventListener("input", updateWordCount);
+E.insertTsBtn.addEventListener("click", insertTimestampAtCursor);
+E.copyBtn.addEventListener("click", copyText);
+E.downloadBtn.addEventListener("click", downloadTxt);
+E.srtBtn.addEventListener("click", downloadSrt);
+E.clearTextBtn.addEventListener("click", function () {
+E.textArea.value = "";
+updateWordCount();
+setStatus(MSG.CLEARED, "");
+E.textArea.focus();
+});
+function handleShortcut(event) {
+if (event.altKey || event.metaKey) return;
+var target = event.target;
+var tag = String(target && target.tagName || "").toLowerCase();
+var typing = tag === "textarea" || tag === "input" || tag === "select";
+if (event.ctrlKey) {
+if (event.key === "Enter" && target === E.textArea) { event.preventDefault(); insertTimestampAtCursor(); }
+return;
+}
+if (typing) return;
+if (event.key === " " || event.code === "Space") { event.preventDefault(); togglePlay(); }
+else if (event.key === "j" || event.key === "J" || event.key === "ArrowLeft") { event.preventDefault(); jumpBack(); }
+else if (event.key === "t" || event.key === "T") { event.preventDefault(); insertTimestampAtCursor(); }
+}
+document.addEventListener("keydown", handleShortcut);
+window.addEventListener("pagehide", function () {
+state.loadSeq += 1;
+if (state.tickId) { clearInterval(state.tickId); state.tickId = 0; }
+releaseBuffer();
+if (state.ctx) { try { state.ctx.close(); } catch (e) {   } state.ctx = null; }
+});
+state.tickId = setInterval(tick, TICK_MS);
+E.speedOut.textContent = "1x";
+updateWordCount();
+})();
+function isDarkTheme() {
+var root = document.documentElement;
+if (root.dataset.theme) return root.dataset.theme === "dark";
+return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+}
+function paintThemeButton() {
+var btn = document.getElementById("themeBtn");
+var label = document.getElementById("themeLabel");
+if (!btn || !label) return;
+var dark = isDarkTheme();
+label.textContent = dark ? "Light" : "Dark";
+btn.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+}
+(function initTheme() {
+var btn = document.getElementById("themeBtn");
+if (btn) btn.addEventListener("click", function () {
+document.documentElement.dataset.theme = isDarkTheme() ? "light" : "dark";
+paintThemeButton();
+});
+if (window.matchMedia) {
+var mq = window.matchMedia("(prefers-color-scheme: dark)");
+if (mq.addEventListener) mq.addEventListener("change", paintThemeButton);
+}
+paintThemeButton();
+})();
+(function initWebOnly() {
+if (location.protocol !== "file:") return;
+var nodes = document.querySelectorAll("[data-web-only]");
+for (var i = 0; i < nodes.length; i++) nodes[i].hidden = true;
+var links = document.querySelectorAll(".brand, .band a, .head nav a, a[data-home]");
+for (var j = 0; j < links.length; j++) links[j].removeAttribute("href");
+})();
+</script></body></html>

@@ -1,0 +1,643 @@
+<!--
+================================================================================
+ZONE 1: METADATA & AUDIT RECEIPT (HelperCove v2)
+Tool Name:        Body Fat Calculator
+Tool Slug:        body-fat-calculator
+Version:          2.0.0
+License:          GNU AGPL-3.0 (Public Utility - Zero Ads, Zero Tracking)
+Formula/Source:   US Navy circumference method (Hodgdon & Beckett, 1984); BMI-based estimate (Deurenberg et al., 1991); ACE general body-fat chart; NIST SP 811 unit factors
+CSP profile:      P0 (connect-src 'none')
+Model(s):         none
+Audit Receipt:
+  Builder+Annotator: Freebuff (Step 1 BUILDER / SELF_SMOKE)  2026-12-26  reports/review/body-fat-calculator-build.md
+  Lead:      pending  2026-12-26  pending
+  Security:  pending  2026-12-26  pending
+  QA:        pending  2026-12-26  pending
+  Fix rounds: 0    Final sign-off: pending 2026-12-26
+SHA-256 (dist):   04db96876da647fde79f3f241e4369b43d0272530b4fcf981ab92e3b4e62aff8
+================================================================================
+-->
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Body Fat Calculator - HelperCove (Private, Offline)</title><style>
+/* ===== ZONE 2 START: CSS (system fonts, high contrast) ===== */
+:root{color-scheme:light;--bg:#ffffff;--ink:#111111;--muted:#404040;--line:#111111;--link:#0849b8;--accent:#111111;--on-accent:#ffffff;--focus:#0849b8;--logo-wave:#ffffff;--ok:#0d6330;--err:#a8201a;--warn:#9c3d00;--c-pdf:#a8201a;--on-pdf:#ffffff;--c-img:#0849b8;--on-img:#ffffff;--c-av:#0d6330;--on-av:#ffffff;--c-text:#1f1f1f;--on-text:#ffffff;--c-money:#ffc21a;--on-money:#000000;--c-work:#9c3d00;--on-work:#ffffff;--c-home:#005d66;--on-home:#ffffff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121212;--ink:#ffffff;--muted:#cccccc;--line:#ffffff;--link:#93bbff;--accent:#ffffff;--on-accent:#000000;--focus:#ffc21a;--logo-wave:#000000;--ok:#74dd93;--err:#ff9a92;--warn:#ffc21a;--c-pdf:#ff9a92;--on-pdf:#000000;--c-img:#93bbff;--on-img:#000000;--c-av:#74dd93;--on-av:#000000;--c-text:#e8e8e8;--on-text:#000000;--c-money:#ffc21a;--on-money:#000000;--c-work:#ffa566;--on-work:#000000;--c-home:#63d6e0;--on-home:#000000}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121212;--ink:#ffffff;--muted:#cccccc;--line:#ffffff;--link:#93bbff;--accent:#ffffff;--on-accent:#000000;--focus:#ffc21a;--logo-wave:#000000;--ok:#74dd93;--err:#ff9a92;--warn:#ffc21a;--c-pdf:#ff9a92;--on-pdf:#000000;--c-img:#93bbff;--on-img:#000000;--c-av:#74dd93;--on-av:#000000;--c-text:#e8e8e8;--on-text:#000000;--c-money:#ffc21a;--on-money:#000000;--c-work:#ffa566;--on-work:#000000;--c-home:#63d6e0;--on-home:#000000}
+:root{--body:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--display:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--r:14px;--bw:2px;--max:1120px}
+.hue-pdf{--hue:var(--c-pdf);--on-hue:var(--on-pdf)}
+.hue-img{--hue:var(--c-img);--on-hue:var(--on-img)}
+.hue-av{--hue:var(--c-av);--on-hue:var(--on-av)}
+.hue-text{--hue:var(--c-text);--on-hue:var(--on-text)}
+.hue-money{--hue:var(--c-money);--on-hue:var(--on-money)}
+.hue-work{--hue:var(--c-work);--on-hue:var(--on-work)}
+.hue-home{--hue:var(--c-home);--on-hue:var(--on-home)}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 var(--body);overflow-wrap:break-word}
+a{color:var(--link);text-underline-offset:.18em}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0 0 .5em;text-wrap:balance}
+h1{font-weight:900;letter-spacing:-.02em}
+h2{font-weight:800}
+button,input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:var(--bw) solid var(--line);border-radius:var(--r);min-height:44px}
+input,select,textarea{padding:.45rem .7rem;width:100%}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+input[type=range]{padding:0;border:0;accent-color:var(--accent)}
+input[type=checkbox],input[type=radio]{width:auto;min-height:0}
+button,.pill{cursor:pointer;padding:.5rem 1rem;font-weight:700;border-radius:28px}
+button:disabled{cursor:not-allowed;border-style:dashed;background:var(--bg);color:var(--muted);border-color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;border:var(--bw) solid var(--line);color:var(--ink);text-decoration:none}
+.btn-main{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.actions .btn-main{background:var(--hue);color:var(--on-hue);border-color:var(--hue);min-height:56px;font-size:1.1rem;flex:1 1 220px}
+.hue-money .actions .btn-main{border-color:var(--line)}
+.actions .btn-main:disabled{background:var(--bg);color:var(--muted);border-color:var(--muted)}
+button:hover,.pill:hover,summary:hover{text-decoration:underline;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.skip{position:absolute;left:8px;top:-90px;background:var(--bg);color:var(--ink);border:3px solid var(--ink);padding:.6rem 1rem;z-index:9;font-weight:700}
+.skip:focus{top:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding-inline:16px}
+.head{border-bottom:2px solid var(--line)}
+.head .wrap{display:flex;align-items:center;gap:.5rem .9rem;flex-wrap:wrap;padding-block:12px}
+.brand{display:flex;align-items:center;gap:.55rem;font:800 1.3rem/1 var(--display);color:inherit;text-decoration:none;margin-right:auto}
+.head nav a{color:inherit;font-weight:600}
+@media(max-width:420px){.head .wrap{gap:8px}.brand{font-size:1.1rem;gap:.35rem}.brand svg{width:26px;height:26px}.head button{padding-inline:.6rem}.head nav a{font-size:.92rem}}
+.band{background:var(--hue);color:var(--on-hue);padding-block:24px;margin-bottom:24px}
+.band h1{margin:0 0 .2em;font-size:clamp(2rem,7vw,3rem)}
+.band p{margin:0;font-size:1.1rem}
+.band a{color:inherit;font-weight:700}
+.band :focus-visible{outline-color:var(--on-hue)}
+.controls{border:3px solid var(--line);border-radius:var(--r);padding:16px}
+.stage{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.stage.two{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}}
+.fields{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.fields>*{min-width:0}
+.fields .full{grid-column:1/-1}
+label,.lab{display:block;font-weight:700;margin-bottom:.25rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-width:56px;padding-inline:.6rem}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.note{color:var(--muted);font-size:.92rem}
+.status.ok{color:var(--ok)}
+.status.err{color:var(--err);font-weight:700}
+.warn{color:var(--warn);font-weight:700}
+.keep{border:3px solid var(--line);border-radius:var(--r);padding:16px;margin-top:28px;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+.keep p{margin:0}
+.keep h2{margin:0;font-size:1.2rem}
+.get{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.inspect{font-size:.85rem}
+.prose{max-width:68ch;margin-top:32px}
+.prose table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;vertical-align:top;padding:.5rem .6rem .5rem 0;border-bottom:1px solid var(--line)}
+details{border:var(--bw) solid var(--line);border-radius:var(--r);margin-bottom:10px}
+summary{cursor:pointer;padding:.75rem .9rem;font-weight:700;min-height:44px}
+details>p{margin:0;padding:0 .9rem .9rem;max-width:68ch}
+.foot{margin-top:40px;padding-block:24px 32px;border-top:var(--bw) solid var(--line)}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+/* Page-specific CSS (shared variables only) */
+.status{margin-top:.75rem;min-height:1.4em}
+fieldset{border:0;padding:0;margin:0 0 12px;min-width:0}
+legend{font-weight:700;padding:0;margin-bottom:.25rem}
+.radios{display:flex;flex-wrap:wrap;gap:8px}
+.radios label{display:inline-flex;align-items:center;gap:.45rem;border:var(--bw) solid var(--line);border-radius:28px;padding:.35rem .85rem;margin:0;font-weight:600;min-height:44px;cursor:pointer}
+.radios label:has(input:checked){background:var(--ink);color:var(--bg)}
+.radios label:has(input:focus-visible){outline:3px solid var(--focus);outline-offset:2px}
+.err{color:var(--err);font-weight:700;font-size:.92rem;margin:.25rem 0 0;min-height:0}
+.err:empty{display:none}
+.hint{color:var(--muted);font-size:.9rem;margin:.35rem 0 0}
+.half{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:12px}
+.half>*{min-width:0}
+@media(max-width:420px){.half{grid-template-columns:minmax(0,1fr)}}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.unit{position:relative}
+.unit input{padding-right:2.2rem}
+.unit span{position:absolute;right:.55rem;top:50%;transform:translateY(-50%);color:var(--muted);font-size:.9rem;pointer-events:none}
+.block{margin-bottom:12px}
+.results{border:3px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-top:20px;background:var(--bg)}
+.results h2{font-size:1.15rem;margin-bottom:.4rem}
+.row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 14px;padding-block:6px;border-bottom:1px solid var(--line)}
+.row:last-of-type{border-bottom:0}
+.row .lab{display:block;margin:0;font-weight:600}
+.val{font:800 1.15rem/1.2 var(--display);font-variant-numeric:tabular-nums}
+.row.big .val{font-size:2rem;line-height:1.1}
+.chip{display:inline-block;border:var(--bw) solid var(--line);border-radius:28px;padding:.1rem .7rem;font-weight:700}
+.chip:empty{display:none}
+.notes{margin:8px 0 0;padding-left:1.2rem;color:var(--warn);font-weight:600}
+.notes:empty{display:none}
+.disclaimer{margin:12px 0 0;font-size:.9rem;color:var(--muted)}
+.prose h2{margin-top:1.6em}
+.prose h2:first-child{margin-top:0}
+.prose ul,.prose ol{padding-left:1.3rem;margin:.4em 0 1em}
+.prose li{margin-bottom:.35em}
+/* ===== ZONE 2 END ===== */
+</style></head><body class="tool hue-home"><a class="skip" href="#main">Skip to content</a><header class="head"><div class="wrap"><a class="brand" href="index.html" data-home><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" rx="7" fill="currentColor"/><path d="M7 21c3-8 7-8 9-2s6 6 9-3" fill="none" stroke="var(--logo-wave)" stroke-width="3" stroke-linecap="round"/></svg><span>HelperCove</span></a><nav aria-label="Site" data-web-only><a href="index.html">All tools</a></nav><button type="button" id="themeBtn" aria-label="Switch to dark theme"><span id="themeLabel">Dark</span></button></div></header><main id="main" tabindex="-1"><div class="band"><div class="wrap"><p><a href="index.html#home" data-category>Home and health</a></p><h1>Body Fat Calculator</h1><p>Estimate body fat from tape measurements (US Navy method) and from BMI and age (Deurenberg method).</p></div></div><div class="wrap"><section class="stage" aria-label="Tool workspace"><div class="controls"><fieldset><legend>Units</legend><div class="radios"><label><input type="radio" name="units" value="imperial" checked> Imperial (in/lb)</label><label><input type="radio" name="units" value="metric"> Metric (cm/kg)</label></div></fieldset><fieldset aria-describedby="sexError"><legend>Sex</legend><div class="radios"><label><input type="radio" name="sex" value="male"> Male</label><label><input type="radio" name="sex" value="female"> Female</label></div><p class="err" id="sexError" role="alert"></p></fieldset><div class="half"><div><label for="age">Age (years)</label><input type="number" id="age" inputmode="numeric" min="15" max="100" step="1" value="30" aria-describedby="ageError"><p class="err" id="ageError" role="alert"></p></div><div><label for="weight" id="weightLabel">Weight (lb)</label><input type="text" id="weight" inputmode="decimal" autocomplete="off" aria-describedby="weightError"><p class="err" id="weightError" role="alert"></p></div></div><div class="block"><div id="heightImperial"><label for="heightFt">Height (ft and in)</label><div class="split"><div class="unit"><label class="sr" for="heightFt">Height feet</label><input type="number" id="heightFt" inputmode="numeric" min="1" max="8" step="1" placeholder="ft" aria-describedby="heightError"><span aria-hidden="true">ft</span></div><div class="unit"><label class="sr" for="heightIn">Height inches</label><input type="number" id="heightIn" inputmode="numeric" min="0" max="11" step="0.5" placeholder="in" aria-describedby="heightError"><span aria-hidden="true">in</span></div></div></div><div id="heightMetric" hidden><label for="heightCm">Height (cm)</label><input type="text" id="heightCm" inputmode="decimal" autocomplete="off" aria-describedby="heightError"></div><p class="err" id="heightError" role="alert"></p></div><div class="half"><div><label for="neck" id="neckLabel">Neck (in)</label><input type="text" id="neck" inputmode="decimal" autocomplete="off" aria-describedby="neckError"><p class="err" id="neckError" role="alert"></p></div><div><label for="waist" id="waistLabel">Waist (in)</label><input type="text" id="waist" inputmode="decimal" autocomplete="off" aria-describedby="waistError waistHint"><p class="err" id="waistError" role="alert"></p></div></div><div class="block" id="hipField" hidden><label for="hip" id="hipLabel">Hip (in)</label><input type="text" id="hip" inputmode="decimal" autocomplete="off" aria-describedby="hipError"><p class="err" id="hipError" role="alert"></p></div><p class="hint" id="waistHint">Men: measure at the navel. Women: measure at the narrowest point.</p><p class="hint">Measure snugly without compressing the skin, with a soft tape: neck below the larynx, waist at the stated site, hip at its widest point.</p><div class="results" role="region" aria-label="Result"><h2>Your result</h2><div class="row big"><span class="lab">US Navy body fat (tape)</span><strong class="val" id="navyValue" aria-live="polite">&mdash;</strong></div><div class="row"><span class="lab">Category</span><span class="chip" id="categoryValue"></span></div><div class="row"><span class="lab">BMI</span><strong class="val" id="bmiValue" aria-live="polite">&mdash;</strong></div><div class="row"><span class="lab">BMI-based estimate (Deurenberg)</span><strong class="val" id="deurenbergValue" aria-live="polite">&mdash;</strong></div><div class="row"><span class="lab">Lean body mass</span><strong class="val" id="leanValue" aria-live="polite">&mdash;</strong></div><ul class="notes" id="notesList"></ul><p class="disclaimer">Estimates only for general information &mdash; not a medical measurement or medical advice; body fat varies with age, genetics, and health. Category ranges follow the American Council on Exercise (ACE) general chart and do not diagnose health.</p></div><div class="actions"><button type="button" id="copyBtn" class="btn-main" disabled>Copy results</button><button type="button" id="downloadBtn">Download summary (.txt)</button><button type="button" id="resetBtn">Reset</button></div><div id="statusMsg" class="status" role="status" aria-live="polite"></div></div></section><div class="keep" data-web-only><div><h2>Keep a copy</h2><p>One file. Works without internet.</p><p class="note">Running v2.0.0 &mdash; check helpercove.com for updates.</p></div><div class="get"><a class="pill" href="body-fat-calculator.html" download="helpercove-body-fat-calculator.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>Download this tool</a><a class="inspect" href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/src/body-fat-calculator.html" rel="noopener noreferrer">Inspect Annotated Source</a></div></div><section class="prose" aria-label="How to use and limits"><h2>How to use</h2><ol><li>Choose your units and your sex, then enter your age and weight.</li><li>Enter your height, neck, and waist measurements. Women also enter a hip measurement at the widest point.</li><li>Read the US Navy tape estimate, its general category, your BMI, the BMI-based estimate, and lean body mass.</li><li>Use <strong>Copy results</strong> or <strong>Download summary</strong> to keep the numbers.</li></ol><h2>How the math works</h2><ul><li><strong>US Navy tape method:</strong> men use neck, waist, and height; women also use hip. The formula is <code>86.010 &times; log10(waist &minus; neck) &minus; 70.041 &times; log10(height) + 36.76</code> for men and <code>163.205 &times; log10(waist + hip &minus; neck) &minus; 97.684 &times; log10(height) &minus; 78.387</code> for women, measured in inches. Measurements are converted to inches when needed (1 in = 2.54 cm).</li><li><strong>Deurenberg BMI method:</strong> body fat % = 1.20 &times; BMI + 0.23 &times; age &minus; 10.8 (men) or 0 (women) &minus; 5.4.</li><li><strong>Lean body mass:</strong> weight &times; (1 &minus; Navy body fat % &divide; 100).</li><li><strong>Categories</strong> come from the American Council on Exercise general chart and use the unrounded Navy result.</li></ul><table><caption class="sr">Measurement limits</caption><thead><tr><th scope="col">Measure</th><th scope="col">Allowed range</th></tr></thead><tbody><tr><td>Age</td><td>Whole number from 15 to 100</td></tr><tr><td>Height</td><td>50 to 250 cm (1.64 to 8.2 ft)</td></tr><tr><td>Neck</td><td>20 to 80 cm (7.9 to 31.5 in)</td></tr><tr><td>Waist</td><td>40 to 200 cm (15.7 to 78.7 in), and larger than neck</td></tr><tr><td>Hip (women)</td><td>50 to 220 cm (19.7 to 86.6 in)</td></tr><tr><td>Weight</td><td>Greater than 0; up to 1,000 kg in metric</td></tr></tbody></table><h2>Frequently asked questions</h2><details><summary>How does the US Navy body fat formula work?</summary><p>It estimates body fat from neck, waist (and hip for women), and height measurements using equations fit by Hodgdon and Beckett (1984); enter measurements in inches or centimeters.</p></details><details><summary>Why do the two estimates differ?</summary><p>The tape method uses body circumferences while the BMI method uses height, weight, age, and sex; both are statistical estimates, so small differences are expected.</p></details><details><summary>Is this a medical diagnosis?</summary><p>No. It is a general estimate for information only and not medical advice; a clinician can measure body composition more accurately.</p></details></section></div></main><footer class="foot"><div class="wrap"><p><a href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/audit/body-fat-calculator/AUDIT.md" rel="noopener noreferrer">View Audit Ledger</a></p><details><summary>Verify privacy</summary><p>Press F12 &rarr; Network &rarr; run the tool &rarr; confirm 0 requests. The browser itself blocks any network call (connect-src 'none'). You can disconnect Wi-Fi and it still works.</p></details><details><summary>Support HelperCove (optional, no ads)</summary><p>Free public utility software. Support is optional: GitHub Sponsors or Ko-fi. No popups, no account walls.</p></details></div></footer><script>
+"use strict";
+const CM_PER_IN = 2.54;
+const KG_PER_LB = 0.45359237;
+const LB_PER_KG = 2.20462262;
+const RANGES = Object.freeze({
+ageMin: 15,
+ageMax: 100,
+heightCmMin: 50,
+heightCmMax: 250,
+neckCmMin: 20,
+neckCmMax: 80,
+waistCmMin: 40,
+waistCmMax: 200,
+hipCmMin: 50,
+hipCmMax: 220,
+weightKgMax: 1000
+});
+const DEU_MIN = 2;
+const DEU_MAX = 70;
+const MAX_INPUT_LEN = 24;
+const INCH_STEP = 0.5;
+const ROUND_SAFE_MAX = 1e15;
+const STATUS_MS = 4000;
+const CATEGORIES = Object.freeze({
+male: Object.freeze([
+Object.freeze({ max: 6, label: "Essential fat" }),
+Object.freeze({ max: 14, label: "Athletes" }),
+Object.freeze({ max: 18, label: "Fitness" }),
+Object.freeze({ max: 25, label: "Average" }),
+Object.freeze({ max: Infinity, label: "Obese" })
+]),
+female: Object.freeze([
+Object.freeze({ max: 14, label: "Essential fat" }),
+Object.freeze({ max: 21, label: "Athletes" }),
+Object.freeze({ max: 25, label: "Fitness" }),
+Object.freeze({ max: 32, label: "Average" }),
+Object.freeze({ max: Infinity, label: "Obese" })
+])
+});
+const MSG = Object.freeze({
+errSex: "Choose male or female",
+errAge: "Age must be a whole number from 15 to 100",
+errWeight: "Enter a weight greater than 0",
+errWeightBig: "Weight is too large",
+errHeight: "Enter a height between 50 and 250 cm (1.64 to 8.2 ft)",
+errNeck: "Enter a neck from 20 to 80 cm (7.9 to 31.5 in)",
+errWaist: "Enter a waist from 40 to 200 cm (15.7 to 78.7 in)",
+errHip: "Enter a hip from 50 to 220 cm (19.7 to 86.6 in)",
+errWaistNeck: "Waist must be larger than neck",
+errWaistHipNeck: "Waist + hip must be larger than neck",
+errOutOfRange: "Measurements give no valid result — check the inputs",
+noteYoung: "Adult body-fat categories are general ranges; children and teens need clinical assessment.",
+noteDeuRange: "BMI-based estimate is outside the typical range — check inputs.",
+labelWeightLb: "Weight (lb)",
+labelWeightKg: "Weight (kg)",
+labelNeckIn: "Neck (in)",
+labelNeckCm: "Neck (cm)",
+labelWaistIn: "Waist (in)",
+labelWaistCm: "Waist (cm)",
+labelHipIn: "Hip (in)",
+labelHipCm: "Hip (cm)",
+dash: "—",
+pct: "%",
+unitKg: " kg",
+unitLb: " lb",
+copied: "Results copied.",
+copyFailed: "Could not copy. Select the results and copy them manually.",
+downloaded: "Summary downloaded as a text file.",
+downloadFailed: "Could not create the download. Use Copy results instead.",
+resetDone: "Reset to defaults.",
+summaryTitle: "Body Fat Estimate",
+summaryNavy: "US Navy tape method: ",
+summaryCatOpen: " (",
+summaryCatClose: ")",
+summaryBmi: "BMI: ",
+summaryDeu: "BMI-based estimate (Deurenberg): ",
+summaryLean: "Lean body mass: ",
+summaryFoot: "Estimates only for general information - not a medical measurement or medical advice.",
+downloadName: "helpercove-body-fat-calculator.txt"
+});
+function toNumber(value) {
+if (typeof value === "number") return isFinite(value) ? value : NaN;
+const text = String(value == null ? "" : value);
+if (text.length > MAX_INPUT_LEN) return NaN;
+const raw = text.replace(/,/g, "").trim();
+if (raw === "" || !/^\+?(?:\d+(?:\.\d*)?|\.\d+)$/.test(raw)) return NaN;
+return Number(raw);
+}
+function inRange(value, min, max) {
+return isFinite(value) && value >= min && value <= max;
+}
+function cmToInches(cm) {
+return cm / CM_PER_IN;
+}
+function inchesToCm(inches) {
+return inches * CM_PER_IN;
+}
+function lbToKg(lb) {
+return lb * KG_PER_LB;
+}
+function kgToLb(kg) {
+return kg * LB_PER_KG;
+}
+function round1(value) {
+if (!isFinite(value)) return NaN;
+if (Math.abs(value) >= ROUND_SAFE_MAX) return value;
+return Math.round((value + Number.EPSILON) * 10) / 10;
+}
+function format1(value) {
+return round1(value).toFixed(1);
+}
+function navyBodyFat(input) {
+const sex = input.sex;
+const height = input.heightIn;
+const neck = input.neckIn;
+const waist = input.waistIn;
+if (sex === "male") {
+return 86.010 * Math.log10(waist - neck) - 70.041 * Math.log10(height) + 36.76;
+}
+if (sex === "female") {
+return 163.205 * Math.log10(waist + input.hipIn - neck) - 97.684 * Math.log10(height) - 78.387;
+}
+return NaN;
+}
+function deurenbergBodyFat(sex, bmi, age) {
+const sexValue = sex === "male" ? 1 : 0;
+return 1.20 * bmi + 0.23 * age - 10.8 * sexValue - 5.4;
+}
+function bmiFrom(weightKg, heightCm) {
+const m = heightCm / 100;
+return weightKg / (m * m);
+}
+function bodyFatCategory(sex, bf) {
+const list = CATEGORIES[sex];
+if (!list || typeof bf !== "number" || !isFinite(bf)) return "";
+for (let i = 0; i < list.length; i++) {
+if (bf < list[i].max) return list[i].label;
+}
+return list[list.length - 1].label;
+}
+function compute(input) {
+const o = input || {};
+const units = o.units === "metric" ? "metric" : "imperial";
+const errors = {};
+const notes = [];
+const sex = o.sex;
+if (sex !== "male" && sex !== "female") errors.sex = MSG.errSex;
+const age = toNumber(o.age);
+if (!inRange(age, RANGES.ageMin, RANGES.ageMax) || Math.floor(age) !== age) errors.age = MSG.errAge;
+const weight = toNumber(o.weight);
+if (!isFinite(weight) || weight <= 0) errors.weight = MSG.errWeight;
+else if (units === "metric" && weight > RANGES.weightKgMax) errors.weight = MSG.errWeightBig;
+let heightCm;
+let weightKg;
+if (units === "metric") {
+heightCm = toNumber(o.heightCm !== undefined ? o.heightCm : o.height);
+weightKg = weight;
+} else {
+const heightInRaw = toNumber(o.height);
+heightCm = isFinite(heightInRaw) ? inchesToCm(heightInRaw) : NaN;
+weightKg = isFinite(weight) ? lbToKg(weight) : NaN;
+}
+if (!inRange(heightCm, RANGES.heightCmMin, RANGES.heightCmMax)) errors.height = MSG.errHeight;
+const neck = toNumber(o.neck);
+const waist = toNumber(o.waist);
+const hip = toNumber(o.hip);
+const neckCm = units === "metric" ? neck : inchesToCm(neck);
+const waistCm = units === "metric" ? waist : inchesToCm(waist);
+const hipCm = units === "metric" ? hip : inchesToCm(hip);
+if (!inRange(neckCm, RANGES.neckCmMin, RANGES.neckCmMax)) errors.neck = MSG.errNeck;
+if (!inRange(waistCm, RANGES.waistCmMin, RANGES.waistCmMax)) errors.waist = MSG.errWaist;
+if (sex === "female" && !inRange(hipCm, RANGES.hipCmMin, RANGES.hipCmMax)) errors.hip = MSG.errHip;
+if (!errors.waist && !errors.neck) {
+if (sex === "male" && waistCm - neckCm <= 0) errors.waist = MSG.errWaistNeck;
+if (sex === "female" && !errors.hip && waistCm + hipCm - neckCm <= 0) errors.waist = MSG.errWaistHipNeck;
+}
+if (Object.keys(errors).length) return { ok: false, errors: errors, notes: [] };
+const heightIn = cmToInches(heightCm);
+const navyRaw = sex === "male"
+? navyBodyFat({ sex: "male", heightIn: heightIn, neckIn: cmToInches(neckCm), waistIn: cmToInches(waistCm) })
+: navyBodyFat({ sex: "female", heightIn: heightIn, neckIn: cmToInches(neckCm), waistIn: cmToInches(waistCm), hipIn: cmToInches(hipCm) });
+const bmiRaw = bmiFrom(weightKg, heightCm);
+const deuRaw = deurenbergBodyFat(sex, bmiRaw, age);
+const leanRaw = weight * (1 - navyRaw / 100);
+if (!isFinite(navyRaw) || !isFinite(bmiRaw) || !isFinite(deuRaw) || !isFinite(leanRaw)) {
+return { ok: false, errors: { waist: MSG.errOutOfRange }, notes: [] };
+}
+if (!isFinite(round1(navyRaw)) || !isFinite(round1(bmiRaw)) || !isFinite(round1(deuRaw)) || !isFinite(round1(leanRaw))) {
+return { ok: false, errors: { waist: MSG.errOutOfRange }, notes: [] };
+}
+if (age < 20) notes.push(MSG.noteYoung);
+if (deuRaw < DEU_MIN || deuRaw > DEU_MAX) notes.push(MSG.noteDeuRange);
+return {
+ok: true,
+units: units,
+sex: sex,
+navyRaw: navyRaw,
+navyPercent: round1(navyRaw),
+category: bodyFatCategory(sex, navyRaw),
+bmiRaw: bmiRaw,
+bmi: round1(bmiRaw),
+deurenbergRaw: deuRaw,
+deurenbergPercent: round1(deuRaw),
+leanMassRaw: leanRaw,
+leanMass: round1(leanRaw),
+notes: notes
+};
+}
+function buildSummary(result) {
+if (!result || !result.ok) return "";
+const unit = result.units === "metric" ? MSG.unitKg : MSG.unitLb;
+return [
+MSG.summaryTitle,
+MSG.summaryNavy + format1(result.navyPercent) + MSG.pct + MSG.summaryCatOpen + result.category + MSG.summaryCatClose,
+MSG.summaryBmi + format1(result.bmi),
+MSG.summaryDeu + format1(result.deurenbergPercent) + MSG.pct,
+MSG.summaryLean + format1(result.leanMass) + unit,
+MSG.summaryFoot
+].join("\n");
+}
+const state = { result: null, statusTimer: 0, frame: 0 };
+const els = {};
+function byId(id) {
+return document.getElementById(id);
+}
+function setText(node, text) {
+if (node) node.textContent = text;
+}
+function setError(input, errorNode, message) {
+setText(errorNode, message || "");
+if (input) {
+if (message) input.setAttribute("aria-invalid", "true");
+else input.removeAttribute("aria-invalid");
+}
+}
+function setStatus(message, kind) {
+if (!els.statusMsg) return;
+els.statusMsg.textContent = message || "";
+els.statusMsg.className = "status" + (kind ? " " + kind : "");
+}
+function radioValue(name) {
+const checked = document.querySelector('input[name="' + name + '"]:checked');
+return checked ? checked.value : "";
+}
+function currentUnits() {
+return radioValue("units") === "metric" ? "metric" : "imperial";
+}
+function applyUnitLabels() {
+const metric = currentUnits() === "metric";
+setText(els.weightLabel, metric ? MSG.labelWeightKg : MSG.labelWeightLb);
+setText(els.neckLabel, metric ? MSG.labelNeckCm : MSG.labelNeckIn);
+setText(els.waistLabel, metric ? MSG.labelWaistCm : MSG.labelWaistIn);
+setText(els.hipLabel, metric ? MSG.labelHipCm : MSG.labelHipIn);
+if (els.heightImperial) els.heightImperial.hidden = metric;
+if (els.heightMetric) els.heightMetric.hidden = !metric;
+}
+function applySexVisibility() {
+const sex = radioValue("sex");
+if (els.hipField) els.hipField.hidden = sex !== "female";
+}
+function clearResults() {
+state.result = null;
+setText(els.navyValue, MSG.dash);
+setText(els.categoryValue, "");
+setText(els.bmiValue, MSG.dash);
+setText(els.deurenbergValue, MSG.dash);
+setText(els.leanValue, MSG.dash);
+if (els.notesList) els.notesList.textContent = "";
+if (els.copyBtn) els.copyBtn.disabled = true;
+if (els.downloadBtn) els.downloadBtn.disabled = true;
+}
+function gatherInput() {
+const units = currentUnits();
+const sex = radioValue("sex");
+let height;
+if (units === "metric") {
+height = els.heightCm ? els.heightCm.value : "";
+} else {
+const ft = els.heightFt ? Number(els.heightFt.value || 0) : 0;
+const inch = els.heightIn ? Number(els.heightIn.value || 0) : 0;
+const hasFt = els.heightFt && String(els.heightFt.value).trim() !== "";
+const hasIn = els.heightIn && String(els.heightIn.value).trim() !== "";
+const ftOk = !hasFt || (isFinite(ft) && ft >= 1 && ft <= 8 && Math.floor(ft) === ft);
+const inOk = !hasIn || (isFinite(inch) && inch >= 0 && inch <= 11 && Math.round(inch / INCH_STEP) * INCH_STEP === inch);
+height = hasFt || hasIn ? (ftOk && inOk ? ft * 12 + inch : NaN) : "";
+}
+return {
+sex: sex,
+units: units,
+age: els.age ? els.age.value : "",
+weight: els.weight ? els.weight.value : "",
+height: height,
+heightCm: units === "metric" ? height : undefined,
+neck: els.neck ? els.neck.value : "",
+waist: els.waist ? els.waist.value : "",
+hip: els.hip ? els.hip.value : ""
+};
+}
+function renderResult(result) {
+if (!result || !result.ok) {
+clearResults();
+return;
+}
+state.result = result;
+const unit = result.units === "metric" ? MSG.unitKg : MSG.unitLb;
+setText(els.navyValue, format1(result.navyPercent) + MSG.pct);
+setText(els.categoryValue, result.category);
+setText(els.bmiValue, format1(result.bmi));
+setText(els.deurenbergValue, format1(result.deurenbergPercent) + MSG.pct);
+setText(els.leanValue, format1(result.leanMass) + unit);
+if (els.notesList) {
+els.notesList.textContent = "";
+result.notes.forEach(function (note) {
+const li = document.createElement("li");
+li.textContent = note;
+els.notesList.appendChild(li);
+});
+}
+if (els.copyBtn) els.copyBtn.disabled = false;
+if (els.downloadBtn) els.downloadBtn.disabled = false;
+}
+function update() {
+applyUnitLabels();
+applySexVisibility();
+const input = gatherInput();
+const result = compute(input);
+const errors = result.ok ? {} : result.errors;
+setError(null, els.sexError, errors.sex || "");
+setError(els.age, els.ageError, errors.age || "");
+setError(els.weight, els.weightError, errors.weight || "");
+setText(els.heightError, errors.height || "");
+[els.heightFt, els.heightIn, els.heightCm].forEach(function (node) {
+if (!node) return;
+if (errors.height) node.setAttribute("aria-invalid", "true");
+else node.removeAttribute("aria-invalid");
+});
+setError(els.neck, els.neckError, errors.neck || "");
+setError(els.waist, els.waistError, errors.waist || "");
+setError(els.hip, els.hipError, errors.hip || "");
+renderResult(result);
+}
+function scheduleUpdate() {
+if (state.frame) return;
+const raf = window.requestAnimationFrame || function (fn) { return window.setTimeout(fn, 16); };
+state.frame = raf(function () {
+state.frame = 0;
+update();
+});
+}
+function setBusy(button, busy) {
+if (!button) return;
+if (busy) button.setAttribute("aria-busy", "true");
+else button.removeAttribute("aria-busy");
+}
+function fallbackCopy(text) {
+const area = document.createElement("textarea");
+area.value = text;
+area.setAttribute("readonly", "");
+area.setAttribute("aria-hidden", "true");
+area.style.position = "fixed";
+area.style.left = "-9999px";
+area.style.top = "0";
+document.body.appendChild(area);
+let ok = false;
+try {
+area.focus();
+area.select();
+area.setSelectionRange(0, area.value.length);
+ok = document.execCommand("copy");
+} catch (error) {
+ok = false;
+}
+document.body.removeChild(area);
+return ok;
+}
+function copyText(text) {
+if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+return navigator.clipboard.writeText(text).then(function () {
+return true;
+}).catch(function () {
+return fallbackCopy(text);
+});
+}
+return Promise.resolve(fallbackCopy(text));
+}
+function showCopyStatus(message, isError) {
+setStatus(message, isError ? "err" : "ok");
+if (state.statusTimer) clearTimeout(state.statusTimer);
+state.statusTimer = setTimeout(function () {
+state.statusTimer = 0;
+setStatus("", "");
+}, STATUS_MS);
+}
+function copyResults() {
+if (!state.result) return;
+const text = buildSummary(state.result);
+setBusy(els.copyBtn, true);
+copyText(text).then(function (ok) {
+setBusy(els.copyBtn, false);
+showCopyStatus(ok ? MSG.copied : MSG.copyFailed, !ok);
+});
+}
+function downloadSummary() {
+if (!state.result) return;
+const text = buildSummary(state.result);
+let url = "";
+try {
+const blob = new Blob([text + "\n"], { type: "text/plain;charset=utf-8" });
+url = URL.createObjectURL(blob);
+const link = document.createElement("a");
+link.href = url;
+link.download = MSG.downloadName;
+link.rel = "noopener";
+document.body.appendChild(link);
+link.click();
+document.body.removeChild(link);
+setStatus(MSG.downloaded, "ok");
+} catch (error) {
+setStatus(MSG.downloadFailed, "err");
+} finally {
+if (url) {
+setTimeout(function () {
+URL.revokeObjectURL(url);
+}, 1000);
+}
+}
+}
+function reset() {
+document.querySelectorAll('input[name="sex"]').forEach(function (radio) {
+radio.checked = false;
+});
+const imperial = document.querySelector('input[name="units"][value="imperial"]');
+if (imperial) imperial.checked = true;
+if (els.age) els.age.value = "30";
+["weight", "heightFt", "heightIn", "heightCm", "neck", "waist", "hip"].forEach(function (key) {
+if (els[key]) els[key].value = "";
+});
+if (state.statusTimer) {
+clearTimeout(state.statusTimer);
+state.statusTimer = 0;
+}
+setStatus(MSG.resetDone, "");
+update();
+if (els.age) els.age.focus();
+}
+function bindInputs() {
+[els.age, els.weight, els.heightFt, els.heightIn, els.heightCm, els.neck, els.waist, els.hip].forEach(function (input) {
+if (input) input.addEventListener("input", scheduleUpdate);
+});
+document.querySelectorAll('input[name="sex"], input[name="units"]').forEach(function (radio) {
+radio.addEventListener("change", scheduleUpdate);
+});
+}
+function bindActions() {
+if (els.copyBtn) els.copyBtn.addEventListener("click", copyResults);
+if (els.downloadBtn) els.downloadBtn.addEventListener("click", downloadSummary);
+if (els.resetBtn) els.resetBtn.addEventListener("click", reset);
+}
+function onKeydown(event) {
+if (event.isComposing) return;
+if (event.key === "Escape") reset();
+}
+function bindKeyboard() {
+document.addEventListener("keydown", onKeydown);
+}
+function applyTheme(theme) {
+document.documentElement.dataset.theme = theme;
+document.getElementById("themeBtn").setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
+document.getElementById("themeLabel").textContent = theme === "dark" ? "Light" : "Dark";
+}
+(function initTheme() {
+let choice = null;
+const mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+applyTheme(mq && mq.matches ? "dark" : "light");
+if (mq) {
+const followSystem = function (ev) { if (!choice) applyTheme(ev.matches ? "dark" : "light"); };
+if (mq.addEventListener) mq.addEventListener("change", followSystem);
+else if (mq.addListener) mq.addListener(followSystem);
+}
+document.getElementById("themeBtn").addEventListener("click", function () {
+const current = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+choice = current === "dark" ? "light" : "dark";
+applyTheme(choice);
+});
+})();
+(function hideWebOnlyOnFile() {
+if (location.protocol !== "file:") return;
+document.querySelectorAll("[data-web-only]").forEach(function (el) { el.hidden = true; });
+document.querySelectorAll(".brand, a[data-category]").forEach(function (a) { a.removeAttribute("href"); });
+})();
+function collectElements() {
+["sexError", "age", "weight", "heightFt", "heightIn", "heightCm", "heightImperial", "heightMetric",
+"neck", "waist", "hip", "hipField", "weightLabel", "neckLabel", "waistLabel", "hipLabel",
+"ageError", "weightError", "heightError", "neckError", "waistError", "hipError",
+"navyValue", "categoryValue", "bmiValue", "deurenbergValue", "leanValue", "notesList",
+"copyBtn", "downloadBtn", "resetBtn", "statusMsg"].forEach(function (id) {
+els[id] = byId(id);
+});
+}
+function start() {
+collectElements();
+if (!els.age || !els.neck) return;
+bindInputs();
+bindActions();
+bindKeyboard();
+update();
+}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+else start();
+</script></body></html>

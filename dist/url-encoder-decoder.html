@@ -1,0 +1,410 @@
+<!--
+================================================================================
+ZONE 1: METADATA & AUDIT RECEIPT (HelperCove v2)
+Tool Name:        URL Encoder / Decoder
+Tool Slug:        url-encoder-decoder
+Version:          2.0.0
+License:          GNU AGPL-3.0 (Public Utility - Zero Ads, Zero Tracking)
+Formula/Source:   RFC 3986 (URI generic syntax: percent-encoding); WHATWG URL Standard; ECMAScript encodeURI / encodeURIComponent / decodeURI / decodeURIComponent; HTML form application/x-www-form-urlencoded (space as +)
+CSP profile:      P0 (connect-src 'none')
+Model(s):         none
+Audit Receipt:
+  Builder+Annotator: Freebuff (Step 1 BUILDER / SELF_SMOKE subagent)  2026-12-26  reports/review/url-encoder-decoder-build.md
+  Lead:      pending  2026-12-26  pending
+  Security:  pending  2026-12-26  pending
+  QA:        pending  2026-12-26  pending
+  Fix rounds: n    Final sign-off: pending
+SHA-256 (dist):   6a910da35a758a352e10025a73cc8467f2a3db640d14cda825e2c5fb634b0ac1
+================================================================================
+-->
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><meta name="description" content="Percent-encode or decode URLs, query components and form data in UTF-8. Runs in your browser; nothing is sent to a server."><title>URL Encoder / Decoder - HelperCove (Private, Offline)</title><style>
+/* ===== ZONE 2 START: CSS (system fonts, high contrast) ===== */
+:root{color-scheme:light;--bg:#ffffff;--ink:#111111;--muted:#404040;--line:#111111;--link:#0849b8;--accent:#111111;--on-accent:#ffffff;--focus:#0849b8;--logo-wave:#ffffff;--ok:#0d6330;--err:#a8201a;--warn:#9c3d00;--c-pdf:#a8201a;--on-pdf:#ffffff;--c-img:#0849b8;--on-img:#ffffff;--c-av:#0d6330;--on-av:#ffffff;--c-text:#1f1f1f;--on-text:#ffffff;--c-money:#ffc21a;--on-money:#000000;--c-work:#9c3d00;--on-work:#ffffff;--c-home:#005d66;--on-home:#ffffff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121212;--ink:#ffffff;--muted:#cccccc;--line:#ffffff;--link:#93bbff;--accent:#ffffff;--on-accent:#000000;--focus:#ffc21a;--logo-wave:#000000;--ok:#74dd93;--err:#ff9a92;--warn:#ffc21a;--c-pdf:#ff9a92;--on-pdf:#000000;--c-img:#93bbff;--on-img:#000000;--c-av:#74dd93;--on-av:#000000;--c-text:#e8e8e8;--on-text:#000000;--c-money:#ffc21a;--on-money:#000000;--c-work:#ffa566;--on-work:#000000;--c-home:#63d6e0;--on-home:#000000}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121212;--ink:#ffffff;--muted:#cccccc;--line:#ffffff;--link:#93bbff;--accent:#ffffff;--on-accent:#000000;--focus:#ffc21a;--logo-wave:#000000;--ok:#74dd93;--err:#ff9a92;--warn:#ffc21a;--c-pdf:#ff9a92;--on-pdf:#000000;--c-img:#93bbff;--on-img:#000000;--c-av:#74dd93;--on-av:#000000;--c-text:#e8e8e8;--on-text:#000000;--c-money:#ffc21a;--on-money:#000000;--c-work:#ffa566;--on-work:#000000;--c-home:#63d6e0;--on-home:#000000}
+:root{--body:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--display:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--r:14px;--bw:2px;--max:1120px}
+.hue-pdf{--hue:var(--c-pdf);--on-hue:var(--on-pdf)}
+.hue-img{--hue:var(--c-img);--on-hue:var(--on-img)}
+.hue-av{--hue:var(--c-av);--on-hue:var(--on-av)}
+.hue-text{--hue:var(--c-text);--on-hue:var(--on-text)}
+.hue-money{--hue:var(--c-money);--on-hue:var(--on-money)}
+.hue-work{--hue:var(--c-work);--on-hue:var(--on-work)}
+.hue-home{--hue:var(--c-home);--on-hue:var(--on-home)}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 var(--body);overflow-wrap:break-word}
+a{color:var(--link);text-underline-offset:.18em}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0 0 .5em;text-wrap:balance}
+h1{font-weight:900;letter-spacing:-.02em}
+h2{font-weight:800}
+button,input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:var(--bw) solid var(--line);border-radius:var(--r);min-height:44px}
+input,select,textarea{padding:.45rem .7rem;width:100%}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+input[type=range]{padding:0;border:0;accent-color:var(--accent)}
+input[type=checkbox],input[type=radio]{width:auto;min-height:0}
+button,.pill{cursor:pointer;padding:.5rem 1rem;font-weight:700;border-radius:28px}
+button:disabled{cursor:not-allowed;border-style:dashed;background:var(--bg);color:var(--muted);border-color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;border:var(--bw) solid var(--line);color:var(--ink);text-decoration:none}
+.btn-main{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.actions .btn-main{background:var(--hue);color:var(--on-hue);border-color:var(--hue);min-height:56px;font-size:1.1rem;flex:1 1 220px}
+.hue-money .actions .btn-main{border-color:var(--line)}
+.actions .btn-main:disabled{background:var(--bg);color:var(--muted);border-color:var(--muted)}
+button:hover,.pill:hover,summary:hover{text-decoration:underline;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.skip{position:absolute;left:8px;top:-90px;background:var(--bg);color:var(--ink);border:3px solid var(--ink);padding:.6rem 1rem;z-index:9;font-weight:700}
+.skip:focus{top:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding-inline:16px}
+.head{border-bottom:2px solid var(--line)}
+.head .wrap{display:flex;align-items:center;gap:.5rem .9rem;flex-wrap:wrap;padding-block:12px}
+.brand{display:flex;align-items:center;gap:.55rem;font:800 1.3rem/1 var(--display);color:inherit;text-decoration:none;margin-right:auto}
+.head nav a{color:inherit;font-weight:600}
+@media(max-width:420px){.head .wrap{gap:8px}.brand{font-size:1.1rem;gap:.35rem}.brand svg{width:26px;height:26px}.head button{padding-inline:.6rem}.head nav a{font-size:.92rem}}
+.band{background:var(--hue);color:var(--on-hue);padding-block:24px;margin-bottom:24px}
+.band h1{margin:0 0 .2em;font-size:clamp(2rem,7vw,3rem)}
+.band p{margin:0;font-size:1.1rem}
+.band a{color:inherit;font-weight:700}
+.band :focus-visible{outline-color:var(--on-hue)}
+.controls{border:3px solid var(--line);border-radius:var(--r);padding:16px}
+.stage{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.stage.two{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}}
+.fields{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.fields>*{min-width:0}
+.fields .full{grid-column:1/-1}
+label,.lab{display:block;font-weight:700;margin-bottom:.25rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-width:56px;padding-inline:.6rem}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.note{color:var(--muted);font-size:.92rem}
+.status.ok{color:var(--ok)}
+.status.err{color:var(--err);font-weight:700}
+.warn{color:var(--warn);font-weight:700}
+.keep{border:3px solid var(--line);border-radius:var(--r);padding:16px;margin-top:28px;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+.keep p{margin:0}
+.keep h2{margin:0;font-size:1.2rem}
+.get{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.inspect{font-size:.85rem}
+.prose{max-width:68ch;margin-top:32px}
+.prose table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;vertical-align:top;padding:.5rem .6rem .5rem 0;border-bottom:1px solid var(--line)}
+details{border:var(--bw) solid var(--line);border-radius:var(--r);margin-bottom:10px}
+summary{cursor:pointer;padding:.75rem .9rem;font-weight:700;min-height:44px}
+details>p{margin:0;padding:0 .9rem .9rem;max-width:68ch}
+.foot{margin-top:40px;padding-block:24px 32px;border-top:var(--bw) solid var(--line)}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+/* Page-specific CSS (shared variables only) */
+.radio-row{border:0;margin:0 0 12px;padding:0;min-width:0}
+.radio-row legend{font-weight:700;padding:0;margin-bottom:.35rem}
+.radio-row label{display:inline-flex;align-items:center;gap:.45rem;font-weight:700;margin:0 .9rem 0 0;min-height:44px;cursor:pointer}
+.radio-row input{accent-color:var(--accent)}
+.lab-row{display:flex;flex-wrap:wrap;gap:.25rem .75rem;align-items:baseline;justify-content:space-between}
+.lab-row label{margin-bottom:.25rem}
+.count{color:var(--muted);font-size:.92rem;font-variant-numeric:tabular-nums}
+.code-area{min-height:120px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;font-size:.95rem}
+.errbanner{margin:.75rem 0 0;padding:.65rem .8rem;border:var(--bw) solid var(--err);border-radius:var(--r);color:var(--err);font-weight:700}
+.status{margin:.75rem 0 0;min-height:1.4em}
+.inline-btn{max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:left;font-weight:600;padding:.35rem .8rem}
+/* ===== ZONE 2 END ===== */
+</style></head><body class="tool hue-text"><a class="skip" href="#main">Skip to content</a><header class="head"><div class="wrap"><a class="brand" href="index.html" data-home><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" rx="7" fill="currentColor"/><path d="M7 21c3-8 7-8 9-2s6 6 9-3" fill="none" stroke="var(--logo-wave)" stroke-width="3" stroke-linecap="round"/></svg><span>HelperCove</span></a><nav aria-label="Site" data-web-only><a href="index.html">All tools</a></nav><button type="button" id="themeBtn" aria-label="Switch to dark theme"><span id="themeLabel">Dark</span></button></div></header><main id="main" tabindex="-1"><div class="band"><div class="wrap"><p><a href="index.html#text" data-category>Writing, code and study</a></p><h1>URL Encoder / Decoder</h1><p>Percent-encode or decode URLs, query values and form data in UTF-8, in your browser.</p></div></div><div class="wrap"><section class="stage" aria-label="Tool workspace"><div class="controls"><fieldset class="radio-row"><legend>Action</legend><label><input type="radio" id="actionEncode" name="urlAction" value="encode" checked> Encode</label><label><input type="radio" id="actionDecode" name="urlAction" value="decode"> Decode</label></fieldset><fieldset class="radio-row" aria-describedby="modeHint"><legend>Mode</legend><label><input type="radio" id="modeComponent" name="urlMode" value="component" checked> Component</label><label><input type="radio" id="modeFull" name="urlMode" value="full"> Full URL</label><label><input type="radio" id="modeForm" name="urlMode" value="form"> Form / query</label></fieldset><p class="note" id="modeHint">Component encodes &amp; = ? / as well. Full URL keeps URL separators. Form turns spaces into +.</p><div class="fields"><div class="full"><div class="lab-row"><label for="urlInput">Input text</label><span class="count" id="inputCount">0 characters</span></div><textarea class="code-area" id="urlInput" rows="5" spellcheck="false" autocomplete="off" placeholder="Type or paste text to encode or decode" aria-describedby="modeHint"></textarea></div></div><p class="errbanner" id="errorBanner" role="alert" hidden></p><div class="fields"><div class="full"><div class="lab-row"><label for="urlOutput">Output</label><span class="count" id="outputCount">0 characters</span></div><textarea class="code-area" id="urlOutput" rows="5" readonly spellcheck="false" aria-live="polite" placeholder="Result appears here"></textarea></div></div><div class="actions"><button type="button" class="btn-main" id="copyBtn" disabled>Copy output</button><button type="button" id="swapBtn" disabled>Swap</button><button type="button" id="downloadBtn" disabled>Download summary (.txt)</button><button type="button" id="clearBtn">Clear</button></div><p class="status" id="statusMsg" role="status" aria-live="polite"></p><p class="status" id="copyStatus" role="status" aria-live="polite"></p><p class="note">Example: <button type="button" class="inline-btn" id="exampleBtn">https://example.com/a b?x=1&amp;y=é#h z</button></p></div></section><div class="keep" data-web-only><div><h2>Keep a copy</h2><p>One file. Works without internet.</p><p class="note">Running v2.0.0 — check helpercove.com for updates.</p></div><div class="get"><a class="pill" href="url-encoder-decoder.html" download="helpercove-url-encoder-decoder.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>Download this tool</a><a class="inspect" href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/src/url-encoder-decoder.html" rel="noopener noreferrer">Inspect Annotated Source</a></div></div><div class="prose"><h2>How to use</h2><ol><li>Choose <strong>Encode</strong> or <strong>Decode</strong>.</li><li>Choose a mode: <strong>Component</strong> for one query value, <strong>Full URL</strong> for a whole address, or <strong>Form / query</strong> for HTML form data.</li><li>Type or paste text in the input box. The output updates as you type.</li><li>Use <strong>Copy output</strong> to copy the result, <strong>Swap</strong> to move the output to the input and flip the action, or <strong>Clear</strong> to start again.</li></ol><h2>How the encoding works</h2><ul><li><strong>Component:</strong> uses <code>encodeURIComponent</code> / <code>decodeURIComponent</code>. Every character except <code>A–Z a–z 0–9 - . _ ~</code> is percent-encoded as UTF-8 bytes (RFC 3986).</li><li><strong>Full URL:</strong> uses <code>encodeURI</code> / <code>decodeURI</code>. Characters that keep URL structure (<code>:/?#[]@!$&amp;'()*+,;=</code>) stay as they are.</li><li><strong>Form / query:</strong> spaces become <code>+</code> when encoding, and <code>+</code> becomes a space when decoding, per HTML form encoding.</li><li>A <code>+</code> stays literal in Component and Full URL modes.</li></ul><h2>Limits and safety</h2><ul><li>Input is limited to 1,000,000 characters.</li><li>Malformed percent-encoding (such as <code>%ZZ</code> or a cut-off UTF-8 byte) shows an error and clears the output; the page never throws.</li><li>Nothing is uploaded or saved. All conversions run in your browser.</li></ul><h2>Frequently asked questions</h2><details><summary>What is URL encoding?</summary><p>Replacing characters that are not allowed in a URL with <code>%</code> followed by two hex digits for their UTF-8 bytes; letters, digits, and <code>-._~</code> stay as they are (RFC 3986).</p></details><details><summary>When should I use Component instead of Full URL?</summary><p>Use Component when encoding a value that goes inside a query parameter (it encodes <code>&amp;</code>, <code>=</code>, <code>?</code>, and <code>/</code>); use Full URL when encoding a whole address whose separators should stay intact.</p></details><details><summary>Why does a space become + or %20?</summary><p>Component and Full URL modes use <code>%20</code>; Form mode uses <code>+</code> for spaces per HTML form encoding, and decoding Form mode treats <code>+</code> as a space.</p></details></div></div></main><footer class="foot"><div class="wrap"><p><a href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/audit/url-encoder-decoder/AUDIT.md" rel="noopener noreferrer">View Audit Ledger</a></p><details><summary>Verify privacy</summary><p>Press F12 &rarr; Network &rarr; run the tool &rarr; confirm 0 requests. The browser itself blocks any network call (connect-src 'none'). You can disconnect Wi-Fi and it still works.</p></details><details><summary>Support HelperCove (optional, no ads)</summary><p>Free public utility software. Support is optional: GitHub Sponsors or Ko-fi. No popups, no account walls.</p></details></div></footer><script>
+"use strict";
+const MAX_INPUT_CHARS = 1000000;
+const MAX_DOWNLOAD_CHARS = 2000000;
+const ACTIONS = ["encode", "decode"];
+const MODES = ["component", "full", "form"];
+const DOWNLOAD_FILE_NAME = "helpercove-url-encoder-decoder.txt";
+const COPY_STATUS_MS = 4000;
+const EXAMPLE_TEXT = "https://example.com/a b?x=1&y=é#h z";
+const MSG = {
+errors: {
+badAction: "Invalid action. Choose Encode or Decode.",
+badMode: "Invalid mode. Choose Component, Full URL, or Form / query.",
+tooLarge: "Input is too large (max 1,000,000 characters)",
+encode: "Text contains an invalid Unicode character",
+decode: "Invalid percent-encoding — a % must be followed by two hex digits and form valid UTF-8."
+},
+labels: {
+encoded: "Encoded",
+decoded: "Decoded",
+encodingTitle: "URL Encoding",
+decodingTitle: "URL Decoding",
+component: "Component",
+full: "Full URL",
+form: "Form / query"
+},
+status: { arrow: " characters → ", after: " characters (", tail: ")." },
+count: { one: " character", many: " characters" },
+copy: { ok: "Output copied.", fail: "Select the output and copy it manually." },
+download: { ok: "Summary file downloaded.", cut: "[output cut at 2,000,000 characters]" },
+summary: { heading: "URL Encoder / Decoder", verbJoin: " — ", open: " (", close: ")", to: " to " }
+};
+function parseRequest(input) {
+const o = input && typeof input === "object" ? input : {};
+const text = o.text === undefined || o.text === null ? "" : (typeof o.text === "string" ? o.text : String(o.text));
+const action = o.action === undefined || o.action === null || o.action === "" ? "encode" : String(o.action);
+const mode = o.mode === undefined || o.mode === null || o.mode === "" ? "component" : String(o.mode);
+return { text: text, action: action, mode: mode };
+}
+function validateRequest(req) {
+if (ACTIONS.indexOf(req.action) < 0) return MSG.errors.badAction;
+if (MODES.indexOf(req.mode) < 0) return MSG.errors.badMode;
+if (req.text.length > MAX_INPUT_CHARS) return MSG.errors.tooLarge;
+return "";
+}
+function encodeForm(text) {
+return encodeURIComponent(text).replace(/%20/g, "+");
+}
+function decodeForm(text) {
+return decodeURIComponent(text.replace(/\+/g, " "));
+}
+function encodeText(text, mode) {
+try {
+if (mode === "component") return { ok: true, output: encodeURIComponent(text) };
+if (mode === "full") return { ok: true, output: encodeURI(text) };
+return { ok: true, output: encodeForm(text) };
+} catch (error) {
+return { ok: false, error: MSG.errors.encode };
+}
+}
+function decodeText(text, mode) {
+try {
+if (mode === "component") return { ok: true, output: decodeURIComponent(text) };
+if (mode === "full") return { ok: true, output: decodeURI(text) };
+return { ok: true, output: decodeForm(text) };
+} catch (error) {
+return { ok: false, error: MSG.errors.decode };
+}
+}
+function convert(input) {
+const req = parseRequest(input);
+const bad = validateRequest(req);
+if (bad) return { ok: false, error: bad };
+const step = req.action === "encode" ? encodeText(req.text, req.mode) : decodeText(req.text, req.mode);
+if (!step.ok) return { ok: false, error: step.error };
+return {
+ok: true,
+output: step.output,
+action: req.action,
+mode: req.mode,
+inputLength: req.text.length,
+outputLength: step.output.length
+};
+}
+function modeLabel(mode) {
+if (mode === "full") return MSG.labels.full;
+if (mode === "form") return MSG.labels.form;
+return MSG.labels.component;
+}
+function formatCount(n) {
+return n.toLocaleString("en-US") + (n === 1 ? MSG.count.one : MSG.count.many);
+}
+function formatStatus(result) {
+const verb = result.action === "encode" ? MSG.labels.encoded : MSG.labels.decoded;
+return verb + " " + result.inputLength + MSG.status.arrow + result.outputLength + MSG.status.after + modeLabel(result.mode) + MSG.status.tail;
+}
+function buildSummary(result) {
+if (!result || !result.ok) return "";
+const title = result.action === "encode" ? MSG.labels.encodingTitle : MSG.labels.decodingTitle;
+const verb = result.action === "encode" ? MSG.labels.encoded : MSG.labels.decoded;
+const head = MSG.summary.heading + MSG.summary.verbJoin + title + MSG.summary.open + modeLabel(result.mode) + MSG.summary.close;
+const line = verb + " " + formatCount(result.inputLength) + MSG.summary.to + formatCount(result.outputLength) + ".";
+const text = [head, line, result.output].join("\n");
+if (text.length <= MAX_DOWNLOAD_CHARS - 1) return text;
+const keep = MAX_DOWNLOAD_CHARS - 1 - MSG.download.cut.length - 1;
+return text.slice(0, keep) + "\n" + MSG.download.cut;
+}
+const state = { result: null, messageTimer: 0 };
+const el = {};
+function render(text, result) {
+if (!result.ok) {
+state.result = null;
+el.output.value = "";
+el.error.textContent = result.error;
+el.error.hidden = false;
+el.status.textContent = "";
+el.inputCount.textContent = formatCount(text.length);
+el.outputCount.textContent = formatCount(0);
+el.copyBtn.disabled = true;
+el.swapBtn.disabled = true;
+el.downloadBtn.disabled = true;
+return;
+}
+state.result = result;
+el.output.value = result.output;
+el.error.textContent = "";
+el.error.hidden = true;
+el.status.textContent = formatStatus(result);
+el.inputCount.textContent = formatCount(result.inputLength);
+el.outputCount.textContent = formatCount(result.outputLength);
+const empty = result.output.length === 0 && text.length === 0;
+el.copyBtn.disabled = empty;
+el.swapBtn.disabled = empty;
+el.downloadBtn.disabled = empty;
+}
+function update() {
+const text = el.input.value;
+const action = el.actionDecode.checked ? "decode" : "encode";
+const mode = el.modeFull.checked ? "full" : (el.modeForm.checked ? "form" : "component");
+render(text, convert({ text: text, action: action, mode: mode }));
+}
+function showMessage(message, isError) {
+el.copyStatus.textContent = message;
+el.copyStatus.className = "status" + (isError ? " err" : message ? " ok" : "");
+if (state.messageTimer) clearTimeout(state.messageTimer);
+state.messageTimer = 0;
+if (!message) return;
+state.messageTimer = setTimeout(function () {
+el.copyStatus.textContent = "";
+el.copyStatus.className = "status";
+state.messageTimer = 0;
+}, COPY_STATUS_MS);
+}
+function fallbackCopy(text) {
+const area = document.createElement("textarea");
+area.value = text;
+area.setAttribute("readonly", "");
+area.style.position = "fixed";
+area.style.left = "-9999px";
+area.style.top = "0";
+document.body.appendChild(area);
+let ok = false;
+try {
+area.focus();
+area.select();
+area.setSelectionRange(0, area.value.length);
+ok = document.execCommand("copy");
+} catch (error) {
+ok = false;
+}
+document.body.removeChild(area);
+return ok;
+}
+function copyText(text) {
+if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+return navigator.clipboard.writeText(text).then(function () {
+return true;
+}).catch(function () {
+return fallbackCopy(text);
+});
+}
+return Promise.resolve(fallbackCopy(text));
+}
+function handleCopy() {
+if (!state.result) return;
+copyText(state.result.output).then(function (ok) {
+showMessage(ok ? MSG.copy.ok : MSG.copy.fail, !ok);
+});
+}
+function handleDownload() {
+if (!state.result) return;
+const text = buildSummary(state.result);
+if (!text) return;
+const blob = new Blob([text + "\n"], { type: "text/plain;charset=utf-8" });
+const url = URL.createObjectURL(blob);
+const link = document.createElement("a");
+link.href = url;
+link.download = DOWNLOAD_FILE_NAME;
+document.body.appendChild(link);
+link.click();
+document.body.removeChild(link);
+URL.revokeObjectURL(url);
+showMessage(MSG.download.ok, false);
+}
+function handleSwap() {
+if (!state.result) return;
+const wasEncode = state.result.action === "encode";
+el.input.value = state.result.output;
+el.actionEncode.checked = !wasEncode;
+el.actionDecode.checked = wasEncode;
+showMessage("", false);
+update();
+el.input.focus();
+}
+function handleClear() {
+el.input.value = "";
+el.output.value = "";
+el.actionEncode.checked = true;
+el.actionDecode.checked = false;
+showMessage("", false);
+update();
+el.input.focus();
+}
+function handleExample() {
+el.input.value = EXAMPLE_TEXT;
+el.actionEncode.checked = true;
+el.actionDecode.checked = false;
+el.modeComponent.checked = false;
+el.modeFull.checked = true;
+el.modeForm.checked = false;
+showMessage("", false);
+update();
+el.input.focus();
+}
+function handleKeydown(ev) {
+if (ev.key === "Escape" && !ev.isComposing) handleClear();
+}
+function init() {
+el.input = document.getElementById("urlInput");
+el.output = document.getElementById("urlOutput");
+el.error = document.getElementById("errorBanner");
+el.status = document.getElementById("statusMsg");
+el.copyStatus = document.getElementById("copyStatus");
+el.inputCount = document.getElementById("inputCount");
+el.outputCount = document.getElementById("outputCount");
+el.copyBtn = document.getElementById("copyBtn");
+el.swapBtn = document.getElementById("swapBtn");
+el.clearBtn = document.getElementById("clearBtn");
+el.downloadBtn = document.getElementById("downloadBtn");
+el.exampleBtn = document.getElementById("exampleBtn");
+el.actionEncode = document.getElementById("actionEncode");
+el.actionDecode = document.getElementById("actionDecode");
+el.modeComponent = document.getElementById("modeComponent");
+el.modeFull = document.getElementById("modeFull");
+el.modeForm = document.getElementById("modeForm");
+if (!el.input || !el.output) return;
+el.input.addEventListener("input", update);
+[el.actionEncode, el.actionDecode, el.modeComponent, el.modeFull, el.modeForm].forEach(function (radio) {
+radio.addEventListener("change", update);
+});
+el.copyBtn.addEventListener("click", handleCopy);
+el.swapBtn.addEventListener("click", handleSwap);
+el.clearBtn.addEventListener("click", handleClear);
+el.downloadBtn.addEventListener("click", handleDownload);
+el.exampleBtn.addEventListener("click", handleExample);
+document.addEventListener("keydown", handleKeydown);
+update();
+}
+function applyTheme(theme) {
+document.documentElement.dataset.theme = theme;
+document.getElementById("themeBtn").setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
+document.getElementById("themeLabel").textContent = theme === "dark" ? "Light" : "Dark";
+}
+var themeChoice = null;
+function followSystem(ev) {
+if (!themeChoice) applyTheme(ev.matches ? "dark" : "light");
+}
+function toggleTheme() {
+var current = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+themeChoice = current === "dark" ? "light" : "dark";
+applyTheme(themeChoice);
+}
+function initTheme() {
+var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+applyTheme(mq && mq.matches ? "dark" : "light");
+if (mq) {
+if (mq.addEventListener) mq.addEventListener("change", followSystem);
+else if (mq.addListener) mq.addListener(followSystem);
+}
+document.getElementById("themeBtn").addEventListener("click", toggleTheme);
+}
+function hideWebOnlyOnFile() {
+if (location.protocol !== "file:") return;
+document.querySelectorAll("[data-web-only]").forEach(function (node) { node.hidden = true; });
+document.querySelectorAll(".brand, a[data-category]").forEach(function (link) { link.removeAttribute("href"); });
+}
+initTheme();
+hideWebOnlyOnFile();
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+else init();
+</script></body></html>

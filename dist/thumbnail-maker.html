@@ -1,0 +1,1722 @@
+<!--
+================================================================================
+ZONE 1: METADATA & AUDIT RECEIPT (HelperCove v2)
+Tool Name:        Thumbnail, Poster & Meme Maker
+Tool Slug:        thumbnail-maker
+Version:          2.0.0
+License:          GNU AGPL-3.0 (Public Utility - Zero Ads, Zero Tracking)
+Formula/Source:   HelperCove v1 Thumbnail, Poster & Meme Maker (assets/design-utils.js, assets/app.js);
+                  original local canvas engine (Canvas 2D, system font stacks, no libraries)
+CSP profile:      P0 (connect-src 'none')
+Model(s):         none
+Audit Receipt:
+  Builder+Annotator: Freebuff Desktop (Step 1 BUILDER / SELF_SMOKE)  2026-12-26  reports/review/thumbnail-maker-build.md
+  Lead:      pending  2026-12-26  pending  findings 0 / fixed 0 / accepted 0
+  Security:  pending  2026-12-26  pending  rounds 0
+  QA:        pending  2026-12-26  pending  Big5 pending  Fallback n/a
+  Fix rounds: 0    Final sign-off: pending
+SHA-256 (dist):   b42ebb7cfc78bc18d54d7622b6a0e1c820eb84d758e4724a4aa9c8285ed08d8f
+================================================================================
+-->
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Thumbnail, Poster &amp; Meme Maker - HelperCove (Private, Offline)</title><style>
+/* ===== ZONE 2 START: CSS (system fonts, high contrast) ===== */
+:root{color-scheme:light;--bg:#ffffff;--ink:#111111;--muted:#404040;--line:#111111;--link:#0849b8;--accent:#111111;--on-accent:#ffffff;--focus:#0849b8;--logo-wave:#ffffff;--ok:#0d6330;--err:#a8201a;--warn:#9c3d00;--c-pdf:#a8201a;--on-pdf:#ffffff;--c-img:#0849b8;--on-img:#ffffff;--c-av:#0d6330;--on-av:#ffffff;--c-text:#1f1f1f;--on-text:#ffffff;--c-money:#ffc21a;--on-money:#000000;--c-work:#9c3d00;--on-work:#ffffff;--c-home:#005d66;--on-home:#ffffff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121212;--ink:#ffffff;--muted:#cccccc;--line:#ffffff;--link:#93bbff;--accent:#ffffff;--on-accent:#000000;--focus:#ffc21a;--logo-wave:#000000;--ok:#74dd93;--err:#ff9a92;--warn:#ffc21a;--c-pdf:#ff9a92;--on-pdf:#000000;--c-img:#93bbff;--on-img:#000000;--c-av:#74dd93;--on-av:#000000;--c-text:#e8e8e8;--on-text:#000000;--c-money:#ffc21a;--on-money:#000000;--c-work:#ffa566;--on-work:#000000;--c-home:#63d6e0;--on-home:#000000}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121212;--ink:#ffffff;--muted:#cccccc;--line:#ffffff;--link:#93bbff;--accent:#ffffff;--on-accent:#000000;--focus:#ffc21a;--logo-wave:#000000;--ok:#74dd93;--err:#ff9a92;--warn:#ffc21a;--c-pdf:#ff9a92;--on-pdf:#000000;--c-img:#93bbff;--on-img:#000000;--c-av:#74dd93;--on-av:#000000;--c-text:#e8e8e8;--on-text:#000000;--c-money:#ffc21a;--on-money:#000000;--c-work:#ffa566;--on-work:#000000;--c-home:#63d6e0;--on-home:#000000}
+:root{--body:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--display:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--r:14px;--bw:2px;--max:1120px}
+.hue-pdf{--hue:var(--c-pdf);--on-hue:var(--on-pdf)}
+.hue-img{--hue:var(--c-img);--on-hue:var(--on-img)}
+.hue-av{--hue:var(--c-av);--on-hue:var(--on-av)}
+.hue-text{--hue:var(--c-text);--on-hue:var(--on-text)}
+.hue-money{--hue:var(--c-money);--on-hue:var(--on-money)}
+.hue-work{--hue:var(--c-work);--on-hue:var(--on-work)}
+.hue-home{--hue:var(--c-home);--on-hue:var(--on-home)}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 var(--body);overflow-wrap:break-word}
+a{color:var(--link);text-underline-offset:.18em}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0 0 .5em;text-wrap:balance}
+h1{font-weight:900;letter-spacing:-.02em}
+h2{font-weight:800}
+button,input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:var(--bw) solid var(--line);border-radius:var(--r);min-height:44px}
+input,select,textarea{padding:.45rem .7rem;width:100%}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+input[type=range]{padding:0;border:0;accent-color:var(--accent)}
+input[type=checkbox],input[type=radio]{width:auto;min-height:0}
+button,.pill{cursor:pointer;padding:.5rem 1rem;font-weight:700;border-radius:28px}
+button:disabled{cursor:not-allowed;border-style:dashed;background:var(--bg);color:var(--muted);border-color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;border:var(--bw) solid var(--line);color:var(--ink);text-decoration:none}
+.btn-main{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.actions .btn-main{background:var(--hue);color:var(--on-hue);border-color:var(--hue);min-height:56px;font-size:1.1rem;flex:1 1 220px}
+.hue-money .actions .btn-main{border-color:var(--line)}
+.actions .btn-main:disabled{background:var(--bg);color:var(--muted);border-color:var(--muted)}
+button:hover,.pill:hover,summary:hover{text-decoration:underline;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.skip{position:absolute;left:8px;top:-90px;background:var(--bg);color:var(--ink);border:3px solid var(--ink);padding:.6rem 1rem;z-index:9;font-weight:700}
+.skip:focus{top:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding-inline:16px}
+.head{border-bottom:2px solid var(--line)}
+.head .wrap{display:flex;align-items:center;gap:.5rem .9rem;flex-wrap:wrap;padding-block:12px}
+.brand{display:flex;align-items:center;gap:.55rem;font:800 1.3rem/1 var(--display);color:inherit;text-decoration:none;margin-right:auto}
+.head nav a{color:inherit;font-weight:600}
+@media(max-width:420px){.head .wrap{gap:8px}.brand{font-size:1.1rem;gap:.35rem}.brand svg{width:26px;height:26px}.head button{padding-inline:.6rem}.head nav a{font-size:.92rem}}
+.band{background:var(--hue);color:var(--on-hue);padding-block:24px;margin-bottom:24px}
+.band h1{margin:0 0 .2em;font-size:clamp(2rem,7vw,3rem)}
+.band p{margin:0;font-size:1.1rem}
+.band a{color:inherit;font-weight:700}
+.band :focus-visible{outline-color:var(--on-hue)}
+.controls{border:3px solid var(--line);border-radius:var(--r);padding:16px}
+.stage{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.stage.two{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}}
+.fields{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.fields>*{min-width:0}
+.fields .full{grid-column:1/-1}
+label,.lab{display:block;font-weight:700;margin-bottom:.25rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-width:56px;padding-inline:.6rem}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.note{color:var(--muted);font-size:.92rem}
+.status.ok{color:var(--ok)}
+.status.err{color:var(--err);font-weight:700}
+.warn{color:var(--warn);font-weight:700}
+.keep{border:3px solid var(--line);border-radius:var(--r);padding:16px;margin-top:28px;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+.keep p{margin:0}
+.keep h2{margin:0;font-size:1.2rem}
+.get{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.inspect{font-size:.85rem}
+.prose{max-width:68ch;margin-top:32px}
+.prose table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;vertical-align:top;padding:.5rem .6rem .5rem 0;border-bottom:1px solid var(--line)}
+details{border:var(--bw) solid var(--line);border-radius:var(--r);margin-bottom:10px}
+summary{cursor:pointer;padding:.75rem .9rem;font-weight:700;min-height:44px}
+details>p{margin:0;padding:0 .9rem .9rem;max-width:68ch}
+.foot{margin-top:40px;padding-block:24px 32px;border-top:var(--bw) solid var(--line)}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+/* Page-specific CSS (shared variables only) */
+.status{margin-top:.75rem;min-height:1.4em}
+.topbar{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin-bottom:6px}
+.topbar label{flex:1 1 220px;max-width:100%;min-width:0;margin-bottom:0}
+.topbar select{width:100%;max-width:100%}
+.note{margin:.4rem 0 0;font-size:.92rem}
+.canvas-wrap{border:2px solid var(--line);border-radius:var(--r);padding:8px;display:flex;justify-content:center;overflow:hidden;background:var(--bg)}
+.canvas-wrap canvas{display:block;max-width:100%;touch-action:none}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btnrow button,.chips button{padding:.4rem .8rem;font-weight:700}
+.stack{display:grid;gap:8px;margin-top:10px}
+.stack label{margin-bottom:0}
+.fields{gap:10px;margin-top:8px}
+.fields label{margin-bottom:.2rem}
+.sec{margin-top:20px;padding-top:14px;border-top:2px solid var(--line)}
+.sec:first-child{margin-top:0;padding-top:0;border-top:0}
+.sec h2{font-size:1.15rem;margin-bottom:.4rem}
+.layer-list{display:grid;gap:6px;margin-top:8px}
+.layer-item{display:block;width:100%;text-align:left;min-height:44px;padding:.35rem .6rem;border-radius:10px;font-weight:600;background:var(--bg);color:var(--ink);border:2px solid var(--line);overflow-wrap:anywhere}
+.layer-item[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.checks{display:grid;gap:6px;margin-top:8px}
+.checks label{display:flex;gap:8px;align-items:center;font-weight:600;margin:0}
+.checks input{width:auto;min-height:0}
+.chips{margin-top:8px}
+#textInsp{margin-top:10px}
+video,canvas{max-width:100%}
+.prose ul{padding-left:1.2rem;margin:.4rem 0}
+.prose li{margin-bottom:.45rem}
+/* ===== ZONE 2 END ===== */
+</style></head><body class="tool hue-img"><a class="skip" href="#main">Skip to content</a><header class="head"><div class="wrap"><a class="brand" href="index.html" data-home><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" rx="7" fill="currentColor"/><path d="M7 21c3-8 7-8 9-2s6 6 9-3" fill="none" stroke="var(--logo-wave)" stroke-width="3" stroke-linecap="round"/></svg><span>HelperCove</span></a><nav aria-label="Site" data-web-only><a href="index.html">All tools</a></nav><button type="button" id="themeBtn" aria-label="Switch to dark theme"><span id="themeLabel">Dark</span></button></div></header><main id="main" tabindex="-1"><div class="band"><div class="wrap"><p><a href="index.html#img" data-category>Images and design</a></p><h1>Thumbnail, Poster &amp; Meme Maker</h1><p>Design thumbnails, posters, covers, cards, and memes in your browser. Preset sizes, editable templates, text outline, and PNG/JPG export. Nothing is uploaded.</p></div></div><div class="wrap"><section class="stage two" aria-label="Tool workspace"><div class="controls"><div class="topbar"><label for="presetSelect">Size
+<select id="presetSelect"></select></label><button type="button" id="memeBtn">Meme mode</button><button type="button" id="undoBtn" disabled>Undo</button><button type="button" id="redoBtn" disabled>Redo</button><button type="button" id="newBtn">New design</button></div><div id="status-msg" class="status" role="status" aria-live="polite"></div><div id="warnBox" class="warn" role="alert" hidden></div><div id="stageWrap" class="canvas-wrap"><canvas id="canvas" tabindex="0" aria-label="Design canvas. Drag a layer to move it, drag the corner handle to resize, arrow keys nudge the selected layer, Delete removes it."></canvas></div><p id="stageHint" class="note">Drag a layer to move it. Drag the corner handle to resize. Arrow keys nudge, Delete removes. Desktop is recommended for detailed layouts.</p><p id="filenameHint" class="note"></p><section class="sec" aria-labelledby="layersTitle"><h2 id="layersTitle">Layers</h2><div id="layerList" class="layer-list" role="group" aria-label="Layers, top layer first"></div><div class="btnrow"><button type="button" id="dupBtn" disabled>Duplicate</button><button type="button" id="delBtn" disabled>Delete</button><button type="button" id="forwardBtn" disabled>Forward</button><button type="button" id="backBtn" disabled>Back</button></div></section><section class="sec" aria-labelledby="inspTitle"><h2 id="inspTitle">Selected layer</h2><p id="layerEmpty" class="note">No layer selected. Click a layer on the canvas or in the list.</p><div id="textInsp" hidden><label for="inspText">Text</label><textarea id="inspText" rows="3" maxlength="400"></textarea><div class="fields"><div><label for="inspFont">Font</label><select id="inspFont"></select></div><div><label for="inspWeight">Weight</label><select id="inspWeight"><option value="bold">Bold</option><option value="normal">Normal</option></select></div><div><label for="inspSize">Size (px)</label><input id="inspSize" type="number" min="8" max="600" step="1" value="48" inputmode="numeric"></div><div><label for="inspColor">Text color</label><input id="inspColor" type="color" value="#ffffff"></div><div><label for="inspOutlineWidth">Outline width (px)</label><input id="inspOutlineWidth" type="number" min="0" max="60" step="1" value="0" inputmode="numeric"></div><div><label for="inspOutlineColor">Outline color</label><input id="inspOutlineColor" type="color" value="#000000"></div><div><label for="inspAlign">Align</label><select id="inspAlign"><option value="left">Left</option><option value="center">Center</option><option value="right">Right</option></select></div><div><label for="inspBgColor">Highlight color</label><input id="inspBgColor" type="color" value="#f59e0b"></div></div><div class="checks"><label><input id="inspBgOn" type="checkbox"> Highlight box behind text</label><label><input id="inspUppercase" type="checkbox"> Uppercase</label><label><input id="inspAutoFit" type="checkbox"> Auto-fit to one line</label></div></div><div id="shapeInsp" class="fields" hidden><div><label for="shapeFill">Fill</label><input id="shapeFill" type="color" value="#f59e0b"></div><div><label for="shapeStroke">Stroke</label><input id="shapeStroke" type="color" value="#000000"></div><div><label for="shapeStrokeWidth">Stroke width (px)</label><input id="shapeStrokeWidth" type="number" min="0" max="80" step="1" value="0" inputmode="numeric"></div></div><div id="imageInsp" hidden><p class="note">Image layer. Drag to move; drag the corner handle to resize. Uploaded images are capped at 12 MP and 25 MB.</p></div></section></div><div class="controls"><section class="sec" aria-labelledby="bgTitle"><h2 id="bgTitle">Background</h2><div class="fields"><div><label for="bgType">Type</label><select id="bgType"><option value="solid">Solid color</option><option value="gradient">Gradient</option><option value="photo">Photo</option><option value="transparent">Transparent (PNG)</option></select></div><div><label for="bgColor">Color 1</label><input id="bgColor" type="color" value="#0b6a7a"></div><div id="bgColor2Wrap"><label for="bgColor2">Color 2</label><input id="bgColor2" type="color" value="#0f172a"></div></div><div id="bgGradientRow" class="stack"><label for="bgAngle">Gradient angle: <span id="bgAngleVal">135°</span></label><input id="bgAngle" type="range" min="0" max="360" step="5" value="135"></div><div id="bgPhotoControls" class="stack" hidden><button type="button" id="bgChooseBtn">Choose background photo</button><input id="bgFile" class="sr" type="file" accept="image/*" tabindex="-1" aria-hidden="true"><div class="fields"><div><label for="bgFit">Photo fit</label><select id="bgFit"><option value="cover">Cover (fill the canvas)</option><option value="contain">Contain (show the whole photo)</option></select></div></div><label for="bgZoom">Photo zoom: <span id="bgZoomVal">100%</span></label><input id="bgZoom" type="range" min="0.2" max="4" step="0.05" value="1"><label for="bgOffsetX">Photo shift X: <span id="bgOffsetXVal">0 px</span></label><input id="bgOffsetX" type="range" min="-1000" max="1000" step="5" value="0"><label for="bgOffsetY">Photo shift Y: <span id="bgOffsetYVal">0 px</span></label><input id="bgOffsetY" type="range" min="-1000" max="1000" step="5" value="0"><button type="button" id="bgResetBtn">Reset photo position</button><p class="note">Tip: with a photo background, drag empty canvas to reposition it.</p></div></section><section class="sec" aria-labelledby="addTitle"><h2 id="addTitle">Add elements</h2><div class="chips"><button type="button" data-add="text">Add text</button><button type="button" data-add="image">Add image</button><button type="button" data-add="rect">Rectangle</button><button type="button" data-add="ellipse">Circle</button><button type="button" data-add="line">Line</button><button type="button" data-add="arrow">Arrow</button><button type="button" data-add="star">Star</button><button type="button" data-add="heart">Heart</button><button type="button" data-add="burst">Burst</button></div><input id="imgFile" class="sr" type="file" accept="image/*" tabindex="-1" aria-hidden="true"></section><section class="sec" aria-labelledby="tplTitle"><h2 id="tplTitle">Templates</h2><p class="note">12 editable starter layouts for this size group. Every element is unlocked and editable.</p><div id="templateList" class="chips"></div></section><section class="sec" aria-labelledby="exportTitle"><h2 id="exportTitle">Export</h2><div class="fields"><div><label for="formatSelect">Format</label><select id="formatSelect"><option value="png">PNG (keeps transparency)</option><option value="jpg">JPG (white background)</option></select></div></div><div id="qualityRow" class="stack" hidden><label for="qualityRange">JPG quality: <span id="qualityVal">90%</span></label><input id="qualityRange" type="range" min="0.5" max="1" step="0.05" value="0.9"></div><div class="actions"><button type="button" id="exportBtn" class="btn-main">Export PNG</button></div><p class="note">Full preset resolution. No watermark, no HelperCove branding.</p><div class="btnrow"><button type="button" id="saveProjectBtn">Save project (.json)</button><button type="button" id="importProjectBtn">Import project</button></div><input id="projectFile" class="sr" type="file" accept="application/json,.json" tabindex="-1" aria-hidden="true"><p id="saveNote" class="note">This page stores nothing on your device. Use Save project to keep a copy.</p></section></div></section><div class="keep" data-web-only><div><h2>Keep a copy</h2><p>One file. Works without internet.</p><p class="note">Running v2.0.0 — check helpercove.com for updates.</p></div><div class="get"><a class="pill" href="thumbnail-maker.html" download="helpercove-thumbnail-maker.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>Download this tool</a><a class="inspect" href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/src/thumbnail-maker.html" rel="noopener noreferrer">Inspect Annotated Source</a></div></div><div class="prose"><h2>How this maker works</h2><ul><li><strong>Local only.</strong> The editor, canvas, and exports run in this browser tab. Images and designs are never uploaded, and the page makes zero network requests.</li><li><strong>Preset sizes.</strong> YouTube 1280×720, Instagram post 1080×1080, story 1080×1920, X/Twitter 1600×900, Facebook cover 1640×856, A4 and Letter portrait posters, business card 1050×600, and classic meme 1200×1200 and 1200×630. Export uses the exact preset pixel size.</li><li><strong>Templates.</strong> Each size group has 12 original starter layouts (Bold Title, Sale Badge, Quote Card, Before / After, Classic Meme, Tip Card, Announcement, Listicle, Comparison, Tutorial, Review, Minimal). Every element is editable.</li><li><strong>Layers.</strong> Add text, images, rectangles, circles, lines, arrows, stars, hearts, and bursts. Text wraps automatically; a very long word is broken across lines with a warning instead of being clipped. Outline, highlight box, alignment, uppercase, and auto-fit work per text layer.</li><li><strong>Background.</strong> Solid color, two-color gradient, transparent (PNG), or an uploaded photo with cover/contain fit, zoom, and shift. With a photo background, drag empty canvas to reposition it.</li><li><strong>Classic meme mode.</strong> Adds or restyles top and bottom uppercase Impact captions in white with a black outline, auto-fitted to the canvas width. Use a blank or uploaded background.</li><li><strong>Export and projects.</strong> PNG keeps transparency; JPG fills white and uses the quality slider. Files are named helpercove-design-&lt;size&gt;-&lt;YYYYMMDD&gt;.png or .jpg. Save and import a project JSON file to keep working later; embedded images travel inside that file.</li><li><strong>Limits.</strong> Uploaded images are capped at 12 MP and 25 MB. Up to 80 layers, 60 undo steps, and 400 characters per text layer. System fonts only; no external fonts or stock photos.</li><li><strong>Changed from the live version.</strong> No ads, no tracking, no shared site header, and no autosave: this page keeps the design in memory only, so nothing is stored on your device. Use Save project (.json) for a copy.</li></ul><p class="note">Only import images you have the right to use. Respect copyright, trademarks, and likeness rights. Templates are original layouts, not copies of brand designs.</p></div></div></main><footer class="foot"><div class="wrap"><p><a href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/audit/thumbnail-maker/AUDIT.md" rel="noopener noreferrer">View Audit Ledger</a></p><details><summary>Verify privacy</summary><p>Press F12 &rarr; Network &rarr; run the tool &rarr; confirm 0 requests. The browser itself blocks any network call (connect-src 'none'). You can disconnect Wi-Fi and it still works.</p></details><details><summary>Support HelperCove (optional, no ads)</summary><p>Free public utility software. Support is optional: GitHub Sponsors or Ko-fi. No popups, no account walls.</p></details></div></footer><script>
+"use strict";
+const MAX_IMAGE_PIXELS = 12000000;
+const MAX_IMAGE_BYTES = 25 * 1024 * 1024;
+const MAX_PROJECT_BYTES = 64 * 1024 * 1024;
+const MAX_IMAGE_DATA_CHARS = 64 * 1024 * 1024;
+const MAX_LAYERS = 80;
+const MAX_UNDO = 60;
+const MAX_TEXT_LEN = 400;
+const MIN_CANVAS_PX = 64;
+const MAX_CANVAS_PX = 4000;
+const MIN_FONT_PX = 8;
+const MAX_FONT_PX = 600;
+const MAX_OUTLINE_PX = 60;
+const MAX_BG_PAD_PX = 200;
+const MAX_STROKE_PX = 80;
+const MIN_TEXT_W = 40;
+const MIN_LAYER_SIZE = 20;
+const MIN_BG_ZOOM = 0.2;
+const MAX_BG_ZOOM = 4;
+const MIN_QUALITY = 0.5;
+const MAX_QUALITY = 1;
+const NUDGE_STEP_PX = 5;
+const NUDGE_BIG_STEP_PX = 10;
+const UNDO_COALESCE_MS = 900;
+const PREVIEW_MIN_W = 180;
+const PREVIEW_MIN_H = 240;
+const PREVIEW_MAX_H = 640;
+const MAX_NAME_CHARS = 60;
+const MAX_ID_CHARS = 40;
+const APP_MARKER = "helpercove-thumbnail-maker";
+const APP_VERSION = 1;
+const MSG = {
+ready: "Ready. Pick a size, load a template, or add elements. Everything stays in your browser.",
+noLayers: "No layers yet. Add text, an image, or a shape.",
+selectHint: "No layer selected. Click a layer on the canvas or in the list.",
+textAdded: "Text layer added. Edit the words in the panel.",
+layerAdded: " layer added.",
+layerLimit: "Layer limit reached (" + MAX_LAYERS + "). Delete a layer before adding more.",
+layerLimitShort: "Layer limit reached (" + MAX_LAYERS + ").",
+duplicated: "Layer duplicated.",
+deleted: "Layer deleted. Undo restores it.",
+movedForward: "Layer moved forward.",
+movedBack: "Layer moved back.",
+undid: "Undid the last change.",
+redid: "Redid the last change.",
+templateLoaded: "Template loaded: ",
+templateTail: ". Every element is editable.",
+templateUnknown: "Unknown template.",
+memeApplied: "Classic meme captions applied: uppercase Impact, white with black outline, auto-fitted. Edit the text in the panel.",
+newDesign: "New design started. Undo restores the previous design.",
+presetChanged: "Size changed to ",
+presetScaled: ". Layers were scaled to fit.",
+rendering: "Rendering export at full resolution…",
+exportNoBlob: "The browser could not create the export file.",
+exportFailed: "Export failed.",
+exported: "Exported ",
+exportedTail: ". No watermark.",
+saved: "Project saved as ",
+savedTail: ". It includes embedded images.",
+imported: "Project imported: ",
+importFailed: "Could not import that project file.",
+projectTooBig: "That project file is over 64 MB. Use a smaller project.",
+readFailed: "Could not read that file.",
+decodeFailed: "That image could not be decoded. Try a PNG, JPG, or WebP file.",
+badImageType: "Choose an image file (PNG, JPG, WebP, GIF).",
+fileBig: "This image file is over 25 MB. Use a smaller file.",
+imageNoSize: "The image has no readable size.",
+imageTooBigPre: "This image is ",
+imageTooBigTail: " MP. The limit is 12 MP so the editor stays responsive; resize it first.",
+imageAdded: "Image layer added (",
+imageAddedTail: "). Drag to move; drag the corner handle to resize.",
+bgAdded: "Background photo added (",
+bgAddedTail: "). Drag empty canvas to reposition it.",
+longWordPre: "A long word in \"",
+longWordTail: "\" was broken across lines to fit its text box.",
+notJson: "That file is not valid JSON.",
+notProject: "That JSON is not a Thumbnail Maker project file.",
+badDesign: "Project file is not valid JSON for this tool.",
+badSize: "Project size is missing or out of range."
+};
+const PRESETS = [
+{ id: "youtube", name: "YouTube thumbnail", w: 1280, h: 720, slug: "youtube-1280x720", group: "landscape" },
+{ id: "instagram", name: "Instagram post", w: 1080, h: 1080, slug: "instagram-1080x1080", group: "square" },
+{ id: "story", name: "Instagram/Facebook story", w: 1080, h: 1920, slug: "story-1080x1920", group: "story" },
+{ id: "x", name: "X/Twitter post", w: 1600, h: 900, slug: "x-1600x900", group: "landscape" },
+{ id: "fbcover", name: "Facebook cover", w: 1640, h: 856, slug: "facebook-cover-1640x856", group: "cover" },
+{ id: "a4", name: "A4 poster (portrait)", w: 1240, h: 1754, slug: "a4-poster-1240x1754", group: "poster" },
+{ id: "letter", name: "Letter poster (portrait)", w: 1275, h: 1650, slug: "letter-poster-1275x1650", group: "poster" },
+{ id: "card", name: "Business card", w: 1050, h: 600, slug: "business-card-1050x600", group: "card" },
+{ id: "meme-square", name: "Classic meme 1:1", w: 1200, h: 1200, slug: "meme-1200x1200", group: "meme" },
+{ id: "meme-wide", name: "Classic meme 1.91:1", w: 1200, h: 630, slug: "meme-1200x630", group: "meme" }
+];
+const FONTS = [
+{ id: "impact", label: "Impact (classic meme)", stack: "Impact, \"Arial Black\", Haettenschweiler, sans-serif" },
+{ id: "arial", label: "Arial / Helvetica", stack: "Arial, Helvetica, sans-serif" },
+{ id: "georgia", label: "Georgia (serif)", stack: "Georgia, \"Times New Roman\", serif" },
+{ id: "times", label: "Times New Roman", stack: "\"Times New Roman\", Times, serif" },
+{ id: "courier", label: "Courier New (mono)", stack: "\"Courier New\", Courier, monospace" },
+{ id: "verdana", label: "Verdana", stack: "Verdana, Geneva, sans-serif" },
+{ id: "trebuchet", label: "Trebuchet MS", stack: "\"Trebuchet MS\", Tahoma, sans-serif" },
+{ id: "comic", label: "Comic Sans MS", stack: "\"Comic Sans MS\", \"Comic Sans\", cursive" },
+{ id: "system", label: "System UI", stack: "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif" }
+];
+const PALETTE = {
+ink: "#0f172a", dark: "#111827", white: "#ffffff", slate: "#334155", mist: "#e2e8f0",
+teal: "#0b6a7a", sky: "#0ea5e9", deep: "#0369a1", rose: "#e11d48", amber: "#f59e0b",
+lime: "#84cc16", cream: "#fef3c7", paper: "#f8fafc", red: "#b91c1c", border: "#cbd5e1", panel: "#f1f5f9"
+};
+const SHAPES = ["rect", "ellipse", "line", "arrow", "star", "heart", "burst"];
+const SHAPE_NAMES = { rect: "Rectangle", ellipse: "Circle", line: "Line", arrow: "Arrow", star: "Star", heart: "Heart", burst: "Burst" };
+function getPreset(id) {
+return PRESETS.find(function (p) { return p.id === id; }) || PRESETS[0];
+}
+function getFont(id) {
+return FONTS.find(function (f) { return f.id === id; }) || FONTS[1];
+}
+function clamp(v, min, max) {
+return Math.min(max, Math.max(min, v));
+}
+function toFinite(v, fallback) {
+var n = Number(v);
+return Number.isFinite(n) ? n : fallback;
+}
+function isHexColor(v) {
+return typeof v === "string" && /^#[0-9a-fA-F]{6}$/.test(v);
+}
+function safeColor(v, fallback) {
+return isHexColor(v) ? v.toLowerCase() : fallback;
+}
+function formatDateStamp(date) {
+var p = function (n) { return String(n).padStart(2, "0"); };
+return String(date.getFullYear()) + p(date.getMonth() + 1) + p(date.getDate());
+}
+function exportFilename(preset, format, date) {
+var p = getPreset(preset && preset.id);
+var ext = format === "jpg" || format === "jpeg" ? "jpg" : "png";
+return "helpercove-design-" + p.slug + "-" + formatDateStamp(date) + "." + ext;
+}
+function projectFilename(date) {
+return "helpercove-design-project-" + formatDateStamp(date) + ".json";
+}
+var idCounter = 0;
+function makeId(prefix) {
+idCounter += 1;
+return prefix + Date.now().toString(36) + idCounter.toString(36);
+}
+function textLayer(over) {
+return Object.assign({
+id: makeId("t"), type: "text", name: "Text", text: "Your text", x: 0, y: 0, w: 300,
+font: "arial", size: 48, weight: "bold", color: "#ffffff", outlineWidth: 0, outlineColor: "#000000",
+bgColor: null, bgPad: 0, align: "left", lineHeight: 1.15, uppercase: false, autoFit: false,
+valign: "top", opacity: 1
+}, over || {});
+}
+function imageLayer(over) {
+return Object.assign({ id: makeId("i"), type: "image", name: "Image", imageId: null, x: 0, y: 0, w: 300, h: 200, opacity: 1 }, over || {});
+}
+function shapeLayer(over) {
+return Object.assign({ id: makeId("s"), type: "shape", name: "Shape", shape: "rect", x: 0, y: 0, w: 200, h: 120, fill: "#f59e0b", stroke: "#000000", strokeWidth: 0, opacity: 1 }, over || {});
+}
+function blankDesign(presetOrId) {
+var preset = typeof presetOrId === "string" ? getPreset(presetOrId) : getPreset(presetOrId && presetOrId.id);
+return {
+presetId: preset.id, width: preset.w, height: preset.h,
+bg: { type: "gradient", color: "#0b6a7a", color2: "#0f172a", angle: 135, imageId: null, fit: "cover", zoom: 1, offsetX: 0, offsetY: 0 },
+layers: []
+};
+}
+function starterDesign(presetOrId) {
+var preset = typeof presetOrId === "string" ? getPreset(presetOrId) : getPreset(presetOrId && presetOrId.id);
+var d = blankDesign(preset);
+var base = Math.min(d.width, d.height);
+d.layers.push(textLayer({
+id: makeId("t"), name: "Title", text: "Your title here",
+x: Math.round(d.width * 0.06), y: Math.round(d.height * 0.36), w: Math.round(d.width * 0.88),
+font: "arial", size: Math.max(MIN_FONT_PX, Math.round(base * 0.13)), weight: "bold", color: "#ffffff", align: "center"
+}));
+return d;
+}
+function layerLabel(layer) {
+if (!layer) return "Layer";
+if (layer.type === "text") {
+var t = String(layer.text || "").replace(/\s+/g, " ").trim();
+return "Text: " + (t ? (t.length > 28 ? t.slice(0, 27) + "…" : t) : "(empty)");
+}
+if (layer.type === "image") return "Image: " + (layer.name || "photo");
+if (layer.type === "shape") return SHAPE_NAMES[layer.shape] || "Shape";
+return "Layer";
+}
+function layerText(layer) {
+var raw = String(layer.text == null ? "" : layer.text);
+return layer.uppercase ? raw.toUpperCase() : raw;
+}
+function layoutText(text, opts) {
+var maxWidth = Math.max(MIN_FONT_PX, opts.maxWidth);
+var minSize = opts.minSize || MIN_FONT_PX;
+var lineHeight = opts.lineHeight || 1.15;
+var paragraphs = String(text == null ? "" : text).split(/\r?\n/);
+var size = Math.max(minSize, opts.fontSize);
+var measure = opts.measure;
+function wrapAt(sz) {
+var lines = [];
+var ov = false;
+for (var pi = 0; pi < paragraphs.length; pi += 1) {
+var words = paragraphs[pi].split(/\s+/).filter(function (w) { return w.length; });
+if (!words.length) { lines.push(""); continue; }
+var cur = "";
+for (var wi = 0; wi < words.length; wi += 1) {
+var word = words[wi];
+var test = cur ? cur + " " + word : word;
+if (measure(test, sz) <= maxWidth) { cur = test; continue; }
+if (cur) { lines.push(cur); cur = ""; }
+if (measure(word, sz) <= maxWidth) { cur = word; continue; }
+ov = true;
+var chunk = "";
+for (var ch of word) {
+if (chunk && measure(chunk + ch, sz) > maxWidth) { lines.push(chunk); chunk = ch; }
+else chunk += ch;
+}
+cur = chunk;
+}
+if (cur) lines.push(cur);
+}
+return { lines: lines, overflow: ov };
+}
+var res = wrapAt(size);
+if (opts.autoFit) {
+var guard = 0;
+while (size > minSize && guard < 400 && (res.lines.length > 1 || res.lines.some(function (l) { return measure(l, size) > maxWidth; }))) {
+size = Math.max(minSize, size - 1);
+res = wrapAt(size);
+guard += 1;
+}
+}
+var widths = res.lines.map(function (l) { return measure(l, size); });
+var lineHeightPx = size * lineHeight;
+var height = Math.max(lineHeightPx, res.lines.length * lineHeightPx);
+return { fontSize: size, lines: res.lines, widths: widths, lineHeightPx: lineHeightPx, height: height, overflow: res.overflow };
+}
+function textLayerLayout(layer, measure) {
+return layoutText(layerText(layer), { maxWidth: layer.w, fontSize: layer.size, lineHeight: layer.lineHeight || 1.15, autoFit: !!layer.autoFit, minSize: MIN_FONT_PX, measure: measure });
+}
+function layerBounds(layer, measure) {
+if (layer.type === "text") {
+var lay = textLayerLayout(layer, measure);
+var top = layer.valign === "bottom" ? layer.y - lay.height : layer.y;
+return { x: layer.x, y: top, w: layer.w, h: lay.height };
+}
+if (layer.type === "image") return { x: layer.x, y: layer.y, w: layer.w, h: layer.h };
+if (layer.shape === "line" || layer.shape === "arrow") {
+return { x: Math.min(layer.x, layer.x + layer.w), y: Math.min(layer.y, layer.y + layer.h), w: Math.max(1, Math.abs(layer.w)), h: Math.max(1, Math.abs(layer.h)) };
+}
+return { x: layer.x, y: layer.y, w: layer.w, h: layer.h };
+}
+function moveLayer(layer, dx, dy, design, measure) {
+var b = layerBounds(layer, measure);
+var nx = clamp(b.x + dx, 0, Math.max(0, design.width - b.w));
+var ny = clamp(b.y + dy, 0, Math.max(0, design.height - b.h));
+return Object.assign({}, layer, { x: layer.x + (nx - b.x), y: layer.y + (ny - b.y) });
+}
+function resizeLayer(layer, dw, dh, design, measure) {
+if (layer.type === "text") {
+var w = clamp(layer.w + dw, MIN_TEXT_W, Math.max(MIN_TEXT_W, design.width - layer.x));
+return Object.assign({}, layer, { w: w });
+}
+if (layer.shape === "line" || layer.shape === "arrow") return Object.assign({}, layer, { w: layer.w + dw, h: layer.h + dh });
+var nw = clamp(layer.w + dw, MIN_LAYER_SIZE, Math.max(MIN_LAYER_SIZE, design.width - layer.x));
+var nh = clamp(layer.h + dh, MIN_LAYER_SIZE, Math.max(MIN_LAYER_SIZE, design.height - layer.y));
+return Object.assign({}, layer, { w: nw, h: nh });
+}
+function bgPlacement(design, imgW, imgH) {
+var W = design.width;
+var H = design.height;
+var bg = design.bg || {};
+if (!imgW || !imgH) return { x: 0, y: 0, w: W, h: H };
+var zoom = clamp(toFinite(bg.zoom, 1), MIN_BG_ZOOM, MAX_BG_ZOOM);
+var baseScale = bg.fit === "contain" ? Math.min(W / imgW, H / imgH) : Math.max(W / imgW, H / imgH);
+var scale = baseScale * zoom;
+var w = imgW * scale;
+var h = imgH * scale;
+return { x: (W - w) / 2 + toFinite(bg.offsetX, 0), y: (H - h) / 2 + toFinite(bg.offsetY, 0), w: w, h: h };
+}
+function imageLimitWarning(width, height) {
+var px = Number(width) * Number(height);
+if (!Number.isFinite(px) || px <= 0) return MSG.imageNoSize;
+if (px > MAX_IMAGE_PIXELS) return MSG.imageTooBigPre + (px / 1000000).toFixed(1) + MSG.imageTooBigTail;
+return null;
+}
+function fileLimitWarning(bytes) {
+return Number(bytes) > MAX_IMAGE_BYTES ? MSG.fileBig : null;
+}
+function checkImageFile(info) {
+if (!info || !info.type || String(info.type).indexOf("image/") !== 0) return MSG.badImageType;
+return fileLimitWarning(info.size);
+}
+function scaleDesign(design, newPresetId) {
+var preset = getPreset(newPresetId);
+var sx = preset.w / design.width;
+var sy = preset.h / design.height;
+var s = Math.min(sx, sy);
+var layers = design.layers.map(function (l) {
+if (l.type === "text") {
+return Object.assign({}, l, {
+x: Math.round(l.x * sx), y: Math.round(l.y * sy), w: Math.round(l.w * sx),
+size: Math.max(MIN_FONT_PX, Math.round(l.size * s)),
+outlineWidth: Math.round((l.outlineWidth || 0) * s * 10) / 10,
+bgPad: Math.round((l.bgPad || 0) * s)
+});
+}
+return Object.assign({}, l, {
+x: Math.round(l.x * sx), y: Math.round(l.y * sy), w: Math.round(l.w * sx), h: Math.round(l.h * sy),
+strokeWidth: l.strokeWidth ? Math.max(1, Math.round(l.strokeWidth * s)) : 0
+});
+});
+return Object.assign({}, design, {
+presetId: preset.id, width: preset.w, height: preset.h,
+bg: Object.assign({}, design.bg, { offsetX: Math.round((design.bg.offsetX || 0) * sx), offsetY: Math.round((design.bg.offsetY || 0) * sy) }),
+layers: layers
+});
+}
+function applyMemeMode(design) {
+var W = design.width;
+var H = design.height;
+var base = Math.min(W, H);
+var outline = Math.max(4, Math.round(base * 0.012));
+var size = Math.round(base * 0.12);
+var layers = design.layers.map(function (l) { return Object.assign({}, l); });
+function style(l, role, text, y, valign) {
+return Object.assign({}, l, {
+type: "text", name: role === "meme-top" ? "Meme top text" : "Meme bottom text", role: role, text: text,
+x: Math.round(W * 0.04), y: Math.round(y), w: Math.round(W * 0.92), font: "impact", size: size, weight: "bold",
+color: "#ffffff", outlineWidth: outline, outlineColor: "#000000", bgColor: null, bgPad: 0, align: "center",
+uppercase: true, autoFit: true, valign: valign, opacity: 1
+});
+}
+var top = layers.find(function (l) { return l.role === "meme-top"; });
+var bottom = layers.find(function (l) { return l.role === "meme-bottom"; });
+if (top) Object.assign(top, style(top, "meme-top", top.text || "TOP TEXT", H * 0.03, "top"));
+else layers.push(textLayer(style({ id: makeId("t") }, "meme-top", "TOP TEXT", H * 0.03, "top")));
+if (bottom) Object.assign(bottom, style(bottom, "meme-bottom", bottom.text || "BOTTOM TEXT", H * 0.97, "bottom"));
+else layers.push(textLayer(style({ id: makeId("t") }, "meme-bottom", "BOTTOM TEXT", H * 0.97, "bottom")));
+var bg = design.bg.type === "transparent" ? Object.assign({}, design.bg, { type: "solid", color: "#ffffff" }) : Object.assign({}, design.bg);
+return Object.assign({}, design, { bg: bg, layers: layers });
+}
+const TEMPLATE_ARCHETYPES = [
+{ id: "bold-title", name: "Bold Title" }, { id: "sale-badge", name: "Sale Badge" },
+{ id: "quote-card", name: "Quote Card" }, { id: "before-after", name: "Before / After" },
+{ id: "classic-meme", name: "Classic Meme" }, { id: "tip-card", name: "Tip Card" },
+{ id: "announcement", name: "Announcement" }, { id: "listicle", name: "Listicle" },
+{ id: "comparison", name: "Comparison" }, { id: "tutorial", name: "Tutorial" },
+{ id: "review", name: "Review" }, { id: "minimal", name: "Minimal" }
+];
+function templateGeom(preset) {
+var W = preset.w;
+var H = preset.h;
+var base = Math.min(W, H);
+var pad = Math.round(base * 0.06);
+return {
+W: W, H: H, base: base, portrait: H > W * 1.15, pad: pad,
+big: Math.round(base * (H > W * 1.15 ? 0.12 : 0.14)), mid: Math.round(base * 0.062), small: Math.round(base * 0.036), cw: W - pad * 2
+};
+}
+function tmplBg(over) {
+return Object.assign({ type: "solid", color: "#ffffff", color2: "#0f172a", angle: 135, imageId: null, fit: "cover", zoom: 1, offsetX: 0, offsetY: 0 }, over);
+}
+function tmplDesign(preset, bgOver, layers) {
+return { presetId: preset.id, width: preset.w, height: preset.h, bg: tmplBg(bgOver), layers: layers };
+}
+function tplText(id, over) {
+return textLayer(Object.assign({ id: id }, over));
+}
+function tplShape(id, over) {
+return shapeLayer(Object.assign({ id: id }, over));
+}
+function buildTemplateOne(archetype, preset, g) {
+var W = g.W, H = g.H, base = g.base, pad = g.pad, big = g.big, mid = g.mid, small = g.small, cw = g.cw;
+if (archetype === "bold-title") {
+return tmplDesign(preset, { type: "gradient", color: PALETTE.teal, color2: PALETTE.ink, angle: 135 }, [
+tplShape("t1", { shape: "rect", x: pad, y: Math.round(H * 0.2), w: Math.round(base * 0.14), h: Math.max(8, Math.round(base * 0.018)), fill: PALETTE.amber, strokeWidth: 0 }),
+tplText("t2", { name: "Title", text: "Big Bold Title", x: pad, y: Math.round(H * 0.27), w: cw, size: big, color: PALETTE.white }),
+tplText("t3", { name: "Subtitle", text: "A short supporting line that explains the idea.", x: pad, y: Math.round(H * (g.portrait ? 0.55 : 0.62)), w: cw, size: mid, weight: "normal", color: PALETTE.mist })
+]);
+}
+if (archetype === "sale-badge") {
+var badge = Math.round(base * 0.38);
+return tmplDesign(preset, { type: "solid", color: PALETTE.cream }, [
+tplShape("t1", { shape: "ellipse", x: W - pad - badge, y: pad, w: badge, h: badge, fill: PALETTE.rose, strokeWidth: 0 }),
+tplText("t2", { name: "Badge text", text: "50% OFF", x: W - pad - badge, y: pad + Math.round(badge * 0.4), w: badge, size: Math.round(big * 0.42), color: PALETTE.white, align: "center" }),
+tplText("t3", { name: "Headline", text: "BIG SALE", x: pad, y: Math.round(H * 0.22), w: Math.round(W * 0.62), size: Math.round(big * 1.15), color: PALETTE.red }),
+tplText("t4", { name: "Details", text: "This week only. While stocks last.", x: pad, y: Math.round(H * 0.62), w: Math.round(W * 0.72), size: mid, weight: "normal", color: PALETTE.dark })
+]);
+}
+if (archetype === "quote-card") {
+return tmplDesign(preset, { type: "solid", color: PALETTE.paper }, [
+tplShape("t1", { shape: "rect", x: pad, y: pad, w: Math.max(8, Math.round(base * 0.02)), h: H - pad * 2, fill: PALETTE.teal, strokeWidth: 0 }),
+tplText("t2", { name: "Quote mark", text: "“", x: pad * 2, y: Math.round(H * 0.12), w: Math.round(base * 0.3), size: Math.round(big * 1.8), color: PALETTE.teal }),
+tplText("t3", { name: "Quote", text: "A short quote that fits on a card and stays easy to read.", x: pad * 2, y: Math.round(H * 0.34), w: W - pad * 3, size: mid, weight: "normal", color: PALETTE.ink }),
+tplText("t4", { name: "Author", text: "— Author name", x: pad * 2, y: Math.round(H * 0.74), w: W - pad * 3, size: small, color: PALETTE.slate })
+]);
+}
+if (archetype === "before-after") {
+var half = Math.round(W / 2);
+return tmplDesign(preset, { type: "solid", color: PALETTE.dark }, [
+tplShape("t1", { shape: "rect", x: 0, y: Math.round(H * 0.18), w: half, h: Math.round(H * 0.82), fill: PALETTE.slate, strokeWidth: 0 }),
+tplShape("t2", { shape: "rect", x: half, y: Math.round(H * 0.18), w: W - half, h: Math.round(H * 0.82), fill: PALETTE.teal, strokeWidth: 0 }),
+tplText("t3", { name: "Title", text: "Before / After", x: pad, y: Math.round(H * 0.04), w: cw, size: big, color: PALETTE.white, align: "center" }),
+tplText("t4", { name: "Before label", text: "BEFORE", x: pad, y: Math.round(H * 0.28), w: half - pad * 2, size: mid, color: PALETTE.white, align: "center" }),
+tplText("t5", { name: "After label", text: "AFTER", x: half + pad, y: Math.round(H * 0.28), w: half - pad * 2, size: mid, color: PALETTE.white, align: "center" })
+]);
+}
+if (archetype === "classic-meme") {
+var outline = Math.max(4, Math.round(base * 0.012));
+var size = Math.round(base * 0.12);
+return tmplDesign(preset, { type: "solid", color: PALETTE.white }, [
+tplText("t1", { name: "Meme top text", role: "meme-top", text: "TOP TEXT", x: Math.round(W * 0.04), y: Math.round(H * 0.03), w: Math.round(W * 0.92), font: "impact", size: size, color: PALETTE.white, outlineWidth: outline, outlineColor: "#000000", align: "center", uppercase: true, autoFit: true }),
+tplText("t2", { name: "Meme bottom text", role: "meme-bottom", text: "BOTTOM TEXT", x: Math.round(W * 0.04), y: Math.round(H * 0.97), w: Math.round(W * 0.92), font: "impact", size: size, color: PALETTE.white, outlineWidth: outline, outlineColor: "#000000", align: "center", uppercase: true, autoFit: true, valign: "bottom" })
+]);
+}
+if (archetype === "tip-card") {
+return tmplDesign(preset, { type: "solid", color: PALETTE.teal }, [
+tplShape("t1", { shape: "rect", x: pad, y: pad, w: Math.round(base * 0.2), h: Math.round(base * 0.075), fill: PALETTE.amber, strokeWidth: 0 }),
+tplText("t2", { name: "Label", text: "TIP", x: pad, y: pad + Math.round(base * 0.012), w: Math.round(base * 0.2), size: Math.round(small * 1.1), color: PALETTE.ink, align: "center" }),
+tplText("t3", { name: "Title", text: "One useful tip", x: pad, y: Math.round(H * 0.24), w: cw, size: big, color: PALETTE.white }),
+tplText("t4", { name: "Body", text: "Explain the tip in two short sentences so it is easy to remember.", x: pad, y: Math.round(H * 0.5), w: Math.round(W * 0.82), size: mid, weight: "normal", color: PALETTE.mist })
+]);
+}
+return null;
+}
+function buildTemplateTwo(archetype, preset, g) {
+var W = g.W, H = g.H, base = g.base, pad = g.pad, big = g.big, mid = g.mid, small = g.small, cw = g.cw;
+if (archetype === "announcement") {
+return tmplDesign(preset, { type: "gradient", color: PALETTE.deep, color2: PALETTE.ink, angle: 160 }, [
+tplText("t1", { name: "Kicker", text: "NEW", x: pad, y: Math.round(H * 0.2), w: Math.round(base * 0.3), size: mid, color: PALETTE.amber }),
+tplText("t2", { name: "Headline", text: "Something new is here", x: pad, y: Math.round(H * 0.32), w: cw, size: big, color: PALETTE.white }),
+tplText("t3", { name: "Date", text: "Add the date or a short call to action.", x: pad, y: Math.round(H * 0.68), w: cw, size: small, weight: "normal", color: PALETTE.mist })
+]);
+}
+if (archetype === "listicle") {
+return tmplDesign(preset, { type: "solid", color: PALETTE.dark }, [
+tplText("t1", { name: "Title", text: "5 QUICK TIPS", x: pad, y: Math.round(H * 0.1), w: cw, size: big, color: PALETTE.lime }),
+tplText("t2", { name: "List", text: "1. Start with one clear idea\n2. Keep every line short\n3. Check it on a small screen", x: pad, y: Math.round(H * 0.36), w: cw, size: mid, weight: "normal", color: PALETTE.white, lineHeight: 1.45 })
+]);
+}
+if (archetype === "comparison") {
+var colW = Math.round((W - pad * 3) / 2);
+return tmplDesign(preset, { type: "solid", color: PALETTE.panel }, [
+tplShape("t1", { shape: "rect", x: pad, y: Math.round(H * 0.24), w: colW, h: Math.round(H * 0.56), fill: PALETTE.white, stroke: PALETTE.border, strokeWidth: 2 }),
+tplShape("t2", { shape: "rect", x: pad * 2 + colW, y: Math.round(H * 0.24), w: colW, h: Math.round(H * 0.56), fill: PALETTE.white, stroke: PALETTE.border, strokeWidth: 2 }),
+tplText("t3", { name: "Title", text: "Which one wins?", x: pad, y: Math.round(H * 0.07), w: cw, size: big, color: PALETTE.ink, align: "center" }),
+tplText("t4", { name: "Option A", text: "OPTION A\nFast and simple", x: pad * 1.5, y: Math.round(H * 0.32), w: colW - pad, size: mid, color: PALETTE.teal, align: "center" }),
+tplText("t5", { name: "Option B", text: "OPTION B\nMore control", x: pad * 2.5 + colW, y: Math.round(H * 0.32), w: colW - pad, size: mid, color: PALETTE.deep, align: "center" })
+]);
+}
+if (archetype === "tutorial") {
+return tmplDesign(preset, { type: "solid", color: PALETTE.sky }, [
+tplText("t1", { name: "Title", text: "HOW TO", x: pad, y: Math.round(H * 0.1), w: cw, size: big, color: PALETTE.white }),
+tplText("t2", { name: "Steps", text: "1. Pick a size\n2. Add your text and image\n3. Export PNG or JPG", x: pad, y: Math.round(H * 0.36), w: cw, size: mid, weight: "normal", color: PALETTE.white, lineHeight: 1.45 })
+]);
+}
+if (archetype === "review") {
+var star = Math.round(base * 0.2);
+return tmplDesign(preset, { type: "solid", color: PALETTE.dark }, [
+tplShape("t1", { shape: "star", x: W - pad - star, y: pad, w: star, h: star, fill: PALETTE.amber, strokeWidth: 0 }),
+tplText("t2", { name: "Kicker", text: "REVIEW", x: pad, y: Math.round(H * 0.14), w: Math.round(base * 0.4), size: small, color: PALETTE.amber }),
+tplText("t3", { name: "Title", text: "Worth your time?", x: pad, y: Math.round(H * 0.28), w: Math.round(W * 0.7), size: big, color: PALETTE.white }),
+tplText("t4", { name: "Score", text: "8 / 10 — short verdict here.", x: pad, y: Math.round(H * 0.66), w: cw, size: mid, weight: "normal", color: PALETTE.mist })
+]);
+}
+return tmplDesign(preset, { type: "solid", color: PALETTE.white }, [
+tplShape("t1", { shape: "rect", x: pad, y: Math.round(H * 0.3), w: Math.round(base * 0.12), h: Math.max(6, Math.round(base * 0.014)), fill: PALETTE.teal, strokeWidth: 0 }),
+tplText("t2", { name: "Title", text: "Simple and clear", x: pad, y: Math.round(H * 0.36), w: cw, size: big, color: PALETTE.ink }),
+tplText("t3", { name: "Subtitle", text: "One short line of supporting text.", x: pad, y: Math.round(H * 0.62), w: cw, size: mid, weight: "normal", color: PALETTE.slate })
+]);
+}
+function buildTemplate(archetype, preset) {
+var g = templateGeom(preset);
+return buildTemplateOne(archetype, preset, g) || buildTemplateTwo(archetype, preset, g);
+}
+function templateList(group) {
+return TEMPLATE_ARCHETYPES.map(function (a) {
+return {
+id: group + "-" + a.id, name: a.name, group: group,
+build: function (preset) { return buildTemplate(a.id, preset); }
+};
+});
+}
+function buildTemplateDesign(group, templateId, presetOrId) {
+var preset = typeof presetOrId === "string" ? getPreset(presetOrId) : getPreset(presetOrId && presetOrId.id);
+var arch = TEMPLATE_ARCHETYPES.find(function (a) { return templateId === a.id || templateId === group + "-" + a.id; });
+if (!arch) throw new Error(MSG.templateUnknown);
+return buildTemplate(arch.id, preset);
+}
+function isNum(v) {
+return typeof v === "number" && Number.isFinite(v);
+}
+function cleanId(v, prefix) {
+return typeof v === "string" && /^[A-Za-z0-9_-]{1,40}$/.test(v) ? v : makeId(prefix);
+}
+function normalizeBg(rawBg) {
+var b = rawBg && typeof rawBg === "object" ? rawBg : {};
+var types = ["solid", "gradient", "photo", "transparent"];
+var angle = toFinite(b.angle, 135);
+return {
+type: types.indexOf(b.type) >= 0 ? b.type : "solid",
+color: safeColor(b.color, "#ffffff"),
+color2: safeColor(b.color2, "#0f172a"),
+angle: ((angle % 360) + 360) % 360,
+imageId: typeof b.imageId === "string" && b.imageId.length <= MAX_ID_CHARS ? b.imageId : null,
+fit: b.fit === "contain" ? "contain" : "cover",
+zoom: clamp(toFinite(b.zoom, 1), MIN_BG_ZOOM, MAX_BG_ZOOM),
+offsetX: clamp(toFinite(b.offsetX, 0), -MAX_CANVAS_PX, MAX_CANVAS_PX),
+offsetY: clamp(toFinite(b.offsetY, 0), -MAX_CANVAS_PX, MAX_CANVAS_PX)
+};
+}
+function normalizeTextLayer(l, width, height) {
+return textLayer({
+id: cleanId(l.id, "t"),
+name: typeof l.name === "string" ? l.name.slice(0, MAX_NAME_CHARS) : "Text",
+role: typeof l.role === "string" ? l.role.slice(0, 20) : undefined,
+text: String(l.text == null ? "" : l.text).slice(0, MAX_TEXT_LEN),
+x: clamp(toFinite(l.x, 0), 0, width),
+y: clamp(toFinite(l.y, 0), 0, height),
+w: isNum(l.w) ? clamp(l.w, MIN_TEXT_W, width) : Math.round(width * 0.5),
+font: FONTS.some(function (f) { return f.id === l.font; }) ? l.font : "arial",
+size: isNum(l.size) ? clamp(l.size, MIN_FONT_PX, MAX_FONT_PX) : 48,
+weight: l.weight === "normal" ? "normal" : "bold",
+color: safeColor(l.color, "#ffffff"),
+outlineWidth: isNum(l.outlineWidth) ? clamp(l.outlineWidth, 0, MAX_OUTLINE_PX) : 0,
+outlineColor: safeColor(l.outlineColor, "#000000"),
+bgColor: isHexColor(l.bgColor) ? l.bgColor.toLowerCase() : null,
+bgPad: isNum(l.bgPad) ? clamp(l.bgPad, 0, MAX_BG_PAD_PX) : 0,
+align: ["left", "center", "right"].indexOf(l.align) >= 0 ? l.align : "left",
+lineHeight: isNum(l.lineHeight) ? clamp(l.lineHeight, 0.8, 3) : 1.15,
+uppercase: !!l.uppercase,
+autoFit: !!l.autoFit,
+valign: l.valign === "bottom" ? "bottom" : "top",
+opacity: isNum(l.opacity) ? clamp(l.opacity, 0, 1) : 1
+});
+}
+function normalizeImageLayer(l, width, height) {
+return imageLayer({
+id: cleanId(l.id, "i"),
+name: typeof l.name === "string" ? l.name.slice(0, MAX_NAME_CHARS) : "Image",
+imageId: typeof l.imageId === "string" && l.imageId.length <= MAX_ID_CHARS ? l.imageId : null,
+x: clamp(toFinite(l.x, 0), 0, width),
+y: clamp(toFinite(l.y, 0), 0, height),
+w: isNum(l.w) ? clamp(l.w, MIN_LAYER_SIZE, width) : Math.round(width * 0.4),
+h: isNum(l.h) ? clamp(l.h, MIN_LAYER_SIZE, height) : Math.round(height * 0.4),
+opacity: isNum(l.opacity) ? clamp(l.opacity, 0, 1) : 1
+});
+}
+function normalizeShapeLayer(l) {
+return shapeLayer({
+id: cleanId(l.id, "s"),
+name: typeof l.name === "string" ? l.name.slice(0, MAX_NAME_CHARS) : "Shape",
+shape: SHAPES.indexOf(l.shape) >= 0 ? l.shape : "rect",
+x: toFinite(l.x, 0),
+y: toFinite(l.y, 0),
+w: isNum(l.w) ? l.w : 200,
+h: isNum(l.h) ? l.h : 120,
+fill: l.fill === "none" ? "none" : safeColor(l.fill, "#f59e0b"),
+stroke: safeColor(l.stroke, "#000000"),
+strokeWidth: isNum(l.strokeWidth) ? clamp(l.strokeWidth, 0, MAX_STROKE_PX) : 0,
+opacity: isNum(l.opacity) ? clamp(l.opacity, 0, 1) : 1
+});
+}
+function normalizeDesign(raw) {
+if (!raw || typeof raw !== "object") throw new Error(MSG.badDesign);
+var preset = PRESETS.find(function (p) { return p.id === raw.presetId; });
+if (!preset) throw new Error(MSG.badSize);
+var rawLayers = Array.isArray(raw.layers) ? raw.layers.slice(0, MAX_LAYERS) : [];
+var layers = [];
+for (var i = 0; i < rawLayers.length; i += 1) {
+var l = rawLayers[i];
+if (!l || typeof l !== "object") continue;
+if (l.type === "text") layers.push(normalizeTextLayer(l, preset.w, preset.h));
+else if (l.type === "image") layers.push(normalizeImageLayer(l, preset.w, preset.h));
+else if (l.type === "shape") layers.push(normalizeShapeLayer(l));
+}
+return { presetId: preset.id, width: preset.w, height: preset.h, bg: normalizeBg(raw.bg), layers: layers };
+}
+function isImageDataUrl(v) {
+return typeof v === "string" && v.length <= MAX_IMAGE_DATA_CHARS && /^data:image\/(png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(v);
+}
+function parseProject(text) {
+if (typeof text !== "string" || text.length > MAX_PROJECT_BYTES) throw new Error(MSG.projectTooBig);
+var data;
+try {
+data = JSON.parse(text);
+} catch (err) {
+throw new Error(MSG.notJson);
+}
+if (!data || typeof data !== "object" || data.app !== APP_MARKER || !data.design) throw new Error(MSG.notProject);
+var design = normalizeDesign(data.design);
+var images = Object.create(null);
+if (data.images && typeof data.images === "object") {
+var entries = Object.entries(data.images).slice(0, MAX_LAYERS + 1);
+for (var i = 0; i < entries.length; i += 1) {
+var id = entries[i][0];
+var img = entries[i][1];
+if (!img || typeof img !== "object" || !isImageDataUrl(img.dataUrl)) continue;
+images[id] = {
+dataUrl: img.dataUrl,
+width: isNum(img.width) ? Math.max(0, img.width) : 0,
+height: isNum(img.height) ? Math.max(0, img.height) : 0,
+name: typeof img.name === "string" ? img.name.slice(0, MAX_NAME_CHARS) : "image"
+};
+}
+}
+return { design: design, images: images };
+}
+function serializeProject(design, images) {
+return JSON.stringify({ app: APP_MARKER, version: APP_VERSION, design: design, images: images }, null, 2);
+}
+const state = {
+design: starterDesign("youtube"),
+images: {},
+imageEls: new Map(),
+selectedId: null,
+undoStack: [],
+redoStack: [],
+lastCoalesce: { key: null, time: 0 },
+drag: null,
+previewScale: 1
+};
+const measureCtx = document.createElement("canvas").getContext("2d");
+function $(id) {
+return document.getElementById(id);
+}
+function fontCss(layer, size) {
+var f = getFont(layer.font);
+return (layer.weight === "bold" ? "700" : "400") + " " + size + "px " + f.stack;
+}
+function measureFor(layer) {
+return function (str, size) {
+measureCtx.font = fontCss(layer, size);
+return measureCtx.measureText(str).width;
+};
+}
+function getImg(id) {
+return state.imageEls.get(id) || null;
+}
+function getSelected() {
+return state.design.layers.find(function (l) { return l.id === state.selectedId; }) || null;
+}
+function isTextInput(el) {
+return !!el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.tagName === "SELECT" || el.isContentEditable);
+}
+function setStatus(msg, kind) {
+var el = $("status-msg");
+el.textContent = msg;
+el.className = "status" + (kind ? " " + kind : "");
+}
+function drawShape(ctx, layer) {
+var x = layer.x, y = layer.y, w = layer.w, h = layer.h;
+var fill = layer.fill || "none";
+var stroke = layer.stroke || "#000000";
+var sw = toFinite(layer.strokeWidth, 0);
+ctx.fillStyle = fill;
+ctx.strokeStyle = stroke;
+ctx.lineWidth = sw;
+ctx.lineJoin = "round";
+ctx.lineCap = "round";
+if (layer.shape === "line" || layer.shape === "arrow") {
+var x2 = x + w;
+var y2 = y + h;
+ctx.beginPath();
+ctx.moveTo(x, y);
+ctx.lineTo(x2, y2);
+ctx.stroke();
+if (layer.shape === "arrow") {
+var ang = Math.atan2(y2 - y, x2 - x);
+var head = Math.max(12, sw * 4);
+ctx.beginPath();
+ctx.moveTo(x2, y2);
+ctx.lineTo(x2 - head * Math.cos(ang - Math.PI / 7), y2 - head * Math.sin(ang - Math.PI / 7));
+ctx.lineTo(x2 - head * Math.cos(ang + Math.PI / 7), y2 - head * Math.sin(ang + Math.PI / 7));
+ctx.closePath();
+ctx.fillStyle = stroke;
+ctx.fill();
+}
+return;
+}
+ctx.beginPath();
+if (layer.shape === "ellipse") {
+ctx.ellipse(x + w / 2, y + h / 2, Math.abs(w) / 2, Math.abs(h) / 2, 0, 0, Math.PI * 2);
+} else if (layer.shape === "star" || layer.shape === "burst") {
+var cx = x + w / 2;
+var cy = y + h / 2;
+var rx = Math.abs(w) / 2;
+var ry = Math.abs(h) / 2;
+var points = layer.shape === "star" ? 5 : 12;
+var inner = layer.shape === "star" ? 0.42 : 0.72;
+for (var i = 0; i < points * 2; i += 1) {
+var r = i % 2 === 0 ? 1 : inner;
+var a = -Math.PI / 2 + (i * Math.PI) / points;
+if (i === 0) ctx.moveTo(cx + Math.cos(a) * rx * r, cy + Math.sin(a) * ry * r);
+else ctx.lineTo(cx + Math.cos(a) * rx * r, cy + Math.sin(a) * ry * r);
+}
+ctx.closePath();
+} else if (layer.shape === "heart") {
+var px = function (u) { return x + u * w; };
+var py = function (v) { return y + v * h; };
+ctx.moveTo(px(0.5), py(0.92));
+ctx.bezierCurveTo(px(0.05), py(0.58), px(0.05), py(0.14), px(0.3), py(0.14));
+ctx.bezierCurveTo(px(0.42), py(0.14), px(0.5), py(0.24), px(0.5), py(0.32));
+ctx.bezierCurveTo(px(0.5), py(0.24), px(0.58), py(0.14), px(0.7), py(0.14));
+ctx.bezierCurveTo(px(0.95), py(0.14), px(0.95), py(0.58), px(0.5), py(0.92));
+ctx.closePath();
+} else {
+ctx.rect(x, y, w, h);
+}
+if (fill && fill !== "none") ctx.fill();
+if (sw > 0) ctx.stroke();
+}
+function drawText(ctx, layer) {
+var lay = textLayerLayout(layer, measureFor(layer));
+var top = layer.valign === "bottom" ? layer.y - lay.height : layer.y;
+ctx.font = fontCss(layer, lay.fontSize);
+ctx.textBaseline = "top";
+ctx.textAlign = "left";
+ctx.lineJoin = "round";
+ctx.miterLimit = 2;
+for (var i = 0; i < lay.lines.length; i += 1) {
+var line = lay.lines[i];
+var lw = lay.widths[i];
+var lx = layer.x;
+if (layer.align === "center") lx = layer.x + (layer.w - lw) / 2;
+else if (layer.align === "right") lx = layer.x + layer.w - lw;
+var lineTop = top + i * lay.lineHeightPx;
+var ty = lineTop + (lay.lineHeightPx - lay.fontSize) / 2;
+if (layer.bgColor) {
+var pad = layer.bgPad || lay.fontSize * 0.12;
+ctx.fillStyle = layer.bgColor;
+ctx.fillRect(lx - pad, lineTop, lw + pad * 2, lay.lineHeightPx);
+}
+if (layer.outlineWidth > 0) {
+ctx.lineWidth = layer.outlineWidth * 2;
+ctx.strokeStyle = layer.outlineColor || "#000000";
+ctx.strokeText(line, lx, ty);
+}
+ctx.fillStyle = layer.color || "#ffffff";
+ctx.fillText(line, lx, ty);
+}
+}
+function renderDesign(ctx, design, getImage) {
+var W = design.width;
+var H = design.height;
+var bg = design.bg || {};
+if (bg.type === "solid") {
+ctx.fillStyle = bg.color || "#ffffff";
+ctx.fillRect(0, 0, W, H);
+} else if (bg.type === "gradient") {
+var rad = ((toFinite(bg.angle, 0) * Math.PI) / 180);
+var cx = W / 2;
+var cy = H / 2;
+var len = Math.abs(W * Math.cos(rad)) + Math.abs(H * Math.sin(rad));
+var g = ctx.createLinearGradient(cx - Math.cos(rad) * len / 2, cy - Math.sin(rad) * len / 2, cx + Math.cos(rad) * len / 2, cy + Math.sin(rad) * len / 2);
+g.addColorStop(0, bg.color || "#0b6a7a");
+g.addColorStop(1, bg.color2 || "#0f172a");
+ctx.fillStyle = g;
+ctx.fillRect(0, 0, W, H);
+} else if (bg.type === "photo") {
+ctx.fillStyle = bg.color || "#ffffff";
+ctx.fillRect(0, 0, W, H);
+var bgImg = bg.imageId ? getImage(bg.imageId) : null;
+if (bgImg) {
+var p = bgPlacement(design, bgImg.naturalWidth || bgImg.width, bgImg.naturalHeight || bgImg.height);
+ctx.drawImage(bgImg, p.x, p.y, p.w, p.h);
+}
+}
+for (var i = 0; i < design.layers.length; i += 1) {
+var layer = design.layers[i];
+ctx.save();
+ctx.globalAlpha = clamp(toFinite(layer.opacity, 1), 0, 1);
+if (layer.type === "text") drawText(ctx, layer);
+else if (layer.type === "shape") drawShape(ctx, layer);
+else if (layer.type === "image") {
+var img = layer.imageId ? getImage(layer.imageId) : null;
+if (img) ctx.drawImage(img, layer.x, layer.y, layer.w, layer.h);
+}
+ctx.restore();
+}
+}
+function drawSelection(ctx, layer, scale) {
+var b = layerBounds(layer, measureFor(layer));
+var lw = 2 / scale;
+ctx.save();
+ctx.strokeStyle = PALETTE.sky;
+ctx.lineWidth = lw;
+ctx.setLineDash([6 / scale, 4 / scale]);
+ctx.strokeRect(b.x, b.y, b.w, b.h);
+ctx.setLineDash([]);
+var hs = 12 / scale;
+ctx.fillStyle = "#ffffff";
+ctx.fillRect(b.x + b.w - hs / 2, b.y + b.h - hs / 2, hs, hs);
+ctx.strokeRect(b.x + b.w - hs / 2, b.y + b.h - hs / 2, hs, hs);
+ctx.restore();
+}
+function renderPreview() {
+var canvas = $("canvas");
+var wrap = $("stageWrap");
+var design = state.design;
+var maxW = Math.max(PREVIEW_MIN_W, wrap.clientWidth - 24);
+var maxH = Math.min(Math.max(PREVIEW_MIN_H, window.innerHeight * 0.62), PREVIEW_MAX_H);
+var scale = Math.min(maxW / design.width, maxH / design.height);
+if (!Number.isFinite(scale) || scale <= 0) scale = 0.3;
+var dpr = Math.min(2, window.devicePixelRatio || 1);
+canvas.width = Math.max(1, Math.round(design.width * scale * dpr));
+canvas.height = Math.max(1, Math.round(design.height * scale * dpr));
+canvas.style.width = Math.round(design.width * scale) + "px";
+canvas.style.height = Math.round(design.height * scale) + "px";
+state.previewScale = scale;
+var ctx = canvas.getContext("2d");
+ctx.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
+ctx.clearRect(0, 0, design.width, design.height);
+renderDesign(ctx, design, getImg);
+var sel = getSelected();
+if (sel) drawSelection(ctx, sel, scale);
+}
+function renderLayers() {
+var list = $("layerList");
+list.replaceChildren();
+if (!state.design.layers.length) {
+var p = document.createElement("p");
+p.className = "note";
+p.textContent = MSG.noLayers;
+list.appendChild(p);
+return;
+}
+var layers = state.design.layers.slice().reverse();
+for (var i = 0; i < layers.length; i += 1) {
+var layer = layers[i];
+var btn = document.createElement("button");
+btn.type = "button";
+btn.className = "layer-item";
+btn.dataset.layerId = layer.id;
+btn.textContent = layerLabel(layer);
+btn.setAttribute("aria-pressed", layer.id === state.selectedId ? "true" : "false");
+btn.addEventListener("click", selectLayer.bind(null, layer.id));
+list.appendChild(btn);
+}
+}
+function setVal(el, value) {
+if (document.activeElement !== el) el.value = value;
+}
+function renderInspector() {
+var sel = getSelected();
+$("layerEmpty").hidden = !!sel;
+$("textInsp").hidden = !sel || sel.type !== "text";
+$("shapeInsp").hidden = !sel || sel.type !== "shape";
+$("imageInsp").hidden = !sel || sel.type !== "image";
+$("dupBtn").disabled = !sel;
+$("delBtn").disabled = !sel;
+var idx = sel ? state.design.layers.findIndex(function (l) { return l.id === sel.id; }) : -1;
+$("forwardBtn").disabled = !sel || idx === state.design.layers.length - 1;
+$("backBtn").disabled = !sel || idx <= 0;
+if (!sel) return;
+if (sel.type === "text") {
+setVal($("inspText"), sel.text || "");
+setVal($("inspFont"), sel.font || "arial");
+setVal($("inspWeight"), sel.weight === "normal" ? "normal" : "bold");
+setVal($("inspSize"), String(sel.size));
+setVal($("inspColor"), sel.color || "#ffffff");
+setVal($("inspOutlineWidth"), String(sel.outlineWidth || 0));
+setVal($("inspOutlineColor"), sel.outlineColor || "#000000");
+setVal($("inspAlign"), sel.align || "left");
+setVal($("inspBgColor"), sel.bgColor || "#f59e0b");
+$("inspBgOn").checked = !!sel.bgColor;
+$("inspUppercase").checked = !!sel.uppercase;
+$("inspAutoFit").checked = !!sel.autoFit;
+} else if (sel.type === "shape") {
+setVal($("shapeFill"), sel.fill && sel.fill !== "none" ? sel.fill : "#f59e0b");
+setVal($("shapeStroke"), sel.stroke || "#000000");
+setVal($("shapeStrokeWidth"), String(sel.strokeWidth || 0));
+}
+}
+function renderBgControls() {
+var bg = state.design.bg;
+setVal($("bgType"), bg.type);
+setVal($("bgColor"), bg.color || "#0b6a7a");
+setVal($("bgColor2"), bg.color2 || "#0f172a");
+setVal($("bgAngle"), String(bg.angle == null ? 135 : bg.angle));
+$("bgAngleVal").textContent = (bg.angle == null ? 135 : bg.angle) + "°";
+$("bgGradientRow").hidden = bg.type !== "gradient";
+$("bgColor2Wrap").hidden = bg.type !== "gradient";
+$("bgPhotoControls").hidden = bg.type !== "photo";
+setVal($("bgFit"), bg.fit === "contain" ? "contain" : "cover");
+setVal($("bgZoom"), String(bg.zoom == null ? 1 : bg.zoom));
+$("bgZoomVal").textContent = Math.round((bg.zoom == null ? 1 : bg.zoom) * 100) + "%";
+setVal($("bgOffsetX"), String(bg.offsetX == null ? 0 : bg.offsetX));
+setVal($("bgOffsetY"), String(bg.offsetY == null ? 0 : bg.offsetY));
+$("bgOffsetXVal").textContent = Math.round(bg.offsetX == null ? 0 : bg.offsetX) + " px";
+$("bgOffsetYVal").textContent = Math.round(bg.offsetY == null ? 0 : bg.offsetY) + " px";
+}
+function renderTemplates() {
+var group = getPreset(state.design.presetId).group;
+var list = templateList(group);
+var wrap = $("templateList");
+wrap.replaceChildren();
+for (var i = 0; i < list.length; i += 1) {
+var t = list[i];
+var btn = document.createElement("button");
+btn.type = "button";
+btn.dataset.templateId = t.id;
+btn.textContent = t.name;
+btn.addEventListener("click", loadTemplate.bind(null, t.id));
+wrap.appendChild(btn);
+}
+}
+function renderFilenameHint() {
+var preset = getPreset(state.design.presetId);
+$("filenameHint").textContent = "File name: " + exportFilename(preset, "png", new Date()) + " or .jpg (" + preset.w + "×" + preset.h + " px).";
+}
+function renderWarnings() {
+var msgs = [];
+for (var i = 0; i < state.design.layers.length; i += 1) {
+var layer = state.design.layers[i];
+if (layer.type !== "text") continue;
+var lay = textLayerLayout(layer, measureFor(layer));
+if (lay.overflow) {
+var t = String(layer.text || "").replace(/\s+/g, " ").trim();
+msgs.push(MSG.longWordPre + t.slice(0, 24) + (t.length > 24 ? "…" : "") + MSG.longWordTail);
+}
+}
+var box = $("warnBox");
+if (msgs.length) {
+box.textContent = msgs.join(" ");
+box.hidden = false;
+} else {
+box.hidden = true;
+box.textContent = "";
+}
+}
+function updateUndoButtons() {
+$("undoBtn").disabled = state.undoStack.length === 0;
+$("redoBtn").disabled = state.redoStack.length === 0;
+}
+function updateFormatUI() {
+var fmt = $("formatSelect").value;
+$("qualityRow").hidden = fmt !== "jpg";
+$("exportBtn").textContent = fmt === "jpg" ? "Export JPG" : "Export PNG";
+$("qualityVal").textContent = Math.round(toFinite($("qualityRange").value, 0.9) * 100) + "%";
+}
+function renderAll() {
+renderBgControls();
+renderPreview();
+renderLayers();
+renderInspector();
+renderTemplates();
+renderFilenameHint();
+renderWarnings();
+updateUndoButtons();
+updateFormatUI();
+}
+function pushUndo() {
+state.undoStack.push(JSON.stringify(state.design));
+if (state.undoStack.length > MAX_UNDO) state.undoStack.shift();
+state.redoStack = [];
+updateUndoButtons();
+}
+function mutate(fn, coalesceKey) {
+var now = Date.now();
+var coalesce = !!coalesceKey && state.lastCoalesce.key === coalesceKey && now - state.lastCoalesce.time < UNDO_COALESCE_MS;
+if (!coalesce) pushUndo();
+state.lastCoalesce = { key: coalesceKey || null, time: now };
+fn();
+state.redoStack = [];
+renderAll();
+setStatus("", "");
+}
+function undo() {
+if (!state.undoStack.length) return;
+state.redoStack.push(JSON.stringify(state.design));
+state.design = JSON.parse(state.undoStack.pop());
+if (state.selectedId && !getSelected()) state.selectedId = null;
+state.lastCoalesce = { key: null, time: 0 };
+renderAll();
+setStatus(MSG.undid, "");
+}
+function redo() {
+if (!state.redoStack.length) return;
+state.undoStack.push(JSON.stringify(state.design));
+state.design = JSON.parse(state.redoStack.pop());
+if (state.selectedId && !getSelected()) state.selectedId = null;
+state.lastCoalesce = { key: null, time: 0 };
+renderAll();
+setStatus(MSG.redid, "");
+}
+function selectLayer(id) {
+state.selectedId = id;
+state.lastCoalesce = { key: null, time: 0 };
+renderPreview();
+renderLayers();
+renderInspector();
+}
+function addLayer(layer, message) {
+if (state.design.layers.length >= MAX_LAYERS) {
+setStatus(MSG.layerLimit, "err");
+return;
+}
+pushUndo();
+state.design.layers.push(layer);
+state.selectedId = layer.id;
+state.redoStack = [];
+state.lastCoalesce = { key: null, time: 0 };
+renderAll();
+setStatus(message, "ok");
+}
+function addText() {
+var W = state.design.width;
+var H = state.design.height;
+var base = Math.min(W, H);
+addLayer(textLayer({
+id: makeId("t"), name: "Text", text: "Your text", x: Math.round(W * 0.15), y: Math.round(H * 0.4), w: Math.round(W * 0.7),
+size: Math.round(base * 0.09), color: "#ffffff", align: "center"
+}), MSG.textAdded);
+}
+function addShape(kind) {
+var W = state.design.width;
+var H = state.design.height;
+var base = Math.min(W, H);
+var id = makeId("s");
+var layer;
+if (kind === "line" || kind === "arrow") {
+layer = shapeLayer({ id: id, shape: kind, name: kind === "line" ? "Line" : "Arrow", x: Math.round(W * 0.25), y: Math.round(H * 0.5), w: Math.round(W * 0.5), h: 0, fill: "none", stroke: "#e11d48", strokeWidth: Math.max(4, Math.round(base * 0.012)) });
+} else {
+var size = Math.round(base * 0.3);
+layer = shapeLayer({ id: id, shape: kind, name: kind, x: Math.round((W - size) / 2), y: Math.round((H - size) / 2), w: size, h: size, fill: "#f59e0b", stroke: "#000000", strokeWidth: 0 });
+}
+addLayer(layer, (kind === "ellipse" ? "Circle" : kind.charAt(0).toUpperCase() + kind.slice(1)) + MSG.layerAdded);
+}
+function duplicateSelected() {
+var sel = getSelected();
+if (!sel) return;
+if (state.design.layers.length >= MAX_LAYERS) {
+setStatus(MSG.layerLimitShort, "err");
+return;
+}
+var copy = JSON.parse(JSON.stringify(sel));
+copy.id = makeId(sel.type.charAt(0));
+var b = layerBounds(copy, measureFor(copy));
+copy.x = clamp(copy.x + 24, 0, Math.max(0, state.design.width - b.w));
+copy.y = clamp(copy.y + 24, 0, Math.max(0, state.design.height - b.h));
+pushUndo();
+state.design.layers.push(copy);
+state.selectedId = copy.id;
+state.redoStack = [];
+renderAll();
+setStatus(MSG.duplicated, "ok");
+}
+function deleteSelected() {
+if (!state.selectedId) return;
+pushUndo();
+state.design.layers = state.design.layers.filter(function (l) { return l.id !== state.selectedId; });
+state.selectedId = null;
+state.redoStack = [];
+renderAll();
+setStatus(MSG.deleted, "");
+}
+function moveOrder(dir) {
+var sel = getSelected();
+if (!sel) return;
+var idx = state.design.layers.findIndex(function (l) { return l.id === sel.id; });
+var target = idx + dir;
+if (idx < 0 || target < 0 || target >= state.design.layers.length) return;
+pushUndo();
+var arr = state.design.layers;
+var tmp = arr[idx];
+arr[idx] = arr[target];
+arr[target] = tmp;
+state.redoStack = [];
+renderAll();
+setStatus(dir > 0 ? MSG.movedForward : MSG.movedBack, "");
+}
+function nudgeSelected(dx, dy) {
+var sel = getSelected();
+if (!sel) return;
+pushUndo();
+var next = moveLayer(sel, dx, dy, state.design, measureFor(sel));
+var idx = state.design.layers.findIndex(function (l) { return l.id === sel.id; });
+state.design.layers[idx] = next;
+state.redoStack = [];
+renderAll();
+}
+function setPreset(id) {
+if (id === state.design.presetId) return;
+pushUndo();
+state.design = scaleDesign(state.design, id);
+state.selectedId = null;
+state.redoStack = [];
+renderAll();
+var preset = getPreset(id);
+setStatus(MSG.presetChanged + preset.name + " (" + preset.w + "×" + preset.h + " px)" + MSG.presetScaled, "");
+}
+function loadTemplate(templateId) {
+var preset = getPreset(state.design.presetId);
+var group = preset.group;
+var t = templateList(group).find(function (x) { return x.id === templateId; });
+if (!t) return;
+pushUndo();
+state.design = buildTemplateDesign(group, templateId, preset);
+state.selectedId = null;
+state.redoStack = [];
+renderAll();
+setStatus(MSG.templateLoaded + t.name + MSG.templateTail, "ok");
+}
+function applyMeme() {
+pushUndo();
+state.design = applyMemeMode(state.design);
+var top = state.design.layers.find(function (l) { return l.role === "meme-top"; });
+state.selectedId = top ? top.id : null;
+state.redoStack = [];
+renderAll();
+setStatus(MSG.memeApplied, "ok");
+}
+function newDesign() {
+pushUndo();
+state.design = starterDesign(state.design.presetId);
+state.selectedId = null;
+state.redoStack = [];
+renderAll();
+setStatus(MSG.newDesign, "");
+}
+function readFileAsDataURL(file) {
+return new Promise(function (resolve, reject) {
+var reader = new FileReader();
+reader.onload = function () { resolve(String(reader.result)); };
+reader.onerror = function () { reject(new Error(MSG.readFailed)); };
+reader.readAsDataURL(file);
+});
+}
+function loadImageFromSrc(src) {
+return new Promise(function (resolve, reject) {
+if (!isImageDataUrl(src)) { reject(new Error(MSG.decodeFailed)); return; }
+var img = new Image();
+img.onload = function () { resolve(img); };
+img.onerror = function () { reject(new Error(MSG.decodeFailed)); };
+img.src = src;
+});
+}
+async function ensureImagesLoaded() {
+var ids = Object.keys(state.images);
+for (var i = 0; i < ids.length; i += 1) {
+var id = ids[i];
+if (state.imageEls.has(id)) continue;
+try {
+var img = await loadImageFromSrc(state.images[id].dataUrl);
+if (imageLimitWarning(img.naturalWidth || img.width, img.naturalHeight || img.height)) continue;
+state.imageEls.set(id, img);
+} catch (err) {
+}
+}
+}
+async function handleImageFile(file, mode) {
+if (!file) return;
+var pre = checkImageFile({ type: file.type, size: file.size });
+if (pre) { setStatus(pre, "err"); return; }
+if (mode === "layer" && state.design.layers.length >= MAX_LAYERS) { setStatus(MSG.layerLimitShort, "err"); return; }
+try {
+var dataUrl = await readFileAsDataURL(file);
+var img = await loadImageFromSrc(dataUrl);
+var w = img.naturalWidth || img.width;
+var h = img.naturalHeight || img.height;
+var warn = imageLimitWarning(w, h);
+if (warn) { setStatus(warn, "err"); return; }
+var id = makeId("img");
+state.images[id] = { dataUrl: dataUrl, width: w, height: h, name: (file.name || "image").slice(0, MAX_NAME_CHARS) };
+state.imageEls.set(id, img);
+if (mode === "background") {
+pushUndo();
+state.design.bg = Object.assign({}, state.design.bg, { type: "photo", imageId: id, fit: "cover", zoom: 1, offsetX: 0, offsetY: 0, color: state.design.bg.color || "#ffffff" });
+state.selectedId = null;
+state.redoStack = [];
+renderAll();
+setStatus(MSG.bgAdded + w + "×" + h + MSG.bgAddedTail, "ok");
+} else {
+var W = state.design.width;
+var H = state.design.height;
+var sc = Math.min((W * 0.7) / w, (H * 0.7) / h);
+var lw = Math.max(MIN_LAYER_SIZE, Math.round(w * sc));
+var lh = Math.max(MIN_LAYER_SIZE, Math.round(h * sc));
+var layer = imageLayer({ id: makeId("i"), name: (file.name || "Image").slice(0, MAX_NAME_CHARS), imageId: id, x: Math.round((W - lw) / 2), y: Math.round((H - lh) / 2), w: lw, h: lh });
+pushUndo();
+state.design.layers.push(layer);
+state.selectedId = layer.id;
+state.redoStack = [];
+renderAll();
+setStatus(MSG.imageAdded + w + "×" + h + MSG.imageAddedTail, "ok");
+}
+} catch (err) {
+setStatus(err && err.message ? err.message : MSG.decodeFailed, "err");
+}
+}
+function downloadBlob(blob, filename) {
+var url = URL.createObjectURL(blob);
+var a = document.createElement("a");
+a.href = url;
+a.download = filename;
+document.body.appendChild(a);
+a.click();
+a.remove();
+setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+}
+async function exportImage() {
+var fmt = $("formatSelect").value === "jpg" ? "jpg" : "png";
+var btn = $("exportBtn");
+btn.disabled = true;
+setStatus(MSG.rendering, "");
+await new Promise(function (r) { setTimeout(r, 20); });
+try {
+var design = state.design;
+var canvas = document.createElement("canvas");
+canvas.width = design.width;
+canvas.height = design.height;
+var ctx = canvas.getContext("2d");
+if (fmt === "jpg") {
+ctx.fillStyle = "#ffffff";
+ctx.fillRect(0, 0, design.width, design.height);
+}
+renderDesign(ctx, design, getImg);
+var quality = clamp(toFinite($("qualityRange").value, 0.9), MIN_QUALITY, MAX_QUALITY);
+var mime = fmt === "jpg" ? "image/jpeg" : "image/png";
+var blob = await new Promise(function (resolve) { canvas.toBlob(resolve, mime, fmt === "jpg" ? quality : undefined); });
+if (!blob) throw new Error(MSG.exportNoBlob);
+var preset = getPreset(design.presetId);
+var filename = exportFilename(preset, fmt, new Date());
+downloadBlob(blob, filename);
+setStatus(MSG.exported + filename + " (" + design.width + "×" + design.height + ")" + MSG.exportedTail, "ok");
+} catch (err) {
+setStatus(err && err.message ? err.message : MSG.exportFailed, "err");
+} finally {
+btn.disabled = false;
+}
+}
+function saveProject() {
+var text = serializeProject(state.design, state.images);
+var filename = projectFilename(new Date());
+downloadBlob(new Blob([text], { type: "application/json" }), filename);
+setStatus(MSG.saved + filename + MSG.savedTail, "ok");
+}
+async function importProjectFile(file) {
+if (!file) return;
+try {
+if (file.size > MAX_PROJECT_BYTES) throw new Error(MSG.projectTooBig);
+var text = await file.text();
+var parsed = parseProject(text);
+pushUndo();
+state.design = parsed.design;
+state.images = parsed.images;
+state.selectedId = null;
+state.imageEls.clear();
+await ensureImagesLoaded();
+state.redoStack = [];
+renderAll();
+setStatus(MSG.imported + (file.name || "project").slice(0, MAX_NAME_CHARS), "ok");
+} catch (err) {
+setStatus(err && err.message ? err.message : MSG.importFailed, "err");
+}
+}
+function designPoint(e) {
+var rect = $("canvas").getBoundingClientRect();
+return {
+x: ((e.clientX - rect.left) / rect.width) * state.design.width,
+y: ((e.clientY - rect.top) / rect.height) * state.design.height
+};
+}
+function hitLayer(pt, scale) {
+var pad = 8 / scale;
+for (var i = state.design.layers.length - 1; i >= 0; i -= 1) {
+var layer = state.design.layers[i];
+var b = layerBounds(layer, measureFor(layer));
+if (pt.x >= b.x - pad && pt.x <= b.x + b.w + pad && pt.y >= b.y - pad && pt.y <= b.y + b.h + pad) return layer;
+}
+return null;
+}
+function replaceLayer(layer) {
+var idx = state.design.layers.findIndex(function (l) { return l.id === layer.id; });
+if (idx >= 0) state.design.layers[idx] = layer;
+}
+function syncBgInputs() {
+var bg = state.design.bg;
+setVal($("bgOffsetX"), String(Math.round(bg.offsetX || 0)));
+setVal($("bgOffsetY"), String(Math.round(bg.offsetY || 0)));
+$("bgOffsetXVal").textContent = Math.round(bg.offsetX || 0) + " px";
+$("bgOffsetYVal").textContent = Math.round(bg.offsetY || 0) + " px";
+}
+function onPointerDown(e) {
+if (e.button !== 0) return;
+e.preventDefault();
+var canvas = $("canvas");
+try { canvas.setPointerCapture(e.pointerId); } catch (err) {   }
+var pt = designPoint(e);
+var scale = state.previewScale || 1;
+var sel = getSelected();
+if (sel) {
+var b = layerBounds(sel, measureFor(sel));
+var tol = 16 / scale;
+if (Math.abs(pt.x - (b.x + b.w)) <= tol && Math.abs(pt.y - (b.y + b.h)) <= tol) {
+state.drag = { mode: "resize", id: sel.id, start: pt, startLayer: JSON.parse(JSON.stringify(sel)), pushed: false };
+return;
+}
+}
+var hit = hitLayer(pt, scale);
+if (hit) {
+state.selectedId = hit.id;
+renderPreview();
+renderLayers();
+renderInspector();
+state.drag = { mode: "move", id: hit.id, start: pt, startLayer: JSON.parse(JSON.stringify(hit)), pushed: false };
+return;
+}
+if (state.design.bg.type === "photo" && state.design.bg.imageId) {
+state.drag = { mode: "pan", start: pt, startBg: Object.assign({}, state.design.bg), pushed: false };
+return;
+}
+selectLayer(null);
+}
+function onPointerMove(e) {
+var drag = state.drag;
+if (!drag) return;
+var pt = designPoint(e);
+var dx = pt.x - drag.start.x;
+var dy = pt.y - drag.start.y;
+if (!drag.pushed) {
+if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
+pushUndo();
+drag.pushed = true;
+}
+if (drag.mode === "move") {
+replaceLayer(moveLayer(drag.startLayer, dx, dy, state.design, measureFor(drag.startLayer)));
+} else if (drag.mode === "resize") {
+replaceLayer(resizeLayer(drag.startLayer, dx, dy, state.design, measureFor(drag.startLayer)));
+} else if (drag.mode === "pan") {
+state.design.bg.offsetX = drag.startBg.offsetX + dx;
+state.design.bg.offsetY = drag.startBg.offsetY + dy;
+syncBgInputs();
+}
+renderPreview();
+}
+function onPointerUp() {
+var drag = state.drag;
+if (!drag) return;
+state.drag = null;
+if (drag.pushed) {
+state.redoStack = [];
+renderAll();
+}
+}
+function bindTopEvents() {
+$("presetSelect").addEventListener("change", function () { setPreset($("presetSelect").value); });
+$("memeBtn").addEventListener("click", applyMeme);
+$("undoBtn").addEventListener("click", undo);
+$("redoBtn").addEventListener("click", redo);
+$("newBtn").addEventListener("click", newDesign);
+}
+function bindBackgroundEvents() {
+$("bgType").addEventListener("change", function () { mutate(function () { state.design.bg.type = $("bgType").value; }); });
+$("bgColor").addEventListener("input", function () { mutate(function () { state.design.bg.color = safeColor($("bgColor").value, "#0b6a7a"); }, "bgColor"); });
+$("bgColor2").addEventListener("input", function () { mutate(function () { state.design.bg.color2 = safeColor($("bgColor2").value, "#0f172a"); }, "bgColor2"); });
+$("bgAngle").addEventListener("input", function () { mutate(function () { state.design.bg.angle = clamp(toFinite($("bgAngle").value, 135), 0, 360); }, "bgAngle"); });
+$("bgChooseBtn").addEventListener("click", function () { $("bgFile").click(); });
+$("bgFile").addEventListener("change", function (e) {
+var f = e.target.files && e.target.files[0];
+handleImageFile(f, "background");
+e.target.value = "";
+});
+$("bgFit").addEventListener("change", function () { mutate(function () { state.design.bg.fit = $("bgFit").value === "contain" ? "contain" : "cover"; }); });
+$("bgZoom").addEventListener("input", function () { mutate(function () { state.design.bg.zoom = clamp(toFinite($("bgZoom").value, 1), MIN_BG_ZOOM, MAX_BG_ZOOM); }, "bgZoom"); });
+$("bgOffsetX").addEventListener("input", function () { mutate(function () { state.design.bg.offsetX = clamp(toFinite($("bgOffsetX").value, 0), -MAX_CANVAS_PX, MAX_CANVAS_PX); }, "bgOffsetX"); });
+$("bgOffsetY").addEventListener("input", function () { mutate(function () { state.design.bg.offsetY = clamp(toFinite($("bgOffsetY").value, 0), -MAX_CANVAS_PX, MAX_CANVAS_PX); }, "bgOffsetY"); });
+$("bgResetBtn").addEventListener("click", function () {
+mutate(function () { state.design.bg.zoom = 1; state.design.bg.offsetX = 0; state.design.bg.offsetY = 0; });
+});
+}
+function bindAddEvents() {
+document.querySelectorAll("[data-add]").forEach(function (btn) {
+btn.addEventListener("click", function () {
+var kind = btn.dataset.add;
+if (kind === "text") addText();
+else if (kind === "image") $("imgFile").click();
+else addShape(kind);
+});
+});
+$("imgFile").addEventListener("change", function (e) {
+var f = e.target.files && e.target.files[0];
+handleImageFile(f, "layer");
+e.target.value = "";
+});
+}
+function bindLayerEvents() {
+$("dupBtn").addEventListener("click", duplicateSelected);
+$("delBtn").addEventListener("click", deleteSelected);
+$("forwardBtn").addEventListener("click", function () { moveOrder(1); });
+$("backBtn").addEventListener("click", function () { moveOrder(-1); });
+}
+function bindInspectorEvents() {
+$("inspText").addEventListener("input", function () {
+var sel = getSelected();
+if (!sel || sel.type !== "text") return;
+var value = $("inspText").value.slice(0, MAX_TEXT_LEN);
+mutate(function () { sel.text = value; }, "text-" + sel.id);
+});
+$("inspFont").addEventListener("change", function () {
+var sel = getSelected();
+if (sel && sel.type === "text") mutate(function () { sel.font = getFont($("inspFont").value).id; });
+});
+$("inspWeight").addEventListener("change", function () {
+var sel = getSelected();
+if (sel && sel.type === "text") mutate(function () { sel.weight = $("inspWeight").value === "normal" ? "normal" : "bold"; });
+});
+$("inspSize").addEventListener("input", function () {
+var sel = getSelected();
+if (!sel || sel.type !== "text") return;
+var value = clamp(toFinite($("inspSize").value, MIN_FONT_PX), MIN_FONT_PX, MAX_FONT_PX);
+mutate(function () { sel.size = value; }, "size-" + sel.id);
+});
+$("inspColor").addEventListener("input", function () {
+var sel = getSelected();
+if (!sel || sel.type !== "text") return;
+var value = safeColor($("inspColor").value, "#ffffff");
+mutate(function () { sel.color = value; }, "color-" + sel.id);
+});
+$("inspOutlineWidth").addEventListener("input", function () {
+var sel = getSelected();
+if (!sel || sel.type !== "text") return;
+var value = clamp(toFinite($("inspOutlineWidth").value, 0), 0, MAX_OUTLINE_PX);
+mutate(function () { sel.outlineWidth = value; }, "ow-" + sel.id);
+});
+$("inspOutlineColor").addEventListener("input", function () {
+var sel = getSelected();
+if (!sel || sel.type !== "text") return;
+var value = safeColor($("inspOutlineColor").value, "#000000");
+mutate(function () { sel.outlineColor = value; }, "oc-" + sel.id);
+});
+$("inspAlign").addEventListener("change", function () {
+var sel = getSelected();
+if (sel && sel.type === "text") mutate(function () { sel.align = ["left", "center", "right"].indexOf($("inspAlign").value) >= 0 ? $("inspAlign").value : "left"; });
+});
+$("inspBgOn").addEventListener("change", function () {
+var sel = getSelected();
+if (sel && sel.type === "text") mutate(function () { sel.bgColor = $("inspBgOn").checked ? safeColor($("inspBgColor").value, "#f59e0b") : null; });
+});
+$("inspBgColor").addEventListener("input", function () {
+var sel = getSelected();
+if (!sel || sel.type !== "text" || !sel.bgColor) return;
+var value = safeColor($("inspBgColor").value, "#f59e0b");
+mutate(function () { sel.bgColor = value; }, "bg-" + sel.id);
+});
+$("inspUppercase").addEventListener("change", function () {
+var sel = getSelected();
+if (sel && sel.type === "text") mutate(function () { sel.uppercase = $("inspUppercase").checked; });
+});
+$("inspAutoFit").addEventListener("change", function () {
+var sel = getSelected();
+if (sel && sel.type === "text") mutate(function () { sel.autoFit = $("inspAutoFit").checked; });
+});
+$("shapeFill").addEventListener("input", function () {
+var sel = getSelected();
+if (!sel || sel.type !== "shape") return;
+var value = safeColor($("shapeFill").value, "#f59e0b");
+mutate(function () { sel.fill = value; }, "sf-" + sel.id);
+});
+$("shapeStroke").addEventListener("input", function () {
+var sel = getSelected();
+if (!sel || sel.type !== "shape") return;
+var value = safeColor($("shapeStroke").value, "#000000");
+mutate(function () { sel.stroke = value; }, "ss-" + sel.id);
+});
+$("shapeStrokeWidth").addEventListener("input", function () {
+var sel = getSelected();
+if (!sel || sel.type !== "shape") return;
+var value = clamp(toFinite($("shapeStrokeWidth").value, 0), 0, MAX_STROKE_PX);
+mutate(function () { sel.strokeWidth = value; }, "sw-" + sel.id);
+});
+}
+function bindExportEvents() {
+$("formatSelect").addEventListener("change", updateFormatUI);
+$("qualityRange").addEventListener("input", updateFormatUI);
+$("exportBtn").addEventListener("click", exportImage);
+$("saveProjectBtn").addEventListener("click", saveProject);
+$("importProjectBtn").addEventListener("click", function () { $("projectFile").click(); });
+$("projectFile").addEventListener("change", function (e) {
+var f = e.target.files && e.target.files[0];
+importProjectFile(f);
+e.target.value = "";
+});
+}
+function bindCanvasEvents() {
+var canvas = $("canvas");
+canvas.addEventListener("pointerdown", onPointerDown);
+canvas.addEventListener("pointermove", onPointerMove);
+canvas.addEventListener("pointerup", onPointerUp);
+canvas.addEventListener("pointercancel", onPointerUp);
+window.addEventListener("resize", function () { requestAnimationFrame(renderPreview); });
+}
+function onKeyDown(e) {
+if (isTextInput(e.target)) return;
+var mod = e.ctrlKey || e.metaKey;
+var key = String(e.key).toLowerCase();
+if (mod && key === "z") {
+e.preventDefault();
+if (e.shiftKey) redo(); else undo();
+return;
+}
+if (mod && key === "y") {
+e.preventDefault();
+redo();
+return;
+}
+if (e.key === "Delete" || e.key === "Backspace") {
+if (state.selectedId) {
+e.preventDefault();
+deleteSelected();
+}
+return;
+}
+if (e.key === "Escape") {
+selectLayer(null);
+return;
+}
+if (state.selectedId && String(e.key).indexOf("Arrow") === 0) {
+e.preventDefault();
+var step = e.shiftKey ? NUDGE_BIG_STEP_PX : NUDGE_STEP_PX;
+if (e.key === "ArrowLeft") nudgeSelected(-step, 0);
+else if (e.key === "ArrowRight") nudgeSelected(step, 0);
+else if (e.key === "ArrowUp") nudgeSelected(0, -step);
+else if (e.key === "ArrowDown") nudgeSelected(0, step);
+}
+}
+function buildStaticOptions() {
+var ps = $("presetSelect");
+ps.replaceChildren();
+for (var i = 0; i < PRESETS.length; i += 1) {
+var opt = document.createElement("option");
+opt.value = PRESETS[i].id;
+opt.textContent = PRESETS[i].name + " — " + PRESETS[i].w + "×" + PRESETS[i].h;
+ps.appendChild(opt);
+}
+var fs = $("inspFont");
+fs.replaceChildren();
+for (var j = 0; j < FONTS.length; j += 1) {
+var fopt = document.createElement("option");
+fopt.value = FONTS[j].id;
+fopt.textContent = FONTS[j].label;
+fs.appendChild(fopt);
+}
+}
+function bindEvents() {
+bindTopEvents();
+bindBackgroundEvents();
+bindAddEvents();
+bindLayerEvents();
+bindInspectorEvents();
+bindExportEvents();
+bindCanvasEvents();
+document.addEventListener("keydown", onKeyDown);
+}
+function applyTheme(theme) {
+document.documentElement.dataset.theme = theme;
+$("themeBtn").setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
+$("themeLabel").textContent = theme === "dark" ? "Light" : "Dark";
+}
+function initTheme() {
+var choice = null;
+var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+applyTheme(mq && mq.matches ? "dark" : "light");
+if (mq) {
+var followSystem = function (ev) { if (!choice) applyTheme(ev.matches ? "dark" : "light"); };
+if (mq.addEventListener) mq.addEventListener("change", followSystem);
+else if (mq.addListener) mq.addListener(followSystem);
+}
+$("themeBtn").addEventListener("click", function () {
+var current = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+choice = current === "dark" ? "light" : "dark";
+applyTheme(choice);
+});
+}
+function hideWebOnlyOnFile() {
+if (location.protocol !== "file:") return;
+document.querySelectorAll("[data-web-only]").forEach(function (el) { el.hidden = true; });
+document.querySelectorAll(".brand, a[data-category]").forEach(function (a) { a.removeAttribute("href"); });
+}
+function init() {
+buildStaticOptions();
+state.design = starterDesign("youtube");
+bindEvents();
+renderAll();
+setStatus(MSG.ready, "");
+}
+initTheme();
+hideWebOnlyOnFile();
+init();
+</script></body></html>

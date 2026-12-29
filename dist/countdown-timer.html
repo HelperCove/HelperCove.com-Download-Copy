@@ -1,0 +1,1095 @@
+<!--
+================================================================================
+ZONE 1: METADATA & AUDIT RECEIPT (HelperCove v2)
+Tool Name:        Countdown Timer / Stopwatch
+Tool Slug:        countdown-timer
+Version:          2.0.0
+License:          GNU AGPL-3.0 (Public Utility - Zero Ads, Zero Tracking)
+Formula/Source:   Live helpercove.com CountdownTimer assets/timer.js + app.js (2026-12-17): timestamp timing (Date.now, performance.now), Web Audio beep, Intl.DateTimeFormat, Pomodoro rounds
+CSP profile:      P0 (connect-src 'none')
+Model(s):         none
+Audit Receipt:
+  Builder+Annotator: Freebuff Desktop (Step 1 BUILDER, batch-13)  2026-12-26  reports/review/countdown-timer-build.md
+  Lead:      pending  2026-12-26  pending  findings 0 / fixed 0 / accepted 0
+  Security:  pending  2026-12-26  pending  rounds 0
+  QA:        pending  2026-12-26  pending  Big5 pending  Fallback n/a
+  Fix rounds: 0    Final sign-off: pending
+SHA-256 (dist):   30231a8f18448bce3dbebd5b68909052195a9da7a302bbca50408ac63c60534b
+================================================================================
+-->
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Countdown Timer / Stopwatch - HelperCove (Private, Offline)</title><style>
+/* ===== ZONE 2 START: CSS (system fonts, high contrast) ===== */
+:root{color-scheme:light;--bg:#ffffff;--ink:#111111;--muted:#404040;--line:#111111;--link:#0849b8;--accent:#111111;--on-accent:#ffffff;--focus:#0849b8;--logo-wave:#ffffff;--ok:#0d6330;--err:#a8201a;--warn:#9c3d00;--c-pdf:#a8201a;--on-pdf:#ffffff;--c-img:#0849b8;--on-img:#ffffff;--c-av:#0d6330;--on-av:#ffffff;--c-text:#1f1f1f;--on-text:#ffffff;--c-money:#ffc21a;--on-money:#000000;--c-work:#9c3d00;--on-work:#ffffff;--c-home:#005d66;--on-home:#ffffff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121212;--ink:#ffffff;--muted:#cccccc;--line:#ffffff;--link:#93bbff;--accent:#ffffff;--on-accent:#000000;--focus:#ffc21a;--logo-wave:#000000;--ok:#74dd93;--err:#ff9a92;--warn:#ffc21a;--c-pdf:#ff9a92;--on-pdf:#000000;--c-img:#93bbff;--on-img:#000000;--c-av:#74dd93;--on-av:#000000;--c-text:#e8e8e8;--on-text:#000000;--c-money:#ffc21a;--on-money:#000000;--c-work:#ffa566;--on-work:#000000;--c-home:#63d6e0;--on-home:#000000}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121212;--ink:#ffffff;--muted:#cccccc;--line:#ffffff;--link:#93bbff;--accent:#ffffff;--on-accent:#000000;--focus:#ffc21a;--logo-wave:#000000;--ok:#74dd93;--err:#ff9a92;--warn:#ffc21a;--c-pdf:#ff9a92;--on-pdf:#000000;--c-img:#93bbff;--on-img:#000000;--c-av:#74dd93;--on-av:#000000;--c-text:#e8e8e8;--on-text:#000000;--c-money:#ffc21a;--on-money:#000000;--c-work:#ffa566;--on-work:#000000;--c-home:#63d6e0;--on-home:#000000}
+:root{--body:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--display:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--r:14px;--bw:2px;--max:1120px}
+.hue-pdf{--hue:var(--c-pdf);--on-hue:var(--on-pdf)}
+.hue-img{--hue:var(--c-img);--on-hue:var(--on-img)}
+.hue-av{--hue:var(--c-av);--on-hue:var(--on-av)}
+.hue-text{--hue:var(--c-text);--on-hue:var(--on-text)}
+.hue-money{--hue:var(--c-money);--on-hue:var(--on-money)}
+.hue-work{--hue:var(--c-work);--on-hue:var(--on-work)}
+.hue-home{--hue:var(--c-home);--on-hue:var(--on-home)}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 var(--body);overflow-wrap:break-word}
+a{color:var(--link);text-underline-offset:.18em}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0 0 .5em;text-wrap:balance}
+h1{font-weight:900;letter-spacing:-.02em}
+h2{font-weight:800}
+button,input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:var(--bw) solid var(--line);border-radius:var(--r);min-height:44px}
+input,select,textarea{padding:.45rem .7rem;width:100%}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+input[type=range]{padding:0;border:0;accent-color:var(--accent)}
+input[type=checkbox],input[type=radio]{width:auto;min-height:0}
+button,.pill{cursor:pointer;padding:.5rem 1rem;font-weight:700;border-radius:28px}
+button:disabled{cursor:not-allowed;border-style:dashed;background:var(--bg);color:var(--muted);border-color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;border:var(--bw) solid var(--line);color:var(--ink);text-decoration:none}
+.btn-main{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.actions .btn-main{background:var(--hue);color:var(--on-hue);border-color:var(--hue);min-height:56px;font-size:1.1rem;flex:1 1 220px}
+.hue-money .actions .btn-main{border-color:var(--line)}
+.actions .btn-main:disabled{background:var(--bg);color:var(--muted);border-color:var(--muted)}
+button:hover,.pill:hover,summary:hover{text-decoration:underline;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.skip{position:absolute;left:8px;top:-90px;background:var(--bg);color:var(--ink);border:3px solid var(--ink);padding:.6rem 1rem;z-index:9;font-weight:700}
+.skip:focus{top:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding-inline:16px}
+.head{border-bottom:2px solid var(--line)}
+.head .wrap{display:flex;align-items:center;gap:.5rem .9rem;flex-wrap:wrap;padding-block:12px}
+.brand{display:flex;align-items:center;gap:.55rem;font:800 1.3rem/1 var(--display);color:inherit;text-decoration:none;margin-right:auto}
+.head nav a{color:inherit;font-weight:600}
+@media(max-width:420px){.head .wrap{gap:8px}.brand{font-size:1.1rem;gap:.35rem}.brand svg{width:26px;height:26px}.head button{padding-inline:.6rem}.head nav a{font-size:.92rem}}
+.band{background:var(--hue);color:var(--on-hue);padding-block:24px;margin-bottom:24px}
+.band h1{margin:0 0 .2em;font-size:clamp(2rem,7vw,3rem)}
+.band p{margin:0;font-size:1.1rem}
+.band a{color:inherit;font-weight:700}
+.band :focus-visible{outline-color:var(--on-hue)}
+.controls{border:3px solid var(--line);border-radius:var(--r);padding:16px}
+.stage{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.stage.two{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}}
+.fields{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.fields>*{min-width:0}
+.fields .full{grid-column:1/-1}
+label,.lab{display:block;font-weight:700;margin-bottom:.25rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-width:56px;padding-inline:.6rem}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.note{color:var(--muted);font-size:.92rem}
+.status.ok{color:var(--ok)}
+.status.err{color:var(--err);font-weight:700}
+.warn{color:var(--warn);font-weight:700}
+.keep{border:3px solid var(--line);border-radius:var(--r);padding:16px;margin-top:28px;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+.keep p{margin:0}
+.keep h2{margin:0;font-size:1.2rem}
+.get{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.inspect{font-size:.85rem}
+.prose{max-width:68ch;margin-top:32px}
+.prose table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;vertical-align:top;padding:.5rem .6rem .5rem 0;border-bottom:1px solid var(--line)}
+details{border:var(--bw) solid var(--line);border-radius:var(--r);margin-bottom:10px}
+summary{cursor:pointer;padding:.75rem .9rem;font-weight:700;min-height:44px}
+details>p{margin:0;padding:0 .9rem .9rem;max-width:68ch}
+.foot{margin-top:40px;padding-block:24px 32px;border-top:var(--bw) solid var(--line)}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+/* Page-specific CSS (shared variables only) */
+.status{margin-top:.75rem;min-height:1.4em}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tab{padding:.45rem 1rem;min-height:44px}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.display{font:900 clamp(2.4rem,11vw,4.4rem)/1.1 var(--display);font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin:8px 0 4px;white-space:nowrap;overflow-wrap:normal}
+.sub{font-weight:700;margin:0 0 8px}
+.fields.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.check{display:flex;align-items:center;gap:.5rem;font-weight:700;margin:.6rem 0}
+.check input{width:auto;min-height:0}
+.laps{list-style:none;margin:0;padding:0}
+.laps li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding:.4rem 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.tag{font-size:.82rem;font-weight:700;border:2px solid var(--line);border-radius:8px;padding:0 .35rem;margin-left:.4rem;white-space:nowrap}
+.tag.fast{color:var(--ok)}
+.tag.slow{color:var(--err)}
+.world{list-style:none;margin:0;padding:0}
+.world li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 12px;padding:.45rem 0;border-bottom:1px solid var(--line)}
+.w-city{font-weight:700}
+.w-day{color:var(--muted);font-size:.9rem}
+.w-time{font-weight:700;font-variant-numeric:tabular-nums}
+.flash{outline:4px solid var(--err);outline-offset:4px;border-radius:8px}
+.hint{margin:.5rem 0 0}
+kbd{border:2px solid var(--line);border-radius:6px;padding:0 .3rem;font:inherit;font-size:.9em}
+/* ===== ZONE 2 END ===== */
+</style></head><body class="tool hue-work"><a class="skip" href="#main">Skip to content</a><header class="head"><div class="wrap"><a class="brand" href="index.html" data-home><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" rx="7" fill="currentColor"/><path d="M7 21c3-8 7-8 9-2s6 6 9-3" fill="none" stroke="var(--logo-wave)" stroke-width="3" stroke-linecap="round"/></svg><span>HelperCove</span></a><nav aria-label="Site" data-web-only><a href="index.html">All tools</a></nav><button type="button" id="themeBtn" aria-label="Switch to dark theme"><span id="themeLabel">Dark</span></button></div></header><main id="main" tabindex="-1"><div class="band"><div class="wrap"><p><a href="index.html#math" data-category>Math and time</a></p><h1>Countdown Timer / Stopwatch</h1><p>Countdown, stopwatch with laps, Pomodoro timer and world clock. Timestamp timing stays accurate in a background tab. Runs only in your browser.</p></div></div><div class="wrap"><section class="stage" aria-label="Tool workspace"><div class="controls"><div class="tabs" role="tablist" aria-label="Timer modes"><button type="button" class="tab" id="tab-countdown" role="tab" aria-selected="true" aria-controls="panel-countdown" data-tab="countdown">Countdown</button><button type="button" class="tab" id="tab-stopwatch" role="tab" aria-selected="false" aria-controls="panel-stopwatch" data-tab="stopwatch" tabindex="-1">Stopwatch</button><button type="button" class="tab" id="tab-pomodoro" role="tab" aria-selected="false" aria-controls="panel-pomodoro" data-tab="pomodoro" tabindex="-1">Pomodoro</button><button type="button" class="tab" id="tab-clock" role="tab" aria-selected="false" aria-controls="panel-clock" data-tab="clock" tabindex="-1">World Clock</button></div><section class="panel" id="panel-countdown" role="tabpanel" aria-labelledby="tab-countdown"><div class="display" id="cdDisplay" role="timer" aria-live="off">00:05</div><div class="chips" role="group" aria-label="Quick presets"><button type="button" data-min="1">1 min</button><button type="button" data-min="3">3 min</button><button type="button" data-min="5">5 min</button><button type="button" data-min="10">10 min</button><button type="button" data-min="15">15 min</button><button type="button" data-min="25">25 min</button><button type="button" data-min="45">45 min</button><button type="button" data-min="60">60 min</button></div><div class="fields three"><div><label for="cdH">Hours</label><input id="cdH" type="number" inputmode="numeric" min="0" max="999" step="1" value="0"></div><div><label for="cdM">Minutes</label><input id="cdM" type="number" inputmode="numeric" min="0" max="999" step="1" value="5"></div><div><label for="cdS">Seconds</label><input id="cdS" type="number" inputmode="numeric" min="0" max="999" step="1" value="0"></div></div><div><label for="cdLabel">Label (optional)</label><input id="cdLabel" type="text" maxlength="80" placeholder="Tea, workout, exam..." autocomplete="off"></div><div class="actions"><button type="button" class="btn-main" id="cdStart">Start</button><button type="button" id="cdReset">Reset</button></div><p class="note hint">Keyboard: <kbd>Space</kbd> start or pause, <kbd>R</kbd> reset, <kbd>Esc</kbd> reset (ignored while typing in a field).</p></section><section class="panel" id="panel-stopwatch" role="tabpanel" aria-labelledby="tab-stopwatch" hidden><div class="display" id="swDisplay" role="timer">00:00.000</div><p class="note" id="swNote">Lap rows mark the fastest and slowest split once you have two or more laps.</p><div class="actions"><button type="button" class="btn-main" id="swStart">Start</button><button type="button" id="swLap" disabled>Lap</button><button type="button" id="swReset" disabled>Reset</button><button type="button" id="swCopyLaps" disabled>Copy laps</button></div><h2>Laps</h2><ol class="laps" id="swLaps" aria-live="polite"></ol><p class="note hint">Millisecond precision comes from <code>performance.now()</code>.</p></section><section class="panel" id="panel-pomodoro" role="tabpanel" aria-labelledby="tab-pomodoro" hidden><p class="sub" id="pomoPhase">Focus · Round 1</p><div class="display" id="pomoDisplay" role="timer">25:00</div><div><label for="pomoTask">Focus task (optional)</label><input id="pomoTask" type="text" maxlength="80" placeholder="Write the report..." autocomplete="off"></div><div class="fields"><div><label for="pomoWork">Focus (min)</label><input id="pomoWork" type="number" inputmode="numeric" min="1" max="180" step="1" value="25"></div><div><label for="pomoShort">Short break (min)</label><input id="pomoShort" type="number" inputmode="numeric" min="1" max="60" step="1" value="5"></div><div><label for="pomoLong">Long break (min)</label><input id="pomoLong" type="number" inputmode="numeric" min="1" max="120" step="1" value="15"></div><div><label for="pomoRounds">Long break every</label><input id="pomoRounds" type="number" inputmode="numeric" min="2" max="12" step="1" value="4"></div></div><label class="check"><input type="checkbox" id="pomoAuto"><span>Auto-start the next phase</span></label><div class="actions"><button type="button" class="btn-main" id="pomoStart">Start focus</button><button type="button" id="pomoResetPhase">Reset phase</button><button type="button" id="pomoSkip">Skip phase</button><button type="button" id="pomoResetAll">Reset all</button></div><p class="note" id="pomoToday">Completed focus rounds today: 0</p><p class="note hint">Keyboard: <kbd>Space</kbd> start or pause, <kbd>R</kbd> reset phase, <kbd>Esc</kbd> reset all (ignored while typing in a field).</p></section><section class="panel" id="panel-clock" role="tabpanel" aria-labelledby="tab-clock" hidden><p class="note">Local world clock using your device clock and built-in time zone data.</p><ul class="world" id="worldClock"></ul></section><div id="status-msg" class="status" role="status" aria-live="polite"></div><div class="actions"><button type="button" id="copySummary">Copy summary</button><button type="button" id="downloadSummary">Download summary (.txt)</button></div></div></section><div class="keep" data-web-only><div><h2>Keep a copy</h2><p>One file. Works without internet.</p><p class="note">Running v2.0.0 — check helpercove.com for updates.</p></div><div class="get"><a class="pill" href="countdown-timer.html" download="helpercove-countdown-timer.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>Download this tool</a><a class="inspect" href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/src/countdown-timer.html" rel="noopener noreferrer">Inspect Annotated Source</a></div></div><section class="prose" aria-label="About this tool"><h2>How it works</h2><p>Pick a mode: Countdown for a set duration, Stopwatch for elapsed time and laps, Pomodoro for focus blocks and breaks, or World Clock for quick city times. The countdown and Pomodoro timers compute the remaining time from the start time and the clock, not from a count of ticks. That keeps them accurate when the browser slows a background tab. The stopwatch uses <code>performance.now()</code> for millisecond precision.</p><h2>Accuracy and honest limits</h2><p><strong>Timers run only while this page is open in a tab.</strong> Closing the browser or the tab stops the timer. A phone that fully suspends the browser may stop sound. The beep is made locally with the Web Audio API; no audio file is loaded and no request leaves your device.</p><p><strong>Limits:</strong> hours up to 999, minutes and seconds up to 999 each, label and task up to 80 characters. Pomodoro focus is 1 to 180 minutes, short break 1 to 60, long break 1 to 120, and a long break comes every 2 to 12 focus rounds.</p><h2>Privacy and offline use</h2><p>Nothing is uploaded, stored or sent. The page makes no network requests and the browser blocks them (connect-src 'none'). The completed-focus count for today lives in memory only: it resets when you reload the page. A browser notification and the screen wake lock from the old page are not included here.</p><p>One optional link: a page opened from the website reads <code>?duration=</code> (seconds) and <code>?label=</code> from its address to load a shared countdown. Nothing is sent anywhere to do that.</p></section></div></main><footer class="foot"><div class="wrap"><p><a href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/audit/countdown-timer/AUDIT.md" rel="noopener noreferrer">View Audit Ledger</a></p><details><summary>Verify privacy</summary><p>Press F12 &rarr; Network &rarr; run the tool &rarr; confirm 0 requests. The browser itself blocks any network call (connect-src 'none'). You can disconnect Wi-Fi and it still works.</p></details><details><summary>Support HelperCove (optional, no ads)</summary><p>Free public utility software. Support is optional: GitHub Sponsors or Ko-fi. No popups, no account walls.</p></details></div></footer><script>
+"use strict";
+const MAX_HOURS = 999;
+const MAX_MINUTES = 999;
+const MAX_SECONDS = 999;
+const MAX_LABEL_CHARS = 80;
+const MAX_TASK_CHARS = 80;
+const MAX_LAPS = 500;
+const MAX_SHARE_SECONDS = (MAX_HOURS * 3600) + (59 * 60) + 59;
+const MAX_DURATION_MS = MAX_SHARE_SECONDS * 1000;
+const POMO_WORK = { min: 1, max: 180, def: 25 };
+const POMO_SHORT = { min: 1, max: 60, def: 5 };
+const POMO_LONG = { min: 1, max: 120, def: 15 };
+const POMO_ROUNDS = { min: 2, max: 12, def: 4 };
+const TICK_MS = 100;
+const FLASH_MS = 700;
+const POMO_FLASH_MS = 1400;
+const BEEP_HZ_HIGH = 880;
+const BEEP_HZ_LOW = 660;
+const BEEP_TIMES_UP = 3;
+const BEEP_WORK_END = 2;
+const BEEP_BREAK_END = 1;
+const SUMMARY_FILE_NAME = "helpercove-countdown-timer.txt";
+const MSG = {
+errWhole: "Enter whole numbers for hours, minutes, and seconds.",
+errNegative: "Hours, minutes, and seconds cannot be negative.",
+errFraction: "Use whole numbers only.",
+errMinSecMax: "Minutes and seconds must be 999 or less.",
+errHourMax: "Hours must be 999 or less.",
+errZero: "Set a duration greater than zero.",
+errTooLong: "Duration is too long.",
+ready: "Ready. Set a duration or pick a preset.",
+running: "Running.",
+up: "Time is up!",
+upWith: "Time is up: ",
+paused: "Paused at ",
+reset: "Reset. Set a duration or pick a preset.",
+preset: "Preset set: ",
+presetEnd: " min. Press Start.",
+shared: "Shared countdown loaded: ",
+sharedEnd: ". Press Start.",
+swRunning: "Running.",
+swPaused: "Paused at ",
+swLap: "Lap ",
+swLapEnd: " recorded.",
+swReset: "Reset. Press Start to begin timing.",
+lapLimit: "Lap limit reached (500). Reset to start again.",
+lapsCopied: "Laps copied.",
+lapsCopyFail: "Could not copy laps.",
+lapNone: "Lap rows mark the fastest and slowest split once you have two or more laps.",
+lapOne: "1 lap recorded. Add another lap to mark fastest and slowest.",
+lapManyEnd: " laps recorded. Fastest and slowest splits are marked.",
+focus: "Focus",
+shortBreak: "Short break",
+longBreak: "Long break",
+round: "Round ",
+pomoRunning: " running.",
+pomoPaused: "Paused with ",
+pomoPausedEnd: " left.",
+pomoPhaseReset: "Phase reset to ",
+pomoPhaseResetEnd: " minutes.",
+pomoSkippedTo: "Skipped to ",
+pomoSkippedRound: "Skipped to focus round ",
+pomoReset: "Pomodoro reset to round 1.",
+pomoWorkDone: "Focus round complete. Time for a ",
+pomoLongLower: "long break",
+pomoShortLower: "short break",
+pomoBreakDone: "Break over. Ready for focus round ",
+today: "Completed focus rounds today: ",
+copied: "Summary copied.",
+copyFail: "Could not copy the summary.",
+downloaded: "Summary downloaded as ",
+downloadFail: "Could not create the download.",
+startFocus: "Start focus",
+startBreak: "Start break",
+titleSuffix: " — HelperCove",
+titleBreak: "Break time — HelperCove",
+titleFocus: "Focus time — HelperCove",
+flashUp: "⏰ ",
+sep: " · ",
+modeCountdown: "Countdown",
+modeStopwatch: "Stopwatch",
+modePomodoro: "Pomodoro",
+modeClock: "World Clock",
+summaryTitle: "HelperCove Countdown Timer / Stopwatch",
+summaryMode: "Mode: ",
+summaryDuration: "Duration: ",
+summaryLabel: "Label: ",
+summaryRemaining: "Remaining: ",
+summaryStatus: "Status: ",
+summaryElapsed: "Elapsed: ",
+summaryLaps: "Laps:",
+summaryPhase: "Phase: ",
+summaryTask: "Task: ",
+summaryToday: "Completed focus rounds today: ",
+summaryWorld: "World clock:",
+none: "(none)"
+};
+function pad(n, w) {
+var s = String(n);
+while (s.length < w) s = "0" + s;
+return s;
+}
+function parseCountdownInputs(h, m, s) {
+if ([h, m, s].some(function (v) { return v === null || v === undefined || String(v).trim() === ""; })) return { ok: false, ms: 0, error: MSG.errWhole };
+var hh = Number(h), mm = Number(m), ss = Number(s);
+if ([hh, mm, ss].some(function (v) { return !isFinite(v); })) return { ok: false, ms: 0, error: MSG.errWhole };
+if (hh < 0 || mm < 0 || ss < 0) return { ok: false, ms: 0, error: MSG.errNegative };
+if (hh !== Math.floor(hh) || mm !== Math.floor(mm) || ss !== Math.floor(ss)) return { ok: false, ms: 0, error: MSG.errFraction };
+if (mm > MAX_MINUTES || ss > MAX_SECONDS) return { ok: false, ms: 0, error: MSG.errMinSecMax };
+if (hh > MAX_HOURS) return { ok: false, ms: 0, error: MSG.errHourMax };
+var ms = ((hh * 60 + mm) * 60 + ss) * 1000;
+if (ms <= 0) return { ok: false, ms: 0, error: MSG.errZero };
+if (ms > MAX_DURATION_MS) return { ok: false, ms: 0, error: MSG.errTooLong };
+return { ok: true, ms: ms, error: "" };
+}
+function parseShareQuery(search, maxSeconds) {
+var params;
+try { params = new URLSearchParams(search || ""); } catch (e) { return null; }
+if (!params.has("duration")) return null;
+var sec = Number(params.get("duration"));
+if (!isFinite(sec) || sec <= 0) return null;
+var cap = maxSeconds || MAX_SHARE_SECONDS;
+if (sec > cap) return null;
+var label = (params.get("label") || "").slice(0, MAX_LABEL_CHARS);
+return { ms: Math.round(sec * 1000), label: label };
+}
+function formatClock(ms) {
+if (!isFinite(ms) || ms < 0) ms = 0;
+var total = Math.floor(ms / 1000);
+var h = Math.floor(total / 3600);
+var m = Math.floor((total % 3600) / 60);
+var s = total % 60;
+return (h > 0 ? h + ":" + pad(m, 2) : pad(m, 2)) + ":" + pad(s, 2);
+}
+function formatInputParts(ms) {
+var total = Math.floor(Math.max(0, isFinite(ms) ? ms : 0) / 1000);
+return { h: Math.floor(total / 3600), m: Math.floor((total % 3600) / 60), s: total % 60 };
+}
+function createCountdown(durationMs, now) {
+return {
+durationMs: Math.max(0, Math.floor(durationMs)),
+running: false,
+endAt: null,
+remainingMs: Math.max(0, Math.floor(durationMs)),
+startedAt: null,
+finishedAt: (durationMs <= 0 && now != null) ? now : null
+};
+}
+function cdStart(st, now) {
+if (st.running) return st;
+if (st.remainingMs <= 0) return st;
+st.running = true;
+st.endAt = now + st.remainingMs;
+st.startedAt = now;
+st.finishedAt = null;
+return st;
+}
+function cdRemaining(st, now) {
+if (st.running) return Math.max(0, st.endAt - now);
+return Math.max(0, st.remainingMs);
+}
+function cdPause(st, now) {
+if (!st.running) return st;
+st.remainingMs = Math.max(0, st.endAt - now);
+st.running = false;
+st.endAt = null;
+if (st.remainingMs === 0) st.finishedAt = now;
+return st;
+}
+function cdTick(st, now) {
+if (st.running && st.endAt - now <= 0) {
+var endedAt = st.endAt;
+st.remainingMs = 0;
+st.running = false;
+st.endAt = null;
+if (st.finishedAt == null) st.finishedAt = endedAt;
+return { state: st, finished: true, remainingMs: 0 };
+}
+return { state: st, finished: false, remainingMs: cdRemaining(st, now) };
+}
+function cdReset(st) {
+st.running = false;
+st.endAt = null;
+st.remainingMs = st.durationMs;
+st.startedAt = null;
+st.finishedAt = null;
+return st;
+}
+function createStopwatch() {
+return { running: false, startAt: null, accMs: 0, laps: [], lapStartAcc: 0, nextLapId: 1 };
+}
+function swElapsed(st, now) {
+return st.accMs + (st.running ? Math.max(0, now - st.startAt) : 0);
+}
+function swStart(st, now) {
+if (st.running) return st;
+st.running = true;
+st.startAt = now;
+return st;
+}
+function swPause(st, now) {
+if (!st.running) return st;
+st.accMs += Math.max(0, now - st.startAt);
+st.running = false;
+st.startAt = null;
+return st;
+}
+function swReset(st) {
+st.running = false;
+st.startAt = null;
+st.accMs = 0;
+st.laps = [];
+st.lapStartAcc = 0;
+st.nextLapId = 1;
+return st;
+}
+function swLap(st, now) {
+if (!st.running || st.laps.length >= MAX_LAPS) return null;
+var total = swElapsed(st, now);
+var split = total - st.lapStartAcc;
+st.lapStartAcc = total;
+var lap = { id: st.nextLapId++, totalMs: total, splitMs: split };
+st.laps.push(lap);
+return lap;
+}
+function swLapSummary(laps) {
+if (!laps || laps.length === 0) return { fastestId: null, slowestId: null };
+var fastest = laps[0], slowest = laps[0];
+for (var i = 1; i < laps.length; i++) {
+if (laps[i].splitMs < fastest.splitMs) fastest = laps[i];
+if (laps[i].splitMs > slowest.splitMs) slowest = laps[i];
+}
+var tie = laps.length > 1 && fastest.splitMs === slowest.splitMs;
+return {
+fastestId: tie ? null : fastest.id,
+slowestId: tie ? null : slowest.id
+};
+}
+function formatStopwatch(ms, showMs) {
+var t = Math.max(0, ms);
+if (!isFinite(t)) t = 0;
+var totalSec = Math.floor(t / 1000);
+var m = Math.floor(totalSec / 60);
+var s = totalSec % 60;
+var base = pad(m, 2) + ":" + pad(s, 2);
+if (showMs) base += "." + pad(Math.floor(t % 1000), 3);
+return base;
+}
+function swLapsText(laps) {
+if (!laps || laps.length === 0) return "";
+var sum = swLapSummary(laps);
+return laps.map(function (l) {
+var tag = l.id === sum.fastestId ? " (fastest)" : l.id === sum.slowestId ? " (slowest)" : "";
+return "Lap " + l.id + ": " + formatStopwatch(l.splitMs, true) + " · " + formatStopwatch(l.totalMs, false) + tag;
+}).join("\n");
+}
+function clampInt(v, min, max, fallback) {
+var n = Number(v);
+if (!isFinite(n)) return fallback;
+n = Math.floor(n);
+if (n < min) return min;
+if (n > max) return max;
+return n;
+}
+function createPomodoro(opts) {
+opts = opts || {};
+return {
+workMin: clampInt(opts.workMin, POMO_WORK.min, POMO_WORK.max, POMO_WORK.def),
+shortMin: clampInt(opts.shortMin, POMO_SHORT.min, POMO_SHORT.max, POMO_SHORT.def),
+longMin: clampInt(opts.longMin, POMO_LONG.min, POMO_LONG.max, POMO_LONG.def),
+roundsUntilLong: clampInt(opts.roundsUntilLong, POMO_ROUNDS.min, POMO_ROUNDS.max, POMO_ROUNDS.def),
+phase: "work",
+round: 1,
+completedWork: 0,
+remainingMs: POMO_WORK.def * 60000,
+running: false,
+endAt: null
+};
+}
+function phaseMinutes(st, phase) {
+return phase === "work" ? st.workMin : phase === "short" ? st.shortMin : st.longMin;
+}
+function pomoSetLengths(st, workMin, shortMin, longMin, roundsUntilLong) {
+st.workMin = clampInt(workMin, POMO_WORK.min, POMO_WORK.max, st.workMin);
+st.shortMin = clampInt(shortMin, POMO_SHORT.min, POMO_SHORT.max, st.shortMin);
+st.longMin = clampInt(longMin, POMO_LONG.min, POMO_LONG.max, st.longMin);
+st.roundsUntilLong = clampInt(roundsUntilLong, POMO_ROUNDS.min, POMO_ROUNDS.max, st.roundsUntilLong);
+if (!st.running) st.remainingMs = phaseMinutes(st, st.phase) * 60000;
+return st;
+}
+function pomoResetPhase(st) {
+st.running = false;
+st.endAt = null;
+st.remainingMs = phaseMinutes(st, st.phase) * 60000;
+return st;
+}
+function pomoStart(st, now) {
+if (st.running || st.remainingMs <= 0) return st;
+st.running = true;
+st.endAt = now + st.remainingMs;
+return st;
+}
+function pomoPause(st, now) {
+if (!st.running) return st;
+st.remainingMs = Math.max(0, st.endAt - now);
+st.running = false;
+st.endAt = null;
+return st;
+}
+function pomoResetAll(st) {
+st.phase = "work";
+st.round = 1;
+st.completedWork = 0;
+pomoResetPhase(st);
+return st;
+}
+function pomoAdvance(st) {
+var finishedPhase = st.phase;
+if (finishedPhase === "work") {
+st.completedWork += 1;
+if (st.completedWork % st.roundsUntilLong === 0) {
+st.phase = "long";
+} else {
+st.phase = "short";
+}
+st.round += 1;
+} else {
+st.phase = "work";
+}
+st.running = false;
+st.endAt = null;
+st.remainingMs = phaseMinutes(st, st.phase) * 60000;
+return { finishedPhase: finishedPhase, phase: st.phase, round: st.round, completedWork: st.completedWork };
+}
+function pomoTick(st, now) {
+if (!st.running) return { finished: false, remainingMs: st.remainingMs };
+var rem = st.endAt - now;
+if (rem > 0) return { finished: false, remainingMs: rem };
+var info = pomoAdvance(st);
+return { finished: true, remainingMs: st.remainingMs, info: info };
+}
+function pomoSkip(st) {
+var finishedPhase = st.phase;
+if (finishedPhase === "work") {
+st.phase = ((st.completedWork + 1) % st.roundsUntilLong === 0) ? "long" : "short";
+st.round += 1;
+} else {
+st.phase = "work";
+}
+st.running = false;
+st.endAt = null;
+st.remainingMs = phaseMinutes(st, st.phase) * 60000;
+return { finishedPhase: finishedPhase, phase: st.phase, round: st.round, completedWork: st.completedWork };
+}
+function localDateKey(ms) {
+var d = new Date(ms);
+return d.getFullYear() + "-" + pad(d.getMonth() + 1, 2) + "-" + pad(d.getDate(), 2);
+}
+const WORLD_ZONES = [
+{ city: "New York", zone: "America/New_York" },
+{ city: "Los Angeles", zone: "America/Los_Angeles" },
+{ city: "London", zone: "Europe/London" },
+{ city: "Paris", zone: "Europe/Paris" },
+{ city: "Dubai", zone: "Asia/Dubai" },
+{ city: "Mumbai", zone: "Asia/Kolkata" },
+{ city: "Singapore", zone: "Asia/Singapore" },
+{ city: "Tokyo", zone: "Asia/Tokyo" },
+{ city: "Sydney", zone: "Australia/Sydney" },
+{ city: "UTC", zone: "UTC" }
+];
+function worldTime(zone, date) {
+try {
+var time = new Intl.DateTimeFormat("en-GB", { timeZone: zone, hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).format(date);
+var day = new Intl.DateTimeFormat("en-GB", { timeZone: zone, weekday: "short", day: "numeric", month: "short" }).format(date);
+return { time: time, day: day };
+} catch (e) {
+return { time: "--:--:--", day: "Unavailable" };
+}
+}
+function isTypingTarget(tagName, isContentEditable) {
+var t = String(tagName || "").toUpperCase();
+return t === "INPUT" || t === "TEXTAREA" || t === "SELECT" || !!isContentEditable;
+}
+const el = {
+tabs: Array.prototype.slice.call(document.querySelectorAll(".tab")),
+presets: Array.prototype.slice.call(document.querySelectorAll("#panel-countdown .chips button")),
+panels: {
+countdown: document.getElementById("panel-countdown"),
+stopwatch: document.getElementById("panel-stopwatch"),
+pomodoro: document.getElementById("panel-pomodoro"),
+clock: document.getElementById("panel-clock")
+},
+status: document.getElementById("status-msg"),
+cdDisplay: document.getElementById("cdDisplay"),
+cdStart: document.getElementById("cdStart"),
+cdReset: document.getElementById("cdReset"),
+cdH: document.getElementById("cdH"),
+cdM: document.getElementById("cdM"),
+cdS: document.getElementById("cdS"),
+cdLabel: document.getElementById("cdLabel"),
+swDisplay: document.getElementById("swDisplay"),
+swStart: document.getElementById("swStart"),
+swLap: document.getElementById("swLap"),
+swReset: document.getElementById("swReset"),
+swCopyLaps: document.getElementById("swCopyLaps"),
+swLaps: document.getElementById("swLaps"),
+swNote: document.getElementById("swNote"),
+pomoPhase: document.getElementById("pomoPhase"),
+pomoDisplay: document.getElementById("pomoDisplay"),
+pomoStart: document.getElementById("pomoStart"),
+pomoResetPhase: document.getElementById("pomoResetPhase"),
+pomoSkip: document.getElementById("pomoSkip"),
+pomoResetAll: document.getElementById("pomoResetAll"),
+pomoTask: document.getElementById("pomoTask"),
+pomoWork: document.getElementById("pomoWork"),
+pomoShort: document.getElementById("pomoShort"),
+pomoLong: document.getElementById("pomoLong"),
+pomoRounds: document.getElementById("pomoRounds"),
+pomoAuto: document.getElementById("pomoAuto"),
+pomoToday: document.getElementById("pomoToday"),
+worldClock: document.getElementById("worldClock"),
+copySummary: document.getElementById("copySummary"),
+downloadSummary: document.getElementById("downloadSummary")
+};
+let activeTab = "countdown";
+let baseTitle = document.title;
+let cd = createCountdown(5 * 60000);
+let cdFlashTimer = null;
+let sw = createStopwatch();
+let swRaf = null;
+let pomo = createPomodoro({ workMin: POMO_WORK.def, shortMin: POMO_SHORT.def, longMin: POMO_LONG.def, roundsUntilLong: POMO_ROUNDS.def });
+let pomoDay = { date: localDateKey(Date.now()), count: 0 };
+let lastSecond = -1;
+let audioCtx = null;
+let worldRows = [];
+function setText(node, text) { if (node) node.textContent = text; }
+function setStatus(text, kind) {
+el.status.textContent = text;
+el.status.className = "status" + (kind ? " " + kind : "");
+}
+function ensureAudio() {
+try {
+if (!audioCtx) {
+var AC = window.AudioContext || window.webkitAudioContext;
+if (!AC) return null;
+audioCtx = new AC();
+}
+if (audioCtx.state === "suspended" && audioCtx.resume) audioCtx.resume();
+return audioCtx;
+} catch (e) { return null; }
+}
+function beep(times) {
+if (!audioCtx) return false;
+var n = times || 1;
+for (var i = 0; i < n; i++) {
+var t = audioCtx.currentTime + i * 0.32;
+var osc = audioCtx.createOscillator();
+var gain = audioCtx.createGain();
+osc.type = "sine";
+osc.frequency.setValueAtTime(BEEP_HZ_HIGH, t);
+osc.frequency.setValueAtTime(BEEP_HZ_LOW, t + 0.14);
+gain.gain.setValueAtTime(0.0001, t);
+gain.gain.exponentialRampToValueAtTime(0.3, t + 0.02);
+gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.28);
+osc.connect(gain);
+gain.connect(audioCtx.destination);
+osc.start(t);
+osc.stop(t + 0.3);
+}
+return true;
+}
+function copyText(text) {
+if (navigator.clipboard && navigator.clipboard.writeText) {
+return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return legacyCopy(text); });
+}
+return Promise.resolve(legacyCopy(text));
+}
+function legacyCopy(text) {
+try {
+var ta = document.createElement("textarea");
+ta.value = text;
+ta.setAttribute("readonly", "");
+ta.style.position = "fixed";
+ta.style.left = "-9999px";
+document.body.appendChild(ta);
+ta.select();
+var ok = document.execCommand("copy");
+document.body.removeChild(ta);
+return !!ok;
+} catch (e) { return false; }
+}
+function selectTab(name, focus) {
+if (!el.panels[name]) return;
+activeTab = name;
+el.tabs.forEach(function (t) {
+var on = t.getAttribute("data-tab") === name;
+t.setAttribute("aria-selected", on ? "true" : "false");
+t.tabIndex = on ? 0 : -1;
+if (on && focus) t.focus();
+});
+Object.keys(el.panels).forEach(function (k) { el.panels[k].hidden = k !== name; });
+refreshTitle();
+}
+function refreshTitle() {
+if (activeTab === "clock" || activeTab === "stopwatch") { document.title = baseTitle; return; }
+if (activeTab === "pomodoro") {
+if (pomo.running) updatePomodoroTitle();
+else if (!cdFlashTimer) document.title = baseTitle;
+return;
+}
+if (activeTab === "countdown") { updateCountdownTitle(); return; }
+document.title = baseTitle;
+}
+function setupTabs() {
+el.tabs.forEach(function (t, i) {
+t.addEventListener("click", function () { ensureAudio(); selectTab(t.getAttribute("data-tab"), false); });
+t.addEventListener("keydown", function (ev) {
+if (ev.key !== "ArrowRight" && ev.key !== "ArrowLeft") return;
+ev.preventDefault();
+var next = (i + (ev.key === "ArrowRight" ? 1 : -1) + el.tabs.length) % el.tabs.length;
+selectTab(el.tabs[next].getAttribute("data-tab"), true);
+});
+});
+}
+function readInputDuration() {
+return parseCountdownInputs(el.cdH.value, el.cdM.value, el.cdS.value);
+}
+function setInputsFromMs(ms) {
+var p = formatInputParts(ms);
+el.cdH.value = String(p.h);
+el.cdM.value = String(p.m);
+el.cdS.value = String(p.s);
+}
+function stopFlash() {
+if (cdFlashTimer) { clearInterval(cdFlashTimer); cdFlashTimer = null; }
+el.cdDisplay.classList.remove("flash");
+}
+function renderCountdown(now) {
+var rem = cdRemaining(cd, now);
+setText(el.cdDisplay, formatClock(rem));
+setText(el.cdStart, cd.running ? "Pause" : (cd.remainingMs < cd.durationMs && cd.remainingMs > 0 ? "Resume" : "Start"));
+}
+function updateCountdownTitle() {
+if (activeTab !== "countdown" || cdFlashTimer) return;
+if (cd.running) {
+var label = (el.cdLabel.value || "").trim();
+document.title = formatClock(cdRemaining(cd, Date.now())) + (label ? MSG.sep + label : "") + MSG.titleSuffix;
+}
+}
+function applyDraftDuration() {
+if (cd.running) return;
+var r = readInputDuration();
+if (!r.ok) return;
+cd.durationMs = r.ms;
+cd.remainingMs = r.ms;
+cd.finishedAt = null;
+renderCountdown(Date.now());
+}
+function onCountdownFinish() {
+stopFlash();
+ensureAudio();
+beep(BEEP_TIMES_UP);
+el.cdDisplay.classList.add("flash");
+var base = (el.cdLabel.value || "").trim();
+var msg = base ? MSG.upWith + base : MSG.up;
+setStatus(msg, "ok");
+var flip = false;
+document.title = MSG.flashUp + msg;
+cdFlashTimer = setInterval(function () {
+flip = !flip;
+document.title = flip ? MSG.flashUp + msg : baseTitle;
+}, FLASH_MS);
+}
+function setPreset(mins) {
+var m = Number(mins) || 0;
+stopFlash();
+cd = createCountdown(m * 60000);
+setInputsFromMs(m * 60000);
+renderCountdown(Date.now());
+setText(el.cdStart, "Start");
+setStatus(MSG.preset + m + MSG.presetEnd, "ok");
+updateCountdownTitle();
+}
+function toggleCountdown() {
+ensureAudio();
+if (cd.running) {
+cdPause(cd, Date.now());
+stopFlash();
+renderCountdown(Date.now());
+setStatus(MSG.paused + formatClock(cd.remainingMs) + ".", "");
+document.title = baseTitle;
+return;
+}
+var r = readInputDuration();
+if (!r.ok) { setStatus(r.error, "err"); return; }
+if (cd.remainingMs <= 0 || cd.remainingMs === cd.durationMs || cd.finishedAt !== null) {
+cd = createCountdown(r.ms);
+}
+stopFlash();
+cdStart(cd, Date.now());
+renderCountdown(Date.now());
+setStatus(MSG.running, "ok");
+updateCountdownTitle();
+}
+function resetCountdown() {
+stopFlash();
+var r = readInputDuration();
+cd = createCountdown(r.ok ? r.ms : cd.durationMs);
+renderCountdown(Date.now());
+setStatus(MSG.reset, "");
+document.title = baseTitle;
+}
+function nowPerf() {
+return (window.performance && performance.now) ? performance.now() : Date.now();
+}
+function renderStopwatch() {
+var elapsed = swElapsed(sw, nowPerf());
+setText(el.swDisplay, formatStopwatch(elapsed, true));
+setText(el.swStart, sw.running ? "Pause" : (elapsed > 0 ? "Resume" : "Start"));
+el.swLap.disabled = !sw.running;
+el.swReset.disabled = !(sw.running || elapsed > 0 || sw.laps.length > 0);
+el.swCopyLaps.disabled = sw.laps.length === 0;
+}
+function renderLaps() {
+el.swLaps.textContent = "";
+var sum = swLapSummary(sw.laps);
+sw.laps.forEach(function (lap) {
+var li = document.createElement("li");
+var left = document.createElement("span");
+left.textContent = "Lap " + lap.id + MSG.sep + formatStopwatch(lap.splitMs, true);
+var right = document.createElement("span");
+right.textContent = formatStopwatch(lap.totalMs, false);
+if (lap.id === sum.fastestId) {
+var f = document.createElement("span");
+f.className = "tag fast";
+f.textContent = " Fastest";
+left.appendChild(f);
+}
+if (lap.id === sum.slowestId) {
+var s = document.createElement("span");
+s.className = "tag slow";
+s.textContent = " Slowest";
+left.appendChild(s);
+}
+li.appendChild(left);
+li.appendChild(right);
+el.swLaps.appendChild(li);
+});
+if (sw.laps.length === 0) setText(el.swNote, MSG.lapNone);
+else if (sw.laps.length === 1) setText(el.swNote, MSG.lapOne);
+else setText(el.swNote, sw.laps.length + MSG.lapManyEnd);
+}
+function stopwatchLoop() {
+renderStopwatch();
+if (sw.running) {
+swRaf = requestAnimationFrame(stopwatchLoop);
+} else {
+swRaf = null;
+}
+}
+function toggleStopwatch() {
+ensureAudio();
+if (sw.running) {
+swPause(sw, nowPerf());
+setStatus(MSG.swPaused + formatStopwatch(swElapsed(sw, nowPerf()), true) + ".", "");
+} else {
+swStart(sw, nowPerf());
+setStatus(MSG.swRunning, "ok");
+if (!swRaf) swRaf = requestAnimationFrame(stopwatchLoop);
+}
+renderStopwatch();
+}
+function addLap() {
+var lap = swLap(sw, nowPerf());
+if (lap) {
+renderLaps();
+setStatus(MSG.swLap + lap.id + MSG.swLapEnd, "ok");
+} else if (sw.running && sw.laps.length >= MAX_LAPS) {
+setStatus(MSG.lapLimit, "err");
+}
+renderStopwatch();
+}
+function resetStopwatch() {
+swReset(sw);
+if (swRaf) { cancelAnimationFrame(swRaf); swRaf = null; }
+renderLaps();
+renderStopwatch();
+setStatus(MSG.swReset, "");
+}
+function copyLaps() {
+var txt = swLapsText(sw.laps);
+if (!txt) return;
+copyText(txt).then(function (ok) {
+setStatus(ok ? MSG.lapsCopied : MSG.lapsCopyFail, ok ? "ok" : "err");
+});
+}
+function phaseName(p) {
+return p === "work" ? MSG.focus : p === "short" ? MSG.shortBreak : MSG.longBreak;
+}
+function checkDayRollover() {
+var key = localDateKey(Date.now());
+if (pomoDay.date !== key) pomoDay = { date: key, count: 0 };
+}
+function renderPomodoro(now) {
+checkDayRollover();
+var rem = pomo.running ? Math.max(0, pomo.endAt - now) : pomo.remainingMs;
+setText(el.pomoDisplay, formatClock(rem));
+var taskText = (el.pomoTask.value || "").trim();
+setText(el.pomoPhase, phaseName(pomo.phase) + MSG.sep + MSG.round + pomo.round + (taskText && pomo.phase === "work" ? MSG.sep + taskText : ""));
+setText(el.pomoStart, pomo.running ? "Pause" : (pomo.phase === "work" ? MSG.startFocus : MSG.startBreak));
+setText(el.pomoToday, MSG.today + pomoDay.count);
+}
+function updatePomodoroTitle() {
+if (activeTab !== "pomodoro") return;
+var rem = pomo.running ? Math.max(0, pomo.endAt - Date.now()) : pomo.remainingMs;
+document.title = formatClock(rem) + MSG.sep + phaseName(pomo.phase) + MSG.titleSuffix;
+}
+function onPomoPhaseSwitch(info) {
+stopFlash();
+ensureAudio();
+beep(info.finishedPhase === "work" ? BEEP_WORK_END : BEEP_BREAK_END);
+if (info.finishedPhase === "work") {
+pomoDay.count += 1;
+setStatus(MSG.pomoWorkDone + (info.phase === "long" ? MSG.pomoLongLower : MSG.pomoShortLower) + ".", "ok");
+} else {
+setStatus(MSG.pomoBreakDone + pomo.round + ".", "ok");
+}
+if (el.pomoAuto.checked) pomoStart(pomo, Date.now());
+el.pomoDisplay.classList.add("flash");
+setTimeout(function () { el.pomoDisplay.classList.remove("flash"); }, POMO_FLASH_MS);
+document.title = info.finishedPhase === "work" ? MSG.titleBreak : MSG.titleFocus;
+renderPomodoro(Date.now());
+}
+function applyPomoLengths() {
+pomoSetLengths(pomo, el.pomoWork.value, el.pomoShort.value, el.pomoLong.value, el.pomoRounds.value);
+el.pomoWork.value = String(pomo.workMin);
+el.pomoShort.value = String(pomo.shortMin);
+el.pomoLong.value = String(pomo.longMin);
+el.pomoRounds.value = String(pomo.roundsUntilLong);
+if (!pomo.running) renderPomodoro(Date.now());
+}
+function togglePomodoro() {
+ensureAudio();
+if (pomo.running) {
+pomoPause(pomo, Date.now());
+setStatus(MSG.pomoPaused + formatClock(pomo.remainingMs) + MSG.pomoPausedEnd, "");
+document.title = baseTitle;
+} else {
+pomoStart(pomo, Date.now());
+setStatus(phaseName(pomo.phase) + MSG.pomoRunning, "ok");
+updatePomodoroTitle();
+}
+renderPomodoro(Date.now());
+}
+function resetPomoPhase() {
+pomoResetPhase(pomo);
+setStatus(MSG.pomoPhaseReset + phaseMinutes(pomo, pomo.phase) + MSG.pomoPhaseResetEnd, "");
+renderPomodoro(Date.now());
+updatePomodoroTitle();
+}
+function skipPomoPhase() {
+var info = pomoSkip(pomo);
+if (info.finishedPhase === "work") {
+setStatus(MSG.pomoSkippedTo + phaseName(info.phase) + ".", "");
+} else {
+setStatus(MSG.pomoSkippedRound + pomo.round + ".", "");
+}
+renderPomodoro(Date.now());
+updatePomodoroTitle();
+}
+function resetPomodoro() {
+pomoResetAll(pomo);
+setStatus(MSG.pomoReset, "");
+renderPomodoro(Date.now());
+updatePomodoroTitle();
+}
+function buildWorldClock() {
+el.worldClock.textContent = "";
+worldRows = [];
+WORLD_ZONES.forEach(function (z) {
+var li = document.createElement("li");
+var left = document.createElement("div");
+var city = document.createElement("div");
+city.className = "w-city";
+city.textContent = z.city;
+var day = document.createElement("div");
+day.className = "w-day";
+left.appendChild(city);
+left.appendChild(day);
+var time = document.createElement("div");
+time.className = "w-time";
+time.textContent = "--:--:--";
+li.appendChild(left);
+li.appendChild(time);
+el.worldClock.appendChild(li);
+worldRows.push({ zone: z.zone, day: day, time: time });
+});
+}
+function updateWorldClock() {
+var d = new Date();
+worldRows.forEach(function (r) {
+var w = worldTime(r.zone, d);
+r.time.textContent = w.time;
+r.day.textContent = w.day;
+});
+}
+function buildSummary() {
+var lines = [MSG.summaryTitle, MSG.summaryMode + (activeTab === "countdown" ? MSG.modeCountdown : activeTab === "stopwatch" ? MSG.modeStopwatch : activeTab === "pomodoro" ? MSG.modePomodoro : MSG.modeClock)];
+if (activeTab === "countdown") {
+var r = readInputDuration();
+var rem = cd.running ? cdRemaining(cd, Date.now()) : cd.remainingMs;
+lines.push(MSG.summaryDuration + (r.ok ? formatClock(r.ms) : formatClock(cd.durationMs)));
+var label = (el.cdLabel.value || "").trim();
+lines.push(MSG.summaryLabel + (label || MSG.none));
+lines.push(MSG.summaryRemaining + formatClock(rem));
+lines.push(MSG.summaryStatus + (cd.running ? MSG.running : (rem === 0 ? MSG.up : MSG.ready)));
+} else if (activeTab === "stopwatch") {
+lines.push(MSG.summaryElapsed + formatStopwatch(swElapsed(sw, nowPerf()), true));
+lines.push(MSG.summaryLaps);
+lines.push(swLapsText(sw.laps) || MSG.none);
+} else if (activeTab === "pomodoro") {
+var prem = pomo.running ? Math.max(0, pomo.endAt - Date.now()) : pomo.remainingMs;
+lines.push(MSG.summaryPhase + phaseName(pomo.phase) + MSG.sep + MSG.round + pomo.round);
+lines.push(MSG.summaryRemaining + formatClock(prem));
+lines.push(MSG.summaryTask + ((el.pomoTask.value || "").trim() || MSG.none));
+lines.push(MSG.summaryToday + pomoDay.count);
+} else {
+lines.push(MSG.summaryWorld);
+worldRows.forEach(function (row, i) {
+lines.push(WORLD_ZONES[i].city + ": " + row.time.textContent + " · " + row.day.textContent);
+});
+}
+return lines.join("\n");
+}
+function copySummary() {
+copyText(buildSummary()).then(function (ok) {
+setStatus(ok ? MSG.copied : MSG.copyFail, ok ? "ok" : "err");
+});
+}
+function downloadSummary() {
+try {
+var blob = new Blob([buildSummary() + "\n"], { type: "text/plain;charset=utf-8" });
+var url = URL.createObjectURL(blob);
+var a = document.createElement("a");
+a.href = url;
+a.download = SUMMARY_FILE_NAME;
+document.body.appendChild(a);
+a.click();
+document.body.removeChild(a);
+setTimeout(function () { URL.revokeObjectURL(url); }, 0);
+setStatus(MSG.downloaded + SUMMARY_FILE_NAME, "ok");
+} catch (e) {
+setStatus(MSG.downloadFail, "err");
+}
+}
+function loop() {
+var now = Date.now();
+if (cd.running) {
+var tick = cdTick(cd, now);
+if (tick.finished) onCountdownFinish();
+if (activeTab === "countdown") renderCountdown(now);
+if (cd.running) updateCountdownTitle();
+}
+if (pomo.running) {
+var ptick = pomoTick(pomo, now);
+if (ptick.finished) onPomoPhaseSwitch(ptick.info);
+if (activeTab === "pomodoro") renderPomodoro(now);
+if (pomo.running) updatePomodoroTitle();
+else if (activeTab === "pomodoro" && !cdFlashTimer) document.title = baseTitle;
+}
+var sec = Math.floor(now / 1000);
+if (sec !== lastSecond) {
+lastSecond = sec;
+updateWorldClock();
+if (pomo.running) checkDayRollover();
+}
+}
+function onKeyDown(ev) {
+if (ev.defaultPrevented || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+var t = ev.target || {};
+if (isTypingTarget(t.tagName, t.isContentEditable)) return;
+if (ev.target && ev.target.closest && ev.target.closest(".prose, .foot, .tabs")) return;
+var key = ev.key;
+var isSpace = ev.code === "Space" || key === " " || key === "Spacebar";
+if (isSpace) {
+if (t.tagName === "BUTTON") return;
+ev.preventDefault();
+if (activeTab === "countdown") toggleCountdown();
+else if (activeTab === "stopwatch") toggleStopwatch();
+else if (activeTab === "pomodoro") togglePomodoro();
+} else if (key === "r" || key === "R") {
+if (activeTab === "countdown") resetCountdown();
+else if (activeTab === "stopwatch") { if (!el.swReset.disabled) resetStopwatch(); }
+else if (activeTab === "pomodoro") resetPomoPhase();
+} else if (key === "Escape") {
+if (activeTab === "countdown") resetCountdown();
+else if (activeTab === "stopwatch") { if (!el.swReset.disabled) resetStopwatch(); }
+else if (activeTab === "pomodoro") resetPomodoro();
+}
+}
+function applyTheme(theme) {
+document.documentElement.dataset.theme = theme;
+document.getElementById("themeBtn").setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
+document.getElementById("themeLabel").textContent = theme === "dark" ? "Light" : "Dark";
+}
+(function initTheme() {
+var choice = null;
+var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+applyTheme(mq && mq.matches ? "dark" : "light");
+if (mq) {
+var followSystem = function (ev) { if (!choice) applyTheme(ev.matches ? "dark" : "light"); };
+if (mq.addEventListener) mq.addEventListener("change", followSystem);
+else if (mq.addListener) mq.addListener(followSystem);
+}
+document.getElementById("themeBtn").addEventListener("click", function () {
+var current = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+choice = current === "dark" ? "light" : "dark";
+applyTheme(choice);
+});
+})();
+(function hideWebOnlyOnFile() {
+if (location.protocol !== "file:") return;
+document.querySelectorAll("[data-web-only]").forEach(function (node) { node.hidden = true; });
+document.querySelectorAll(".brand, a[data-category]").forEach(function (a) { a.removeAttribute("href"); });
+})();
+function init() {
+buildWorldClock();
+var shared = parseShareQuery(location.search, MAX_SHARE_SECONDS);
+if (shared) {
+cd = createCountdown(shared.ms);
+setInputsFromMs(shared.ms);
+if (shared.label) el.cdLabel.value = shared.label;
+setStatus(MSG.shared + formatClock(shared.ms) + (shared.label ? MSG.sep + shared.label : "") + MSG.sharedEnd, "ok");
+} else {
+var r = readInputDuration();
+if (r.ok) cd = createCountdown(r.ms);
+else { el.cdM.value = "5"; cd = createCountdown(5 * 60000); }
+}
+renderCountdown(Date.now());
+renderStopwatch();
+renderLaps();
+applyPomoLengths();
+renderPomodoro(Date.now());
+updateWorldClock();
+selectTab("countdown", false);
+setupTabs();
+el.presets.forEach(function (btn) {
+btn.addEventListener("click", function () { ensureAudio(); setPreset(btn.getAttribute("data-min")); });
+});
+el.cdH.addEventListener("input", applyDraftDuration);
+el.cdM.addEventListener("input", applyDraftDuration);
+el.cdS.addEventListener("input", applyDraftDuration);
+el.cdLabel.addEventListener("input", function () { if (cd.running) updateCountdownTitle(); else renderCountdown(Date.now()); });
+el.cdStart.addEventListener("click", toggleCountdown);
+el.cdReset.addEventListener("click", resetCountdown);
+el.swStart.addEventListener("click", toggleStopwatch);
+el.swLap.addEventListener("click", addLap);
+el.swReset.addEventListener("click", resetStopwatch);
+el.swCopyLaps.addEventListener("click", copyLaps);
+["pomoWork", "pomoShort", "pomoLong", "pomoRounds"].forEach(function (k) {
+document.getElementById(k).addEventListener("change", applyPomoLengths);
+});
+el.pomoTask.addEventListener("input", function () { renderPomodoro(Date.now()); });
+el.pomoStart.addEventListener("click", togglePomodoro);
+el.pomoResetPhase.addEventListener("click", resetPomoPhase);
+el.pomoSkip.addEventListener("click", skipPomoPhase);
+el.pomoResetAll.addEventListener("click", resetPomodoro);
+el.copySummary.addEventListener("click", copySummary);
+el.downloadSummary.addEventListener("click", downloadSummary);
+document.addEventListener("keydown", onKeyDown);
+setInterval(loop, TICK_MS);
+}
+init();
+</script></body></html>

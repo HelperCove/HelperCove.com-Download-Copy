@@ -1,0 +1,469 @@
+<!--
+================================================================================
+ZONE 1: METADATA & AUDIT RECEIPT (HelperCove v2)
+Tool Name:        Sleep Calculator
+Tool Slug:        sleep-calculator
+Version:          2.0.0
+License:          GNU AGPL-3.0 (Public Utility - Zero Ads, Zero Tracking)
+Formula/Source:   Whole-cycle sleep planner: 60-120 min cycles (default 90) and 0-45 min fall-asleep time (default 15); ported from the live helpercove.com Sleep Calculator (calc.js, rules as of 2026-12-21)
+CSP profile:      P0 (connect-src 'none')
+Model(s):         none
+Audit Receipt:
+  Builder+Annotator: Freebuff Desktop (Step 1 BUILDER / SELF_SMOKE)  2026-12-27  reports/review/sleep-calculator-build.md
+  Lead:      pending
+  Security:  pending
+  QA:        pending
+  Fix rounds: 0    Final sign-off: pending
+SHA-256 (dist):   a9759b35d47cf116623a0cca8018cb648f6d8cf852d2b09504ccc8f44497c5dd
+================================================================================
+-->
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Sleep Calculator - HelperCove (Private, Offline)</title><style>
+/* ===== ZONE 2 START: CSS (system fonts, high contrast) ===== */
+:root{color-scheme:light;--bg:#ffffff;--ink:#111111;--muted:#404040;--line:#111111;--link:#0849b8;--accent:#111111;--on-accent:#ffffff;--focus:#0849b8;--logo-wave:#ffffff;--ok:#0d6330;--err:#a8201a;--warn:#9c3d00;--c-pdf:#a8201a;--on-pdf:#ffffff;--c-img:#0849b8;--on-img:#ffffff;--c-av:#0d6330;--on-av:#ffffff;--c-text:#1f1f1f;--on-text:#ffffff;--c-money:#ffc21a;--on-money:#000000;--c-work:#9c3d00;--on-work:#ffffff;--c-home:#005d66;--on-home:#ffffff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121212;--ink:#ffffff;--muted:#cccccc;--line:#ffffff;--link:#93bbff;--accent:#ffffff;--on-accent:#000000;--focus:#ffc21a;--logo-wave:#000000;--ok:#74dd93;--err:#ff9a92;--warn:#ffc21a;--c-pdf:#ff9a92;--on-pdf:#000000;--c-img:#93bbff;--on-img:#000000;--c-av:#74dd93;--on-av:#000000;--c-text:#e8e8e8;--on-text:#000000;--c-money:#ffc21a;--on-money:#000000;--c-work:#ffa566;--on-work:#000000;--c-home:#63d6e0;--on-home:#000000}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121212;--ink:#ffffff;--muted:#cccccc;--line:#ffffff;--link:#93bbff;--accent:#ffffff;--on-accent:#000000;--focus:#ffc21a;--logo-wave:#000000;--ok:#74dd93;--err:#ff9a92;--warn:#ffc21a;--c-pdf:#ff9a92;--on-pdf:#000000;--c-img:#93bbff;--on-img:#000000;--c-av:#74dd93;--on-av:#000000;--c-text:#e8e8e8;--on-text:#000000;--c-money:#ffc21a;--on-money:#000000;--c-work:#ffa566;--on-work:#000000;--c-home:#63d6e0;--on-home:#000000}
+:root{--body:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--display:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--r:14px;--bw:2px;--max:1120px}
+.hue-pdf{--hue:var(--c-pdf);--on-hue:var(--on-pdf)}
+.hue-img{--hue:var(--c-img);--on-hue:var(--on-img)}
+.hue-av{--hue:var(--c-av);--on-hue:var(--on-av)}
+.hue-text{--hue:var(--c-text);--on-hue:var(--on-text)}
+.hue-money{--hue:var(--c-money);--on-hue:var(--on-money)}
+.hue-work{--hue:var(--c-work);--on-hue:var(--on-work)}
+.hue-home{--hue:var(--c-home);--on-hue:var(--on-home)}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 var(--body);overflow-wrap:break-word}
+a{color:var(--link);text-underline-offset:.18em}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0 0 .5em;text-wrap:balance}
+h1{font-weight:900;letter-spacing:-.02em}
+h2{font-weight:800}
+button,input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:var(--bw) solid var(--line);border-radius:var(--r);min-height:44px}
+input,select,textarea{padding:.45rem .7rem;width:100%}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+input[type=range]{padding:0;border:0;accent-color:var(--accent)}
+input[type=checkbox],input[type=radio]{width:auto;min-height:0}
+button,.pill{cursor:pointer;padding:.5rem 1rem;font-weight:700;border-radius:28px}
+button:disabled{cursor:not-allowed;border-style:dashed;background:var(--bg);color:var(--muted);border-color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;border:var(--bw) solid var(--line);color:var(--ink);text-decoration:none}
+.btn-main{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.actions .btn-main{background:var(--hue);color:var(--on-hue);border-color:var(--hue);min-height:56px;font-size:1.1rem;flex:1 1 220px}
+.hue-money .actions .btn-main{border-color:var(--line)}
+.actions .btn-main:disabled{background:var(--bg);color:var(--muted);border-color:var(--muted)}
+button:hover,.pill:hover,summary:hover{text-decoration:underline;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.skip{position:absolute;left:8px;top:-90px;background:var(--bg);color:var(--ink);border:3px solid var(--ink);padding:.6rem 1rem;z-index:9;font-weight:700}
+.skip:focus{top:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding-inline:16px}
+.head{border-bottom:2px solid var(--line)}
+.head .wrap{display:flex;align-items:center;gap:.5rem .9rem;flex-wrap:wrap;padding-block:12px}
+.brand{display:flex;align-items:center;gap:.55rem;font:800 1.3rem/1 var(--display);color:inherit;text-decoration:none;margin-right:auto}
+.head nav a{color:inherit;font-weight:600}
+@media(max-width:420px){.head .wrap{gap:8px}.brand{font-size:1.1rem;gap:.35rem}.brand svg{width:26px;height:26px}.head button{padding-inline:.6rem}.head nav a{font-size:.92rem}}
+.band{background:var(--hue);color:var(--on-hue);padding-block:24px;margin-bottom:24px}
+.band h1{margin:0 0 .2em;font-size:clamp(2rem,7vw,3rem)}
+.band p{margin:0;font-size:1.1rem}
+.band a{color:inherit;font-weight:700}
+.band :focus-visible{outline-color:var(--on-hue)}
+.controls{border:3px solid var(--line);border-radius:var(--r);padding:16px}
+.stage{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.stage.two{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}}
+.fields{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.fields>*{min-width:0}
+.fields .full{grid-column:1/-1}
+label,.lab{display:block;font-weight:700;margin-bottom:.25rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-width:56px;padding-inline:.6rem}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.note{color:var(--muted);font-size:.92rem}
+.status.ok{color:var(--ok)}
+.status.err{color:var(--err);font-weight:700}
+.warn{color:var(--warn);font-weight:700}
+.keep{border:3px solid var(--line);border-radius:var(--r);padding:16px;margin-top:28px;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+.keep p{margin:0}
+.keep h2{margin:0;font-size:1.2rem}
+.get{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.inspect{font-size:.85rem}
+.prose{max-width:68ch;margin-top:32px}
+.prose table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;vertical-align:top;padding:.5rem .6rem .5rem 0;border-bottom:1px solid var(--line)}
+details{border:var(--bw) solid var(--line);border-radius:var(--r);margin-bottom:10px}
+summary{cursor:pointer;padding:.75rem .9rem;font-weight:700;min-height:44px}
+details>p{margin:0;padding:0 .9rem .9rem;max-width:68ch}
+.foot{margin-top:40px;padding-block:24px 32px;border-top:var(--bw) solid var(--line)}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+/* Page-specific CSS (shared variables only) */
+.status{margin-top:.75rem;min-height:1.4em}
+.mode-row{border:0;padding:0;margin:0 0 14px;min-width:0}
+.mode-row legend{font-weight:700;padding:0;margin-bottom:.35rem}
+.mode-opts{display:flex;flex-wrap:wrap;gap:4px 18px}
+.mode-opts label{display:inline-flex;align-items:center;gap:.45rem;font-weight:700;margin:0;min-height:44px;cursor:pointer}
+.adv{margin-top:14px}
+.adv .fields{margin-top:12px}
+#results h3{margin:1rem 0 .4rem;font-size:1rem}
+.result-headline{margin:0 0 .35rem;font-weight:700}
+.option-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.option-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;padding:.5rem 0;border-bottom:1px solid var(--line)}
+.option-row:last-child{border-bottom:0}
+.option-cycles{font-weight:700}
+.option-time{font-variant-numeric:tabular-nums;font-weight:700}
+.day-shift .option-time{color:var(--warn)}
+.prose ul,.prose ol{padding-left:1.25rem;margin:.35rem 0 0}
+.prose li{margin-bottom:.35rem}
+.prose caption{text-align:left;font-weight:700;padding-bottom:.35rem}
+@media(max-width:420px){.fields{grid-template-columns:minmax(0,1fr)}}
+/* ===== ZONE 2 END ===== */
+</style></head><body class="tool hue-home"><a class="skip" href="#main">Skip to content</a><header class="head"><div class="wrap"><a class="brand" href="index.html" data-home><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" rx="7" fill="currentColor"/><path d="M7 21c3-8 7-8 9-2s6 6 9-3" fill="none" stroke="var(--logo-wave)" stroke-width="3" stroke-linecap="round"/></svg><span>HelperCove</span></a><nav aria-label="Site" data-web-only><a href="index.html">All tools</a></nav><button type="button" id="themeBtn" aria-label="Switch to dark theme"><span id="themeLabel">Dark</span></button></div></header><main id="main" tabindex="-1"><div class="band"><div class="wrap"><p><a href="index.html#home" data-category>Home and health</a></p><h1>Sleep Calculator</h1><p>See six sleep-cycle times for a wake-up time or a bedtime. Private and offline.</p></div></div><div class="wrap"><section class="stage two" aria-label="Tool workspace"><div class="controls"><form id="sleep-form" novalidate><fieldset class="mode-row"><legend>Mode</legend><div class="mode-opts"><label><input type="radio" name="sleepMode" id="modeWake" value="wake" checked> Wake up at</label><label><input type="radio" name="sleepMode" id="modeBed" value="bed"> Going to bed now</label></div></fieldset><div class="fields"><div><label for="timeInput">Time</label><input type="time" id="timeInput" name="timeInput" value="07:00"></div><div><label for="clockFormat">Clock format</label><select id="clockFormat" name="clockFormat"><option value="12" selected>12-hour</option><option value="24">24-hour</option></select></div></div><details class="adv"><summary>Advanced: cycle length and fall-asleep time</summary><div class="fields"><div><label for="cycle">Sleep cycle (minutes, 60&ndash;120)</label><input type="number" id="cycle" name="cycle" min="60" max="120" step="1" inputmode="numeric" value="90"></div><div><label for="latency">Time to fall asleep (minutes, 0&ndash;45)</label><input type="number" id="latency" name="latency" min="0" max="45" step="1" inputmode="numeric" value="15"></div></div></details><div class="actions"><button type="submit" id="calc-btn" class="btn-main">Show sleep times</button><button type="button" id="reset-btn">Reset</button></div><div id="status-msg" class="status" role="status" aria-live="polite"></div></form></div><div id="results" class="controls" hidden aria-labelledby="results-title"><h2 id="results-title">Sleep times</h2><p id="result-headline" class="result-headline"></p><p id="result-detail" class="note"></p><h3>Options (6 cycles down to 1)</h3><ul id="option-list" class="option-list"></ul><div class="actions"><button type="button" id="copy-btn" disabled>Copy summary</button></div><div id="copy-status" class="status" role="status" aria-live="polite"></div><p class="note">Sleep needs vary; this is a planning aid, not medical advice.</p></div></section><div class="keep" data-web-only><div><h2>Keep a copy</h2><p>One file. Works without internet.</p><p class="note">Running v2.0.0 &mdash; check helpercove.com for updates.</p></div><div class="get"><a class="pill" href="sleep-calculator.html" download="helpercove-sleep-calculator.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>Download this tool</a><a class="inspect" href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/src/sleep-calculator.html" rel="noopener noreferrer">Inspect Annotated Source</a></div></div><div class="prose"><h2>How to use</h2><ol><li>Choose <strong>Wake up at</strong> if you know the time you need to get up. Choose <strong>Going to bed now</strong> if you are about to sleep.</li><li>Enter the time. Use <strong>Clock format</strong> to switch between 12-hour and 24-hour times.</li><li>Open <strong>Advanced</strong> to change the sleep cycle (60 to 120 minutes, default 90) or the time to fall asleep (0 to 45 minutes, default 15).</li><li>Read the six options from 6 cycles down to 1. A time on a different day shows (previous day) or (next day).</li><li>Use <strong>Copy summary</strong> to copy the list as plain text. Use <strong>Reset</strong> to return to the 07:00 wake-up defaults.</li></ol><h2>Limits and safety notes</h2><ul><li>This is a planning aid, not medical advice. Sleep needs vary from person to person. Talk to a clinician about your own sleep needs.</li><li>Cycles count in whole 60 to 120 minute blocks, from 1 to 6 cycles. The 90-minute cycle is a convention used by sleep-cycle planners, not a medical standard.</li><li>The fall-asleep time is added before sleep starts when counting forward from a bedtime. It is added before the wake time when counting back.</li><li>Times wrap at midnight local clock time. Results on another calendar day are marked (previous day) or (next day).</li><li>Nothing you enter is stored or sent. The page predicts no health outcome, sleep quality, or medical condition.</li></ul><table><caption>Defaults and limits</caption><thead><tr><th scope="col">Setting</th><th scope="col">Default</th><th scope="col">Allowed range</th></tr></thead><tbody><tr><td>Wake-up time</td><td>07:00</td><td>00:00 to 23:59</td></tr><tr><td>Bedtime</td><td>23:00</td><td>00:00 to 23:59</td></tr><tr><td>Sleep cycle</td><td>90 minutes</td><td>60 to 120 minutes</td></tr><tr><td>Time to fall asleep</td><td>15 minutes</td><td>0 to 45 minutes</td></tr><tr><td>Cycles shown</td><td>6 down to 1</td><td>1.5 to 9 hours of sleep (at 90 min)</td></tr></tbody></table></div></div></main><footer class="foot"><div class="wrap"><p><a href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/audit/sleep-calculator/AUDIT.md" rel="noopener noreferrer">View Audit Ledger</a></p><details><summary>Verify privacy</summary><p>Press F12 &rarr; Network &rarr; run the tool &rarr; confirm 0 requests. The browser itself blocks any network call (connect-src 'none'). You can disconnect Wi-Fi and it still works.</p></details><details><summary>Support HelperCove (optional, no ads)</summary><p>Free public utility software. Support is optional: GitHub Sponsors or Ko-fi. No popups, no account walls.</p></details></div></footer><script>
+"use strict";
+const CYCLES = Object.freeze([6, 5, 4, 3, 2, 1]);
+const MIN_CYCLE = 60;
+const MAX_CYCLE = 120;
+const DEFAULT_CYCLE = 90;
+const MIN_LATENCY = 0;
+const MAX_LATENCY = 45;
+const DEFAULT_LATENCY = 15;
+const DAY = 1440;
+const MINUTES_PER_HOUR = 60;
+const DEBOUNCE_MS = 150;
+const DEFAULT_WAKE = "07:00";
+const DEFAULT_BED = "23:00";
+const TIME_RE = /^\s*(\d{1,2}):(\d{2})\s*$/;
+const MSG = Object.freeze({
+invalidTime: "Enter a valid time in HH:MM format (00:00 to 23:59).",
+invalidMode: "Mode must be wake or bed.",
+invalidCycle: "Cycle length must be between 60 and 120 minutes.",
+invalidLatency: "Time to fall asleep must be between 0 and 45 minutes.",
+ready: "Showing six options from 6 cycles down to 1.",
+copied: "Copied summary.",
+copyBlocked: "Copy blocked. Select the options and copy them by hand.",
+noResultsHeadline: "No sleep times yet",
+noResults: "Pick a wake-up time or a bedtime and enter a valid time to see six sleep-cycle options.",
+wakeHeadline: "Bedtimes for a {clock} wake-up ({latency} min to fall asleep)",
+bedHeadline: "Wake-up times after a {clock} bedtime ({latency} min to fall asleep)",
+detail: "Counting 1 to 6 cycles of {cycle} minutes ({minSleep} to {maxSleep} of sleep). Times on another day show (previous day) or (next day). {disclaimer}",
+rowCycles: "{cycles} cycles \u00b7 {sleep} sleep",
+daySuffix: "{clock} ({day})",
+rowLine: "{cycles} cycles \u00b7 {sleep} sleep: {clock}",
+daySame: "same day",
+dayPrev: "previous day",
+dayNext: "next day",
+dayEarlier: "{n} days earlier",
+dayLater: "{n} days later",
+sleepUnit: "h",
+disclaimer: "Sleep needs vary; this is a planning aid, not medical advice."
+});
+function pad2(n) {
+return n < 10 ? "0" + n : String(n);
+}
+function parseTime(raw) {
+if (typeof raw !== "string") return null;
+const m = TIME_RE.exec(raw);
+if (!m) return null;
+const hours = parseInt(m[1], 10);
+const minutes = parseInt(m[2], 10);
+if (hours < 0 || hours > 23 || minutes < 0 || minutes > 59) return null;
+return hours * MINUTES_PER_HOUR + minutes;
+}
+function wrapMinutes(raw) {
+return ((raw % DAY) + DAY) % DAY;
+}
+function formatClock(minutes, use24) {
+const m = wrapMinutes(minutes);
+const hours = Math.floor(m / MINUTES_PER_HOUR);
+const mins = m % MINUTES_PER_HOUR;
+if (use24) return pad2(hours) + ":" + pad2(mins);
+let h12 = hours % 12;
+if (h12 === 0) h12 = 12;
+return h12 + ":" + pad2(mins) + " " + (hours < 12 ? "AM" : "PM");
+}
+function formatHours(minutes) {
+const hours = Math.round((minutes / MINUTES_PER_HOUR) * 100) / 100;
+let text = String(hours);
+if (text.indexOf(".") >= 0) text = text.replace(/0+$/, "").replace(/\.$/, "");
+return text;
+}
+function dayLabel(offset) {
+if (offset === -1) return MSG.dayPrev;
+if (offset === 1) return MSG.dayNext;
+if (offset < -1) return fillTemplate(MSG.dayEarlier, { n: Math.abs(offset) });
+if (offset > 1) return fillTemplate(MSG.dayLater, { n: offset });
+return MSG.daySame;
+}
+function fillTemplate(template, values) {
+function swap(match, key) {
+return Object.prototype.hasOwnProperty.call(values, key) ? String(values[key]) : match;
+}
+return template.replace(/\{(\w+)\}/g, swap);
+}
+function computeSleep(input) {
+const data = input && typeof input === "object" ? input : {};
+const mode = data.mode === undefined ? "wake" : String(data.mode);
+const timeText = typeof data.time === "string" ? data.time : "";
+const cycleRaw = data.cycle === undefined || data.cycle === "" ? DEFAULT_CYCLE : Number(data.cycle);
+const latencyRaw = data.latency === undefined || data.latency === "" ? DEFAULT_LATENCY : Number(data.latency);
+const use24 = !!data.use24;
+const errors = [];
+const ref = parseTime(timeText);
+if (ref === null) errors.push(MSG.invalidTime);
+if (mode !== "wake" && mode !== "bed") errors.push(MSG.invalidMode);
+if (!Number.isFinite(cycleRaw) || !Number.isInteger(cycleRaw) || cycleRaw < MIN_CYCLE || cycleRaw > MAX_CYCLE) errors.push(MSG.invalidCycle);
+if (!Number.isFinite(latencyRaw) || !Number.isInteger(latencyRaw) || latencyRaw < MIN_LATENCY || latencyRaw > MAX_LATENCY) errors.push(MSG.invalidLatency);
+if (errors.length) return { ok: false, errors: errors, error: errors[0] };
+const rows = [];
+for (let i = 0; i < CYCLES.length; i++) {
+const k = CYCLES[i];
+const raw = mode === "wake" ? ref - (k * cycleRaw + latencyRaw) : ref + latencyRaw + k * cycleRaw;
+const offset = Math.floor(raw / DAY);
+const wrapped = wrapMinutes(raw);
+rows.push({
+cycles: k,
+sleepMinutes: k * cycleRaw,
+sleepLabel: formatHours(k * cycleRaw) + MSG.sleepUnit,
+minutes: wrapped,
+rawMinutes: raw,
+dayOffset: offset,
+dayLabel: dayLabel(offset),
+clock24: formatClock(wrapped, true),
+clock12: formatClock(wrapped, false),
+clock: formatClock(wrapped, use24)
+});
+}
+return {
+ok: true,
+mode: mode,
+time: timeText,
+refMinutes: ref,
+refClock24: formatClock(ref, true),
+refClock12: formatClock(ref, false),
+refClock: formatClock(ref, use24),
+cycle: cycleRaw,
+latency: latencyRaw,
+use24: use24,
+rows: rows,
+tone: "ok"
+};
+}
+function describeResult(result) {
+if (!result || !result.ok) {
+return { tone: "even", headline: MSG.noResultsHeadline, detail: MSG.noResults };
+}
+const rows = result.rows;
+const headline = fillTemplate(result.mode === "wake" ? MSG.wakeHeadline : MSG.bedHeadline, {
+clock: result.refClock,
+latency: result.latency
+});
+const first = rows[0];
+const last = rows[rows.length - 1];
+const detail = fillTemplate(MSG.detail, {
+cycle: result.cycle,
+minSleep: last.sleepLabel,
+maxSleep: first.sleepLabel,
+disclaimer: MSG.disclaimer
+});
+return { tone: result.tone, headline: headline, detail: detail };
+}
+function rowText(row) {
+const base = fillTemplate(MSG.rowLine, { cycles: row.cycles, sleep: row.sleepLabel, clock: row.clock });
+return row.dayOffset === 0 ? base : base + " (" + row.dayLabel + ")";
+}
+function summaryText(result) {
+if (!result || !result.ok) return "";
+const described = describeResult(result);
+const lines = [described.headline];
+for (let i = 0; i < result.rows.length; i++) lines.push("- " + rowText(result.rows[i]));
+lines.push(MSG.disclaimer);
+return lines.join("\n");
+}
+(function () {
+function byId(id) {
+return document.getElementById(id);
+}
+const els = {
+form: byId("sleep-form"),
+modeWake: byId("modeWake"),
+modeBed: byId("modeBed"),
+timeInput: byId("timeInput"),
+cycle: byId("cycle"),
+latency: byId("latency"),
+clockFormat: byId("clockFormat"),
+resetBtn: byId("reset-btn"),
+copyBtn: byId("copy-btn"),
+copyStatus: byId("copy-status"),
+statusMsg: byId("status-msg"),
+results: byId("results"),
+resultHeadline: byId("result-headline"),
+resultDetail: byId("result-detail"),
+optionList: byId("option-list")
+};
+const FIELD_IDS = ["timeInput", "cycle", "latency", "clockFormat"];
+const state = {
+timer: null,
+lastResult: null,
+lastMode: "wake",
+modeTimes: { wake: DEFAULT_WAKE, bed: DEFAULT_BED }
+};
+function setStatus(message, kind) {
+els.statusMsg.textContent = message;
+els.statusMsg.className = "status" + (kind ? " " + kind : "");
+}
+function currentMode() {
+return els.modeBed.checked ? "bed" : "wake";
+}
+function readInputs() {
+return {
+mode: currentMode(),
+time: els.timeInput.value,
+cycle: els.cycle.value,
+latency: els.latency.value,
+use24: els.clockFormat.value === "24"
+};
+}
+function renderRows(result) {
+while (els.optionList.firstChild) els.optionList.removeChild(els.optionList.firstChild);
+for (let i = 0; i < result.rows.length; i++) {
+const row = result.rows[i];
+const li = document.createElement("li");
+li.className = "option-row" + (row.dayOffset !== 0 ? " day-shift" : "");
+const label = document.createElement("span");
+label.className = "option-cycles";
+label.textContent = fillTemplate(MSG.rowCycles, { cycles: row.cycles, sleep: row.sleepLabel });
+const time = document.createElement("span");
+time.className = "option-time";
+time.textContent = row.dayOffset === 0 ? row.clock : fillTemplate(MSG.daySuffix, { clock: row.clock, day: row.dayLabel });
+li.appendChild(label);
+li.appendChild(time);
+els.optionList.appendChild(li);
+}
+}
+function computeNow() {
+if (state.timer !== null) {
+clearTimeout(state.timer);
+state.timer = null;
+}
+const result = computeSleep(readInputs());
+if (!result.ok) {
+state.lastResult = null;
+els.results.hidden = true;
+els.copyBtn.disabled = true;
+els.copyStatus.textContent = "";
+setStatus(result.errors.join(" "), "err");
+return;
+}
+state.lastResult = result;
+const described = describeResult(result);
+els.resultHeadline.textContent = described.headline;
+els.resultDetail.textContent = described.detail;
+renderRows(result);
+els.results.hidden = false;
+els.copyBtn.disabled = false;
+els.copyStatus.textContent = "";
+setStatus(MSG.ready, "ok");
+}
+function scheduleCompute() {
+if (state.timer !== null) clearTimeout(state.timer);
+state.timer = setTimeout(computeNow, DEBOUNCE_MS);
+}
+function copySummaryText(text) {
+function copyFallback(value) {
+const holder = document.createElement("textarea");
+holder.value = value;
+holder.setAttribute("readonly", "");
+holder.style.position = "fixed";
+holder.style.left = "-9999px";
+document.body.appendChild(holder);
+holder.select();
+let ok = false;
+try { ok = document.execCommand("copy"); } catch (error) { ok = false; }
+document.body.removeChild(holder);
+els.copyStatus.textContent = ok ? MSG.copied : MSG.copyBlocked;
+}
+function onCopied() {
+els.copyStatus.textContent = MSG.copied;
+}
+function onCopyFailed() {
+copyFallback(text);
+}
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(text).then(onCopied, onCopyFailed);
+} else {
+copyFallback(text);
+}
+}
+function onSubmit(ev) {
+ev.preventDefault();
+computeNow();
+}
+function onFieldChange(ev) {
+const target = ev.target;
+if (target && target.id === "timeInput") state.modeTimes[state.lastMode] = els.timeInput.value;
+scheduleCompute();
+}
+function onModeChange() {
+const mode = currentMode();
+if (mode === state.lastMode) return;
+state.modeTimes[state.lastMode] = els.timeInput.value;
+els.timeInput.value = state.modeTimes[mode];
+state.lastMode = mode;
+computeNow();
+}
+function resetAll() {
+els.modeWake.checked = true;
+els.modeBed.checked = false;
+state.lastMode = "wake";
+state.modeTimes = { wake: DEFAULT_WAKE, bed: DEFAULT_BED };
+els.timeInput.value = DEFAULT_WAKE;
+els.cycle.value = String(DEFAULT_CYCLE);
+els.latency.value = String(DEFAULT_LATENCY);
+els.clockFormat.value = "12";
+computeNow();
+}
+function onCopyClick() {
+if (!state.lastResult) return;
+const text = summaryText(state.lastResult);
+if (text) copySummaryText(text);
+}
+els.form.addEventListener("submit", onSubmit);
+for (let i = 0; i < FIELD_IDS.length; i++) {
+const field = byId(FIELD_IDS[i]);
+if (field) {
+field.addEventListener("input", onFieldChange);
+field.addEventListener("change", onFieldChange);
+}
+}
+els.modeWake.addEventListener("change", onModeChange);
+els.modeBed.addEventListener("change", onModeChange);
+els.resetBtn.addEventListener("click", resetAll);
+els.copyBtn.addEventListener("click", onCopyClick);
+resetAll();
+})();
+function applyTheme(theme) {
+document.documentElement.dataset.theme = theme;
+document.getElementById("themeBtn").setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
+document.getElementById("themeLabel").textContent = theme === "dark" ? "Light" : "Dark";
+}
+(function initTheme() {
+var choice = null;
+var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+applyTheme(mq && mq.matches ? "dark" : "light");
+if (mq) {
+var followSystem = function (ev) { if (!choice) applyTheme(ev.matches ? "dark" : "light"); };
+if (mq.addEventListener) mq.addEventListener("change", followSystem);
+else if (mq.addListener) mq.addListener(followSystem);
+}
+function onThemeClick() {
+var current = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+choice = current === "dark" ? "light" : "dark";
+applyTheme(choice);
+}
+document.getElementById("themeBtn").addEventListener("click", onThemeClick);
+})();
+(function hideWebOnlyOnFile() {
+if (location.protocol !== "file:") return;
+function hideNode(el) { el.hidden = true; }
+function dropLinkHref(a) { a.removeAttribute("href"); }
+document.querySelectorAll("[data-web-only]").forEach(hideNode);
+document.querySelectorAll(".brand, a[data-category]").forEach(dropLinkHref);
+})();
+</script></body></html>

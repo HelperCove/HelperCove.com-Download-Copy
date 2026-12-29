@@ -1,0 +1,1390 @@
+<!--
+/* ===== ZONE 1 START: Metadata & Audit Receipt ===== */
+================================================================================
+ZONE 1: METADATA & AUDIT RECEIPT (HelperCove v2)
+Tool Name:        Resize & Crop Image (Exact Aspect Ratio & Size)
+Tool Slug:        resize-image
+Version:          2.0.0
+License:          GNU AGPL-3.0 (Public Utility - Zero Ads, Zero Tracking)
+Formula/Source:   Presets, ratio lock, crop-rectangle math, upscale warning and
+                  file checks adapted from HelperCove's own ImageResizerCropper
+                  assets/calc.js and assets/app.js (AGPL-3.0, same project). Decode,
+                  step-down resize, encode and metadata strip use the shared v2
+                  helper HCImg (canvas built-ins only). No third-party library
+                  and no network is used.
+CSP profile:      P0 (connect-src 'none')
+Model(s):         none
+Audit Receipt:
+  Builder+Annotator: Freebuff Desktop (Claude)  2026-12-24  reports/review/resize-image-build.md
+  Lead:      <model>  <date>  <verdict>  findings n / fixed n / accepted n
+  Security:  <model>  <date>  <verdict>  rounds n
+  QA:        <model>  <date>  <verdict>  Big5 PASS  Fallback n/a
+  Fix rounds: n    Final sign-off: <model> <date>
+SHA-256 (dist):   5c373f72c9247dc7dc52d98be186ac2731341d899520d39ea2b9c8231d1a0760
+/* ===== ZONE 1 END ===== */
+================================================================================
+-->
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Resize &amp; Crop Image - Exact Aspect Ratio &amp; Size - HelperCove v2 (Private, Offline)</title><meta name="description" content="Crop and resize JPG, PNG, and WebP images to exact social sizes or any width and height from 1 to 10,000 px. Drag to pan, zoom, pick aspect ratio, download JPG, PNG, or WebP. No upload, no watermark, zero ads."><script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@type": "FAQPage",
+"mainEntity": [
+{ "@type": "Question", "name": "Do my images get uploaded to a server?", "acceptedAnswer": { "@type": "Answer", "text": "No. The image is read and drawn on a canvas inside your browser. No image data is sent to HelperCove or any third party." } },
+{ "@type": "Question", "name": "Which image formats can I crop and resize?", "acceptedAnswer": { "@type": "Answer", "text": "You can open JPG, PNG, and WebP images, and download the result as JPG, PNG, or WebP." } },
+{ "@type": "Question", "name": "What happens if I enlarge a small image?", "acceptedAnswer": { "@type": "Answer", "text": "The tool still creates the exact output size, but it shows a gentle warning when the output is more than 1.25 times wider or taller than the cropped source. Upscaled images can look soft." } },
+{ "@type": "Question", "name": "Which format should I choose: JPG, PNG, or WebP?", "acceptedAnswer": { "@type": "Answer", "text": "Use JPG for photos where a smaller file matters, PNG when you need transparency or crisp text and simple graphics, and WebP for a good balance of small size and quality on the web." } },
+{ "@type": "Question", "name": "Are the files watermarked?", "acceptedAnswer": { "@type": "Answer", "text": "No. HelperCove adds no watermarks, logos, or extra text to the downloaded image." } },
+{ "@type": "Question", "name": "Is this tool free, and is anything uploaded?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. It is free to use with no monthly fee. Everything runs in your browser with no upload: your files and inputs stay on your device." } }
+]
+}
+</script><style>
+/* ===== ZONE 2 START: CSS ===== */
+:root{color-scheme:light;--bg:#ffffff;--ink:#111111;--muted:#404040;--line:#111111;--link:#0849b8;--accent:#111111;--on-accent:#ffffff;--focus:#0849b8;--logo-wave:#ffffff;--ok:#0d6330;--err:#a8201a;--warn:#9c3d00;--c-pdf:#a8201a;--on-pdf:#ffffff;--c-img:#0849b8;--on-img:#ffffff;--c-av:#0d6330;--on-av:#ffffff;--c-text:#1f1f1f;--on-text:#ffffff;--c-money:#ffc21a;--on-money:#000000;--c-work:#9c3d00;--on-work:#ffffff;--c-home:#005d66;--on-home:#ffffff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121212;--ink:#ffffff;--muted:#cccccc;--line:#ffffff;--link:#93bbff;--accent:#ffffff;--on-accent:#000000;--focus:#ffc21a;--logo-wave:#000000;--ok:#74dd93;--err:#ff9a92;--warn:#ffc21a;--c-pdf:#ff9a92;--on-pdf:#000000;--c-img:#93bbff;--on-img:#000000;--c-av:#74dd93;--on-av:#000000;--c-text:#e8e8e8;--on-text:#000000;--c-money:#ffc21a;--on-money:#000000;--c-work:#ffa566;--on-work:#000000;--c-home:#63d6e0;--on-home:#000000}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121212;--ink:#ffffff;--muted:#cccccc;--line:#ffffff;--link:#93bbff;--accent:#ffffff;--on-accent:#000000;--focus:#ffc21a;--logo-wave:#000000;--ok:#74dd93;--err:#ff9a92;--warn:#ffc21a;--c-pdf:#ff9a92;--on-pdf:#000000;--c-img:#93bbff;--on-img:#000000;--c-av:#74dd93;--on-av:#000000;--c-text:#e8e8e8;--on-text:#000000;--c-money:#ffc21a;--on-money:#000000;--c-work:#ffa566;--on-work:#000000;--c-home:#63d6e0;--on-home:#000000}
+:root{--body:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--display:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--r:14px;--bw:2px;--max:1120px}
+.hue-pdf{--hue:var(--c-pdf);--on-hue:var(--on-pdf)}
+.hue-img{--hue:var(--c-img);--on-hue:var(--on-img)}
+.hue-av{--hue:var(--c-av);--on-hue:var(--on-av)}
+.hue-text{--hue:var(--c-text);--on-hue:var(--on-text)}
+.hue-money{--hue:var(--c-money);--on-hue:var(--on-money)}
+.hue-work{--hue:var(--c-work);--on-hue:var(--on-work)}
+.hue-home{--hue:var(--c-home);--on-hue:var(--on-home)}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 var(--body);overflow-wrap:break-word}
+a{color:var(--link);text-underline-offset:.18em}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0 0 .5em;text-wrap:balance}
+h1{font-weight:900;letter-spacing:-.02em}
+h2{font-weight:800}
+button,input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:var(--bw) solid var(--line);border-radius:var(--r);min-height:44px}
+input,select,textarea{padding:.45rem .7rem;width:100%}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+input[type=range]{padding:0;border:0;accent-color:var(--accent)}
+input[type=checkbox],input[type=radio]{width:auto;min-height:0}
+button,.pill{cursor:pointer;padding:.5rem 1rem;font-weight:700;border-radius:28px}
+button:disabled{cursor:not-allowed;border-style:dashed;background:var(--bg);color:var(--muted);border-color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;border:var(--bw) solid var(--line);color:var(--ink);text-decoration:none}
+.btn-main{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.actions .btn-main{background:var(--hue);color:var(--on-hue);border-color:var(--hue);min-height:56px;font-size:1.1rem;flex:1 1 220px}
+.hue-money .actions .btn-main{border-color:var(--line)}
+.actions .btn-main:disabled{background:var(--bg);color:var(--muted);border-color:var(--muted)}
+button:hover,.pill:hover,summary:hover{text-decoration:underline;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.skip{position:absolute;left:8px;top:-90px;background:var(--bg);color:var(--ink);border:3px solid var(--ink);padding:.6rem 1rem;z-index:9;font-weight:700}
+.skip:focus{top:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding-inline:16px}
+.head{border-bottom:2px solid var(--line)}
+.head .wrap{display:flex;align-items:center;gap:.5rem .9rem;flex-wrap:wrap;padding-block:12px}
+.brand{display:flex;align-items:center;gap:.55rem;font:800 1.3rem/1 var(--display);color:inherit;text-decoration:none;margin-right:auto}
+.head nav a{color:inherit;font-weight:600}
+@media(max-width:420px){.head .wrap{gap:8px}.brand{font-size:1.1rem;gap:.35rem}.brand svg{width:26px;height:26px}.head button{padding-inline:.6rem}.head nav a{font-size:.92rem}}
+.band{background:var(--hue);color:var(--on-hue);padding-block:24px;margin-bottom:24px}
+.band h1{margin:0 0 .2em;font-size:clamp(2rem,7vw,3rem)}
+.band p{margin:0;font-size:1.1rem}
+.band a{color:inherit;font-weight:700}
+.band :focus-visible{outline-color:var(--on-hue)}
+.controls{border:3px solid var(--line);border-radius:var(--r);padding:16px}
+.stage{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.stage.two{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}}
+.fields{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.fields>*{min-width:0}
+.fields .full{grid-column:1/-1}
+label,.lab{display:block;font-weight:700;margin-bottom:.25rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-width:56px;padding-inline:.6rem}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.note{color:var(--muted);font-size:.92rem}
+.status.ok{color:var(--ok)}
+.status.err{color:var(--err);font-weight:700}
+.warn{color:var(--warn);font-weight:700}
+.keep{border:3px solid var(--line);border-radius:var(--r);padding:16px;margin-top:28px;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+.keep p{margin:0}
+.keep h2{margin:0;font-size:1.2rem}
+.get{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.inspect{font-size:.85rem}
+.prose{max-width:68ch;margin-top:32px}
+.prose table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;vertical-align:top;padding:.5rem .6rem .5rem 0;border-bottom:1px solid var(--line)}
+details{border:var(--bw) solid var(--line);border-radius:var(--r);margin-bottom:10px}
+summary{cursor:pointer;padding:.75rem .9rem;font-weight:700;min-height:44px}
+details>p{margin:0;padding:0 .9rem .9rem;max-width:68ch}
+.foot{margin-top:40px;padding-block:24px 32px;border-top:var(--bw) solid var(--line)}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+/* resize-image page additions (design B tokens only) */
+.drop{border:3px dashed var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:.6rem}
+.drop.is-dragover{border-style:solid;border-color:var(--hue)}
+.drop-copy{display:flex;flex-direction:column;gap:.15rem}
+.drop-copy strong{font-size:1.02rem}
+.drop-hint{font-size:.88rem;color:var(--muted)}
+.drop-actions{display:flex;flex-wrap:wrap;gap:8px}
+.file-meta{margin:0;font-size:.86rem;color:var(--muted);overflow-wrap:anywhere}
+.status{margin:4px 0 0;font-size:.95rem;color:var(--muted);min-height:1.4em}
+.status.is-success{color:var(--ok)}
+.status.is-warn{color:var(--warn);font-weight:700}
+.status.is-error{color:var(--err);font-weight:700}
+.field-error{margin:0;font-size:.86rem;color:var(--err);min-height:1.1em}
+.stage.two .controls{display:flex;flex-direction:column;gap:14px;min-width:0}
+.preview-pane{display:flex;flex-direction:column;gap:10px;min-width:0}
+.preview-stage{min-height:220px;display:flex;align-items:center;justify-content:center;background:var(--bg);border:2px dashed var(--line);border-radius:8px;padding:.35rem;overflow:hidden}
+.preview-placeholder{color:var(--muted);font-size:.9rem;text-align:center;padding:1.2rem .6rem;margin:0}
+.crop-frame{display:inline-block;max-width:100%;line-height:0;cursor:grab;touch-action:none}
+.crop-frame:active{cursor:grabbing}
+.crop-frame canvas{display:block;max-width:100%;max-height:58vh;width:auto;height:auto}
+.preview-meta{display:flex;flex-direction:column;gap:4px}
+.preview-meta p{margin:0;font-size:.9rem;color:var(--muted)}
+.preview-meta .output-strong{color:var(--ink);font-weight:700}
+.upscale-warning{margin:0;font-size:.88rem;color:var(--warn);border:2px solid var(--warn);border-radius:8px;padding:.4rem .55rem}
+.field{display:flex;flex-direction:column;gap:.25rem;min-width:0}
+.field.is-disabled{opacity:.55}
+input[aria-invalid="true"]{border-color:var(--err)}
+.range-row{display:flex;align-items:center;gap:.5rem}
+.range-row input[type=range]{flex:1;min-width:0;width:auto}
+.range-row output{font-weight:800;font-variant-numeric:tabular-nums;min-width:3.4em;text-align:right}
+.privacy-note{margin:0;font-size:.9rem;color:var(--muted)}
+.prose h2{margin-top:1.4em}
+.prose h2:first-child{margin-top:0}
+.prose ul,.prose ol{margin:.3rem 0 .8rem;padding-left:1.25rem}
+.prose li{margin-bottom:.3rem}
+.table-wrap{overflow-x:auto;margin:.5rem 0 .8rem}
+.prose table{min-width:480px}
+.prose details{margin-top:.6rem}
+.prose .faq summary{font-weight:700}
+@media(max-width:760px){.preview-stage{min-height:160px}.crop-frame canvas{max-height:46vh}}
+@media(max-width:360px){.fields{grid-template-columns:minmax(0,1fr)}}
+/* ===== ZONE 2 END ===== */
+</style></head><body class="tool hue-img"><a class="skip" href="#main">Skip to content</a><header class="head"><div class="wrap"><a class="brand" href="index.html"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" rx="7" fill="currentColor"/><path d="M7 21c3-8 7-8 9-2s6 6 9-3" fill="none" stroke="var(--logo-wave)" stroke-width="3" stroke-linecap="round"/></svg><span>HelperCove</span></a><nav aria-label="Site" data-web-only><a href="index.html">All tools</a></nav><button type="button" id="themeBtn" aria-label="Switch to dark theme"><span id="themeLabel">Dark</span></button></div></header><main id="main" tabindex="-1"><div class="band"><div class="wrap"><p><a href="index.html#img">Images and design</a></p><h1>Resize &amp; Crop Image - Exact Aspect Ratio &amp; Size</h1><p>Crop to exact aspect ratios or pixel sizes, then download JPG, PNG, or WebP. Everything stays in your browser.</p></div></div><div class="wrap"><section class="stage two" id="toolCard" aria-label="Image cropper and resizer workspace"><div class="controls"><div class="drop" id="dropzone" tabindex="0" role="group" aria-label="Drop an image here or press Enter to choose a file"><div class="drop-copy"><strong>Drop an image here or choose a file</strong><span class="drop-hint">JPG, PNG, or WebP, up to 50 MB. Files stay on this device.</span></div><div class="drop-actions"><button type="button" id="chooseBtn">Choose image</button><button type="button" id="sampleBtn">Try sample image</button></div><input type="file" id="fileInput" class="sr" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" tabindex="-1" aria-hidden="true"><p class="file-meta" id="fileMeta" hidden></p></div><p class="status" id="statusLine" role="status" aria-live="polite">Choose an image or try the sample to start.</p><p class="field-error" id="fileError" role="alert"></p><div class="preview-pane"><div class="preview-stage" id="previewStage"><p class="preview-placeholder" id="previewPlaceholder">Your preview appears here. Choose an image or try the sample.</p><div class="crop-frame" id="cropFrame" tabindex="0" role="application" aria-label="Image preview. Drag or use the arrow keys to reposition the crop." hidden><canvas id="previewCanvas" width="640" height="400"></canvas></div></div><div class="preview-meta"><p class="output-strong" id="outputSize">Output size: 1080 &times; 1080 px</p><p id="sourceCrop">Source crop: -</p><p>Drag the image inside the frame or use the arrow keys to reposition. Use the zoom slider to crop closer.</p></div><p class="upscale-warning" id="upscaleWarning" hidden></p></div><p class="privacy-note"><strong>Local only.</strong> The image is decoded, previewed, cropped, and encoded inside this page. Nothing is uploaded, and the page's security policy blocks every network connection. 100% browser-based, nothing uploaded, zero watermarks. No account needed.</p></div><div class="controls"><div class="field"><label for="presetSelect">Preset</label><select id="presetSelect"><option value="square" selected>1:1 Square (1080&times;1080)</option><option value="portrait">4:5 Portrait (1080&times;1350)</option><option value="story">9:16 Vertical / Story (1080&times;1920)</option><option value="widescreen">16:9 Widescreen / Thumbnail (1280&times;720)</option><option value="og">1200&times;630 Landscape Banner / OG</option><option value="custom">Custom Width &times; Height (px)</option></select></div><div class="field"><span class="lab" id="ratioLabel">Aspect ratio</span><div class="chips" role="group" aria-labelledby="ratioLabel"><button type="button" class="chip" data-ratio="free" aria-pressed="false">Free</button><button type="button" class="chip" data-ratio="1:1" aria-pressed="true">1:1</button><button type="button" class="chip" data-ratio="4:5" aria-pressed="false">4:5</button><button type="button" class="chip" data-ratio="9:16" aria-pressed="false">9:16</button><button type="button" class="chip" data-ratio="16:9" aria-pressed="false">16:9</button></div></div><div class="fields"><div class="field"><label for="widthInput">Width (px)</label><input type="number" id="widthInput" inputmode="numeric" min="1" max="10000" step="1" value="1080"></div><div class="field"><label for="heightInput">Height (px)</label><input type="number" id="heightInput" inputmode="numeric" min="1" max="10000" step="1" value="1080"></div></div><p class="field-error" id="dimError" role="alert"></p><div class="field"><label for="formatSelect">Format</label><select id="formatSelect"><option value="jpg" selected>JPG</option><option value="png">PNG</option><option value="webp">WebP</option></select></div><div class="field" id="qualityField"><label for="qualityRange">Quality</label><div class="range-row"><input type="range" id="qualityRange" min="70" max="95" step="1" value="90"><output id="qualityOut" for="qualityRange">90%</output></div></div><div class="field"><label for="zoomRange">Zoom</label><div class="range-row"><input type="range" id="zoomRange" min="1" max="3" step="0.1" value="1"><output id="zoomOut" for="zoomRange">1x</output></div></div><p class="field-error" id="exportError" role="alert"></p><div class="actions"><button type="button" class="btn-main" id="downloadBtn" disabled>Download Cropped Image</button><button type="button" id="cancelExportBtn" hidden>Cancel export</button><button type="button" id="resetBtn">Reset</button></div></div></section><div class="keep" data-web-only><div><h2>Keep a copy</h2><p>One file. Works without internet.</p><p class="note">Running v2.0.0 — check helpercove.com for updates.</p></div><div class="get"><a class="pill" href="resize-image.html" download="helpercove-resize-image.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>Download this tool</a><a class="inspect" href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/src/resize-image.html" rel="noopener noreferrer">Inspect Annotated Source</a></div></div><section class="prose" aria-label="Image resizing guide"><h2>How to crop and resize an image</h2><ol><li><strong>Add an image.</strong> Drag a JPG, PNG, or WebP file into the dropzone, choose a file, or try the built-in sample image. The file is decoded in your browser only.</li><li><strong>Pick a size or ratio.</strong> Choose a social preset such as 1:1 Square (1080&times;1080) or 9:16 Story (1080&times;1920), or enter any width and height from 1 to 10,000 px. Use the aspect ratio buttons to lock a common ratio or keep it free.</li><li><strong>Frame the image.</strong> Drag the image inside the preview to reposition the crop. Use the zoom slider from 1.0x to 3.0x to crop closer to the subject.</li><li><strong>Choose a format and download.</strong> Pick JPG, PNG, or WebP. Set quality for JPG or WebP, then select <strong>Download Cropped Image</strong>. The file is ready at the exact pixel size shown.</li></ol><h2>Common aspect ratio cheat sheet</h2><div class="table-wrap"><table><thead><tr><th scope="col">Ratio</th><th scope="col">Common use</th><th scope="col">Typical pixels</th></tr></thead><tbody><tr><td><strong>1:1</strong></td><td>Square social posts, product photos, profile tiles, and marketplace listings</td><td>1080&times;1080</td></tr><tr><td><strong>4:5</strong></td><td>Portrait feed posts for Instagram, Facebook, and similar social feeds</td><td>1080&times;1350</td></tr><tr><td><strong>9:16</strong></td><td>Stories, Reels, Shorts, TikTok, and vertical mobile screens</td><td>1080&times;1920</td></tr><tr><td><strong>16:9</strong></td><td>YouTube thumbnails, presentation slides, widescreen video covers</td><td>1280&times;720</td></tr><tr><td><strong>1200&times;630</strong></td><td>Link preview and Open Graph (OG) banner images</td><td>1200&times;630</td></tr></tbody></table></div><p>A ratio is the width compared with the height. Changing a size while keeping the same ratio fills the frame without stretching the image. In this tool, the preview always matches the output ratio, and the crop rectangle is taken from the source pixels.</p><h2>When to use JPG, PNG, or WebP</h2><ul><li><strong>JPG:</strong> Best for photographs and busy images when you want a small file. JPG does not support transparency, so transparent areas are filled with white. Quality from 70% to 95% lets you trade file size for detail.</li><li><strong>PNG:</strong> Best for logos, screenshots, sharp text, simple graphics, and images that need a transparent background. PNG is lossless, so the quality slider is not used.</li><li><strong>WebP:</strong> A strong web format for both photos and graphics. It supports transparency and usually gives a smaller file than JPG at similar quality. All modern browsers can display it.</li></ul><h2>Why this image cropper is different</h2><p>Most online image tools upload your file to a server, process it there, and send a result back. This cropper works the other way. The page runs on your device, reads the image with the browser's own decoder, and draws the cropped result on an HTML canvas. No account is needed, no watermark is added, and no image is sent to HelperCove or any ad network.</p><p>If you enlarge a small image to a much larger output size, the preview and a short note warn you before download. Enlarging adds pixels that were not in the original, so the result can look soft or blurry. For the sharpest result, keep the output width and height close to the cropped source size.</p><h2>Privacy, EXIF, and browser limits</h2><ul><li><strong>Files stay in your browser:</strong> the image is decoded with the browser File API, drawn on canvas, and encoded in memory. Nothing is uploaded.</li><li><strong>EXIF and metadata:</strong> the cropped image is redrawn on a fresh canvas and re-encoded, so EXIF, GPS, camera, and date metadata from the original are not copied. Phone photos are turned upright before cropping.</li><li><strong>Formats:</strong> open JPG, PNG, or WebP, and download JPG, PNG, or WebP. Other files show a clear message and keep your current image.</li><li><strong>Size limits:</strong> up to 50 MB and 64 megapixels per image. Width and height accept 1 to 10,000 px, but one output image can use at most 16.7 megapixels (about 4096 &times; 4096) and 16,384 px per side, the safe canvas limit on phones. Larger outputs show a message before download; pick a smaller size.</li><li><strong>No watermark:</strong> HelperCove adds no text, logo, or border. The download name is <code>helpercove-image-WxH.jpg</code> (or .png / .webp).</li><li><strong>Works offline:</strong> everything is inside this one file, so it works with no connection at all.</li></ul><h2 id="faqHeading">Frequently asked questions</h2><details class="faq"><summary>Do my images get uploaded to a server?</summary><p>No. The image is read and drawn on a canvas inside your browser. No image data is sent to HelperCove or any third party.</p></details><details class="faq"><summary>Which image formats can I crop and resize?</summary><p>You can open JPG, PNG, and WebP images, and download the result as JPG, PNG, or WebP.</p></details><details class="faq"><summary>What happens if I enlarge a small image?</summary><p>The tool still creates the exact output size, but it shows a gentle warning when the output is more than 1.25 times wider or taller than the cropped source. Upscaled images can look soft.</p></details><details class="faq"><summary>Which format should I choose: JPG, PNG, or WebP?</summary><p>Use JPG for photos where a smaller file matters, PNG when you need transparency or crisp text and simple graphics, and WebP for a good balance of small size and quality on the web.</p></details><details class="faq"><summary>Are the files watermarked?</summary><p>No. HelperCove adds no watermarks, logos, or extra text to the downloaded image.</p></details><details class="faq"><summary>Is this tool free, and is anything uploaded?</summary><p>Yes. It is free to use with no monthly fee. Everything runs in your browser with no upload: your files and inputs stay on your device.</p></details></section></div></main><footer class="foot"><div class="wrap"><p><a href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/audit/resize-image/AUDIT.md" rel="noopener noreferrer">View Audit Ledger</a></p><details><summary>Verify privacy</summary><p>Press <strong>F12</strong> &rarr; open the <strong>Network</strong> tab &rarr; run this tool &rarr; confirm <strong>0 requests</strong> are made. This file enforces <code>connect-src 'none'</code> in its Content Security Policy, so the browser itself blocks any external network call. You can also disconnect Wi-Fi and run the file offline.</p></details><details><summary>Support HelperCove</summary><p>This tool is free public utility software. If it saved you time, you can support ongoing audits on GitHub Sponsors or Ko-fi. No popups, no account walls.</p></details></div></footer><script>
+"use strict";
+const HCImg = (() => {
+"use strict";
+const MiB = 1024 * 1024;
+const LIMITS = Object.freeze({
+maxFileBytes: 50 * MiB,
+maxPixels: 64000000,
+maxCanvasSide: 16384,
+maxCanvasArea: 16700000,
+maxBatchBytes: 256 * MiB,
+maxBatchFiles: 300
+});
+const MIME = Object.freeze({
+jpeg: "image/jpeg", jpg: "image/jpeg", png: "image/png", webp: "image/webp",
+avif: "image/avif", bmp: "image/bmp", gif: "image/gif", ico: "image/x-icon"
+});
+const EXT = Object.freeze({
+jpeg: "jpg", jpg: "jpg", png: "png", webp: "webp", avif: "avif", bmp: "bmp", gif: "gif", ico: "ico"
+});
+const FALLBACK = Object.freeze({ avif: "WebP, JPEG, or PNG", jpeg: "PNG or WebP", webp: "JPEG or PNG" });
+function fail(message, code) {
+const error = new Error(message);
+error.userMessage = message;
+if (code) error.code = code;
+return error;
+}
+function messageOf(error, fallback) {
+if (error && typeof error.userMessage === "string" && error.userMessage) return error.userMessage;
+if (error && typeof error.message === "string" && error.message) return error.message;
+return fallback || "Something went wrong.";
+}
+function nextTick() { return new Promise(function (resolve) { setTimeout(resolve, 0); }); }
+const MEMORY_BUDGET = 256 * MiB;
+let liveBytes = 0;
+const canvasBytes = new WeakMap();
+function reserveBytes(bytes) {
+const n = Math.ceil(Number(bytes) || 0);
+if (n <= 0) return 0;
+if (liveBytes + n > MEMORY_BUDGET) {
+throw fail("Not enough working memory left: this job allows 256 MB of decoded images, canvases and saved outputs at once. Use smaller images or a smaller output size, or clear finished files first.", "memory");
+}
+liveBytes += n;
+return n;
+}
+function releaseBytes(bytes) {
+const n = Math.ceil(Number(bytes) || 0);
+if (n <= 0) return;
+liveBytes = Math.max(0, liveBytes - n);
+}
+function memoryUsed() { return liveBytes; }
+function memoryRemaining() { return Math.max(0, MEMORY_BUDGET - liveBytes); }
+function canon(format) {
+const key = String(format || "").toLowerCase();
+if (key === "jpg") return "jpeg";
+return Object.prototype.hasOwnProperty.call(MIME, key) ? key : "";
+}
+function mimeOf(format) { const key = canon(format); return key ? MIME[key] : null; }
+function extOfFormat(format) { const key = canon(format); return key ? EXT[key] : ""; }
+function labelOf(format) {
+const key = canon(format);
+return key === "jpeg" ? "JPEG" : key === "png" ? "PNG" : key === "webp" ? "WebP" : key === "avif" ? "AVIF" : key === "gif" ? "GIF" : key === "bmp" ? "BMP" : key === "ico" ? "ICO" : String(format || "image");
+}
+function unsupportedHint(format) {
+const key = canon(format);
+return "This browser cannot encode " + labelOf(key) + " images natively here. Choose " + (FALLBACK[key] || "another format") + " instead.";
+}
+function formatBytes(bytes) {
+const value = Number(bytes);
+if (!isFinite(value)) return "0 B";
+const sign = value < 0 ? "-" : "";
+const abs = Math.abs(value);
+if (abs < 1024) return sign + Math.round(abs) + " B";
+const kb = abs / 1024;
+if (kb < 1024) return sign + (kb < 100 ? kb.toFixed(1) : Math.round(kb)) + " KB";
+const mb = kb / 1024;
+if (mb < 1024) return sign + mb.toFixed(1) + " MB";
+return sign + (mb / 1024).toFixed(2) + " GB";
+}
+function extOf(name) {
+const base = String(name == null ? "" : name).split(/[\\/]/).pop();
+const dot = base.lastIndexOf(".");
+return dot > 0 ? base.slice(dot + 1).toLowerCase() : "";
+}
+function baseName(name, fallback) {
+let base = String(name == null ? "" : name).split(/[\\/]/).pop();
+const dot = base.lastIndexOf(".");
+if (dot > 0) base = base.slice(0, dot);
+return base || (fallback || "image");
+}
+function sanitizePart(text) {
+return String(text == null ? "" : text)
+.replace(/[\\/:*?"<>|\u0000-\u001f\u007f]+/g, "-")
+.replace(/\s+/g, " ")
+.trim()
+.replace(/^\.+/, "")
+.replace(/[. ]+$/g, "");
+}
+function sanitizeFileName(name, fallback) {
+const clean = sanitizePart(name);
+return (clean || fallback || "download.bin").slice(0, 140);
+}
+function sanitizeSuffix(value) {
+return String(value == null ? "" : value)
+.replace(/[\\/:*?"<>|\u0000-\u001f\u007f]+/g, "-")
+.replace(/\s+/g, " ")
+.replace(/[. -]+$/g, "")
+.trim();
+}
+function asciiBaseName(name, fallback) {
+const base = baseName(name, "").replace(/[^A-Za-z0-9-]+/g, "-").replace(/-+/g, "-").replace(/^-+|-+$/g, "");
+return base || (fallback || "image");
+}
+function outputName(originalName, suffix, format) {
+const base = sanitizePart(baseName(originalName)) || "image";
+return base + sanitizeSuffix(suffix) + "." + extOfFormat(format);
+}
+function uniqueNames(names) {
+const seen = Object.create(null);
+return (names || []).map(function (raw) {
+const name = String(raw);
+const key = name.toLowerCase();
+if (!seen[key]) { seen[key] = 1; return name; }
+const dot = name.lastIndexOf(".");
+const stem = dot > 0 ? name.slice(0, dot) : name;
+const ext = dot > 0 ? name.slice(dot) : "";
+let count = seen[key];
+let candidate;
+do { count += 1; candidate = stem + " (" + count + ")" + ext; } while (seen[candidate.toLowerCase()]);
+seen[key] = count;
+seen[candidate.toLowerCase()] = 1;
+return candidate;
+});
+}
+function uniqueName(name, used) {
+let candidate = String(name);
+if (!used.has(candidate.toLowerCase())) { used.add(candidate.toLowerCase()); return candidate; }
+const dot = candidate.lastIndexOf(".");
+const stem = dot > 0 ? candidate.slice(0, dot) : candidate;
+const ext = dot > 0 ? candidate.slice(dot) : "";
+let n = 2;
+candidate = stem + "-" + n + ext;
+while (used.has(candidate.toLowerCase())) { n += 1; candidate = stem + "-" + n + ext; }
+used.add(candidate.toLowerCase());
+return candidate;
+}
+function stamp(date) {
+const d = date instanceof Date ? date : new Date();
+const pad = function (n, len) { let s = String(n); while (s.length < len) s = "0" + s; return s; };
+return String(d.getFullYear()) + pad(d.getMonth() + 1, 2) + pad(d.getDate(), 2) + "-" + pad(d.getHours(), 2) + pad(d.getMinutes(), 2);
+}
+function stampedName(prefix, ext, date) {
+return sanitizeFileName(prefix, "helpercove") + "-" + stamp(date) + "." + String(ext || "bin").replace(/^\.+/, "");
+}
+function sniff(input) {
+if (!input) return null;
+const b = input instanceof Uint8Array ? input : new Uint8Array(input);
+if (b.length >= 8 && b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4E && b[3] === 0x47 && b[4] === 0x0D && b[5] === 0x0A && b[6] === 0x1A && b[7] === 0x0A) return "png";
+if (b.length >= 3 && b[0] === 0xFF && b[1] === 0xD8 && b[2] === 0xFF) return "jpeg";
+if (b.length >= 6 && b[0] === 0x47 && b[1] === 0x49 && b[2] === 0x46 && b[3] === 0x38 && (b[4] === 0x37 || b[4] === 0x39) && b[5] === 0x61) return "gif";
+if (b.length >= 2 && b[0] === 0x42 && b[1] === 0x4D) return "bmp";
+if (b.length >= 12 && b[0] === 0x52 && b[1] === 0x49 && b[2] === 0x46 && b[3] === 0x46 && b[8] === 0x57 && b[9] === 0x45 && b[10] === 0x42 && b[11] === 0x50) return "webp";
+if (b.length >= 6 && b[0] === 0x00 && b[1] === 0x00 && b[2] === 0x01 && b[3] === 0x00 && (b[4] !== 0 || b[5] !== 0)) return "ico";
+if (b.length >= 12 && b[4] === 0x66 && b[5] === 0x74 && b[6] === 0x79 && b[7] === 0x70) {
+const stop = Math.min(b.length, 64);
+for (let off = 8; off + 4 <= stop; off += (off === 8 ? 8 : 4)) {
+if (b[off] === 0x61 && b[off + 1] === 0x76 && b[off + 2] === 0x69 && (b[off + 3] === 0x66 || b[off + 3] === 0x73)) return "avif";
+}
+}
+return null;
+}
+function probeAvif(b) {
+if (b.length < 16) return null;
+const view = new DataView(b.buffer, b.byteOffset, b.byteLength);
+let steps = 0;
+function scan(start, end, depth) {
+if (depth > 8) return null;
+let pos = start;
+while (pos + 8 <= end && steps < 20000) {
+steps += 1;
+let size = view.getUint32(pos, false);
+const type = String.fromCharCode(b[pos + 4], b[pos + 5], b[pos + 6], b[pos + 7]);
+let header = 8;
+if (size === 1) {
+if (pos + 16 > end) break;
+const hi = view.getUint32(pos + 8, false);
+size = hi * 4294967296 + view.getUint32(pos + 12, false);
+header = 16;
+} else if (size === 0) {
+size = end - pos;
+}
+if (size < header || pos + size > end) break;
+const cs = pos + header, ce = pos + size;
+if (type === "ispe") {
+if (ce - cs >= 12) {
+const w = view.getUint32(cs + 4, false), h = view.getUint32(cs + 8, false);
+if (w > 0 && h > 0) return { width: w, height: h };
+}
+} else if (type === "meta") {
+if (cs + 4 <= ce) { const found = scan(cs + 4, ce, depth + 1); if (found) return found; }
+} else if (type === "iprp" || type === "ipco") {
+const found = scan(cs, ce, depth + 1);
+if (found) return found;
+}
+pos = ce;
+}
+return null;
+}
+return scan(0, b.length, 0);
+}
+function probeDimensions(input) {
+if (!input) return null;
+const b = input instanceof Uint8Array ? input : new Uint8Array(input);
+const view = function () { return new DataView(b.buffer, b.byteOffset, b.byteLength); };
+if (b.length >= 24 && b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4E && b[3] === 0x47) {
+const v = view();
+return { width: v.getUint32(16, false), height: v.getUint32(20, false) };
+}
+if (b.length >= 10 && b[0] === 0x47 && b[1] === 0x49 && b[2] === 0x46 && b[3] === 0x38) {
+return { width: b[6] | (b[7] << 8), height: b[8] | (b[9] << 8) };
+}
+if (b.length >= 26 && b[0] === 0x42 && b[1] === 0x4D) {
+const v = view();
+return { width: Math.abs(v.getInt32(18, true)), height: Math.abs(v.getInt32(22, true)) };
+}
+if (b.length >= 4 && b[0] === 0xFF && b[1] === 0xD8) {
+let i = 2;
+while (i + 9 < b.length) {
+if (b[i] !== 0xFF) { i += 1; continue; }
+let m = b[i + 1];
+while (m === 0xFF && i + 2 < b.length) { i += 1; m = b[i + 1]; }
+if (m === 0xD8 || m === 0x01 || (m >= 0xD0 && m <= 0xD7)) { i += 2; continue; }
+if (m === 0xD9 || m === 0xDA) break;
+if (i + 3 >= b.length) break;
+const len = (b[i + 2] << 8) | b[i + 3];
+if (len < 2) break;
+if (m >= 0xC0 && m <= 0xCF && m !== 0xC4 && m !== 0xC8 && m !== 0xCC && i + 8 < b.length) {
+return { width: (b[i + 7] << 8) | b[i + 8], height: (b[i + 5] << 8) | b[i + 6] };
+}
+i += 2 + len;
+}
+return null;
+}
+if (b.length >= 30 && b[0] === 0x52 && b[1] === 0x49 && b[2] === 0x46 && b[3] === 0x46 && b[8] === 0x57 && b[9] === 0x45 && b[10] === 0x42 && b[11] === 0x50) {
+const fourcc = String.fromCharCode(b[12], b[13], b[14], b[15]);
+if (fourcc === "VP8X") return { width: 1 + (b[24] | (b[25] << 8) | (b[26] << 16)), height: 1 + (b[27] | (b[28] << 8) | (b[29] << 16)) };
+if (fourcc === "VP8 ") return { width: (b[26] | (b[27] << 8)) & 0x3FFF, height: (b[28] | (b[29] << 8)) & 0x3FFF };
+if (fourcc === "VP8L" && b[20] === 0x2F) {
+const bits = (b[21] | (b[22] << 8) | (b[23] << 16) | (b[24] << 24)) >>> 0;
+return { width: (bits & 0x3FFF) + 1, height: ((bits >>> 14) & 0x3FFF) + 1 };
+}
+return null;
+}
+if (b.length >= 22 && b[0] === 0x00 && b[1] === 0x00 && b[2] === 0x01 && b[3] === 0x00) {
+const count = b[4] | (b[5] << 8);
+if (!count) return null;
+return { width: b[6] === 0 ? 256 : b[6], height: b[7] === 0 ? 256 : b[7] };
+}
+if (b.length >= 12 && b[4] === 0x66 && b[5] === 0x74 && b[6] === 0x79 && b[7] === 0x70) {
+return probeAvif(b);
+}
+return null;
+}
+function looksLikeMarkup(b) {
+if (!b || !b.length) return false;
+let i = 0;
+while (i < b.length && i < 64 && (b[i] === 0x20 || b[i] === 0x09 || b[i] === 0x0A || b[i] === 0x0D)) i += 1;
+if (i >= b.length || b[i] !== 0x3C) return false;
+const rest = String.fromCharCode.apply(null, Array.prototype.slice.call(b, i, Math.min(b.length, i + 16))).toLowerCase();
+return rest.indexOf("<svg") === 0 || rest.indexOf("<?xml") === 0 || rest.indexOf("<!doctype") === 0 || rest.indexOf("<!--") === 0 || rest.indexOf("<html") === 0;
+}
+function makeHandle(image, width, height, name, size, type, close) {
+return { image: image, width: width, height: height, name: name, size: size, type: type, close: close };
+}
+function checkFile(file, opts) {
+opts = opts || {};
+if (!file) return { ok: false, error: "Choose an image first." };
+const maxBytes = Math.min(Number(opts.maxBytes) > 0 ? Number(opts.maxBytes) : LIMITS.maxFileBytes, LIMITS.maxFileBytes);
+const size = Number(file.size);
+if (!isFinite(size) || size <= 0) return { ok: false, error: "That file is empty. Choose another image." };
+if (size > maxBytes) return { ok: false, error: "That image is over " + Math.round(maxBytes / MiB) + " MB. Choose a smaller file." };
+return { ok: true };
+}
+const DEFAULT_ALLOWED = ["jpeg", "png", "webp", "gif", "bmp", "avif", "ico"];
+const HEADER_START_BYTES = 262144;
+const HEADER_MAX_BYTES = 4 * 1024 * 1024;
+async function readHead(file, length) {
+return new Uint8Array(await file.slice(0, Math.min(Number(file.size) || 0, length)).arrayBuffer());
+}
+async function load(file, opts) {
+opts = opts || {};
+const basic = checkFile(file, opts);
+if (!basic.ok) throw fail(basic.error, "bad-file");
+const maxPixels = Math.min(Number(opts.maxPixels) > 0 ? Number(opts.maxPixels) : LIMITS.maxPixels, LIMITS.maxPixels);
+const name = String(file.name || "image");
+const size = Number(file.size) || 0;
+const type = String(file.type || "");
+const allowed = (Array.isArray(opts.allowed) && opts.allowed.length ? opts.allowed : DEFAULT_ALLOWED)
+.map(canon).filter(Boolean);
+if (type.toLowerCase() === "image/svg+xml") throw fail("SVG files are not supported here. Choose a raster image such as JPG, PNG or WebP.", "unsupported-format");
+let head = null;
+try { head = await readHead(file, HEADER_START_BYTES); } catch (e) { head = null; }
+if (!head || !head.length) throw fail("That file is empty. Choose another image.", "bad-file");
+if (looksLikeMarkup(head)) throw fail("SVG and XML files are not supported here. Choose a raster image such as JPG, PNG or WebP.", "unsupported-format");
+const format = sniff(head);
+if (!format) throw fail("This file is not a supported image. Its contents do not match any accepted image format.", "bad-signature");
+if (allowed.indexOf(format) === -1) {
+throw fail(labelOf(format) + " files are not accepted here. Choose " + allowed.map(labelOf).join(", ") + ".", "unsupported-format");
+}
+let dims = probeDimensions(head);
+let readSize = HEADER_START_BYTES;
+while ((!dims || !(dims.width > 0) || !(dims.height > 0)) && (format === "jpeg" || format === "avif") && readSize < HEADER_MAX_BYTES && readSize < size) {
+readSize = Math.min(HEADER_MAX_BYTES, readSize * 4);
+try { head = await readHead(file, readSize); } catch (e) { break; }
+dims = probeDimensions(head);
+}
+head = null;
+if (!dims || !isFinite(dims.width) || !isFinite(dims.height) || !(dims.width > 0) || !(dims.height > 0)) {
+throw fail("Could not read the image size from the file header. The file may be damaged or not a real " + labelOf(format) + " image.", "dimensions");
+}
+if (dims.width > 1000000 || dims.height > 1000000) {
+throw fail("The image header reports an impossible size (" + dims.width + " \u00d7 " + dims.height + "). The file may be damaged.", "dimensions");
+}
+if (dims.width * dims.height > maxPixels) {
+const mp = Math.round(dims.width * dims.height / 100000) / 10;
+throw fail("This image is " + dims.width + " \u00d7 " + dims.height + " (" + mp + " MP), over the " + Math.round(maxPixels / 10000) / 100 + " MP limit for this browser tool. Resize or compress it first.", "too-large");
+}
+let held = reserveBytes(dims.width * dims.height * 4);
+let released = false;
+let bitmap = null;
+let element = null;
+let url = "";
+const releaseHeld = function () { if (!released) { released = true; releaseBytes(held); held = 0; } };
+const close = function () {
+releaseHeld();
+if (bitmap && typeof bitmap.close === "function") { try { bitmap.close(); } catch (e) {   } }
+if (element) { try { element.src = ""; } catch (e2) {   } }
+if (url) { URL.revokeObjectURL(url); url = ""; }
+};
+if (typeof createImageBitmap === "function") {
+try {
+bitmap = await createImageBitmap(file, { imageOrientation: "from-image" });
+} catch (first) {
+try { bitmap = await createImageBitmap(file); } catch (second) { bitmap = null; }
+}
+}
+if (!bitmap) {
+if (typeof Image !== "function" || typeof URL === "undefined") { releaseHeld(); throw fail("Could not decode this image. It may be corrupt or in a format this browser does not support.", "decode"); }
+url = URL.createObjectURL(file);
+element = await new Promise(function (resolve) {
+const img = new Image();
+img.decoding = "async";
+img.onload = function () { resolve(img); };
+img.onerror = function () { resolve(null); };
+img.src = url;
+});
+if (!element) {
+close();
+throw fail("Could not decode this image. It may be corrupt or in a format this browser does not support.", "decode");
+}
+}
+const width = Number(bitmap ? bitmap.width : element.naturalWidth) || 0;
+const height = Number(bitmap ? bitmap.height : element.naturalHeight) || 0;
+if (!(width > 0) || !(height > 0) || !isFinite(width) || !isFinite(height)) {
+close();
+throw fail("Could not read the image size. The file may be damaged.", "dimensions");
+}
+const actual = width * height * 4;
+if (actual > held) {
+try { reserveBytes(actual - held); held = actual; } catch (e) { close(); throw e; }
+} else if (actual < held) {
+releaseBytes(held - actual); held = actual;
+}
+if (width * height > maxPixels) {
+const mp = Math.round(width * height / 100000) / 10;
+close();
+throw fail("This image is " + width + " \u00d7 " + height + " (" + mp + " MP), over the " + Math.round(maxPixels / 10000) / 100 + " MP limit for this browser tool. Resize or compress it first.", "too-large");
+}
+return makeHandle(bitmap || element, width, height, name, size, type, close);
+}
+function fitCanvasSize(width, height, limits) {
+limits = limits || {};
+const maxSide = Math.min(Number(limits.maxSide) > 0 ? Number(limits.maxSide) : LIMITS.maxCanvasSide, LIMITS.maxCanvasSide);
+const maxArea = Math.min(Number(limits.maxArea) > 0 ? Number(limits.maxArea) : LIMITS.maxCanvasArea, LIMITS.maxCanvasArea);
+let w = Math.floor(Number(width) || 0);
+let h = Math.floor(Number(height) || 0);
+if (!(w >= 1) || !(h >= 1)) return { width: 0, height: 0, scaled: false, ok: false };
+if (w <= maxSide && h <= maxSide && w * h <= maxArea) return { width: w, height: h, scaled: false, ok: true };
+const scale = Math.min(maxSide / w, maxSide / h, Math.sqrt(maxArea / (w * h)));
+w = Math.max(1, Math.floor(w * scale));
+h = Math.max(1, Math.floor(h * scale));
+while (w * h > maxArea && h > 1) h -= 1;
+return { width: w, height: h, scaled: true, ok: true };
+}
+function fitsCanvas(width, height) {
+const w = Math.floor(Number(width) || 0);
+const h = Math.floor(Number(height) || 0);
+return w >= 1 && h >= 1 && w <= LIMITS.maxCanvasSide && h <= LIMITS.maxCanvasSide && w * h <= LIMITS.maxCanvasArea;
+}
+function makeCanvas(width, height) {
+const w = Math.floor(Number(width) || 0);
+const h = Math.floor(Number(height) || 0);
+if (!(w >= 1) || !(h >= 1)) throw fail("The image size must be at least 1 \u00d7 1 pixel.", "bad-size");
+if (!fitsCanvas(w, h)) {
+throw fail("An output of " + w + " \u00d7 " + h + " is over the browser canvas limit (" + Math.round(LIMITS.maxCanvasArea / 100000) / 10 + " MP and " + LIMITS.maxCanvasSide.toLocaleString("en-US") + " px per side). Choose a smaller size.", "canvas-limit");
+}
+const bytes = w * h * 4;
+reserveBytes(bytes);
+let canvas;
+try {
+canvas = document.createElement("canvas");
+canvas.width = w;
+canvas.height = h;
+} catch (e) {
+releaseBytes(bytes);
+throw fail("This browser could not create a " + w + " \u00d7 " + h + " canvas. Choose a smaller size.", "canvas-failed");
+}
+canvasBytes.set(canvas, bytes);
+return canvas;
+}
+function freeCanvas(canvas) {
+if (!canvas) return;
+const bytes = canvasBytes.get(canvas);
+if (bytes !== undefined) { canvasBytes.delete(canvas); releaseBytes(bytes); }
+try { canvas.width = 0; canvas.height = 0; } catch (e) {   }
+}
+function drawResized(ctx, source, sx, sy, sw, sh, dx, dy, dw, dh) {
+if (!(sw > 0) || !(sh > 0) || !(dw > 0) || !(dh > 0)) return;
+ctx.imageSmoothingEnabled = true;
+if ("imageSmoothingQuality" in ctx) ctx.imageSmoothingQuality = "high";
+let cur = source, csx = sx, csy = sy, csw = sw, csh = sh;
+let prev = null;
+let guard = 0;
+try {
+while ((csw / dw > 2 || csh / dh > 2) && guard < 12) {
+guard += 1;
+const iw = Math.max(Math.ceil(dw), Math.ceil(csw / 2));
+const ih = Math.max(Math.ceil(dh), Math.ceil(csh / 2));
+if (!(iw < csw || ih < csh)) break;
+const fit = fitCanvasSize(iw, ih);
+if (!fit.ok || fit.scaled) break;
+let temp;
+try { temp = makeCanvas(fit.width, fit.height); } catch (e) { if (e && e.code === "memory") break; throw e; }
+let tctx = null;
+try { tctx = temp.getContext("2d"); } catch (e2) { tctx = null; }
+if (!tctx) { freeCanvas(temp); break; }
+tctx.imageSmoothingEnabled = true;
+if ("imageSmoothingQuality" in tctx) tctx.imageSmoothingQuality = "high";
+tctx.drawImage(cur, csx, csy, csw, csh, 0, 0, fit.width, fit.height);
+if (prev) { freeCanvas(prev); prev = null; }
+prev = temp;
+cur = temp; csx = 0; csy = 0; csw = fit.width; csh = fit.height;
+if (fit.width === dw && fit.height === dh) break;
+}
+ctx.drawImage(cur, csx, csy, csw, csh, dx, dy, dw, dh);
+} finally {
+if (prev) freeCanvas(prev);
+}
+}
+function renderRegion(source, sx, sy, sw, sh, dw, dh, opts) {
+opts = opts || {};
+const canvas = makeCanvas(dw, dh);
+try {
+const ctx = canvas.getContext("2d");
+if (!ctx) throw fail("2D canvas is not available in this browser.", "no-canvas");
+if (opts.background) { ctx.fillStyle = opts.background; ctx.fillRect(0, 0, dw, dh); }
+else ctx.clearRect(0, 0, dw, dh);
+drawResized(ctx, source, sx, sy, sw, sh, 0, 0, dw, dh);
+} catch (error) {
+freeCanvas(canvas);
+throw error;
+}
+return canvas;
+}
+function toBlob(canvas, mime, quality) {
+return new Promise(function (resolve) {
+try {
+if (quality === undefined || quality === null) {
+canvas.toBlob(function (blob) { resolve(blob || null); }, mime);
+} else {
+canvas.toBlob(function (blob) { resolve(blob || null); }, mime, quality);
+}
+} catch (e) { resolve(null); }
+});
+}
+async function encode(canvas, format, quality) {
+const key = canon(format);
+const mime = key ? MIME[key] : "";
+if (!mime) throw fail("Unsupported output format.", "bad-format");
+let q;
+if (key === "jpeg" || key === "webp" || key === "avif") {
+let n = Number(quality);
+if (!isFinite(n)) n = 82;
+if (n > 1) n = n / 100;
+q = Math.min(1, Math.max(0.01, n));
+}
+const blob = await toBlob(canvas, mime, q);
+if (!blob || !blob.size) throw fail("Could not encode this image as " + labelOf(key) + ".", "encode-failed");
+if (blob.type !== mime) throw fail(unsupportedHint(key), "unsupported-format");
+return blob;
+}
+const supportCache = Object.create(null);
+async function supports(format) {
+const key = canon(format);
+if (!key) return false;
+if (typeof supportCache[key] === "boolean") return supportCache[key];
+let ok = false;
+try {
+const c = document.createElement("canvas");
+c.width = 2; c.height = 2;
+const cx = c.getContext("2d");
+if (cx) { cx.fillStyle = "#3366aa"; cx.fillRect(0, 0, 2, 2); }
+const blob = await encode(c, key, 70);
+ok = Boolean(blob && blob.size > 0);
+freeCanvas(c);
+} catch (e) { ok = false; }
+supportCache[key] = ok;
+return ok;
+}
+function supportsAvif() { return supports("avif"); }
+async function reencode(source, width, height, format, quality, opts) {
+opts = opts || {};
+const key = canon(format);
+const sw = Number(opts.sw) > 0 ? Number(opts.sw) : (source.naturalWidth || source.width);
+const sh = Number(opts.sh) > 0 ? Number(opts.sh) : (source.naturalHeight || source.height);
+const sx = Number.isFinite(Number(opts.sx)) ? Number(opts.sx) : 0;
+const sy = Number.isFinite(Number(opts.sy)) ? Number(opts.sy) : 0;
+const background = opts.background !== undefined ? opts.background : (key === "jpeg" ? "#ffffff" : null);
+const canvas = renderRegion(source, sx, sy, sw, sh, width, height, { background: background });
+try {
+const blob = await encode(canvas, key, quality);
+return { blob: blob, width: Math.floor(width), height: Math.floor(height), format: key };
+} finally {
+freeCanvas(canvas);
+}
+}
+async function runQueue(items, worker, opts) {
+opts = opts || {};
+const list = Array.from(items || []);
+const results = [];
+const yieldMs = Number(opts.yieldMs) > 0 ? Number(opts.yieldMs) : 40;
+let lastYield = Date.now();
+for (let i = 0; i < list.length; i++) {
+if (opts.isCancelled && opts.isCancelled()) {
+const skipped = { ok: false, cancelled: true, error: "Canceled before this file." };
+results.push(skipped);
+if (opts.onDone) opts.onDone(i + 1, list.length, list[i], skipped);
+continue;
+}
+if (opts.onStart) opts.onStart(i + 1, list.length, list[i]);
+let outcome;
+try {
+const value = await worker(list[i], i, list.length);
+outcome = { ok: true, value: value };
+} catch (error) {
+outcome = { ok: false, error: messageOf(error, "Could not process this file.") };
+}
+results.push(outcome);
+if (opts.onDone) opts.onDone(i + 1, list.length, list[i], outcome);
+if (Date.now() - lastYield >= yieldMs) { await nextTick(); lastYield = Date.now(); }
+}
+return results;
+}
+async function zipBlobs(entries, opts) {
+opts = opts || {};
+const cancelled = function () { return Boolean(opts.isCancelled && opts.isCancelled()); };
+if (typeof HCZip === "undefined" || !HCZip || typeof HCZip.zip !== "function") {
+throw fail("ZIP support is not loaded in this page.", "no-zip");
+}
+const list = Array.from(entries || []);
+if (!list.length) throw fail("There are no finished files to put in a ZIP yet.", "empty-zip");
+if (list.length > HCZip.MAX_ENTRIES) throw fail("Too many files for one ZIP archive (limit " + HCZip.MAX_ENTRIES + ").", "too-many");
+const used = new Set();
+const packed = [];
+let total = 0;
+for (let i = 0; i < list.length; i++) {
+if (cancelled()) throw fail("Canceled.", "canceled");
+const entry = list[i] || {};
+const blob = entry.blob;
+if (!blob) throw fail("A file in the ZIP has no data.", "bad-entry");
+if (blob.size > HCZip.MAX_STREAM) {
+throw fail('"' + (entry.name || "A file") + '" is over 64 MB, too large for a ZIP entry. Download it on its own.', "too-large");
+}
+total += blob.size;
+if (total > HCZip.MAX_TOTAL) {
+throw fail("The finished files add up to more than 256 MB, too large for one ZIP. Download them one by one, or clear some files first.", "too-large");
+}
+const bytes = new Uint8Array(await blob.arrayBuffer());
+if (cancelled()) throw fail("Canceled.", "canceled");
+packed.push({ name: uniqueName(sanitizeFileName(entry.name || ("file-" + (i + 1) + ".bin")), used), data: bytes });
+}
+const zipBytes = await HCZip.zip(packed, { method: opts.method || "store", onProgress: opts.onProgress });
+if (cancelled()) throw fail("Canceled.", "canceled");
+return new Blob([zipBytes], { type: "application/zip" });
+}
+function saveBlob(blob, filename) {
+if (!blob) return false;
+const url = URL.createObjectURL(blob);
+const link = document.createElement("a");
+link.href = url;
+link.download = sanitizeFileName(filename || "download.bin");
+link.rel = "noopener";
+link.style.display = "none";
+document.body.appendChild(link);
+try { link.click(); } catch (e) {   }
+link.remove();
+setTimeout(function () { URL.revokeObjectURL(url); }, 6000);
+return true;
+}
+return {
+LIMITS: LIMITS, MIME: MIME, EXT: EXT,
+memory: {
+budget: MEMORY_BUDGET, used: memoryUsed, remaining: memoryRemaining,
+reserve: function (bytes) { return reserveBytes(bytes); }, release: releaseBytes
+},
+fail: fail, messageOf: messageOf, nextTick: nextTick,
+canon: canon, mimeOf: mimeOf, extOfFormat: extOfFormat, labelOf: labelOf, unsupportedHint: unsupportedHint,
+formatBytes: formatBytes,
+extOf: extOf, baseName: baseName, sanitizePart: sanitizePart, sanitizeFileName: sanitizeFileName,
+sanitizeSuffix: sanitizeSuffix, asciiBaseName: asciiBaseName, outputName: outputName,
+uniqueNames: uniqueNames, uniqueName: uniqueName, stamp: stamp, stampedName: stampedName,
+sniff: sniff, probeDimensions: probeDimensions, checkFile: checkFile, load: load,
+fitCanvasSize: fitCanvasSize, fitsCanvas: fitsCanvas, makeCanvas: makeCanvas, freeCanvas: freeCanvas,
+drawResized: drawResized, renderRegion: renderRegion, toBlob: toBlob, encode: encode,
+supports: supports, supportsAvif: supportsAvif, reencode: reencode,
+runQueue: runQueue, zipBlobs: zipBlobs, saveBlob: saveBlob
+};
+})();
+var MIN_DIM = 1;
+var MAX_DIM = 10000;
+var MIN_ZOOM = 1;
+var MAX_ZOOM = 3;
+var MAX_FILE_BYTES = 50 * 1024 * 1024;
+var UPSCALE_FACTOR = 1.25;
+var PREVIEW_MAX_SIDE = 640;
+var SAMPLE_WIDTH = 1600;
+var SAMPLE_HEIGHT = 1000;
+var SAMPLE_PNG_QUALITY = 0.92;
+var ZOOM_KEY_STEP_RATIO = 0.03;
+var TENTH_MEGAPIXEL = 100000;
+var DEFAULT_WIDTH = 1080;
+var DEFAULT_HEIGHT = 1080;
+var DEFAULT_PRESET_ID = "square";
+var DEFAULT_FORMAT = "jpg";
+var DEFAULT_QUALITY = 90;
+var PRESETS = [
+{ id: "square", ratio: "1:1", width: 1080, height: 1080, label: "1:1 Square (1080x1080)" },
+{ id: "portrait", ratio: "4:5", width: 1080, height: 1350, label: "4:5 Portrait (1080x1350)" },
+{ id: "story", ratio: "9:16", width: 1080, height: 1920, label: "9:16 Vertical / Story (1080x1920)" },
+{ id: "widescreen", ratio: "16:9", width: 1280, height: 720, label: "16:9 Widescreen / Thumbnail (1280x720)" },
+{ id: "og", ratio: "free", width: 1200, height: 630, label: "1200x630 Landscape Banner / OG" },
+{ id: "custom", ratio: "free", width: null, height: null, label: "Custom Width x Height (px)" }
+];
+var RATIOS = { free: null, "1:1": 1, "4:5": 0.8, "9:16": 9 / 16, "16:9": 16 / 9 };
+var FORMATS = {
+jpg: { id: "jpg", label: "JPG", mime: "image/jpeg", ext: "jpg", usesQuality: true },
+png: { id: "png", label: "PNG", mime: "image/png", ext: "png", usesQuality: false },
+webp: { id: "webp", label: "WebP", mime: "image/webp", ext: "webp", usesQuality: true }
+};
+var ALLOWED_EXTENSIONS = ["jpg", "jpeg", "png", "webp"];
+var ALLOWED_MIME = ["image/jpeg", "image/jpg", "image/png", "image/webp"];
+var MSG = {
+DIM_REQUIRED: "{0} is required.",
+DIM_WHOLE: "{0} must be a whole number.",
+DIM_RANGE: "{0} must be between 1 and 10,000 px.",
+WHOLE_NUMBER: "Use a whole number.",
+WIDTH_RANGE: "Width must be between 1 and 10,000 px.",
+HEIGHT_RANGE: "Height must be between 1 and 10,000 px.",
+HEIGHT_OUTSIDE: "Height would be outside 1 to 10,000 px.",
+WIDTH_OUTSIDE: "Width would be outside 1 to 10,000 px.",
+NO_FILE: "Choose an image file first.",
+EMPTY_FILE: "That file is empty. Choose another image.",
+FILE_TOO_BIG: "That image is over 50 MB. Choose a smaller file.",
+WRONG_TYPE: "Please choose a JPG, PNG, or WebP image.",
+SAMPLE_FAIL: "Could not create the sample image in this browser.",
+OPENING: "Opening image locally...",
+OPEN_FAIL: "Could not open this image. It may be corrupt or an unsupported format.",
+LOADED: "Image loaded: {0}. Adjust the size or frame, then download.",
+RESET_DONE: "Reset to 1080 x 1080 JPG at 90% quality.",
+IDLE: "Choose an image or try the sample to start.",
+PREPARING: "Preparing {0} download...",
+DOWNLOAD_STARTED: "Download started: {0} ({1} \u00d7 {2}, {3}).",
+EXPORT_FAIL: "Export failed. Try a smaller size or another format.",
+EXPORT_FAIL_DETAIL: "Could not create the image. Try a smaller size or another format.",
+EXPORT_CANCELED: "Export canceled. No download will be saved.",
+CANVAS_LIMIT: "This output is {0} \u00d7 {1} ({2} MP), over the 16.7 MP canvas limit for one image on this browser. Choose a smaller width or height.",
+CANVAS_LIMIT_SHORT: "This output is over the 16.7 MP canvas limit for one image on this browser. Choose a smaller width or height.",
+UPSCALE: "This output is larger than the cropped source ({0} \u00d7 {1} px). It will be upscaled and may look soft.",
+OUTPUT_SIZE: "Output size: {0} \u00d7 {1} px",
+SOURCE_CROP: "Source crop: {0} \u00d7 {1} px",
+NONE: "-"
+};
+function msg(key, values) {
+var template = MSG[key] || "";
+if (values === undefined) return template;
+var list = Array.isArray(values) ? values : [values];
+return template.replace(/\{(\d+)\}/g, function (match, index) {
+var value = list[Number(index)];
+return value === undefined ? match : String(value);
+});
+}
+function isFinitePositive(value) { var n = Number(value); return isFinite(n) && n > 0; }
+function clampNumber(value, min, max) { var n = Number(value); if (!isFinite(n)) return min; return Math.min(max, Math.max(min, n)); }
+function parseStrictInt(value) {
+if (typeof value === "number") return Math.floor(value) === value && isFinite(value) ? value : null;
+if (typeof value !== "string") return null;
+var text = value.trim();
+if (!/^-?\d+$/.test(text)) return null;
+var n = Number(text);
+return Number.isSafeInteger(n) ? n : null;
+}
+function validateDimension(value, label) {
+var name = label || "Value";
+if (typeof value === "string" && value.trim() === "") return { valid: false, value: null, error: msg("DIM_REQUIRED", name) };
+var n = parseStrictInt(value);
+if (n === null) return { valid: false, value: null, error: msg("DIM_WHOLE", name) };
+if (n < MIN_DIM || n > MAX_DIM) return { valid: false, value: null, error: msg("DIM_RANGE", name) };
+return { valid: true, value: n, error: "" };
+}
+function validateOutput(width, height) {
+var w = validateDimension(width, "Width");
+var h = validateDimension(height, "Height");
+if (!w.valid || !h.valid) return { valid: false, width: w.value, height: h.value, error: w.error || h.error };
+return { valid: true, width: w.value, height: h.value, error: "" };
+}
+function presetById(id) {
+for (var i = 0; i < PRESETS.length; i++) if (PRESETS[i].id === id) return PRESETS[i];
+return PRESETS[0];
+}
+function ratioNumber(key) { return Object.prototype.hasOwnProperty.call(RATIOS, key) ? RATIOS[key] : null; }
+function syncDimensions(field, value, currentWidth, currentHeight, ratioKey) {
+var n = parseStrictInt(value);
+if (n === null) return { valid: false, width: currentWidth, height: currentHeight, error: msg("WHOLE_NUMBER") };
+var width = field === "width" ? n : Number(currentWidth);
+var height = field === "height" ? n : Number(currentHeight);
+if (width < MIN_DIM || width > MAX_DIM) return { valid: false, width: width, height: height, error: msg("WIDTH_RANGE") };
+if (height < MIN_DIM || height > MAX_DIM) return { valid: false, width: width, height: height, error: msg("HEIGHT_RANGE") };
+var ratio = ratioNumber(ratioKey);
+if (ratio) {
+if (field === "width") {
+var nextHeight = Math.round(n / ratio);
+if (nextHeight < MIN_DIM || nextHeight > MAX_DIM) return { valid: false, width: width, height: height, error: msg("HEIGHT_OUTSIDE") };
+height = nextHeight;
+} else if (field === "height") {
+var nextWidth = Math.round(n * ratio);
+if (nextWidth < MIN_DIM || nextWidth > MAX_DIM) return { valid: false, width: width, height: height, error: msg("WIDTH_OUTSIDE") };
+width = nextWidth;
+}
+}
+return { valid: true, width: width, height: height, error: "" };
+}
+function baseCropRect(imageWidth, imageHeight, aspect) {
+if (!isFinitePositive(imageWidth) || !isFinitePositive(imageHeight) || !isFinitePositive(aspect)) return null;
+var imageAspect = imageWidth / imageHeight;
+var w, h;
+if (imageAspect > aspect) { h = imageHeight; w = imageHeight * aspect; }
+else { w = imageWidth; h = imageWidth / aspect; }
+return { w: Math.min(imageWidth, w), h: Math.min(imageHeight, h) };
+}
+function clampZoom(value) { var n = Number(value); if (!isFinite(n)) return MIN_ZOOM; return clampNumber(n, MIN_ZOOM, MAX_ZOOM); }
+function getCropRect(imageWidth, imageHeight, outputWidth, outputHeight, zoom, centerX, centerY) {
+if (!isFinitePositive(imageWidth) || !isFinitePositive(imageHeight) || !isFinitePositive(outputWidth) || !isFinitePositive(outputHeight)) return null;
+var aspect = outputWidth / outputHeight;
+var base = baseCropRect(imageWidth, imageHeight, aspect);
+if (!base) return null;
+var z = clampZoom(zoom);
+var sw = base.w / z;
+var sh = base.h / z;
+var halfW = sw / 2;
+var halfH = sh / 2;
+var requestedX = isFinite(Number(centerX)) ? Number(centerX) : imageWidth / 2;
+var requestedY = isFinite(Number(centerY)) ? Number(centerY) : imageHeight / 2;
+var cx = clampNumber(requestedX, halfW, imageWidth - halfW);
+var cy = clampNumber(requestedY, halfH, imageHeight - halfH);
+return { sx: cx - halfW, sy: cy - halfH, sw: sw, sh: sh, cx: cx, cy: cy };
+}
+function moveCrop(imageWidth, imageHeight, outputWidth, outputHeight, zoom, centerX, centerY, deltaXSource, deltaYSource) {
+if (!isFinitePositive(imageWidth) || !isFinitePositive(imageHeight)) return null;
+var current = getCropRect(imageWidth, imageHeight, outputWidth, outputHeight, zoom, centerX, centerY);
+if (!current) return null;
+var dx = isFinite(Number(deltaXSource)) ? Number(deltaXSource) : 0;
+var dy = isFinite(Number(deltaYSource)) ? Number(deltaYSource) : 0;
+return getCropRect(imageWidth, imageHeight, outputWidth, outputHeight, zoom, current.cx + dx, current.cy + dy);
+}
+function isUpscale(outputWidth, outputHeight, cropWidth, cropHeight) {
+if (!isFinitePositive(outputWidth) || !isFinitePositive(outputHeight) || !isFinitePositive(cropWidth) || !isFinitePositive(cropHeight)) return false;
+return outputWidth > cropWidth * UPSCALE_FACTOR || outputHeight > cropHeight * UPSCALE_FACTOR;
+}
+function formatInfo(format) { var key = String(format || "jpg").toLowerCase(); return FORMATS[key] || FORMATS.jpg; }
+function downloadName(width, height, format) { var info = formatInfo(format); return "helpercove-image-" + Number(width) + "x" + Number(height) + "." + info.ext; }
+function extensionOf(name) { var text = String(name || "").toLowerCase(); var dot = text.lastIndexOf("."); return dot >= 0 ? text.slice(dot + 1) : ""; }
+function validateFile(file) {
+if (!file) return msg("NO_FILE");
+var size = Number(file.size);
+if (!isFinite(size) || size <= 0) return msg("EMPTY_FILE");
+if (size > MAX_FILE_BYTES) return msg("FILE_TOO_BIG");
+var type = String(file.type || "").toLowerCase();
+var ext = extensionOf(file.name);
+if (ALLOWED_MIME.indexOf(type) >= 0) return "";
+if ((type === "" || type === "application/octet-stream") && ALLOWED_EXTENSIONS.indexOf(ext) >= 0) return "";
+return msg("WRONG_TYPE");
+}
+function formatZoom(value) {
+var text = Number(value).toFixed(2);
+if (text.endsWith("0")) text = text.slice(0, -1);
+return text + "x";
+}
+(function initResizeImage() {
+var E = {
+dropzone: document.getElementById("dropzone"), chooseBtn: document.getElementById("chooseBtn"),
+sampleBtn: document.getElementById("sampleBtn"), fileInput: document.getElementById("fileInput"),
+fileMeta: document.getElementById("fileMeta"), fileError: document.getElementById("fileError"),
+statusLine: document.getElementById("statusLine"),
+previewPlaceholder: document.getElementById("previewPlaceholder"), cropFrame: document.getElementById("cropFrame"),
+previewCanvas: document.getElementById("previewCanvas"), outputSize: document.getElementById("outputSize"),
+sourceCrop: document.getElementById("sourceCrop"), upscaleWarning: document.getElementById("upscaleWarning"),
+presetSelect: document.getElementById("presetSelect"), widthInput: document.getElementById("widthInput"),
+heightInput: document.getElementById("heightInput"), dimError: document.getElementById("dimError"),
+formatSelect: document.getElementById("formatSelect"), qualityRange: document.getElementById("qualityRange"),
+qualityOut: document.getElementById("qualityOut"), qualityField: document.getElementById("qualityField"),
+zoomRange: document.getElementById("zoomRange"), zoomOut: document.getElementById("zoomOut"),
+exportError: document.getElementById("exportError"), downloadBtn: document.getElementById("downloadBtn"),
+cancelExportBtn: document.getElementById("cancelExportBtn"), resetBtn: document.getElementById("resetBtn"),
+themeBtn: document.getElementById("themeBtn"), themeLabel: document.getElementById("themeLabel")
+};
+var ratioChips = Array.prototype.slice.call(document.querySelectorAll(".chip[data-ratio]"));
+var state = {
+source: null, sourceName: "", width: DEFAULT_WIDTH, height: DEFAULT_HEIGHT, ratioKey: "1:1", presetId: DEFAULT_PRESET_ID,
+zoom: 1, centerX: 0, centerY: 0, crop: null, format: DEFAULT_FORMAT, quality: DEFAULT_QUALITY, exporting: false,
+exportSeq: 0, activeExport: 0, loadSeq: 0, loading: false, dragging: false, lastX: 0, lastY: 0, themeChoice: ""
+};
+function setStatus(message, tone) { E.statusLine.textContent = message; E.statusLine.className = "status" + (tone ? " is-" + tone : ""); }
+function setFieldError(el, message) { el.textContent = message || ""; }
+function syncRatioChips() {
+ratioChips.forEach(function (button) {
+var active = button.getAttribute("data-ratio") === state.ratioKey;
+button.setAttribute("aria-pressed", active ? "true" : "false");
+});
+}
+function disposeSource() {
+if (state.source && typeof state.source.close === "function") state.source.close();
+state.source = null;
+state.crop = null;
+}
+function readValidDimensions() {
+var v = validateOutput(E.widthInput.value, E.heightInput.value);
+if (!v.valid) return { valid: false, width: state.width, height: state.height, error: v.error };
+return { valid: true, width: v.width, height: v.height, error: "" };
+}
+function renderPreview(crop, width, height) {
+if (!state.source || !crop) return;
+var canvas = E.previewCanvas;
+var ctx = canvas.getContext("2d");
+if (!ctx) return;
+var scale = Math.min(1, PREVIEW_MAX_SIDE / Math.max(width, height));
+var pw = Math.max(1, Math.round(width * scale));
+var ph = Math.max(1, Math.round(height * scale));
+if (canvas.width !== pw) canvas.width = pw;
+if (canvas.height !== ph) canvas.height = ph;
+ctx.clearRect(0, 0, pw, ph);
+ctx.imageSmoothingEnabled = true;
+ctx.imageSmoothingQuality = "high";
+ctx.drawImage(state.source.image, crop.sx, crop.sy, crop.sw, crop.sh, 0, 0, pw, ph);
+}
+function update() {
+var dims = readValidDimensions();
+E.dimError.textContent = dims.error || "";
+if (dims.error) { E.widthInput.setAttribute("aria-invalid", "true"); E.heightInput.setAttribute("aria-invalid", "true"); }
+else { E.widthInput.removeAttribute("aria-invalid"); E.heightInput.removeAttribute("aria-invalid"); }
+var info = formatInfo(state.format);
+E.qualityRange.disabled = !info.usesQuality;
+E.qualityField.classList.toggle("is-disabled", !info.usesQuality);
+E.qualityOut.textContent = info.usesQuality ? state.quality + "%" : "-";
+E.zoomOut.textContent = formatZoom(state.zoom);
+if (state.source && dims.valid) {
+var crop = getCropRect(state.source.width, state.source.height, dims.width, dims.height, state.zoom, state.centerX, state.centerY);
+if (crop) {
+state.crop = crop;
+state.centerX = crop.cx;
+state.centerY = crop.cy;
+E.outputSize.textContent = msg("OUTPUT_SIZE", [dims.width, dims.height]);
+E.sourceCrop.textContent = msg("SOURCE_CROP", [Math.round(crop.sw), Math.round(crop.sh)]);
+var upscale = isUpscale(dims.width, dims.height, crop.sw, crop.sh);
+E.upscaleWarning.hidden = !upscale;
+E.upscaleWarning.textContent = upscale ? msg("UPSCALE", [Math.round(crop.sw), Math.round(crop.sh)]) : "";
+renderPreview(crop, dims.width, dims.height);
+if (!HCImg.fitsCanvas(dims.width, dims.height)) {
+var megapixels = Math.round(dims.width * dims.height / TENTH_MEGAPIXEL) / 10;
+setFieldError(E.exportError, msg("CANVAS_LIMIT", [dims.width, dims.height, megapixels]));
+} else {
+setFieldError(E.exportError, "");
+}
+} else state.crop = null;
+} else {
+state.crop = null;
+E.upscaleWarning.hidden = true;
+E.upscaleWarning.textContent = "";
+if (dims.error) { E.outputSize.textContent = "Output size: " + MSG.NONE; E.sourceCrop.textContent = "Source crop: " + MSG.NONE; }
+else { E.outputSize.textContent = msg("OUTPUT_SIZE", [dims.width, dims.height]); E.sourceCrop.textContent = "Source crop: " + MSG.NONE; }
+}
+var overLimit = dims.valid && state.source ? !HCImg.fitsCanvas(dims.width, dims.height) : false;
+E.downloadBtn.disabled = !state.source || !dims.valid || state.exporting || state.loading || !state.crop || overLimit;
+E.cancelExportBtn.hidden = !state.exporting;
+E.cancelExportBtn.disabled = !state.exporting;
+}
+async function handleFile(file) {
+setFieldError(E.fileError, "");
+var basic = validateFile(file);
+if (basic) {
+setFieldError(E.fileError, basic);
+setStatus(basic, "error");
+return;
+}
+var seq = ++state.loadSeq;
+if (state.activeExport) state.exportSeq += 1;
+state.loading = true;
+setFieldError(E.fileError, "");
+setStatus(msg("OPENING"), "");
+update();
+var handle;
+try {
+handle = await HCImg.load(file, { maxBytes: MAX_FILE_BYTES, allowed: ["jpeg", "png", "webp"] });
+} catch (error) {
+if (seq !== state.loadSeq) return;
+state.loading = false;
+var message = HCImg.messageOf(error, msg("OPEN_FAIL"));
+setFieldError(E.fileError, message);
+setStatus(message, "error");
+update();
+return;
+}
+if (seq !== state.loadSeq) { handle.close(); return; }
+state.loading = false;
+if (state.activeExport) state.exportSeq += 1;
+disposeSource();
+state.source = handle;
+state.sourceName = handle.name || "image";
+state.centerX = handle.width / 2;
+state.centerY = handle.height / 2;
+state.zoom = 1;
+E.zoomRange.value = "1";
+E.previewPlaceholder.hidden = true;
+E.cropFrame.hidden = false;
+E.fileMeta.hidden = false;
+E.fileMeta.textContent = "Loaded: " + state.sourceName + " (" + handle.width + " \u00d7 " + handle.height + " px, " + HCImg.formatBytes(handle.size) + ")";
+setStatus(msg("LOADED", state.sourceName), "success");
+update();
+}
+var sampleBusy = false;
+function makeSampleImage() {
+if (sampleBusy) return;
+var canvas = document.createElement("canvas");
+canvas.width = SAMPLE_WIDTH;
+canvas.height = SAMPLE_HEIGHT;
+var ctx = canvas.getContext("2d");
+if (!ctx) { setFieldError(E.fileError, msg("SAMPLE_FAIL")); return; }
+sampleBusy = true;
+var sky = ctx.createLinearGradient(0, 0, 0, 1000);
+sky.addColorStop(0, "#083344");
+sky.addColorStop(0.5, "#0b6a7a");
+sky.addColorStop(0.78, "#fbbf24");
+sky.addColorStop(1, "#fef3c7");
+ctx.fillStyle = sky;
+ctx.fillRect(0, 0, 1600, 1000);
+ctx.fillStyle = "#f59e0b";
+ctx.beginPath();
+ctx.arc(1160, 310, 145, 0, Math.PI * 2);
+ctx.fill();
+ctx.fillStyle = "#0f172a";
+ctx.beginPath();
+ctx.moveTo(0, 690);
+ctx.quadraticCurveTo(330, 500, 640, 640);
+ctx.quadraticCurveTo(960, 780, 1600, 590);
+ctx.lineTo(1600, 1000);
+ctx.lineTo(0, 1000);
+ctx.closePath();
+ctx.fill();
+ctx.fillStyle = "#0f766e";
+ctx.beginPath();
+ctx.moveTo(0, 790);
+ctx.quadraticCurveTo(480, 680, 900, 790);
+ctx.quadraticCurveTo(1260, 885, 1600, 760);
+ctx.lineTo(1600, 1000);
+ctx.lineTo(0, 1000);
+ctx.closePath();
+ctx.fill();
+ctx.fillStyle = "#14b8a6";
+ctx.beginPath();
+ctx.ellipse(800, 900, 560, 120, 0, 0, Math.PI * 2);
+ctx.fill();
+ctx.fillStyle = "rgba(255,255,255,0.9)";
+ctx.fillRect(150, 745, 100, 150);
+ctx.fillRect(290, 700, 100, 195);
+ctx.fillRect(430, 770, 100, 125);
+ctx.fillStyle = "#f59e0b";
+ctx.fillRect(365, 655, 70, 240);
+ctx.fillStyle = "rgba(255,255,255,0.75)";
+ctx.beginPath();
+ctx.arc(360, 170, 46, 0, Math.PI * 2);
+ctx.arc(430, 150, 60, 0, Math.PI * 2);
+ctx.arc(510, 175, 42, 0, Math.PI * 2);
+ctx.fill();
+HCImg.toBlob(canvas, "image/png", SAMPLE_PNG_QUALITY).then(function (blob) {
+HCImg.freeCanvas(canvas);
+sampleBusy = false;
+if (!blob) { setFieldError(E.fileError, msg("SAMPLE_FAIL")); return; }
+handleFile(new File([blob], "sample-cove.png", { type: "image/png" }));
+}, function () {
+HCImg.freeCanvas(canvas);
+sampleBusy = false;
+setFieldError(E.fileError, msg("SAMPLE_FAIL"));
+});
+}
+function handleDimensionInput(field) {
+if (ratioNumber(state.ratioKey)) {
+var currentWidth = parseStrictInt(E.widthInput.value);
+var currentHeight = parseStrictInt(E.heightInput.value);
+var raw = field === "width" ? E.widthInput.value : E.heightInput.value;
+var synced = syncDimensions(field, raw, currentWidth === null ? MIN_DIM : currentWidth, currentHeight === null ? MIN_DIM : currentHeight, state.ratioKey);
+if (synced.valid) {
+if (field === "width") E.heightInput.value = String(synced.height);
+else E.widthInput.value = String(synced.width);
+}
+}
+var preset = presetById(state.presetId);
+if (preset.width !== null && (String(preset.width) !== E.widthInput.value || String(preset.height) !== E.heightInput.value)) {
+state.presetId = "custom";
+E.presetSelect.value = "custom";
+}
+update();
+}
+function applyPreset(id) {
+var preset = presetById(id);
+state.presetId = preset.id;
+if (preset.width !== null && preset.height !== null) {
+E.widthInput.value = String(preset.width);
+E.heightInput.value = String(preset.height);
+}
+state.ratioKey = preset.ratio;
+syncRatioChips();
+update();
+}
+function applyRatio(key) {
+state.ratioKey = ratioNumber(key) === null ? "free" : key;
+if (state.ratioKey !== "free") {
+var widthValue = parseStrictInt(E.widthInput.value);
+var heightValue = parseStrictInt(E.heightInput.value);
+if (widthValue !== null) {
+var synced = syncDimensions("width", widthValue, widthValue, heightValue === null ? widthValue : heightValue, state.ratioKey);
+if (synced.valid) E.heightInput.value = String(synced.height);
+else {
+var ratio = ratioNumber(state.ratioKey);
+if (ratio) {
+var fitW = Math.max(MIN_DIM, Math.min(MAX_DIM, Math.floor(MAX_DIM * ratio)));
+E.widthInput.value = String(fitW);
+E.heightInput.value = String(Math.max(MIN_DIM, Math.min(MAX_DIM, Math.round(fitW / ratio))));
+}
+}
+}
+}
+var preset = presetById(state.presetId);
+if (preset.ratio !== state.ratioKey) {
+state.presetId = "custom";
+E.presetSelect.value = "custom";
+}
+syncRatioChips();
+update();
+}
+function resetAll() {
+if (state.activeExport) state.exportSeq += 1;
+state.zoom = 1;
+state.centerX = state.source ? state.source.width / 2 : 0;
+state.centerY = state.source ? state.source.height / 2 : 0;
+state.format = DEFAULT_FORMAT;
+state.quality = DEFAULT_QUALITY;
+state.presetId = DEFAULT_PRESET_ID;
+E.zoomRange.value = "1";
+E.formatSelect.value = DEFAULT_FORMAT;
+E.qualityRange.value = String(DEFAULT_QUALITY);
+E.presetSelect.value = DEFAULT_PRESET_ID;
+E.widthInput.value = String(DEFAULT_WIDTH);
+E.heightInput.value = String(DEFAULT_HEIGHT);
+E.fileInput.value = "";
+applyPreset(DEFAULT_PRESET_ID);
+setFieldError(E.exportError, "");
+setFieldError(E.fileError, "");
+setStatus(state.source ? msg("RESET_DONE") : msg("IDLE"), "");
+}
+async function exportImage() {
+if (state.exporting || state.loading || !state.source) return;
+var dims = readValidDimensions();
+if (!dims.valid) return;
+var source = state.source;
+var crop = getCropRect(source.width, source.height, dims.width, dims.height, state.zoom, state.centerX, state.centerY);
+if (!crop) return;
+var info = formatInfo(state.format);
+setFieldError(E.exportError, "");
+if (!HCImg.fitsCanvas(dims.width, dims.height)) {
+setFieldError(E.exportError, msg("CANVAS_LIMIT_SHORT"));
+update();
+return;
+}
+var quality = info.usesQuality ? state.quality : undefined;
+var filename = downloadName(dims.width, dims.height, state.format);
+var token = ++state.exportSeq;
+state.activeExport = token;
+state.exporting = true;
+update();
+setStatus(msg("PREPARING", info.label), "");
+try {
+var result = await HCImg.reencode(source.image, dims.width, dims.height, info.id, quality, {
+sx: crop.sx, sy: crop.sy, sw: crop.sw, sh: crop.sh,
+background: info.id === "jpg" ? "#ffffff" : null
+});
+if (token !== state.exportSeq) return;
+HCImg.saveBlob(result.blob, filename);
+setStatus(msg("DOWNLOAD_STARTED", [filename, dims.width, dims.height, HCImg.formatBytes(result.blob.size)]), "success");
+} catch (error) {
+if (token !== state.exportSeq) return;
+setFieldError(E.exportError, HCImg.messageOf(error, msg("EXPORT_FAIL_DETAIL")));
+setStatus(msg("EXPORT_FAIL"), "error");
+} finally {
+if (state.activeExport === token) { state.activeExport = 0; state.exporting = false; update(); }
+}
+}
+function panBySource(dx, dy) {
+if (!state.source || !state.crop) return;
+var dims = readValidDimensions();
+if (!dims.valid) return;
+var next = moveCrop(state.source.width, state.source.height, dims.width, dims.height, state.zoom, state.centerX, state.centerY, dx, dy);
+if (!next) return;
+state.centerX = next.cx;
+state.centerY = next.cy;
+update();
+}
+E.chooseBtn.addEventListener("click", function () { E.fileInput.click(); });
+E.sampleBtn.addEventListener("click", makeSampleImage);
+E.fileInput.addEventListener("change", function () { if (E.fileInput.files && E.fileInput.files[0]) handleFile(E.fileInput.files[0]); });
+E.dropzone.addEventListener("keydown", function (event) {
+if (event.target !== E.dropzone) return;
+if (event.key === "Enter" || event.key === " ") { event.preventDefault(); E.fileInput.click(); }
+});
+E.dropzone.addEventListener("dragover", function (event) { event.preventDefault(); E.dropzone.classList.add("is-dragover"); });
+E.dropzone.addEventListener("dragleave", function () { E.dropzone.classList.remove("is-dragover"); });
+E.dropzone.addEventListener("drop", function (event) {
+event.preventDefault();
+E.dropzone.classList.remove("is-dragover");
+var files = event.dataTransfer && event.dataTransfer.files;
+if (files && files[0]) handleFile(files[0]);
+});
+document.addEventListener("dragover", function (event) { event.preventDefault(); });
+document.addEventListener("drop", function (event) { event.preventDefault(); });
+E.presetSelect.addEventListener("change", function () { applyPreset(E.presetSelect.value); });
+ratioChips.forEach(function (button) { button.addEventListener("click", function () { applyRatio(button.getAttribute("data-ratio")); }); });
+E.widthInput.addEventListener("input", function () { handleDimensionInput("width"); });
+E.heightInput.addEventListener("input", function () { handleDimensionInput("height"); });
+E.formatSelect.addEventListener("change", function () { state.format = formatInfo(E.formatSelect.value).id; update(); });
+E.qualityRange.addEventListener("input", function () { state.quality = Number(E.qualityRange.value); update(); });
+E.zoomRange.addEventListener("input", function () { state.zoom = clampZoom(E.zoomRange.value); update(); });
+E.cropFrame.addEventListener("pointerdown", function (event) {
+if (!state.source || event.button !== 0) return;
+event.preventDefault();
+state.dragging = true;
+state.lastX = event.clientX;
+state.lastY = event.clientY;
+try { E.cropFrame.setPointerCapture(event.pointerId); } catch (e) {   }
+});
+E.cropFrame.addEventListener("pointermove", function (event) {
+if (!state.dragging || !state.source || !state.crop) return;
+var rect = E.previewCanvas.getBoundingClientRect();
+if (!rect.width || !rect.height) return;
+var dxClient = event.clientX - state.lastX;
+var dyClient = event.clientY - state.lastY;
+state.lastX = event.clientX;
+state.lastY = event.clientY;
+var scale = state.crop.sw / rect.width;
+panBySource(-dxClient * scale, -dyClient * (state.crop.sh / rect.height));
+});
+function endDrag() { state.dragging = false; }
+E.cropFrame.addEventListener("pointerup", endDrag);
+E.cropFrame.addEventListener("pointercancel", endDrag);
+E.cropFrame.addEventListener("keydown", function (event) {
+if (!state.source || !state.crop) return;
+var step = Math.max(1, Math.min(state.crop.sw, state.crop.sh) * ZOOM_KEY_STEP_RATIO);
+var dx = 0, dy = 0;
+if (event.key === "ArrowLeft") dx = -step;
+else if (event.key === "ArrowRight") dx = step;
+else if (event.key === "ArrowUp") dy = -step;
+else if (event.key === "ArrowDown") dy = step;
+else return;
+event.preventDefault();
+panBySource(dx, dy);
+});
+E.downloadBtn.addEventListener("click", exportImage);
+E.cancelExportBtn.addEventListener("click", function () {
+if (!state.exporting) return;
+state.exportSeq += 1;
+setStatus(msg("EXPORT_CANCELED"), "warn");
+update();
+});
+E.resetBtn.addEventListener("click", resetAll);
+window.addEventListener("pagehide", function () { state.loadSeq += 1; state.exportSeq += 1; disposeSource(); });
+function applyTheme(theme) {
+document.documentElement.dataset.theme = theme;
+E.themeBtn.setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
+E.themeLabel.textContent = theme === "dark" ? "Light" : "Dark";
+}
+(function initTheme() {
+var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: light)") : null;
+applyTheme(mq && mq.matches ? "light" : "dark");
+if (mq) {
+var followSystem = function (ev) { if (!state.themeChoice) applyTheme(ev.matches ? "light" : "dark"); };
+if (mq.addEventListener) mq.addEventListener("change", followSystem);
+else if (mq.addListener) mq.addListener(followSystem);
+}
+})();
+E.themeBtn.addEventListener("click", function () {
+var current = document.documentElement.dataset.theme === "light" ? "light" : "dark";
+state.themeChoice = current === "dark" ? "light" : "dark";
+applyTheme(state.themeChoice);
+});
+(function hideWebOnly() {
+if (location.protocol !== "file:") return;
+var nodes = document.querySelectorAll("[data-web-only]");
+for (var i = 0; i < nodes.length; i++) nodes[i].hidden = true;
+var links = document.querySelectorAll("a.brand, .band a");
+for (var j = 0; j < links.length; j++) links[j].removeAttribute("href");
+})();
+syncRatioChips();
+update();
+})();
+</script></body></html>

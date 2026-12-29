@@ -1,0 +1,722 @@
+<!--
+================================================================================
+ZONE 1: METADATA & AUDIT RECEIPT (HelperCove v2)
+Tool Name:        Concrete Slab & Footing Calculator
+Tool Slug:        concrete-slab-calculator
+Version:          2.0.0
+License:          GNU AGPL-3.0 (Public Utility - Zero Ads, Zero Tracking)
+Formula/Source:   Slab = L x W x (thickness/12); round footing = pi x (diameter/24)^2 x depth x count; rectangular footing = L x W x depth x count; 1 cu yd = 27 cu ft. Bag yields from QUIKRETE Concrete Mix No. 1101 data sheet (rev. Oct 2022, checked 2026-12-20). Ready-mix order adds 5% and rounds up to 0.25 cu yd.
+CSP profile:      P0 (connect-src 'none')
+Model(s):         none
+Audit Receipt:
+  Builder+Annotator: Freebuff Desktop  2026-12-26  reports/review/concrete-slab-calculator-build.md
+  Lead:      pending  2026-12-26  PENDING  findings 0 / fixed 0 / accepted 0
+  Security:  pending  2026-12-26  PENDING  rounds 0
+  QA:        pending  2026-12-26  PENDING  Big5 PENDING  Fallback n/a
+  Fix rounds: 0    Final sign-off: pending
+SHA-256 (dist):   a167d9ece996a767c98c68d2d7d09a4529784bbf6b07a35fe698042e19ba2b34
+================================================================================
+-->
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Concrete Slab &amp; Footing Calculator - HelperCove (Private, Offline)</title><style>
+/* ===== ZONE 2 START: CSS (system fonts, high contrast) ===== */
+:root{color-scheme:light;--bg:#ffffff;--ink:#111111;--muted:#404040;--line:#111111;--link:#0849b8;--accent:#111111;--on-accent:#ffffff;--focus:#0849b8;--logo-wave:#ffffff;--ok:#0d6330;--err:#a8201a;--warn:#9c3d00;--c-pdf:#a8201a;--on-pdf:#ffffff;--c-img:#0849b8;--on-img:#ffffff;--c-av:#0d6330;--on-av:#ffffff;--c-text:#1f1f1f;--on-text:#ffffff;--c-money:#ffc21a;--on-money:#000000;--c-work:#9c3d00;--on-work:#ffffff;--c-home:#005d66;--on-home:#ffffff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121212;--ink:#ffffff;--muted:#cccccc;--line:#ffffff;--link:#93bbff;--accent:#ffffff;--on-accent:#000000;--focus:#ffc21a;--logo-wave:#000000;--ok:#74dd93;--err:#ff9a92;--warn:#ffc21a;--c-pdf:#ff9a92;--on-pdf:#000000;--c-img:#93bbff;--on-img:#000000;--c-av:#74dd93;--on-av:#000000;--c-text:#e8e8e8;--on-text:#000000;--c-money:#ffc21a;--on-money:#000000;--c-work:#ffa566;--on-work:#000000;--c-home:#63d6e0;--on-home:#000000}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121212;--ink:#ffffff;--muted:#cccccc;--line:#ffffff;--link:#93bbff;--accent:#ffffff;--on-accent:#000000;--focus:#ffc21a;--logo-wave:#000000;--ok:#74dd93;--err:#ff9a92;--warn:#ffc21a;--c-pdf:#ff9a92;--on-pdf:#000000;--c-img:#93bbff;--on-img:#000000;--c-av:#74dd93;--on-av:#000000;--c-text:#e8e8e8;--on-text:#000000;--c-money:#ffc21a;--on-money:#000000;--c-work:#ffa566;--on-work:#000000;--c-home:#63d6e0;--on-home:#000000}
+:root{--body:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--display:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--r:14px;--bw:2px;--max:1120px}
+.hue-pdf{--hue:var(--c-pdf);--on-hue:var(--on-pdf)}
+.hue-img{--hue:var(--c-img);--on-hue:var(--on-img)}
+.hue-av{--hue:var(--c-av);--on-hue:var(--on-av)}
+.hue-text{--hue:var(--c-text);--on-hue:var(--on-text)}
+.hue-money{--hue:var(--c-money);--on-hue:var(--on-money)}
+.hue-work{--hue:var(--c-work);--on-hue:var(--on-work)}
+.hue-home{--hue:var(--c-home);--on-hue:var(--on-home)}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 var(--body);overflow-wrap:break-word}
+a{color:var(--link);text-underline-offset:.18em}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0 0 .5em;text-wrap:balance}
+h1{font-weight:900;letter-spacing:-.02em}
+h2{font-weight:800}
+button,input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:var(--bw) solid var(--line);border-radius:var(--r);min-height:44px}
+input,select,textarea{padding:.45rem .7rem;width:100%}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+input[type=range]{padding:0;border:0;accent-color:var(--accent)}
+input[type=checkbox],input[type=radio]{width:auto;min-height:0}
+button,.pill{cursor:pointer;padding:.5rem 1rem;font-weight:700;border-radius:28px}
+button:disabled{cursor:not-allowed;border-style:dashed;background:var(--bg);color:var(--muted);border-color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;border:var(--bw) solid var(--line);color:var(--ink);text-decoration:none}
+.btn-main{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.actions .btn-main{background:var(--hue);color:var(--on-hue);border-color:var(--hue);min-height:56px;font-size:1.1rem;flex:1 1 220px}
+.hue-money .actions .btn-main{border-color:var(--line)}
+.actions .btn-main:disabled{background:var(--bg);color:var(--muted);border-color:var(--muted)}
+button:hover,.pill:hover,summary:hover{text-decoration:underline;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.skip{position:absolute;left:8px;top:-90px;background:var(--bg);color:var(--ink);border:3px solid var(--ink);padding:.6rem 1rem;z-index:9;font-weight:700}
+.skip:focus{top:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding-inline:16px}
+.head{border-bottom:2px solid var(--line)}
+.head .wrap{display:flex;align-items:center;gap:.5rem .9rem;flex-wrap:wrap;padding-block:12px}
+.brand{display:flex;align-items:center;gap:.55rem;font:800 1.3rem/1 var(--display);color:inherit;text-decoration:none;margin-right:auto}
+.head nav a{color:inherit;font-weight:600}
+@media(max-width:420px){.head .wrap{gap:8px}.brand{font-size:1.1rem;gap:.35rem}.brand svg{width:26px;height:26px}.head button{padding-inline:.6rem}.head nav a{font-size:.92rem}}
+.band{background:var(--hue);color:var(--on-hue);padding-block:24px;margin-bottom:24px}
+.band h1{margin:0 0 .2em;font-size:clamp(2rem,7vw,3rem)}
+.band p{margin:0;font-size:1.1rem}
+.band a{color:inherit;font-weight:700}
+.band :focus-visible{outline-color:var(--on-hue)}
+.controls{border:3px solid var(--line);border-radius:var(--r);padding:16px}
+.stage{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.stage.two{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}}
+.fields{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.fields>*{min-width:0}
+.fields .full{grid-column:1/-1}
+label,.lab{display:block;font-weight:700;margin-bottom:.25rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-width:56px;padding-inline:.6rem}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.note{color:var(--muted);font-size:.92rem}
+.status.ok{color:var(--ok)}
+.status.err{color:var(--err);font-weight:700}
+.warn{color:var(--warn);font-weight:700}
+.keep{border:3px solid var(--line);border-radius:var(--r);padding:16px;margin-top:28px;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+.keep p{margin:0}
+.keep h2{margin:0;font-size:1.2rem}
+.get{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.inspect{font-size:.85rem}
+.prose{max-width:68ch;margin-top:32px}
+.prose table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;vertical-align:top;padding:.5rem .6rem .5rem 0;border-bottom:1px solid var(--line)}
+details{border:var(--bw) solid var(--line);border-radius:var(--r);margin-bottom:10px}
+summary{cursor:pointer;padding:.75rem .9rem;font-weight:700;min-height:44px}
+details>p{margin:0;padding:0 .9rem .9rem;max-width:68ch}
+.foot{margin-top:40px;padding-block:24px 32px;border-top:var(--bw) solid var(--line)}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+/* Page-specific CSS (shared variables only) */
+.status{margin:.75rem 0 0;min-height:1.4em}
+.field{display:flex;flex-direction:column;min-width:0}
+.field.full{grid-column:1/-1}
+.hint{display:block;color:var(--muted);font-size:.92rem;margin-top:.2rem}
+.field-error{color:var(--err);font-weight:700;margin:.25rem 0 0}
+.field-error:empty{margin:0}
+.price-note{color:var(--muted);font-size:.92rem;margin:.5rem 0 0;grid-column:1/-1}
+.is-invalid{border-color:var(--err)}
+.result{border:3px solid var(--line);border-radius:var(--r);padding:16px}
+.result-headline{display:flex;flex-direction:column;gap:.2rem;padding-bottom:12px;border-bottom:var(--bw) solid var(--line)}
+.result-headline span{font-weight:700}
+.result-headline strong{font:900 clamp(1.9rem,6vw,2.5rem)/1.1 var(--display)}
+.result-headline small{color:var(--muted);font-size:.95rem}
+.result-rows{margin-top:10px}
+.result-row{display:flex;justify-content:space-between;gap:12px;padding:.5rem 0;border-bottom:1px solid var(--line)}
+.result-row span{color:var(--muted)}
+.result-row strong{text-align:right}
+.result-sub{color:var(--muted);font-size:.92rem;margin:.5rem 0 0}
+.warnings{margin:.75rem 0 0;padding-left:1.2rem;color:var(--warn);font-weight:700}
+.warnings li{margin-bottom:.35rem}
+.inline-disclaimer{color:var(--muted);font-size:.92rem;margin:1rem 0 0}
+@media(max-width:480px){.fields{grid-template-columns:minmax(0,1fr)}}
+/* ===== ZONE 2 END ===== */
+</style></head><body class="tool hue-home"><a class="skip" href="#main">Skip to content</a><header class="head"><div class="wrap"><a class="brand" href="index.html" data-home><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" rx="7" fill="currentColor"/><path d="M7 21c3-8 7-8 9-2s6 6 9-3" fill="none" stroke="var(--logo-wave)" stroke-width="3" stroke-linecap="round"/></svg><span>HelperCove</span></a><nav aria-label="Site" data-web-only><a href="index.html">All tools</a></nav><button type="button" id="themeBtn" aria-label="Switch to dark theme"><span id="themeLabel">Dark</span></button></div></header><main id="main" tabindex="-1"><div class="band"><div class="wrap"><p><a href="index.html#home" data-category>Home and health</a></p><h1>Concrete Slab &amp; Footing Calculator</h1><p>Estimate cubic yards, the ready-mix order buffer, and 40, 60, or 80 lb bag counts for slabs, patios, and post footings.</p></div></div><div class="wrap"><section class="stage two" aria-label="Tool workspace"><div class="controls"><div class="fields"><div class="field full"><label for="shape">Shape</label><select id="shape"><option value="slab" selected>Slab or patio (length × width × thickness)</option><option value="round">Round footing / post hole (diameter × depth × count)</option><option value="rect">Rectangular footing (length × width × depth × count)</option></select></div><div class="field" id="lengthField"><label for="length">Length (ft)</label><input id="length" type="text" inputmode="decimal" autocomplete="off" maxlength="24" value="10" aria-describedby="lengthError"><p class="field-error" id="lengthError" role="alert"></p></div><div class="field" id="widthField"><label for="width">Width (ft)</label><input id="width" type="text" inputmode="decimal" autocomplete="off" maxlength="24" value="10" aria-describedby="widthError"><p class="field-error" id="widthError" role="alert"></p></div><div class="field" id="thicknessField"><label for="thickness">Thickness (in)</label><input id="thickness" type="text" inputmode="decimal" autocomplete="off" maxlength="24" value="4" aria-describedby="thicknessError"><p class="field-error" id="thicknessError" role="alert"></p></div><div class="field" id="diameterField" hidden><label for="diameter">Diameter (in)</label><input id="diameter" type="text" inputmode="decimal" autocomplete="off" maxlength="24" value="12" aria-describedby="diameterError"><p class="field-error" id="diameterError" role="alert"></p></div><div class="field" id="depthField" hidden><label for="depth">Depth (ft)</label><input id="depth" type="text" inputmode="decimal" autocomplete="off" maxlength="24" value="3" aria-describedby="depthError"><p class="field-error" id="depthError" role="alert"></p></div><div class="field" id="countField" hidden><label for="count">Number of footings</label><input id="count" type="text" inputmode="numeric" autocomplete="off" maxlength="24" value="1" aria-describedby="countError"><p class="field-error" id="countError" role="alert"></p></div><div class="field"><label for="waste">Waste allowance (%)</label><input id="waste" type="text" inputmode="decimal" autocomplete="off" maxlength="24" value="10" aria-describedby="wasteError wasteHint"><span class="hint" id="wasteHint">Always add 5-10% waste for uneven sub-grades</span><p class="field-error" id="wasteError" role="alert"></p></div><div class="field"><label for="bagSize">Bag size</label><select id="bagSize" aria-describedby="bagSizeError"><option value="40">40 lb bag</option><option value="60">60 lb bag</option><option value="80" selected>80 lb bag</option></select><p class="field-error" id="bagSizeError" role="alert"></p></div><div class="field"><label for="bagPrice">Bag price ($ each)</label><input id="bagPrice" type="text" inputmode="decimal" autocomplete="off" maxlength="24" value="6.47" aria-describedby="bagPriceError"><p class="field-error" id="bagPriceError" role="alert"></p></div><div class="field"><label for="readyMixPrice">Ready-mix price ($ per cu yd)</label><input id="readyMixPrice" type="text" inputmode="decimal" autocomplete="off" maxlength="24" value="165" aria-describedby="readyMixPriceError"><p class="field-error" id="readyMixPriceError" role="alert"></p></div><p class="price-note">Example defaults only, checked 2026-12-20 (80 lb bag about $6.47, 60 lb bag about $4.85; ready-mix about $125-$180 per cubic yard before delivery and short-load fees). Enter your local prices.</p></div><div class="actions"><button type="button" class="btn-main" id="copyBtn" disabled>Copy Results</button><button type="button" id="resetBtn">Reset</button></div><p class="status" id="copyStatus" role="status" aria-live="polite"></p></div><div class="result" aria-live="polite"><p id="resultIdle">Enter the shape dimensions to see the concrete volume.</p><div id="resultBody" hidden><div class="result-headline"><span>Concrete volume with waste</span><strong id="cuYdValue">—</strong><small id="cuFtValue">—</small></div><div class="result-rows"><div class="result-row"><span>Volume before waste</span><strong id="beforeValue">—</strong></div><div class="result-row"><span>Waste allowance</span><strong id="wasteValue">—</strong></div><div class="result-row"><span>Ready-mix order (5% buffer, 0.25 cu yd steps)</span><strong id="readyMixValue">—</strong></div></div><p class="result-sub" id="formulaNote"></p><div class="result-rows"><div class="result-row"><span>Bags needed</span><strong id="bagsValue">—</strong></div></div><p class="result-sub" id="bagYieldNote"></p><div class="result-rows"><div class="result-row"><span>Estimated bag cost</span><strong id="bagCostValue">—</strong></div><div class="result-row"><span>Estimated ready-mix cost</span><strong id="readyMixCostValue">—</strong></div></div><ul class="warnings" id="warnings" hidden></ul></div><p class="inline-disclaimer"><strong>Estimate only.</strong> Volumes, bag counts, and costs are planning figures. Check your forms, sub-grade, and local supplier minimums before you order; this is not a substitute for a contractor or engineer.</p></div></section><div class="keep" data-web-only><div><h2>Keep a copy</h2><p>One file. Works without internet.</p><p class="note">Running v2.0.0 — check helpercove.com for updates.</p></div><div class="get"><a class="pill" href="concrete-slab-calculator.html" download="helpercove-concrete-slab-calculator.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>Download this tool</a><a class="inspect" href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/src/concrete-slab-calculator.html" rel="noopener noreferrer">Inspect Annotated Source</a></div></div><div class="prose"><h2>How to use the concrete calculator</h2><ol><li>Choose the shape: a rectangular slab or patio, a round post footing, or a rectangular footing.</li><li>Enter the dimensions in feet and inches as the labels show. For footings, enter how many you are pouring.</li><li>Set the waste allowance (5-10% is recommended), bag size, and your local prices if you want cost estimates.</li><li>Read the volume with waste, the suggested ready-mix order, the bag count, and both cost estimates.</li></ol><h3>Formulas and bag yields used</h3><p>Slab volume = length × width × (thickness ÷ 12). Round footing volume = π × (diameter ÷ 24)² × depth × count. Rectangular footing volume = length × width × depth × count. One cubic yard is 27 cubic feet. The calculator multiplies by 1 + waste % and rounds bag counts up to the next whole bag.</p><table><thead><tr><th scope="col">Bag size</th><th scope="col">Mixed yield</th><th scope="col">Bags per cubic yard</th></tr></thead><tbody><tr><td>40 lb</td><td>about 0.30 cu ft</td><td>about 90</td></tr><tr><td>60 lb</td><td>about 0.45 cu ft</td><td>about 60</td></tr><tr><td>80 lb</td><td>about 0.60 cu ft</td><td>about 45</td></tr></tbody></table><p>Bag yields follow the QUIKRETE Concrete Mix No. 1101 data sheet (revised October 2022, checked 2026-12-20); other products can differ, so check the bag you buy. The ready-mix order adds a 5% buffer to the volume with waste and rounds up to the next 0.25 cubic yard.</p><h3>Limits and safety notes</h3><ul><li>Always add a 5-10% waste allowance for uneven sub-grades and spillage. Under 5% shows a warning, but the result still calculates.</li><li>Many ready-mix suppliers set a minimum order (often around 1 cubic yard) and short-load fees; the order figure here does not include delivery, fees, or tax.</li><li>Thickness is in inches; other dimensions are in feet. Limits: length and width up to 1,000 ft, thickness 0.5-36 in, footing diameter 4-60 in, depth 0.25-20 ft, 1-500 footings.</li><li>For structural work, follow local building codes and a qualified contractor or engineer. This tool gives volume estimates only.</li></ul><h3>Common questions</h3><p><strong>4-in vs 6-in slab?</strong> A 6-inch slab uses 1.5 times the concrete of a 4-inch slab over the same area: 100 sq ft takes about 1.23 cubic yards at 4 inches and about 1.85 cubic yards at 6 inches before waste. Add a 5-10% waste allowance for uneven sub-grades.</p><p><strong>80 lb bag yield?</strong> An 80 lb bag of standard concrete mix yields about 0.60 cubic feet (about 0.022 cubic yards), so one cubic yard takes about 45 bags. A 60 lb bag yields about 0.45 cubic feet and a 40 lb bag about 0.30 cubic feet. Yields follow the QUIKRETE Concrete Mix No. 1101 data sheet and vary by product.</p><p><strong>Ready-mix minimum?</strong> Many ready-mix suppliers set a minimum order, often around 1 cubic yard, and add a short-load fee on small loads. This calculator shows the volume with waste plus a 5% order buffer, rounded up to the next 0.25 cubic yard, but the minimum and fees come from your local supplier, so ask for a quote.</p><p><strong>Are my inputs uploaded or stored?</strong> No. Everything runs in your browser; the page makes no network requests and stores nothing on your device.</p></div></div></main><footer class="foot"><div class="wrap"><p><a href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/audit/concrete-slab-calculator/AUDIT.md" rel="noopener noreferrer">View Audit Ledger</a></p><details><summary>Verify privacy</summary><p>Press F12 &rarr; Network &rarr; run the tool &rarr; confirm 0 requests. The browser itself blocks any network call (connect-src 'none'). You can disconnect Wi-Fi and it still works.</p></details><details><summary>Support HelperCove (optional, no ads)</summary><p>Free public utility software. Support is optional: GitHub Sponsors or Ko-fi. No popups, no account walls.</p></details></div></footer><script>
+"use strict";
+const VERIFIED_DATE = "2026-12-20";
+const CU_FT_PER_CU_YD = 27;
+const IN_PER_FT = 12;
+const READYMIX_BUFFER = 0.05;
+const READYMIX_STEP_CU_YD = 0.25;
+const WASTE_MIN = 0;
+const WASTE_MAX = 50;
+const WASTE_RECOMMENDED_MIN = 5;
+const MIN_READYMIX_WARN_CU_YD = 1;
+const EPSILON = 1e-9;
+const FORMAT_DECIMALS = 2;
+const COPY_STATUS_MS = 4000;
+const MAX_FIELD_CHARS = 24;
+const LIMITS = Object.freeze({
+lengthMax: 1000,
+widthMax: 1000,
+dimMinFt: 0.01,
+thicknessMin: 0.5,
+thicknessMax: 36,
+diameterMin: 4,
+diameterMax: 60,
+depthMin: 0.25,
+depthMax: 20,
+countMin: 1,
+countMax: 500
+});
+const BAG_SIZES = [40, 60, 80];
+const BAG_YIELDS = { 40: 0.30, 60: 0.45, 80: 0.60 };
+const BAG_EXAMPLE_PRICES = { 40: 4.75, 60: 4.85, 80: 6.47 };
+const READYMIX_EXAMPLE_PRICE = 165;
+const DEFAULTS = Object.freeze({
+shape: "slab", length: "10", width: "10", thickness: "4", diameter: "12",
+depth: "3", count: "1", waste: "10", bagSize: "80", bagPrice: "6.47", readyMixPrice: "165"
+});
+const MSG = Object.freeze({
+validField: "Enter a valid {label}",
+positiveField: "{Label} must be greater than 0",
+minField: "{Label} must be at least {min}",
+maxField: "{Label} must be {max} or less",
+maxFieldUnit: "{Label} must be {max} {unit} or less",
+labelLength: "length",
+labelWidth: "width",
+labelThickness: "thickness",
+labelDiameter: "diameter",
+labelDepth: "depth",
+lengthMaxSlab: "Length must be 1,000 ft or less (use inches for thickness)",
+lengthMax: "Length must be 1,000 ft or less",
+widthMax: "Width must be 1,000 ft or less",
+thicknessRange: "Thickness must be between 0.5 and 36 inches",
+diameterRange: "Diameter must be between 4 and 60 inches",
+depthRange: "Depth must be between 0.25 and 20 ft",
+countBlank: "Enter how many footings (whole number)",
+countWhole: "Enter a whole number of footings",
+countRange: "Number of footings must be 1 to 500",
+wasteInvalid: "Enter a valid waste % between 0 and 50",
+wasteNegative: "Waste % can't be negative",
+wasteMax: "Waste % must be 50 or less",
+bagSize: "Choose a bag size: 40, 60, or 80 lb",
+bagPrice: "Enter a valid bag price (0 or more)",
+readyMixPrice: "Enter a valid ready-mix price per cubic yard (0 or more)",
+tooLarge: "Numbers are too large",
+warnWaste: "Waste is under 5%. Always add 5-10% waste allowance for uneven sub-grades.",
+warnReadyMix: "Ready-mix orders under 1 cubic yard often meet a supplier minimum order or short-load fee. Ask your supplier for a quote.",
+copyOk: "Results copied.",
+copyFail: "Could not copy. Select the results and copy them manually.",
+dash: "—",
+usdPrefix: "$",
+usdNegative: "-$",
+unitCuYd: "{value} cu yd",
+unitCuFt: "{value} cu ft",
+percentValue: "{value}%",
+bagNote: "{size} lb bag · {yield} cu ft per bag",
+resultSlab: "Slab: {length} ft × {width} ft × {thickness} in thick.",
+resultRound: "{count} round footing(s): {diameter} in diameter × {depth} ft deep.",
+resultRect: "{count} rectangular footing(s): {length} ft × {width} ft × {depth} ft.",
+summaryTitle: "Concrete Volume & Bag Estimate",
+summaryShapeSlab: "Shape: Slab {length} ft x {width} ft x {thickness} in",
+summaryShapeRound: "Shape: {count} round footing(s), {diameter} in diameter x {depth} ft deep",
+summaryShapeRect: "Shape: {count} rectangular footing(s), {length} ft x {width} ft x {depth} ft",
+summaryBefore: "Volume before waste: {value}",
+summaryWaste: "Waste allowance: {value}%",
+summaryWithWaste: "Volume with waste: {cuyd} ({cuft})",
+summaryReadyMix: "Ready-mix order (with 5% buffer, rounded up to 0.25 cu yd): {value}",
+summaryBags: "{size} lb bags needed ({yield} cu ft per bag): {bags}",
+summaryBagCost: "Estimated bag cost: {value}",
+summaryReadyMixCost: "Estimated ready-mix cost: {value}",
+summaryNote: "Note: {text}",
+summaryFooter: "For general information only. Not professional advice. Verify important values before you rely on them."
+});
+function fill(template, values) {
+var out = String(template);
+var keys = Object.keys(values);
+for (var i = 0; i < keys.length; i++) {
+out = out.split("{" + keys[i] + "}").join(String(values[keys[i]]));
+}
+return out;
+}
+function parseDecimal(raw) {
+if (typeof raw === "number") return isFinite(raw) ? raw : null;
+var s = String(raw === undefined || raw === null ? "" : raw).trim();
+if (s === "" || s.length > MAX_FIELD_CHARS) return null;
+if (!/^-?(\d+(\.\d+)?|\.\d+)$/.test(s)) return null;
+var n = Number(s);
+return isFinite(n) ? n : null;
+}
+function isBlank(raw) {
+return raw === undefined || raw === null || String(raw).trim() === "";
+}
+function round2(x) {
+return Math.round((x + EPSILON) * 100) / 100;
+}
+function cleanNumber(x) {
+if (!isFinite(x)) return MSG.dash;
+return String(Math.round(x * 1e6) / 1e6);
+}
+function roundUpToStep(value, step) {
+return Math.ceil((value - EPSILON) / step) * step;
+}
+function capFirst(text) {
+var s = String(text || "");
+return s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+}
+function allFinite(list) {
+for (var i = 0; i < list.length; i++) {
+if (!isFinite(list[i])) return false;
+}
+return true;
+}
+function readPositive(input, field, label, min, max, maxMessage, errors) {
+var raw = input[field];
+var v = parseDecimal(raw);
+var name = capFirst(label);
+if (isBlank(raw) || v === null) {
+errors.push({ field: field, message: fill(MSG.validField, { label: label }) });
+return null;
+}
+if (v <= 0) {
+errors.push({ field: field, message: fill(MSG.positiveField, { Label: name }) });
+return null;
+}
+if (min !== undefined && v < min) {
+errors.push({ field: field, message: fill(MSG.minField, { Label: name, min: min }) });
+return null;
+}
+if (max !== undefined && v > max) {
+errors.push({ field: field, message: maxMessage || fill(MSG.maxField, { Label: name, max: max }) });
+return null;
+}
+return v;
+}
+function readCount(input, errors) {
+var raw = input.count;
+var v = parseDecimal(raw);
+if (isBlank(raw) || v === null) {
+errors.push({ field: "count", message: MSG.countBlank });
+return null;
+}
+if (!/^-?\d+$/.test(String(raw).trim())) {
+errors.push({ field: "count", message: MSG.countWhole });
+return null;
+}
+if (v < LIMITS.countMin || v > LIMITS.countMax) {
+errors.push({ field: "count", message: MSG.countRange });
+return null;
+}
+return v;
+}
+function validateInputs(raw) {
+var input = raw || {};
+var errors = [];
+var shape = (input.shape === "round" || input.shape === "rect") ? input.shape : "slab";
+var values = { shape: shape };
+if (shape === "slab") {
+values.lengthFt = readPositive(input, "length", MSG.labelLength, LIMITS.dimMinFt, LIMITS.lengthMax, MSG.lengthMaxSlab, errors);
+values.widthFt = readPositive(input, "width", MSG.labelWidth, LIMITS.dimMinFt, LIMITS.widthMax, MSG.widthMax, errors);
+values.thicknessIn = readPositive(input, "thickness", MSG.labelThickness, LIMITS.thicknessMin, LIMITS.thicknessMax, MSG.thicknessRange, errors);
+values.diameterIn = null;
+values.depthFt = null;
+values.count = 1;
+} else if (shape === "round") {
+values.lengthFt = null;
+values.widthFt = null;
+values.thicknessIn = null;
+values.diameterIn = readPositive(input, "diameter", MSG.labelDiameter, LIMITS.diameterMin, LIMITS.diameterMax, MSG.diameterRange, errors);
+values.depthFt = readPositive(input, "depth", MSG.labelDepth, LIMITS.depthMin, LIMITS.depthMax, MSG.depthRange, errors);
+values.count = readCount(input, errors);
+} else {
+values.lengthFt = readPositive(input, "length", MSG.labelLength, LIMITS.dimMinFt, LIMITS.lengthMax, MSG.lengthMax, errors);
+values.widthFt = readPositive(input, "width", MSG.labelWidth, LIMITS.dimMinFt, LIMITS.widthMax, MSG.widthMax, errors);
+values.depthFt = readPositive(input, "depth", MSG.labelDepth, LIMITS.depthMin, LIMITS.depthMax, MSG.depthRange, errors);
+values.thicknessIn = null;
+values.diameterIn = null;
+values.count = readCount(input, errors);
+}
+var wasteRaw = isBlank(input.waste) ? DEFAULTS.waste : input.waste;
+var waste = parseDecimal(wasteRaw);
+if (waste === null) errors.push({ field: "waste", message: MSG.wasteInvalid });
+else if (waste < WASTE_MIN) errors.push({ field: "waste", message: MSG.wasteNegative });
+else if (waste > WASTE_MAX) errors.push({ field: "waste", message: MSG.wasteMax });
+else values.wastePct = waste;
+var bagSize = isBlank(input.bagSize) ? Number(DEFAULTS.bagSize) : parseDecimal(input.bagSize);
+var bagOk = false;
+for (var i = 0; i < BAG_SIZES.length; i++) {
+if (BAG_SIZES[i] === bagSize) bagOk = true;
+}
+if (!bagOk) errors.push({ field: "bagSize", message: MSG.bagSize });
+else values.bagSize = bagSize;
+var bagDefault = values.bagSize !== undefined ? BAG_EXAMPLE_PRICES[values.bagSize] : 0;
+var bagPrice = isBlank(input.bagPrice) ? bagDefault : parseDecimal(input.bagPrice);
+if (bagPrice === null || bagPrice < 0) errors.push({ field: "bagPrice", message: MSG.bagPrice });
+else values.bagPrice = bagPrice;
+var readyMixPrice = isBlank(input.readyMixPrice) ? READYMIX_EXAMPLE_PRICE : parseDecimal(input.readyMixPrice);
+if (readyMixPrice === null || readyMixPrice < 0) errors.push({ field: "readyMixPrice", message: MSG.readyMixPrice });
+else values.readyMixPrice = readyMixPrice;
+return { ok: errors.length === 0, errors: errors, error: errors.length ? errors[0].message : "", values: values };
+}
+function computeConcrete(values) {
+var baseCuFt;
+if (values.shape === "slab") {
+baseCuFt = values.lengthFt * values.widthFt * (values.thicknessIn / IN_PER_FT);
+} else if (values.shape === "round") {
+var radiusFt = (values.diameterIn / IN_PER_FT) / 2;
+baseCuFt = Math.PI * radiusFt * radiusFt * values.depthFt * values.count;
+} else {
+baseCuFt = values.lengthFt * values.widthFt * values.depthFt * values.count;
+}
+var wasteFactor = 1 + values.wastePct / 100;
+var volumeCuFt = baseCuFt * wasteFactor;
+var baseCuYd = baseCuFt / CU_FT_PER_CU_YD;
+var volumeCuYd = volumeCuFt / CU_FT_PER_CU_YD;
+var bagYield = BAG_YIELDS[values.bagSize];
+var bagsExact = volumeCuFt / bagYield;
+var bags = Math.ceil(bagsExact - EPSILON);
+var bagCost = bags * values.bagPrice;
+var readyMixCuYd = roundUpToStep(volumeCuYd * (1 + READYMIX_BUFFER), READYMIX_STEP_CU_YD);
+var readyMixCost = readyMixCuYd * values.readyMixPrice;
+if (!allFinite([baseCuYd, volumeCuYd, bags, bagCost, readyMixCuYd, readyMixCost])) {
+return { ok: false, error: MSG.tooLarge };
+}
+var warnings = [];
+if (values.wastePct < WASTE_RECOMMENDED_MIN) warnings.push(MSG.warnWaste);
+if (readyMixCuYd < MIN_READYMIX_WARN_CU_YD) warnings.push(MSG.warnReadyMix);
+return {
+ok: true,
+shape: values.shape,
+baseCuFt: baseCuFt,
+baseCuYd: baseCuYd,
+volumeCuFt: volumeCuFt,
+volumeCuYd: volumeCuYd,
+wastePct: values.wastePct,
+bagSize: values.bagSize,
+bagYield: bagYield,
+bagsExact: bagsExact,
+bags: bags,
+bagCost: bagCost,
+readyMixBufferPct: READYMIX_BUFFER * 100,
+readyMixCuYd: readyMixCuYd,
+readyMixCost: readyMixCost,
+warnings: warnings
+};
+}
+function formatUSD(x) {
+if (!isFinite(x)) return MSG.dash;
+var neg = x < 0;
+var abs = Math.abs(round2(x));
+var s = abs.toLocaleString("en-US", { minimumFractionDigits: FORMAT_DECIMALS, maximumFractionDigits: FORMAT_DECIMALS });
+return (neg ? MSG.usdNegative : MSG.usdPrefix) + s;
+}
+function formatCuYd(x) {
+if (!isFinite(x)) return MSG.dash;
+return fill(MSG.unitCuYd, { value: round2(x).toFixed(FORMAT_DECIMALS) });
+}
+function formatCuFt(x) {
+if (!isFinite(x)) return MSG.dash;
+return fill(MSG.unitCuFt, { value: round2(x).toFixed(FORMAT_DECIMALS) });
+}
+function formatNumber(x, decimals) {
+if (!isFinite(x)) return MSG.dash;
+var d = decimals === undefined ? FORMAT_DECIMALS : decimals;
+return Number(x).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+}
+function describeShape(values) {
+if (values.shape === "slab") {
+return fill(MSG.resultSlab, {
+length: formatNumber(values.lengthFt, FORMAT_DECIMALS),
+width: formatNumber(values.widthFt, FORMAT_DECIMALS),
+thickness: formatNumber(values.thicknessIn, FORMAT_DECIMALS)
+});
+}
+if (values.shape === "round") {
+return fill(MSG.resultRound, {
+count: values.count,
+diameter: formatNumber(values.diameterIn, FORMAT_DECIMALS),
+depth: formatNumber(values.depthFt, FORMAT_DECIMALS)
+});
+}
+return fill(MSG.resultRect, {
+count: values.count,
+length: formatNumber(values.lengthFt, FORMAT_DECIMALS),
+width: formatNumber(values.widthFt, FORMAT_DECIMALS),
+depth: formatNumber(values.depthFt, FORMAT_DECIMALS)
+});
+}
+function buildSummaryText(values, result) {
+var lines = [MSG.summaryTitle];
+if (values.shape === "slab") {
+lines.push(fill(MSG.summaryShapeSlab, { length: values.lengthFt, width: values.widthFt, thickness: cleanNumber(values.thicknessIn) }));
+} else if (values.shape === "round") {
+lines.push(fill(MSG.summaryShapeRound, { count: values.count, diameter: cleanNumber(values.diameterIn), depth: values.depthFt }));
+} else {
+lines.push(fill(MSG.summaryShapeRect, { count: values.count, length: values.lengthFt, width: values.widthFt, depth: values.depthFt }));
+}
+lines.push(fill(MSG.summaryBefore, { value: formatCuYd(result.baseCuYd) }));
+lines.push(fill(MSG.summaryWaste, { value: cleanNumber(result.wastePct) }));
+lines.push(fill(MSG.summaryWithWaste, { cuyd: formatCuYd(result.volumeCuYd), cuft: formatCuFt(result.volumeCuFt) }));
+lines.push(fill(MSG.summaryReadyMix, { value: formatCuYd(result.readyMixCuYd) }));
+lines.push(fill(MSG.summaryBags, { size: result.bagSize, yield: cleanNumber(result.bagYield), bags: result.bags }));
+lines.push(fill(MSG.summaryBagCost, { value: formatUSD(result.bagCost) }));
+lines.push(fill(MSG.summaryReadyMixCost, { value: formatUSD(result.readyMixCost) }));
+for (var i = 0; i < result.warnings.length; i++) {
+lines.push(fill(MSG.summaryNote, { text: result.warnings[i] }));
+}
+lines.push(MSG.summaryFooter);
+return lines.join("\n");
+}
+(function initApp() {
+"use strict";
+var copyTimer = null;
+var lastResult = null;
+var lastValues = null;
+var pendingCopy = "";
+var FIELDS = ["length", "width", "thickness", "diameter", "depth", "count", "waste", "bagSize", "bagPrice", "readyMixPrice"];
+var els = {};
+function byId(id) {
+return document.getElementById(id);
+}
+function val(id) {
+return els[id] ? els[id].value : "";
+}
+function make(tag, className, text) {
+var node = document.createElement(tag);
+if (className) node.className = className;
+if (text !== undefined && text !== null) node.textContent = text;
+return node;
+}
+function setFieldError(field, message) {
+var errEl = els[field + "Error"];
+if (errEl) errEl.textContent = message || "";
+var inputEl = els[field];
+if (inputEl) {
+if (message) {
+inputEl.classList.add("is-invalid");
+inputEl.setAttribute("aria-invalid", "true");
+} else {
+inputEl.classList.remove("is-invalid");
+inputEl.removeAttribute("aria-invalid");
+}
+}
+}
+function clearErrors() {
+for (var i = 0; i < FIELDS.length; i++) setFieldError(FIELDS[i], "");
+}
+function applyShapeVisibility(shape) {
+var isSlab = shape === "slab";
+var isRound = shape === "round";
+if (els.lengthField) els.lengthField.hidden = isRound;
+if (els.widthField) els.widthField.hidden = isRound;
+if (els.thicknessField) els.thicknessField.hidden = !isSlab;
+if (els.diameterField) els.diameterField.hidden = !isRound;
+if (els.depthField) els.depthField.hidden = isSlab;
+if (els.countField) els.countField.hidden = isSlab;
+}
+function showIdle(message) {
+if (els.resultIdle) {
+els.resultIdle.textContent = message;
+els.resultIdle.hidden = false;
+}
+if (els.resultBody) els.resultBody.hidden = true;
+if (els.warnings) els.warnings.textContent = "";
+if (els.copyBtn) els.copyBtn.disabled = true;
+lastResult = null;
+lastValues = null;
+}
+function clearCopyStatusLater() {
+copyTimer = null;
+if (els.copyStatus) {
+els.copyStatus.textContent = "";
+els.copyStatus.className = "status";
+}
+}
+function setCopyStatus(message, isError) {
+if (!els.copyStatus) return;
+els.copyStatus.textContent = message || "";
+els.copyStatus.className = "status" + (isError ? " err" : message ? " ok" : "");
+if (copyTimer) {
+clearTimeout(copyTimer);
+copyTimer = null;
+}
+if (message) copyTimer = setTimeout(clearCopyStatusLater, COPY_STATUS_MS);
+}
+function renderWarnings(warnings) {
+if (!els.warnings) return;
+els.warnings.textContent = "";
+for (var i = 0; i < warnings.length; i++) {
+els.warnings.appendChild(make("li", "", warnings[i]));
+}
+els.warnings.hidden = warnings.length === 0;
+}
+function recalc() {
+clearErrors();
+var shape = val("shape") || "slab";
+applyShapeVisibility(shape);
+var raw = {
+shape: shape,
+length: val("length"),
+width: val("width"),
+thickness: val("thickness"),
+diameter: val("diameter"),
+depth: val("depth"),
+count: val("count"),
+waste: val("waste"),
+bagSize: val("bagSize"),
+bagPrice: val("bagPrice"),
+readyMixPrice: val("readyMixPrice")
+};
+var v = validateInputs(raw);
+if (!v.ok) {
+for (var i = 0; i < v.errors.length; i++) setFieldError(v.errors[i].field, v.errors[i].message);
+showIdle(v.error);
+return;
+}
+var r = computeConcrete(v.values);
+if (!r.ok) {
+showIdle(r.error || MSG.tooLarge);
+return;
+}
+lastResult = r;
+lastValues = v.values;
+if (els.resultIdle) els.resultIdle.hidden = true;
+if (els.resultBody) els.resultBody.hidden = false;
+els.cuYdValue.textContent = formatCuYd(r.volumeCuYd);
+els.cuFtValue.textContent = formatCuFt(r.volumeCuFt);
+els.beforeValue.textContent = formatCuYd(r.baseCuYd);
+els.wasteValue.textContent = fill(MSG.percentValue, { value: formatNumber(r.wastePct, 0) });
+els.readyMixValue.textContent = formatCuYd(r.readyMixCuYd);
+els.bagsValue.textContent = String(r.bags);
+els.bagYieldNote.textContent = fill(MSG.bagNote, { size: r.bagSize, yield: formatNumber(r.bagYield, FORMAT_DECIMALS) });
+els.bagCostValue.textContent = formatUSD(r.bagCost);
+els.readyMixCostValue.textContent = formatUSD(r.readyMixCost);
+renderWarnings(r.warnings);
+if (els.formulaNote) els.formulaNote.textContent = describeShape(v.values);
+if (els.copyBtn) els.copyBtn.disabled = false;
+}
+function reset() {
+var ids = ["shape", "length", "width", "thickness", "diameter", "depth", "count", "waste", "bagSize", "bagPrice", "readyMixPrice"];
+for (var i = 0; i < ids.length; i++) {
+if (els[ids[i]]) els[ids[i]].value = DEFAULTS[ids[i]];
+}
+setCopyStatus("", false);
+recalc();
+}
+function fallbackCopy(text) {
+var area = document.createElement("textarea");
+area.value = text;
+area.setAttribute("readonly", "");
+area.style.position = "fixed";
+area.style.left = "-9999px";
+area.style.top = "0";
+document.body.appendChild(area);
+var ok = false;
+try {
+area.focus();
+area.select();
+area.setSelectionRange(0, area.value.length);
+ok = document.execCommand("copy");
+} catch (error) {
+ok = false;
+}
+document.body.removeChild(area);
+return ok;
+}
+function returnTrue() {
+return true;
+}
+function rejectToFallback() {
+return fallbackCopy(pendingCopy);
+}
+function copyText(text) {
+if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+pendingCopy = text;
+return navigator.clipboard.writeText(text).then(returnTrue, rejectToFallback);
+}
+return Promise.resolve(fallbackCopy(text));
+}
+function handleCopyWithResult(ok) {
+if (ok) setCopyStatus(MSG.copyOk, false);
+else setCopyStatus(MSG.copyFail, true);
+}
+function handleCopyFailure() {
+setCopyStatus(MSG.copyFail, true);
+}
+function copyResults() {
+if (!lastResult || !lastValues) return;
+copyText(buildSummaryText(lastValues, lastResult)).then(handleCopyWithResult, handleCopyFailure);
+}
+function onBagSizeChange() {
+var size = Number(els.bagSize.value);
+if (BAG_EXAMPLE_PRICES[size] !== undefined) els.bagPrice.value = String(BAG_EXAMPLE_PRICES[size]);
+recalc();
+}
+function handleFieldInput() {
+setCopyStatus("", false);
+recalc();
+}
+function handleShapeChange() {
+setCopyStatus("", false);
+recalc();
+}
+function handleBagSizeChange() {
+setCopyStatus("", false);
+onBagSizeChange();
+}
+function handleCopyClick() {
+copyResults();
+}
+function handleResetClick() {
+reset();
+}
+function handleKeydown(event) {
+if (event.key === "Escape") reset();
+}
+function init() {
+var formIds = ["shape", "length", "width", "thickness", "diameter", "depth", "count", "waste", "bagSize", "bagPrice", "readyMixPrice"];
+var i;
+for (i = 0; i < formIds.length; i++) els[formIds[i]] = byId(formIds[i]);
+for (i = 0; i < FIELDS.length; i++) els[FIELDS[i] + "Error"] = byId(FIELDS[i] + "Error");
+els.lengthField = byId("lengthField");
+els.widthField = byId("widthField");
+els.thicknessField = byId("thicknessField");
+els.diameterField = byId("diameterField");
+els.depthField = byId("depthField");
+els.countField = byId("countField");
+els.resultIdle = byId("resultIdle");
+els.resultBody = byId("resultBody");
+els.cuYdValue = byId("cuYdValue");
+els.cuFtValue = byId("cuFtValue");
+els.beforeValue = byId("beforeValue");
+els.wasteValue = byId("wasteValue");
+els.readyMixValue = byId("readyMixValue");
+els.bagsValue = byId("bagsValue");
+els.bagYieldNote = byId("bagYieldNote");
+els.bagCostValue = byId("bagCostValue");
+els.readyMixCostValue = byId("readyMixCostValue");
+els.warnings = byId("warnings");
+els.formulaNote = byId("formulaNote");
+els.copyBtn = byId("copyBtn");
+els.resetBtn = byId("resetBtn");
+els.copyStatus = byId("copyStatus");
+if (!els.shape) return;
+var textIds = ["length", "width", "thickness", "diameter", "depth", "count", "waste", "bagPrice", "readyMixPrice"];
+for (i = 0; i < textIds.length; i++) els[textIds[i]].addEventListener("input", handleFieldInput);
+els.shape.addEventListener("change", handleShapeChange);
+els.bagSize.addEventListener("change", handleBagSizeChange);
+els.copyBtn.addEventListener("click", handleCopyClick);
+els.resetBtn.addEventListener("click", handleResetClick);
+document.addEventListener("keydown", handleKeydown);
+recalc();
+}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+else init();
+})();
+function applyTheme(theme) {
+document.documentElement.dataset.theme = theme;
+document.getElementById("themeBtn").setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
+document.getElementById("themeLabel").textContent = theme === "dark" ? "Light" : "Dark";
+}
+(function initTheme() {
+var choice = null;
+var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+applyTheme(mq && mq.matches ? "dark" : "light");
+if (mq) {
+var followSystem = function (ev) { if (!choice) applyTheme(ev.matches ? "dark" : "light"); };
+if (mq.addEventListener) mq.addEventListener("change", followSystem);
+else if (mq.addListener) mq.addListener(followSystem);
+}
+function onThemeClick() {
+var current = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+choice = current === "dark" ? "light" : "dark";
+applyTheme(choice);
+}
+document.getElementById("themeBtn").addEventListener("click", onThemeClick);
+})();
+(function hideWebOnlyOnFile() {
+if (location.protocol !== "file:") return;
+var webOnly = document.querySelectorAll("[data-web-only]");
+for (var i = 0; i < webOnly.length; i++) webOnly[i].hidden = true;
+var links = document.querySelectorAll(".brand, a[data-category]");
+for (var j = 0; j < links.length; j++) links[j].removeAttribute("href");
+})();
+</script></body></html>

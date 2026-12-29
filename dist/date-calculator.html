@@ -1,0 +1,671 @@
+<!--
+================================================================================
+ZONE 1: METADATA & AUDIT RECEIPT (HelperCove v2)
+Tool Name:        Date Calculator
+Tool Slug:        date-calculator
+Version:          2.0.0
+License:          GNU AGPL-3.0 (Public Utility - Zero Ads, Zero Tracking)
+Formula/Source:   UTC day-number date arithmetic and shift-minute arithmetic, ported from the live
+                  Date Difference & Work-Hours Shift Calculator (original-site\DateDifferenceWorkHoursCalculator)
+CSP profile:      P0 (connect-src 'none')
+Model(s):         none
+Audit Receipt:
+  Builder+Annotator: Freebuff (Step 1 BUILDER / SELF_SMOKE subagent)  2026-12-26  reports/review/date-calculator-build.md
+  Lead:      pending  2026-12-26  pending  findings 0 / fixed 0 / accepted 0
+  Security:  pending  2026-12-26  pending  rounds 0
+  QA:        pending  2026-12-26  pending  Big5 pending  Fallback n/a
+  Fix rounds: 0    Final sign-off: pending 2026-12-26
+SHA-256 (dist):   3ad691d381309402be23a385f9cc6b99bfc201bc86c4e82c781fcbc726989395
+================================================================================
+-->
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Date Calculator - HelperCove (Private, Offline)</title><style>
+/* ===== ZONE 2 START: CSS (system fonts, high contrast) ===== */
+:root{color-scheme:light;--bg:#ffffff;--ink:#111111;--muted:#404040;--line:#111111;--link:#0849b8;--accent:#111111;--on-accent:#ffffff;--focus:#0849b8;--logo-wave:#ffffff;--ok:#0d6330;--err:#a8201a;--warn:#9c3d00;--c-pdf:#a8201a;--on-pdf:#ffffff;--c-img:#0849b8;--on-img:#ffffff;--c-av:#0d6330;--on-av:#ffffff;--c-text:#1f1f1f;--on-text:#ffffff;--c-money:#ffc21a;--on-money:#000000;--c-work:#9c3d00;--on-work:#ffffff;--c-home:#005d66;--on-home:#ffffff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121212;--ink:#ffffff;--muted:#cccccc;--line:#ffffff;--link:#93bbff;--accent:#ffffff;--on-accent:#000000;--focus:#ffc21a;--logo-wave:#000000;--ok:#74dd93;--err:#ff9a92;--warn:#ffc21a;--c-pdf:#ff9a92;--on-pdf:#000000;--c-img:#93bbff;--on-img:#000000;--c-av:#74dd93;--on-av:#000000;--c-text:#e8e8e8;--on-text:#000000;--c-money:#ffc21a;--on-money:#000000;--c-work:#ffa566;--on-work:#000000;--c-home:#63d6e0;--on-home:#000000}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121212;--ink:#ffffff;--muted:#cccccc;--line:#ffffff;--link:#93bbff;--accent:#ffffff;--on-accent:#000000;--focus:#ffc21a;--logo-wave:#000000;--ok:#74dd93;--err:#ff9a92;--warn:#ffc21a;--c-pdf:#ff9a92;--on-pdf:#000000;--c-img:#93bbff;--on-img:#000000;--c-av:#74dd93;--on-av:#000000;--c-text:#e8e8e8;--on-text:#000000;--c-money:#ffc21a;--on-money:#000000;--c-work:#ffa566;--on-work:#000000;--c-home:#63d6e0;--on-home:#000000}
+:root{--body:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--display:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--r:14px;--bw:2px;--max:1120px}
+.hue-pdf{--hue:var(--c-pdf);--on-hue:var(--on-pdf)}
+.hue-img{--hue:var(--c-img);--on-hue:var(--on-img)}
+.hue-av{--hue:var(--c-av);--on-hue:var(--on-av)}
+.hue-text{--hue:var(--c-text);--on-hue:var(--on-text)}
+.hue-money{--hue:var(--c-money);--on-hue:var(--on-money)}
+.hue-work{--hue:var(--c-work);--on-hue:var(--on-work)}
+.hue-home{--hue:var(--c-home);--on-hue:var(--on-home)}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 var(--body);overflow-wrap:break-word}
+a{color:var(--link);text-underline-offset:.18em}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0 0 .5em;text-wrap:balance}
+h1{font-weight:900;letter-spacing:-.02em}
+h2{font-weight:800}
+button,input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:var(--bw) solid var(--line);border-radius:var(--r);min-height:44px}
+input,select,textarea{padding:.45rem .7rem;width:100%}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+input[type=range]{padding:0;border:0;accent-color:var(--accent)}
+input[type=checkbox],input[type=radio]{width:auto;min-height:0}
+button,.pill{cursor:pointer;padding:.5rem 1rem;font-weight:700;border-radius:28px}
+button:disabled{cursor:not-allowed;border-style:dashed;background:var(--bg);color:var(--muted);border-color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;border:var(--bw) solid var(--line);color:var(--ink);text-decoration:none}
+.btn-main{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.actions .btn-main{background:var(--hue);color:var(--on-hue);border-color:var(--hue);min-height:56px;font-size:1.1rem;flex:1 1 220px}
+.hue-money .actions .btn-main{border-color:var(--line)}
+.actions .btn-main:disabled{background:var(--bg);color:var(--muted);border-color:var(--muted)}
+button:hover,.pill:hover,summary:hover{text-decoration:underline;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.skip{position:absolute;left:8px;top:-90px;background:var(--bg);color:var(--ink);border:3px solid var(--ink);padding:.6rem 1rem;z-index:9;font-weight:700}
+.skip:focus{top:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding-inline:16px}
+.head{border-bottom:2px solid var(--line)}
+.head .wrap{display:flex;align-items:center;gap:.5rem .9rem;flex-wrap:wrap;padding-block:12px}
+.brand{display:flex;align-items:center;gap:.55rem;font:800 1.3rem/1 var(--display);color:inherit;text-decoration:none;margin-right:auto}
+.head nav a{color:inherit;font-weight:600}
+@media(max-width:420px){.head .wrap{gap:8px}.brand{font-size:1.1rem;gap:.35rem}.brand svg{width:26px;height:26px}.head button{padding-inline:.6rem}.head nav a{font-size:.92rem}}
+.band{background:var(--hue);color:var(--on-hue);padding-block:24px;margin-bottom:24px}
+.band h1{margin:0 0 .2em;font-size:clamp(2rem,7vw,3rem)}
+.band p{margin:0;font-size:1.1rem}
+.band a{color:inherit;font-weight:700}
+.band :focus-visible{outline-color:var(--on-hue)}
+.controls{border:3px solid var(--line);border-radius:var(--r);padding:16px}
+.stage{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.stage.two{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}}
+.fields{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.fields>*{min-width:0}
+.fields .full{grid-column:1/-1}
+label,.lab{display:block;font-weight:700;margin-bottom:.25rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-width:56px;padding-inline:.6rem}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.note{color:var(--muted);font-size:.92rem}
+.status.ok{color:var(--ok)}
+.status.err{color:var(--err);font-weight:700}
+.warn{color:var(--warn);font-weight:700}
+.keep{border:3px solid var(--line);border-radius:var(--r);padding:16px;margin-top:28px;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+.keep p{margin:0}
+.keep h2{margin:0;font-size:1.2rem}
+.get{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.inspect{font-size:.85rem}
+.prose{max-width:68ch;margin-top:32px}
+.prose table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;vertical-align:top;padding:.5rem .6rem .5rem 0;border-bottom:1px solid var(--line)}
+details{border:var(--bw) solid var(--line);border-radius:var(--r);margin-bottom:10px}
+summary{cursor:pointer;padding:.75rem .9rem;font-weight:700;min-height:44px}
+details>p{margin:0;padding:0 .9rem .9rem;max-width:68ch}
+.foot{margin-top:40px;padding-block:24px 32px;border-top:var(--bw) solid var(--line)}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+/* Page-specific CSS (shared variables only) */
+.sub{border-top:2px solid var(--line);margin-top:20px;padding-top:16px}
+.sub:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.sub h2{margin:0 0 .6rem;font-size:1.25rem}
+.fields{gap:12px 14px;margin-bottom:14px}
+.check{display:flex;align-items:center;gap:.6rem;min-height:44px;font-weight:700;margin:0}
+.check input{width:1.15rem;height:1.15rem;min-height:0;accent-color:var(--accent)}
+.hint{margin:.2rem 0 0;font-size:.88rem;color:var(--muted)}
+.err-box{border:2px solid var(--err);border-radius:var(--r);padding:.6rem .8rem;margin-bottom:12px}
+.err-box p{margin:0 0 .25rem;font-weight:700;color:var(--err)}
+.err-box ul{margin:0;padding-left:1.2rem}
+.result-block{border-top:2px solid var(--line);margin-top:6px;padding-top:12px}
+.big{font:900 clamp(1.7rem,7vw,2.5rem)/1.1 var(--display);margin:.1rem 0 .3rem;overflow-wrap:anywhere}
+.headline{font-weight:700;margin:.4rem 0 0}
+.metrics{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr));margin:14px 0 0}
+.metric{border:2px solid var(--line);border-radius:var(--r);padding:10px 12px;min-width:0}
+.metric span{display:block;font-size:.85rem;color:var(--muted)}
+.metric b{display:block;font:800 1.15rem/1.25 var(--display);overflow-wrap:anywhere}
+.formula{margin-top:12px}
+.inline-status{margin-top:.6rem}
+.prose table{table-layout:fixed;overflow-wrap:anywhere}
+.prose th:first-child,.prose td:first-child{width:32%}
+@media(min-width:560px){.metrics{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:480px){.fields{grid-template-columns:minmax(0,1fr)}}
+/* ===== ZONE 2 END ===== */
+</style></head><body class="tool hue-work"><a class="skip" href="#main">Skip to content</a><header class="head"><div class="wrap"><a class="brand" href="index.html" data-home><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" rx="7" fill="currentColor"/><path d="M7 21c3-8 7-8 9-2s6 6 9-3" fill="none" stroke="var(--logo-wave)" stroke-width="3" stroke-linecap="round"/></svg><span>HelperCove</span></a><nav aria-label="Site" data-web-only><a href="index.html">All tools</a></nav><button type="button" id="themeBtn" aria-label="Switch to dark theme"><span id="themeLabel">Dark</span></button></div></header><main id="main" tabindex="-1"><div class="band"><div class="wrap"><p><a href="index.html#math" data-category>Math and time</a></p><h1>Date Calculator</h1><p>Count days between two dates and paid work-shift hours with breaks. Private and offline.</p></div></div><div class="wrap"><section class="controls" aria-label="Date and work-shift calculator"><div class="sub"><h2>Days between dates</h2><div id="dates-errors" class="err-box" role="alert" hidden><p>Check these fields:</p><ul id="dates-error-list"></ul></div><div class="fields"><div><label for="dateStart">Start date</label><input id="dateStart" name="dateStart" type="date" value="2026-01-01" min="1900-01-01" max="2100-12-31" autocomplete="off" aria-describedby="dateStartHint"><p class="hint" id="dateStartHint">First date. Years 1900 to 2100.</p></div><div><label for="dateEnd">End date</label><input id="dateEnd" name="dateEnd" type="date" value="2026-01-15" min="1900-01-01" max="2100-12-31" autocomplete="off" aria-describedby="dateEndHint"><p class="hint" id="dateEndHint">Second date. Earlier than start is allowed.</p></div><div class="full"><label class="check" for="excludeWeekends"><input id="excludeWeekends" name="excludeWeekends" type="checkbox"><span>Exclude weekends (Mon–Fri only)</span></label></div></div><div class="result-block"><p class="lab" id="dateResultLabel">Calendar days</p><p class="big" id="dateResultValue">14 days</p><p class="note" id="dateNote">From Jan 1, 2026 to Jan 15, 2026.</p><p class="headline" id="dateSummary">14 calendar days, or 2 weeks.</p><div class="metrics"><div class="metric"><span>Weeks</span><b id="dateWeeks">2.00</b></div><div class="metric"><span>Weeks + days</span><b id="dateWeeksDays">2 wk 0 d</b></div><div class="metric"><span>Weekdays (Mon–Fri)</span><b id="dateWeekdays">11</b></div><div class="metric"><span>Weekend days</span><b id="dateWeekendDays">4</b></div></div><p class="note formula">Calendar days = end date − start date. Weekdays include both dates. Dates use UTC calendar days, so daylight saving time never shifts a day.</p></div></div><div class="sub"><h2>Work shift hours</h2><div id="shift-errors" class="err-box" role="alert" hidden><p>Check these fields:</p><ul id="shift-error-list"></ul></div><div class="fields"><div><label for="shiftStart">Start time</label><input id="shiftStart" name="shiftStart" type="time" value="09:00" autocomplete="off" aria-describedby="shiftStartHint"><p class="hint" id="shiftStartHint">When the shift starts.</p></div><div><label for="shiftEnd">End time</label><input id="shiftEnd" name="shiftEnd" type="time" value="17:30" autocomplete="off" aria-describedby="shiftEndHint"><p class="hint" id="shiftEndHint">Earlier than start means next day.</p></div><div class="full"><label for="breakMinutes">Break minutes</label><input id="breakMinutes" name="breakMinutes" type="number" inputmode="numeric" min="0" max="1440" step="1" value="30" autocomplete="off" aria-describedby="breakMinutesHint"><p class="hint" id="breakMinutesHint">Unpaid break. Use 0 if none. Whole minutes, 0 to 1,440.</p></div></div><div class="result-block"><p class="lab">Paid time</p><p class="big" id="shiftPaid">8 h 0 m</p><p class="note" id="shiftNote">9:00 AM to 5:30 PM. Minus 30 min unpaid break.</p><p class="headline" id="shiftSummary">Paid time is 8.00 decimal hours.</p><div class="metrics"><div class="metric"><span>Decimal hours</span><b id="shiftDecimal">8.00</b></div><div class="metric"><span>Shift length</span><b id="shiftLength">8 h 30 m</b></div><div class="metric"><span>Break</span><b id="shiftBreak">30 min</b></div><div class="metric"><span>Paid minutes</span><b id="shiftMinutes">480</b></div></div><p class="note formula">Shift length = end time − start time (add 24 hours for overnight shifts). Paid minutes = shift minutes − break minutes, minimum 0.</p></div></div><div class="actions"><button id="copyBtn" type="button" class="btn-main">Copy summary</button><button id="downloadBtn" type="button">Download summary (.txt)</button><button id="resetBtn" type="button">Reset</button></div><div id="status-msg" class="status inline-status" role="status" aria-live="polite"></div></section><div class="keep" data-web-only><div><h2>Keep a copy</h2><p>One file. Works without internet.</p><p class="note">Running v2.0.0 — check helpercove.com for updates.</p></div><div class="get"><a class="pill" href="date-calculator.html" download="helpercove-date-calculator.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>Download this tool</a><a class="inspect" href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/src/date-calculator.html" rel="noopener noreferrer">Inspect Annotated Source</a></div></div><article class="prose"><h2>How to use the date calculator</h2><p>Pick the section you need. Both sections update as you type, and everything runs in your browser. Your inputs stay on your device.</p><h2>Days between dates</h2><p>Calendar days are the end date minus the start date. For example, January 1 to January 15 is 14 calendar days. The same date is 0 days. If the start date is after the end date, the calculator swaps the dates and adds a note.</p><p>Dates are counted as UTC calendar days, so daylight saving time does not add or remove a day. Weeks are calendar days divided by 7. Weekdays (Mon–Fri) include both the start and end dates, and weekend days count Saturdays and Sundays in the same range. For example, January 1 to January 15, 2026 has 11 weekdays and 4 weekend days.</p><p>Turn on <b>Exclude weekends</b> to make weekdays the main result. Holidays are not excluded; subtract them yourself if your schedule needs that.</p><h2>Work shift hours</h2><p>Shift length is the end time minus the start time. If the end time is earlier than the start time, the calculator treats the end time as the next day. For example, 10:00 PM to 6:00 AM is an 8-hour overnight shift before breaks. If the start and end times are equal, the shift length is 0 minutes.</p><p>Paid minutes are shift minutes minus unpaid break minutes. If the break is longer than the shift, paid time is set to 0 and the calculator adds a note. Decimal hours are paid minutes divided by 60. For example, 9:00 AM to 5:30 PM with a 30-minute break is 8 hours 0 minutes, or 8.00 decimal hours.</p><p>Break rules vary by employer and location. This calculator treats the break as unpaid. Check your employer policy or payroll records for official timekeeping.</p><h2>Rules of thumb</h2><table><thead><tr><th scope="col">Rule of thumb</th><th scope="col">What it means</th><th scope="col">Source</th></tr></thead><tbody><tr><td>Calendar days are end date minus start date.</td><td>January 1 to January 2 is 1 day. The same date is 0 days.</td><td>HelperCove note</td></tr><tr><td>Weekdays (Mon–Fri) include both dates.</td><td>Monday to Friday is 5 weekdays. Saturday and Sunday are weekend days.</td><td>HelperCove note</td></tr><tr><td>An end time earlier than the start time is the next day.</td><td>10:00 PM to 6:00 AM is an 8-hour overnight shift before breaks.</td><td>HelperCove note</td></tr><tr><td>Unpaid breaks reduce paid time, but rules vary.</td><td>Federal law does not require meal breaks; short rest breaks are generally paid. Check your employer policy.</td><td>U.S. DOL</td></tr></tbody></table><p>Sources: <a href="https://www.timeanddate.com/date/duration.html" rel="noopener noreferrer">Timeanddate.com: Date Duration Calculator</a>, <a href="https://www.dol.gov/general/topic/workhours/breaks" rel="noopener noreferrer">U.S. Department of Labor: Breaks and Meal Periods</a>, <a href="https://www.dol.gov/agencies/whd/fact-sheets/22-flsa-hours-worked" rel="noopener noreferrer">U.S. Department of Labor: Fact Sheet #22 — Hours Worked Under the FLSA</a>.</p><p class="note">Estimates only. For general scheduling and estimation use. Verify important values before you rely on them.</p></article></div></main><footer class="foot"><div class="wrap"><p><a href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/audit/date-calculator/AUDIT.md" rel="noopener noreferrer">View Audit Ledger</a></p><details><summary>Verify privacy</summary><p>Press F12 &rarr; Network &rarr; run the tool &rarr; confirm 0 requests. The browser itself blocks any network call (connect-src 'none'). You can disconnect Wi-Fi and it still works.</p></details><details><summary>Support HelperCove (optional, no ads)</summary><p>Free public utility software. Support is optional: GitHub Sponsors or Ko-fi. No popups, no account walls.</p></details></div></footer><script>
+"use strict";
+var DAY_MS = 86400000;
+var MIN_YEAR = 1900;
+var MAX_YEAR = 2100;
+var MINUTES_PER_HOUR = 60;
+var DAY_MINUTES = 1440;
+var MAX_BREAK_MINUTES = 1440;
+var DOWNLOAD_NAME = "helpercove-date-calculator.txt";
+var DOWNLOAD_MIME = "text/plain";
+var MSG = {
+dash: "\u2014",
+blankStartDate: "Enter a start date.",
+blankEndDate: "Enter an end date.",
+invalidStartDate: "Enter a valid start date.",
+invalidEndDate: "Enter a valid end date.",
+rangeStartDate: "Start date must be between 1900 and 2100.",
+rangeEndDate: "End date must be between 1900 and 2100.",
+blankStartTime: "Enter a start time.",
+blankEndTime: "Enter an end time.",
+invalidStartTime: "Enter a valid start time (HH:MM).",
+invalidEndTime: "Enter a valid end time (HH:MM).",
+blankBreak: "Enter break minutes (use 0 if none).",
+invalidBreak: "Enter break minutes as a number.",
+negativeBreak: "Break minutes cannot be negative.",
+largeBreak: "Break minutes must be 1,440 or less.",
+decimalBreak: "Break minutes must be a whole number.",
+calDaysLabel: "Calendar days",
+weekdaysLabel: "Weekdays (Mon\u2013Fri)",
+daysValue: "{n} {unit}",
+dayUnit: "day",
+dayUnits: "days",
+weeksDaysFmt: "{w} wk {d} d",
+swappedNote: "Start date is after end date; dates were swapped.",
+weekdaysNote: "Weekdays (Mon\u2013Fri) in the range, including both dates.",
+fromToNote: "From {a} to {b}.",
+zeroDays: "0 calendar days.",
+oneDay: "1 calendar day.",
+manyDays: "{n} calendar days.",
+weeksSummary: "{n} calendar days, or {w}.",
+weekOne: "1 week",
+weekMany: "{n} weeks",
+andOneDay: " and 1 day",
+andManyDays: " and {n} days",
+weekdaysZero: "No weekdays (Mon\u2013Fri) in the range.",
+weekdaysOne: "1 weekday (Mon\u2013Fri), excluding weekends.",
+weekdaysMany: "{n} weekdays (Mon\u2013Fri), excluding weekends.",
+datesBlankNote: "Fix the highlighted fields to see the date difference.",
+datesBlankSummary: "Enter valid dates to compare.",
+shiftBlankNote: "Fix the highlighted fields to see paid time.",
+shiftBlankSummary: "Enter valid times and break minutes.",
+sameTimeNote: "Start and end times are equal; shift length is 0 minutes.",
+overnightNote: "Overnight shift: {a} to {b} (next day).",
+rangeTimeNote: "{a} to {b}.",
+noBreakNote: "No unpaid break.",
+breakExceedsNote: "Break is longer than the shift by {n} min; paid time is set to 0.",
+breakEqualsNote: "Break equals the shift length; paid time is 0.",
+breakMinusNote: "Minus {n} min unpaid break.",
+paidSummary: "Paid time is {h} decimal hours.",
+paidSummaryOver: "Paid time is 0.00 decimal hours because the break is longer than the shift.",
+paidSummaryEqual: "Paid time is 0.00 decimal hours because the break equals the shift length.",
+paidSummarySame: "Paid time is 0.00 decimal hours because the shift length is 0 minutes.",
+paidSummaryZero: "Paid time is 0.00 decimal hours.",
+hmFormat: "{h} h {m} m",
+hmShort: "{h} h",
+minOnly: "{m} min",
+summaryTitle: "Date Calculator result",
+summaryDatesTitle: "Days between dates",
+summaryShiftTitle: "Work shift hours",
+summaryStartDate: "Start date: {v}",
+summaryEndDate: "End date: {v}",
+summaryExcludeWeekends: "Exclude weekends: {v}",
+yes: "yes",
+no: "no",
+summaryCalendarDays: "Calendar days: {v}",
+summaryWeeks: "Weeks: {v}",
+summaryWeeksDays: "Weeks and days: {v}",
+summaryWeekdays: "Weekdays (Mon-Fri): {v}",
+summaryWeekendDays: "Weekend days: {v}",
+summarySwap: "Note: Start date was after end date; dates were swapped.",
+summaryMainWeekdays: "Main result (exclude weekends): {v} weekdays (Mon-Fri), including both dates.",
+summaryShiftStart: "Start time: {v}",
+summaryShiftEnd: "End time: {v}",
+summaryBreak: "Break minutes: {v}",
+summaryShiftLength: "Shift length: {v}",
+summaryPaid: "Paid time: {v}",
+summaryDecimal: "Decimal hours: {v}",
+summaryPaidMinutes: "Paid minutes: {v}",
+summaryOvernight: "Note: Overnight shift; end time is on the next day.",
+summarySame: "Note: Start and end times are equal; shift length is 0 minutes.",
+summaryBreakOver: "Note: Break is longer than the shift by {n} min; paid time is set to 0.",
+summaryBreakEqual: "Note: Break equals the shift length; paid time is 0.",
+summaryFooter: "Estimate only. For general scheduling and estimation use.",
+copied: "Summary copied.",
+copyFailed: "Copy failed. Select the results and copy them manually.",
+nothingToCopy: "Fix the inputs first. There is no result to copy.",
+downloaded: "Summary saved as " + DOWNLOAD_NAME + ".",
+downloadFailed: "Download failed in this browser.",
+resetDone: "Reset to the default example."
+};
+var dateFormatter = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+var timeFormatter = new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit", hour12: true, timeZone: "UTC" });
+function fill(template, values) {
+return String(template).replace(/\{(\w+)\}/g, function (whole, key) {
+return Object.prototype.hasOwnProperty.call(values, key) ? String(values[key]) : whole;
+});
+}
+function formatDate(dayNumber) {
+return dateFormatter.format(new Date(dayNumber * DAY_MS));
+}
+function formatTime12(minutes) {
+return timeFormatter.format(new Date(Date.UTC(2000, 0, 1, 0, minutes)));
+}
+function formatHM(minutes, alwaysMinutes) {
+var h = Math.floor(minutes / MINUTES_PER_HOUR);
+var m = minutes % MINUTES_PER_HOUR;
+if (alwaysMinutes) return fill(MSG.hmFormat, { h: h, m: m });
+if (h === 0) return fill(MSG.minOnly, { m: m });
+if (m === 0) return fill(MSG.hmShort, { h: h });
+return fill(MSG.hmFormat, { h: h, m: m });
+}
+function formatDaysSummary(days, wholeWeeks, leftoverDays) {
+if (days === 0) return MSG.zeroDays;
+if (days === 1) return MSG.oneDay;
+if (wholeWeeks === 0) return fill(MSG.manyDays, { n: days });
+var weeks = wholeWeeks === 1 ? MSG.weekOne : fill(MSG.weekMany, { n: wholeWeeks });
+if (leftoverDays === 0) return fill(MSG.weeksSummary, { n: days, w: weeks });
+var rest = leftoverDays === 1 ? MSG.andOneDay : fill(MSG.andManyDays, { n: leftoverDays });
+return fill(MSG.weeksSummary, { n: days, w: weeks + rest });
+}
+function formatWeekdaysSummary(weekdays) {
+if (weekdays === 0) return MSG.weekdaysZero;
+if (weekdays === 1) return MSG.weekdaysOne;
+return fill(MSG.weekdaysMany, { n: weekdays });
+}
+function parseDate(value) {
+if (value === null || value === undefined || String(value).trim() === "") return { ok: false, reason: "blank" };
+var match = String(value).trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+if (!match) return { ok: false, reason: "invalid" };
+var year = Number(match[1]);
+var month = Number(match[2]);
+var day = Number(match[3]);
+if (year < MIN_YEAR || year > MAX_YEAR) return { ok: false, reason: "range" };
+var ms = Date.UTC(year, month - 1, day);
+var date = new Date(ms);
+if (date.getUTCFullYear() !== year || date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) {
+return { ok: false, reason: "invalid" };
+}
+return { ok: true, year: year, month: month, day: day, dayNumber: Math.floor(ms / DAY_MS) };
+}
+function parseTime(value) {
+if (value === null || value === undefined || String(value).trim() === "") return { ok: false, reason: "blank" };
+var match = String(value).trim().match(/^([01]\d|2[0-3]):([0-5]\d)$/);
+if (!match) return { ok: false, reason: "invalid" };
+return { ok: true, minutes: Number(match[1]) * 60 + Number(match[2]) };
+}
+function parseBreakMinutes(value) {
+if (value === null || value === undefined || String(value).trim() === "") return { ok: false, reason: "blank" };
+var number = Number(String(value).trim().replace(/,/g, ""));
+if (!Number.isFinite(number)) return { ok: false, reason: "invalid" };
+if (number < 0) return { ok: false, reason: "negative" };
+if (number > MAX_BREAK_MINUTES) return { ok: false, reason: "range" };
+if (!Number.isInteger(number)) return { ok: false, reason: "decimal" };
+return { ok: true, minutes: number };
+}
+function calculateDateDifference(input) {
+input = input || {};
+var errors = [];
+var start = parseDate(input.start);
+var end = parseDate(input.end);
+function pushError(parsed, field, blankMsg, invalidMsg, rangeMsg) {
+if (parsed.ok) return;
+var message = parsed.reason === "blank" ? blankMsg : (parsed.reason === "range" ? rangeMsg : invalidMsg);
+errors.push({ field: field, message: message });
+}
+pushError(start, "dateStart", MSG.blankStartDate, MSG.invalidStartDate, MSG.rangeStartDate);
+pushError(end, "dateEnd", MSG.blankEndDate, MSG.invalidEndDate, MSG.rangeEndDate);
+if (errors.length) return { ok: false, errors: errors };
+var swapped = start.dayNumber > end.dayNumber;
+var earlier = swapped ? end : start;
+var later = swapped ? start : end;
+var days = later.dayNumber - earlier.dayNumber;
+var weekdays = 0;
+var weekendDays = 0;
+var d;
+for (d = earlier.dayNumber; d <= later.dayNumber; d++) {
+var dow = new Date(d * DAY_MS).getUTCDay();
+if (dow === 0 || dow === 6) weekendDays += 1;
+else weekdays += 1;
+}
+var excludeWeekends = Boolean(input.excludeWeekends);
+return {
+ok: true,
+values: {
+start: start,
+end: end,
+earlier: earlier,
+later: later,
+swapped: swapped,
+days: days,
+weeks: days / 7,
+wholeWeeks: Math.floor(days / 7),
+leftoverDays: days % 7,
+weekdays: weekdays,
+weekendDays: weekendDays,
+excludeWeekends: excludeWeekends,
+mainDays: excludeWeekends ? weekdays : days
+}
+};
+}
+function calculateShift(input) {
+input = input || {};
+var errors = [];
+var start = parseTime(input.start);
+var end = parseTime(input.end);
+if (!start.ok) errors.push({ field: "shiftStart", message: start.reason === "blank" ? MSG.blankStartTime : MSG.invalidStartTime });
+if (!end.ok) errors.push({ field: "shiftEnd", message: end.reason === "blank" ? MSG.blankEndTime : MSG.invalidEndTime });
+var brk = parseBreakMinutes(input.breakMinutes);
+if (!brk.ok) {
+var breakMsg = {
+blank: MSG.blankBreak,
+invalid: MSG.invalidBreak,
+negative: MSG.negativeBreak,
+range: MSG.largeBreak,
+decimal: MSG.decimalBreak
+}[brk.reason] || MSG.invalidBreak;
+errors.push({ field: "breakMinutes", message: breakMsg });
+}
+if (errors.length) return { ok: false, errors: errors };
+var startMinutes = start.minutes;
+var endMinutes = end.minutes;
+var sameTime = startMinutes === endMinutes;
+var overnight = endMinutes < startMinutes;
+var shiftMinutes = overnight ? endMinutes + DAY_MINUTES - startMinutes : endMinutes - startMinutes;
+var breakMinutes = brk.minutes;
+var paidMinutes = Math.max(0, shiftMinutes - breakMinutes);
+var breakExceeds = breakMinutes > shiftMinutes;
+return {
+ok: true,
+values: {
+startMinutes: startMinutes,
+endMinutes: endMinutes,
+breakMinutes: breakMinutes,
+sameTime: sameTime,
+overnight: overnight,
+shiftMinutes: shiftMinutes,
+paidMinutes: paidMinutes,
+breakExceeds: breakExceeds,
+breakExcess: breakExceeds ? breakMinutes - shiftMinutes : 0,
+breakEquals: breakMinutes === shiftMinutes && shiftMinutes > 0,
+decimalHours: paidMinutes / MINUTES_PER_HOUR
+}
+};
+}
+function buildSummary(datesValues, shiftValues) {
+var lines = [MSG.summaryTitle];
+if (datesValues) {
+lines.push(MSG.summaryDatesTitle);
+lines.push(fill(MSG.summaryStartDate, { v: formatDate(datesValues.start.dayNumber) }));
+lines.push(fill(MSG.summaryEndDate, { v: formatDate(datesValues.end.dayNumber) }));
+lines.push(fill(MSG.summaryExcludeWeekends, { v: datesValues.excludeWeekends ? MSG.yes : MSG.no }));
+lines.push(fill(MSG.summaryCalendarDays, { v: datesValues.days }));
+lines.push(fill(MSG.summaryWeeks, { v: datesValues.weeks.toFixed(2) }));
+lines.push(fill(MSG.summaryWeeksDays, { v: fill(MSG.weeksDaysFmt, { w: datesValues.wholeWeeks, d: datesValues.leftoverDays }) }));
+lines.push(fill(MSG.summaryWeekdays, { v: datesValues.weekdays }));
+lines.push(fill(MSG.summaryWeekendDays, { v: datesValues.weekendDays }));
+if (datesValues.swapped) lines.push(MSG.summarySwap);
+if (datesValues.excludeWeekends) lines.push(fill(MSG.summaryMainWeekdays, { v: datesValues.weekdays }));
+}
+if (shiftValues) {
+lines.push(MSG.summaryShiftTitle);
+lines.push(fill(MSG.summaryShiftStart, { v: formatTime12(shiftValues.startMinutes) }));
+lines.push(fill(MSG.summaryShiftEnd, { v: formatTime12(shiftValues.endMinutes) }));
+lines.push(fill(MSG.summaryBreak, { v: shiftValues.breakMinutes }));
+lines.push(fill(MSG.summaryShiftLength, { v: formatHM(shiftValues.shiftMinutes, false) }));
+lines.push(fill(MSG.summaryPaid, { v: formatHM(shiftValues.paidMinutes, true) }));
+lines.push(fill(MSG.summaryDecimal, { v: shiftValues.decimalHours.toFixed(2) }));
+lines.push(fill(MSG.summaryPaidMinutes, { v: shiftValues.paidMinutes }));
+if (shiftValues.overnight) lines.push(MSG.summaryOvernight);
+if (shiftValues.sameTime) lines.push(MSG.summarySame);
+if (shiftValues.breakExceeds) lines.push(fill(MSG.summaryBreakOver, { n: shiftValues.breakExcess }));
+if (shiftValues.breakEquals) lines.push(MSG.summaryBreakEqual);
+}
+if (lines.length === 1) return "";
+lines.push(MSG.summaryFooter);
+return lines.join("\n");
+}
+var DEFAULTS = { dateStart: "2026-01-01", dateEnd: "2026-01-15", shiftStart: "09:00", shiftEnd: "17:30", breakMinutes: "30" };
+var lastDates = null;
+var lastShift = null;
+function byId(id) {
+return document.getElementById(id);
+}
+function setText(id, text) {
+var el = byId(id);
+if (el) el.textContent = text;
+}
+function clearErrors(boxId, listId, fields) {
+var box = byId(boxId);
+var list = byId(listId);
+if (box) box.hidden = true;
+if (list) list.textContent = "";
+fields.forEach(function (id) {
+var el = byId(id);
+if (el) el.removeAttribute("aria-invalid");
+});
+}
+function showErrors(boxId, listId, errors, fields) {
+var box = byId(boxId);
+var list = byId(listId);
+if (!box || !list) return;
+list.textContent = "";
+fields.forEach(function (id) {
+var el = byId(id);
+if (el) el.removeAttribute("aria-invalid");
+});
+errors.forEach(function (error) {
+var item = document.createElement("li");
+item.textContent = error.message;
+list.appendChild(item);
+var input = byId(error.field);
+if (input) input.setAttribute("aria-invalid", "true");
+});
+box.hidden = false;
+}
+function setStatus(text, kind) {
+var el = byId("status-msg");
+if (el) {
+el.textContent = text;
+el.className = "status inline-status" + (kind ? " " + kind : "");
+}
+}
+function renderDates(values) {
+setText("dateResultLabel", values.excludeWeekends ? MSG.weekdaysLabel : MSG.calDaysLabel);
+setText("dateResultValue", fill(MSG.daysValue, { n: values.mainDays, unit: values.mainDays === 1 ? MSG.dayUnit : MSG.dayUnits }));
+var note = "";
+if (values.swapped) note += MSG.swappedNote + " ";
+note += values.excludeWeekends ? MSG.weekdaysNote : fill(MSG.fromToNote, { a: formatDate(values.earlier.dayNumber), b: formatDate(values.later.dayNumber) });
+setText("dateNote", note);
+setText("dateSummary", values.excludeWeekends ? formatWeekdaysSummary(values.weekdays) : formatDaysSummary(values.days, values.wholeWeeks, values.leftoverDays));
+setText("dateWeeks", values.weeks.toFixed(2));
+setText("dateWeeksDays", fill(MSG.weeksDaysFmt, { w: values.wholeWeeks, d: values.leftoverDays }));
+setText("dateWeekdays", String(values.weekdays));
+setText("dateWeekendDays", String(values.weekendDays));
+}
+function blankDateResults() {
+setText("dateResultLabel", MSG.calDaysLabel);
+setText("dateResultValue", MSG.dash);
+setText("dateNote", MSG.datesBlankNote);
+setText("dateSummary", MSG.datesBlankSummary);
+setText("dateWeeks", MSG.dash);
+setText("dateWeeksDays", MSG.dash);
+setText("dateWeekdays", MSG.dash);
+setText("dateWeekendDays", MSG.dash);
+}
+function renderShift(values) {
+setText("shiftPaid", formatHM(values.paidMinutes, true));
+var note;
+if (values.sameTime) {
+note = MSG.sameTimeNote;
+} else if (values.overnight) {
+note = fill(MSG.overnightNote, { a: formatTime12(values.startMinutes), b: formatTime12(values.endMinutes) });
+} else {
+note = fill(MSG.rangeTimeNote, { a: formatTime12(values.startMinutes), b: formatTime12(values.endMinutes) });
+}
+if (values.breakMinutes === 0) {
+note += " " + MSG.noBreakNote;
+} else if (values.breakExceeds) {
+note += " " + fill(MSG.breakExceedsNote, { n: values.breakExcess });
+} else if (values.breakEquals) {
+note += " " + MSG.breakEqualsNote;
+} else {
+note += " " + fill(MSG.breakMinusNote, { n: values.breakMinutes });
+}
+setText("shiftNote", note);
+var summary;
+if (values.paidMinutes > 0) summary = fill(MSG.paidSummary, { h: values.decimalHours.toFixed(2) });
+else if (values.breakExceeds) summary = MSG.paidSummaryOver;
+else if (values.breakEquals) summary = MSG.paidSummaryEqual;
+else if (values.sameTime) summary = MSG.paidSummarySame;
+else summary = MSG.paidSummaryZero;
+setText("shiftSummary", summary);
+setText("shiftDecimal", values.decimalHours.toFixed(2));
+setText("shiftLength", formatHM(values.shiftMinutes, false));
+setText("shiftBreak", formatHM(values.breakMinutes, false));
+setText("shiftMinutes", String(values.paidMinutes));
+}
+function blankShiftResults() {
+setText("shiftPaid", MSG.dash);
+setText("shiftNote", MSG.shiftBlankNote);
+setText("shiftSummary", MSG.shiftBlankSummary);
+setText("shiftDecimal", MSG.dash);
+setText("shiftLength", MSG.dash);
+setText("shiftBreak", MSG.dash);
+setText("shiftMinutes", MSG.dash);
+}
+function recalcDates() {
+var res = calculateDateDifference({
+start: byId("dateStart").value,
+end: byId("dateEnd").value,
+excludeWeekends: byId("excludeWeekends").checked
+});
+if (!res.ok) {
+showErrors("dates-errors", "dates-error-list", res.errors, ["dateStart", "dateEnd"]);
+blankDateResults();
+lastDates = null;
+return;
+}
+clearErrors("dates-errors", "dates-error-list", ["dateStart", "dateEnd"]);
+renderDates(res.values);
+lastDates = res.values;
+}
+function recalcShift() {
+var res = calculateShift({
+start: byId("shiftStart").value,
+end: byId("shiftEnd").value,
+breakMinutes: byId("breakMinutes").value
+});
+if (!res.ok) {
+showErrors("shift-errors", "shift-error-list", res.errors, ["shiftStart", "shiftEnd", "breakMinutes"]);
+blankShiftResults();
+lastShift = null;
+return;
+}
+clearErrors("shift-errors", "shift-error-list", ["shiftStart", "shiftEnd", "breakMinutes"]);
+renderShift(res.values);
+lastShift = res.values;
+}
+function refreshAll() {
+setStatus("", "");
+recalcDates();
+recalcShift();
+}
+function fallbackCopy(text, done) {
+var area = document.createElement("textarea");
+area.value = text;
+area.setAttribute("readonly", "");
+area.className = "sr";
+document.body.appendChild(area);
+area.select();
+var ok = false;
+try {
+ok = document.execCommand("copy");
+} catch (error) {
+ok = false;
+}
+document.body.removeChild(area);
+done(ok);
+}
+function copySummary() {
+var text = buildSummary(lastDates, lastShift);
+if (!text) {
+setStatus(MSG.nothingToCopy, "err");
+return;
+}
+function done(ok) {
+setStatus(ok ? MSG.copied : MSG.copyFailed, ok ? "ok" : "err");
+}
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(text).then(function () {
+done(true);
+}, function () {
+fallbackCopy(text, done);
+});
+} else {
+fallbackCopy(text, done);
+}
+}
+function downloadSummary() {
+var text = buildSummary(lastDates, lastShift);
+if (!text) {
+setStatus(MSG.nothingToCopy, "err");
+return;
+}
+try {
+var blob = new Blob([text + "\n"], { type: DOWNLOAD_MIME });
+var url = URL.createObjectURL(blob);
+var link = document.createElement("a");
+link.href = url;
+link.download = DOWNLOAD_NAME;
+link.rel = "noopener";
+document.body.appendChild(link);
+link.click();
+document.body.removeChild(link);
+setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+setStatus(MSG.downloaded, "ok");
+} catch (error) {
+setStatus(MSG.downloadFailed, "err");
+}
+}
+function resetInputs() {
+byId("dateStart").value = DEFAULTS.dateStart;
+byId("dateEnd").value = DEFAULTS.dateEnd;
+byId("excludeWeekends").checked = false;
+byId("shiftStart").value = DEFAULTS.shiftStart;
+byId("shiftEnd").value = DEFAULTS.shiftEnd;
+byId("breakMinutes").value = DEFAULTS.breakMinutes;
+refreshAll();
+setStatus(MSG.resetDone, "ok");
+byId("dateStart").focus();
+}
+function onEscapeKey(event) {
+if (event.key !== "Escape") return;
+var tag = event.target && event.target.tagName ? event.target.tagName.toUpperCase() : "";
+if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
+resetInputs();
+}
+function initEvents() {
+["dateStart", "dateEnd", "excludeWeekends", "shiftStart", "shiftEnd", "breakMinutes"].forEach(function (id) {
+var el = byId(id);
+el.addEventListener("input", refreshAll);
+el.addEventListener("change", refreshAll);
+});
+byId("copyBtn").addEventListener("click", copySummary);
+byId("downloadBtn").addEventListener("click", downloadSummary);
+byId("resetBtn").addEventListener("click", resetInputs);
+document.addEventListener("keydown", onEscapeKey);
+}
+function initPage() {
+initEvents();
+refreshAll();
+}
+function applyTheme(theme) {
+document.documentElement.dataset.theme = theme;
+document.getElementById("themeBtn").setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
+document.getElementById("themeLabel").textContent = theme === "dark" ? "Light" : "Dark";
+}
+(function initTheme() {
+var choice = null;
+var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+applyTheme(mq && mq.matches ? "dark" : "light");
+if (mq) {
+var followSystem = function (ev) { if (!choice) applyTheme(ev.matches ? "dark" : "light"); };
+if (mq.addEventListener) mq.addEventListener("change", followSystem);
+else if (mq.addListener) mq.addListener(followSystem);
+}
+document.getElementById("themeBtn").addEventListener("click", function () {
+var current = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+choice = current === "dark" ? "light" : "dark";
+applyTheme(choice);
+});
+})();
+(function hideWebOnlyOnFile() {
+if (location.protocol !== "file:") return;
+document.querySelectorAll("[data-web-only]").forEach(function (el) { el.hidden = true; });
+document.querySelectorAll(".brand, a[data-category]").forEach(function (a) { a.removeAttribute("href"); });
+})();
+initPage();
+</script></body></html>

@@ -1,0 +1,1661 @@
+<!--
+================================================================================
+ZONE 1: METADATA & AUDIT RECEIPT (HelperCove v2)
+Tool Name:        PDF Metadata Viewer & Remover
+Tool Slug:        pdf-metadata-cleaner
+Version:          2.0.0
+License:          GNU AGPL-3.0 (Public Utility - Zero Ads, Zero Tracking)
+Formula/Source:   PDF 1.7 spec: trailer/Info dictionary (14.3.3), catalog XMP /Metadata stream (14.3.2), xref tables and xref streams (7.5.8), PDFDocEncoding (Annex D.2)
+CSP profile:      P0 (connect-src 'none')
+Model(s):         none
+Audit Receipt:
+  Builder+Annotator: Freebuff Desktop <model>  2026-12-26  reports/review/pdf-metadata-cleaner-build.md
+  Lead:      <model>  <date>  <verdict>  findings n / fixed n / accepted n
+  Security:  <model>  <date>  <verdict>  rounds n
+  QA:        <model>  <date>  <verdict>  Big5 PASS  Fallback n/a
+  Fix rounds: n    Final sign-off: <model> <date>
+SHA-256 (dist):   425c371afcd3d172379d6e017ba29ce16f624d9f33ff65460b0f1a8e8c17a93a
+================================================================================
+-->
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>PDF Metadata Viewer &amp; Remover - HelperCove (Private, Offline)</title><style>
+/* ===== ZONE 2 START: CSS (system fonts, high contrast) ===== */
+:root{color-scheme:light;--bg:#ffffff;--ink:#111111;--muted:#404040;--line:#111111;--link:#0849b8;--accent:#111111;--on-accent:#ffffff;--focus:#0849b8;--logo-wave:#ffffff;--ok:#0d6330;--err:#a8201a;--warn:#9c3d00;--c-pdf:#a8201a;--on-pdf:#ffffff;--c-img:#0849b8;--on-img:#ffffff;--c-av:#0d6330;--on-av:#ffffff;--c-text:#1f1f1f;--on-text:#ffffff;--c-money:#ffc21a;--on-money:#000000;--c-work:#9c3d00;--on-work:#ffffff;--c-home:#005d66;--on-home:#ffffff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121212;--ink:#ffffff;--muted:#cccccc;--line:#ffffff;--link:#93bbff;--accent:#ffffff;--on-accent:#000000;--focus:#ffc21a;--logo-wave:#000000;--ok:#74dd93;--err:#ff9a92;--warn:#ffc21a;--c-pdf:#ff9a92;--on-pdf:#000000;--c-img:#93bbff;--on-img:#000000;--c-av:#74dd93;--on-av:#000000;--c-text:#e8e8e8;--on-text:#000000;--c-money:#ffc21a;--on-money:#000000;--c-work:#ffa566;--on-work:#000000;--c-home:#63d6e0;--on-home:#000000}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121212;--ink:#ffffff;--muted:#cccccc;--line:#ffffff;--link:#93bbff;--accent:#ffffff;--on-accent:#000000;--focus:#ffc21a;--logo-wave:#000000;--ok:#74dd93;--err:#ff9a92;--warn:#ffc21a;--c-pdf:#ff9a92;--on-pdf:#000000;--c-img:#93bbff;--on-img:#000000;--c-av:#74dd93;--on-av:#000000;--c-text:#e8e8e8;--on-text:#000000;--c-money:#ffc21a;--on-money:#000000;--c-work:#ffa566;--on-work:#000000;--c-home:#63d6e0;--on-home:#000000}
+:root{--body:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--display:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--r:14px;--bw:2px;--max:1120px}
+.hue-pdf{--hue:var(--c-pdf);--on-hue:var(--on-pdf)}
+.hue-img{--hue:var(--c-img);--on-hue:var(--on-img)}
+.hue-av{--hue:var(--c-av);--on-hue:var(--on-av)}
+.hue-text{--hue:var(--c-text);--on-hue:var(--on-text)}
+.hue-money{--hue:var(--c-money);--on-hue:var(--on-money)}
+.hue-work{--hue:var(--c-work);--on-hue:var(--on-work)}
+.hue-home{--hue:var(--c-home);--on-hue:var(--on-home)}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 var(--body);overflow-wrap:break-word}
+a{color:var(--link);text-underline-offset:.18em}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0 0 .5em;text-wrap:balance}
+h1{font-weight:900;letter-spacing:-.02em}
+h2{font-weight:800}
+button,input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:var(--bw) solid var(--line);border-radius:var(--r);min-height:44px}
+input,select,textarea{padding:.45rem .7rem;width:100%}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+input[type=range]{padding:0;border:0;accent-color:var(--accent)}
+input[type=checkbox],input[type=radio]{width:auto;min-height:0}
+button,.pill{cursor:pointer;padding:.5rem 1rem;font-weight:700;border-radius:28px}
+button:disabled{cursor:not-allowed;border-style:dashed;background:var(--bg);color:var(--muted);border-color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;border:var(--bw) solid var(--line);color:var(--ink);text-decoration:none}
+.btn-main{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.actions .btn-main{background:var(--hue);color:var(--on-hue);border-color:var(--hue);min-height:56px;font-size:1.1rem;flex:1 1 220px}
+.hue-money .actions .btn-main{border-color:var(--line)}
+.actions .btn-main:disabled{background:var(--bg);color:var(--muted);border-color:var(--muted)}
+button:hover,.pill:hover,summary:hover{text-decoration:underline;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.skip{position:absolute;left:8px;top:-90px;background:var(--bg);color:var(--ink);border:3px solid var(--ink);padding:.6rem 1rem;z-index:9;font-weight:700}
+.skip:focus{top:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding-inline:16px}
+.head{border-bottom:2px solid var(--line)}
+.head .wrap{display:flex;align-items:center;gap:.5rem .9rem;flex-wrap:wrap;padding-block:12px}
+.brand{display:flex;align-items:center;gap:.55rem;font:800 1.3rem/1 var(--display);color:inherit;text-decoration:none;margin-right:auto}
+.head nav a{color:inherit;font-weight:600}
+@media(max-width:420px){.head .wrap{gap:8px}.brand{font-size:1.1rem;gap:.35rem}.brand svg{width:26px;height:26px}.head button{padding-inline:.6rem}.head nav a{font-size:.92rem}}
+.band{background:var(--hue);color:var(--on-hue);padding-block:24px;margin-bottom:24px}
+.band h1{margin:0 0 .2em;font-size:clamp(2rem,7vw,3rem)}
+.band p{margin:0;font-size:1.1rem}
+.band a{color:inherit;font-weight:700}
+.band :focus-visible{outline-color:var(--on-hue)}
+.controls{border:3px solid var(--line);border-radius:var(--r);padding:16px}
+.stage{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.stage.two{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}}
+.fields{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.fields>*{min-width:0}
+.fields .full{grid-column:1/-1}
+label,.lab{display:block;font-weight:700;margin-bottom:.25rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-width:56px;padding-inline:.6rem}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.note{color:var(--muted);font-size:.92rem}
+.status.ok{color:var(--ok)}
+.status.err{color:var(--err);font-weight:700}
+.warn{color:var(--warn);font-weight:700}
+.keep{border:3px solid var(--line);border-radius:var(--r);padding:16px;margin-top:28px;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+.keep p{margin:0}
+.keep h2{margin:0;font-size:1.2rem}
+.get{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.inspect{font-size:.85rem}
+.prose{max-width:68ch;margin-top:32px}
+.prose table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;vertical-align:top;padding:.5rem .6rem .5rem 0;border-bottom:1px solid var(--line)}
+details{border:var(--bw) solid var(--line);border-radius:var(--r);margin-bottom:10px}
+summary{cursor:pointer;padding:.75rem .9rem;font-weight:700;min-height:44px}
+details>p{margin:0;padding:0 .9rem .9rem;max-width:68ch}
+.foot{margin-top:40px;padding-block:24px 32px;border-top:var(--bw) solid var(--line)}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+/* Page-specific CSS (shared variables only) */
+.status{margin-top:.75rem;min-height:1.4em}
+.dropzone{border:2px dashed var(--line);border-radius:var(--r);padding:14px;display:grid;gap:8px;justify-items:start}
+.dropzone.is-dragover{outline:3px solid var(--focus);outline-offset:2px}
+.dropzone p{margin:0}
+.drop-title{font-weight:800;font-size:1.1rem;overflow-wrap:anywhere}
+.dropzone input[type=file]{padding:.4rem;max-width:100%}
+.meta-head{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-top:18px}
+.meta-head h2{margin:0;font-size:1.15rem}
+.meta-head .note{margin:0;overflow-wrap:anywhere}
+.meta-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;margin:10px 0 0;padding:0}
+@media(min-width:760px){.meta-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.meta-item{min-width:0}
+.meta-item dt{font-weight:700;font-size:.85rem;color:var(--muted)}
+.meta-item dd{margin:0;overflow-wrap:anywhere}
+.meta-item dd.is-missing{color:var(--muted)}
+.xmp-block{margin-top:16px}
+.xmp-block>p{margin:0 0 8px}
+.xmp-help{padding:0 .9rem .75rem;max-width:68ch}
+.xmp-list{margin:0;padding:0}
+.xmp-item{padding:.4rem .9rem .1rem;display:grid;gap:2px}
+.xmp-item dt{font-weight:700;font-size:.85rem;color:var(--muted)}
+.xmp-item dd{margin:0;overflow-wrap:anywhere}
+.result-box{border:2px solid var(--ok);border-radius:var(--r);padding:12px 14px;margin-top:16px}
+.result-box strong{display:block}
+.result-box p{margin:.35rem 0 0;overflow-wrap:anywhere}
+#summary-text{margin-top:12px}
+/* ===== ZONE 2 END ===== */
+</style></head><body class="tool hue-pdf"><a class="skip" href="#main">Skip to content</a><header class="head"><div class="wrap"><a class="brand" href="index.html" data-home><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" rx="7" fill="currentColor"/><path d="M7 21c3-8 7-8 9-2s6 6 9-3" fill="none" stroke="var(--logo-wave)" stroke-width="3" stroke-linecap="round"/></svg><span>HelperCove</span></a><nav aria-label="Site" data-web-only><a href="index.html">All tools</a></nav><button type="button" id="themeBtn" aria-label="Switch to dark theme"><span id="themeLabel">Dark</span></button></div></header><main id="main" tabindex="-1"><div class="band"><div class="wrap"><p><a href="index.html#pdf" data-category>PDF and documents</a></p><h1>PDF Metadata Viewer &amp; Remover</h1><p>See hidden title, author, software and date fields in a PDF, then strip them and download a clean copy. Nothing is uploaded.</p></div></div><div class="wrap"><section class="stage" aria-label="Tool workspace"><div class="controls"><div class="dropzone" id="dropzone"><p class="drop-title" id="drop-title">Choose a PDF to inspect</p><label for="file-input" class="lab">Choose a PDF</label><input type="file" id="file-input" accept=".pdf,application/pdf"><p class="note" id="drop-hint">or drop a PDF file here. Nothing is uploaded.</p></div><div class="actions"><button id="strip-btn" type="button" class="btn-main" disabled>Strip Metadata &amp; Download</button><button id="reset-btn" type="button">Clear</button></div><div id="status-msg" class="status" role="status" aria-live="polite"></div><div class="meta-head"><h2>Document metadata</h2><p class="note" id="meta-status">No PDF loaded</p></div><dl class="meta-grid" aria-label="PDF metadata fields"><div class="meta-item"><dt>Title</dt><dd id="meta-title" class="is-missing">&mdash;</dd></div><div class="meta-item"><dt>Author</dt><dd id="meta-author" class="is-missing">&mdash;</dd></div><div class="meta-item"><dt>Subject</dt><dd id="meta-subject" class="is-missing">&mdash;</dd></div><div class="meta-item"><dt>Keywords</dt><dd id="meta-keywords" class="is-missing">&mdash;</dd></div><div class="meta-item"><dt>Creator</dt><dd id="meta-creator" class="is-missing">&mdash;</dd></div><div class="meta-item"><dt>Producer</dt><dd id="meta-producer" class="is-missing">&mdash;</dd></div><div class="meta-item"><dt>Creation Date</dt><dd id="meta-creation" class="is-missing">&mdash;</dd></div><div class="meta-item"><dt>Modification Date</dt><dd id="meta-modification" class="is-missing">&mdash;</dd></div><div class="meta-item"><dt>Page Count</dt><dd id="meta-pages" class="is-missing">&mdash;</dd></div></dl><div class="xmp-block"><p id="xmp-line">XMP metadata block: Not checked</p><details id="xmp-details" hidden><summary id="xmp-summary">View XMP metadata</summary><dl class="xmp-list" id="xmp-list"></dl><p class="note xmp-help">The catalog XMP block is removed when you strip. XMP inside embedded attachments or custom app data is not inspected.</p></details></div><div class="actions"><button id="copy-btn" type="button" disabled>Copy summary</button><button id="summary-btn" type="button" disabled>Download summary (.txt)</button></div><textarea id="summary-text" rows="8" readonly hidden aria-label="Metadata summary text"></textarea><div class="result-box" id="result-box" hidden><strong id="result-title">Cleaned PDF downloaded</strong><p id="result-text"></p><p id="verify-text"></p></div><p class="note">Privacy: the PDF is read and rewritten in this browser tab. The original file is not changed.</p><p class="sr" id="announce" role="status" aria-live="polite"></p></div></section><div class="keep" data-web-only><div><h2>Keep a copy</h2><p>One file. Works without internet.</p><p class="note">Running v2.0.0 — check helpercove.com for updates.</p></div><div class="get"><a class="pill" href="pdf-metadata-cleaner.html" download="helpercove-pdf-metadata-cleaner.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>Download this tool</a><a class="inspect" href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/src/pdf-metadata-cleaner.html" rel="noopener noreferrer">Inspect Annotated Source</a></div></div><div class="prose"><h2>What PDF metadata can reveal</h2><p>A PDF can carry two layers of information: the pages you see and a hidden set of properties called metadata. The document information dictionary stores entries such as Title, Author, Subject, Keywords, Creator and Producer, plus Creation Date and Modification Date. When you send a resume, invoice, draft or legal file, those entries can reveal your name, employer, software, time zone or the exact time you edited the file. Many PDFs also carry an XMP metadata block: an XML packet with title, author, creator tool, producer, dates and custom fields.</p><p>This page reads the standard Document Info fields and common XMP fields, then shows each value in plain language. Missing or empty entries show <strong>Not set</strong>. Removing metadata before sharing is a simple privacy habit. The original file on your device is never changed: the tool makes a separate cleaned copy and downloads it with the suffix <strong>-cleaned.pdf</strong>.</p><h2>How to inspect and remove PDF metadata</h2><ol><li><strong>Choose the PDF.</strong> Pick a file or drop it on the box. The file is read in this browser tab; it is not uploaded.</li><li><strong>Review the fields.</strong> Check Title, Author, Subject, Keywords, Creator, Producer, Creation Date, Modification Date and Page Count. If the file has an XMP packet, open the XMP details to read the common fields.</li><li><strong>Strip and download.</strong> Select <em>Strip Metadata &amp; Download</em>. The tool removes the Document Info dictionary and the catalog XMP block, writes a fresh PDF in memory, checks the copy has no metadata and keeps the page count, then downloads it.</li><li><strong>Inspect before sharing.</strong> Open the cleaned copy and look at the pages. Visible headers, footers, signatures, comments and attachments are page or document content, not hidden metadata.</li></ol><h2>What gets removed and what does not</h2><table><thead><tr><th scope="col">Field</th><th scope="col">What it can reveal</th><th scope="col">In the cleaned copy</th></tr></thead><tbody><tr><td>Title</td><td>Document name, client name or draft label.</td><td>Removed</td></tr><tr><td>Author</td><td>Person or team that created the file.</td><td>Removed</td></tr><tr><td>Subject</td><td>Internal description or project name.</td><td>Removed</td></tr><tr><td>Keywords</td><td>Tags, matter numbers or internal labels.</td><td>Removed</td></tr><tr><td>Creator</td><td>App or workflow that made the original.</td><td>Removed</td></tr><tr><td>Producer</td><td>PDF engine, converter or export tool.</td><td>Removed</td></tr><tr><td>Creation Date and Modification Date</td><td>When the file was made and last edited, often in UTC.</td><td>Removed</td></tr><tr><td>Custom Info keys</td><td>Extra dictionary entries such as a company name or internal ID.</td><td>Removed</td></tr><tr><td>XMP metadata block</td><td>XML packet with titles, authors, tools, dates and custom fields.</td><td>Removed</td></tr><tr><td>Unused objects</td><td>Leftover copies of old metadata from earlier saves.</td><td>Dropped from the new file</td></tr><tr><td>Page count and page content</td><td>How many pages the PDF has, and what the pages show.</td><td>Kept unchanged</td></tr></tbody></table><h3>What this tool does not do</h3><p>It does not change or redact page content. Visible text, images, headers, footers, stamps, annotations, form entries, attachments, bookmarks and digital signatures can remain. XMP stored inside embedded attachments or custom application data is not inspected. If a PDF is digitally signed, any rewrite, including metadata removal, can invalidate the signature. For sensitive files, review the cleaned PDF page by page before sending it.</p><h3>Encrypted PDFs</h3><p>A PDF that is password-protected or encrypted is rejected with a clear message, because it cannot be rewritten safely in the browser. Open it in your PDF reader, enter the password, save an unlocked copy, and inspect that copy here instead. The tool never guesses or removes passwords.</p><h3>Which PDFs this page can read</h3><p>The reader handles standard PDF 1.4 to 1.7 files, including files saved with compressed object streams and cross-reference streams, and files with incremental updates. Most PDFs use the Flate compression method built into the browser. A PDF that uses an unusual compression method shows a clear message instead of a wrong result.</p></div></div></main><footer class="foot"><div class="wrap"><p><a href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/audit/pdf-metadata-cleaner/AUDIT.md" rel="noopener noreferrer">View Audit Ledger</a></p><details><summary>Verify privacy</summary><p>Press F12 &rarr; Network &rarr; run the tool &rarr; confirm 0 requests. The browser itself blocks any network call (connect-src 'none'). You can disconnect Wi-Fi and it still works.</p></details><details><summary>Support HelperCove (optional, no ads)</summary><p>Free public utility software. Support is optional: GitHub Sponsors or Ko-fi. No popups, no account walls.</p></details></div></footer><script>
+"use strict";
+var NOT_SET = "Not set";
+var EMPTY_LABEL = "\u2014";
+var INFO_FIELDS = [
+{ key: "title", label: "Title", pdfName: "Title", kind: "text" },
+{ key: "author", label: "Author", pdfName: "Author", kind: "text" },
+{ key: "subject", label: "Subject", pdfName: "Subject", kind: "text" },
+{ key: "keywords", label: "Keywords", pdfName: "Keywords", kind: "keywords" },
+{ key: "creator", label: "Creator", pdfName: "Creator", kind: "text" },
+{ key: "producer", label: "Producer", pdfName: "Producer", kind: "text" },
+{ key: "creationDate", label: "Creation Date", pdfName: "CreationDate", kind: "date" },
+{ key: "modificationDate", label: "Modification Date", pdfName: "ModDate", kind: "date" }
+];
+var STANDARD_INFO_KEYS = ["Title", "Author", "Subject", "Keywords", "Creator", "Producer", "CreationDate", "ModDate"];
+var XMP_FIELDS = [
+{ key: "title", label: "Title", qname: "dc:title", list: true },
+{ key: "author", label: "Author", qname: "dc:creator", list: true },
+{ key: "subject", label: "Subject", qname: "dc:description", list: true },
+{ key: "keywords", label: "Keywords", qname: "pdf:Keywords", list: false },
+{ key: "creator", label: "Creator", qname: "xmp:CreatorTool", list: false },
+{ key: "producer", label: "Producer", qname: "pdf:Producer", list: false },
+{ key: "creationDate", label: "Creation Date", qname: "xmp:CreateDate", list: false },
+{ key: "modificationDate", label: "Modification Date", qname: "xmp:ModifyDate", list: false }
+];
+var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+var LIMITS = { refChain: 32, pageDepth: 64, xrefSections: 64, objStmObjects: 200000, dictDepth: 64, pages: 1000000, xmpBytes: 4000000, parseSteps: 4000000, inflateBytes: 256000000, maxObjNum: 10000000 };
+var MSG = {
+errPick: "Choose a PDF file first.",
+errNotPdf: "That file is not a PDF. Choose a file that ends in .pdf.",
+errEmptyFile: "This file is empty. Choose a PDF that has at least one page.",
+errInvalid: "Could not read this PDF. It may be damaged, incomplete, or not a PDF file.",
+errEncrypted: "This PDF is password-protected or encrypted. Open it in a PDF reader, enter the password, save an unlocked copy, then inspect that copy here.",
+errRead: "Could not open this file. Check that it is readable and try again.",
+errStrip: "Could not create a cleaned copy of this PDF. The file may be damaged or too large for the browser to rewrite. No download was started.",
+errTooComplex: "This PDF is too complex to read safely in the browser. It has too many objects, nested references, or pages.",
+errDecompress: "This PDF uses a compression method this browser cannot open. Reload the page in a current browser and try again.",
+errCopy: "Copy failed. Your browser blocked clipboard access. Select the summary text below and copy it manually.",
+errNoSummary: "Load a PDF first, then copy the summary.",
+multiFile: "Using the first file. This tool checks one PDF at a time.",
+reading: "Reading PDF\u2026",
+stripping: "Stripping\u2026",
+noPdf: "No PDF loaded",
+cleared: "Cleared. Choose a PDF to inspect its metadata.",
+copied: "Summary copied to the clipboard.",
+dropTitle: "Choose a PDF to inspect",
+dropHint: "or drop a PDF file here. Nothing is uploaded.",
+loadedHintPrefix: "Loaded: ",
+xmpNotChecked: "XMP metadata block: Not checked",
+xmpNotFound: "XMP metadata block: Not found",
+xmpFound: "XMP metadata block: Found",
+xmpTooBig: "XMP metadata block: Found (too large to list here; it is still removed when you strip)",
+xmpEmpty: "View XMP metadata block details",
+xmpView: "View XMP metadata",
+xmpHelp: "The catalog XMP block is removed when you strip. XMP inside embedded attachments or custom app data is not inspected.",
+xmpNoFields: "Found, but no common fields could be read. It is still removed when you strip.",
+fieldsOf: " of 8 fields set",
+fieldCountOne: "1 XMP field found",
+fieldCountMany: " XMP fields found",
+extraOne: "1 extra Info key",
+extraMany: " extra Info keys",
+resultTitle: "Cleaned PDF downloaded",
+resultSavedPrefix: "Saved as ",
+resultRemovedPrefix: "Removed Document Info entries: ",
+resultNoInfo: "No filled Document Info fields were found. The cleaned copy has no Document Info dictionary.",
+resultExtraPrefix: "Also removed ",
+resultExtraKeyOne: " custom Info key.",
+resultExtraKeyMany: " custom Info keys.",
+resultXmpRemoved: "Removed the catalog XMP metadata block.",
+resultXmpNone: "No catalog XMP metadata block was present.",
+verifyOkPrefix: "Verified: the cleaned copy has no Title, Author, Subject, Keywords, Creator, Producer, or date metadata, and no catalog XMP block.",
+verifyCheckPrefix: "Check before sharing: some metadata remained (",
+verifyPagesPrefix: "Page count unchanged (",
+verifyPagesSuffix: ").",
+summaryHeading: "HelperCove PDF metadata summary",
+summaryFile: "File: ",
+summaryPages: "Page count: ",
+summaryXmp: "XMP metadata block: ",
+summaryXmpFound: "Found",
+summaryXmpFoundFields: "Found (",
+summaryXmpFieldsSuffix: " common field(s))",
+summaryXmpNotFound: "Not found",
+summaryXmpNotParsed: "Found (could not be read as XML; it is still removed when you strip)",
+summaryXmpTooBig: "Found (too large to list)",
+summaryXmpNotChecked: "Not checked",
+summaryDownloadName: "helpercove-pdf-metadata-cleaner.txt",
+pdfMime: "application/pdf",
+textMime: "text/plain;charset=utf-8",
+xmpCommonPrefix: " (",
+xmpCommonOne: "1 common field",
+xmpCommonMany: " common fields",
+xmpCommonSuffix: ")",
+xmpBlockFound: " \u00b7 XMP block found",
+stripLabel: "Strip Metadata & Download",
+clearLabel: "Clear",
+pickLabel: "Choose a PDF",
+announceLoadedPrefix: "Loaded ",
+announceStrippedPrefix: "Cleaned PDF downloaded as ",
+announceStrippedSuffix: ".",
+announceSummarySaved: "Summary downloaded as ",
+summarySaved: "Summary downloaded."
+};
+var PDFDOC_SPECIALS = {
+0x18: 0x02D8, 0x19: 0x02C7, 0x1A: 0x02C6, 0x1B: 0x02D9, 0x1C: 0x02DD, 0x1D: 0x02DB, 0x1E: 0x02DA, 0x1F: 0x02DC,
+0x80: 0x2022, 0x81: 0x2020, 0x82: 0x2021, 0x83: 0x2026, 0x84: 0x2014, 0x85: 0x2013, 0x86: 0x0192, 0x87: 0x2044,
+0x88: 0x2039, 0x89: 0x203A, 0x8A: 0x2212, 0x8B: 0x2030, 0x8C: 0x201E, 0x8D: 0x201C, 0x8E: 0x201D, 0x8F: 0x2018,
+0x90: 0x2019, 0x91: 0x201A, 0x92: 0x2122, 0x93: 0xFB01, 0x94: 0xFB02, 0x95: 0x0141, 0x96: 0x0152, 0x97: 0x0160,
+0x98: 0x0178, 0x99: 0x017D, 0x9A: 0x0131, 0x9B: 0x0142, 0x9C: 0x0153, 0x9D: 0x0161, 0x9E: 0x017E, 0x9F: 0x0178, 0xA0: 0x20AC
+};
+var PDF_WS = { 0: 1, 9: 1, 10: 1, 12: 1, 13: 1, 32: 1 };
+var PDF_DELIM = { 40: 1, 41: 1, 60: 1, 62: 1, 91: 1, 93: 1, 123: 1, 125: 1, 47: 1, 37: 1 };
+function latin1Slice(bytes, start, end) {
+var stop = end === undefined || end > bytes.length ? bytes.length : end;
+var out = "";
+for (var i = start; i < stop; i += 4096) {
+var part = bytes.subarray(i, Math.min(stop, i + 4096));
+out += String.fromCharCode.apply(null, part);
+}
+return out;
+}
+function decodeUtf8(bytes) {
+try { return new TextDecoder("utf-8", { fatal: false }).decode(bytes); } catch (error) { return ""; }
+}
+function decodePdfTextBytes(bytes) {
+if (!bytes || !bytes.length) return "";
+if (bytes.length >= 2 && bytes[0] === 0xFE && bytes[1] === 0xFF) {
+var u1 = "";
+for (var i = 2; i + 1 < bytes.length; i += 2) u1 += String.fromCharCode((bytes[i] << 8) | bytes[i + 1]);
+return u1;
+}
+if (bytes.length >= 2 && bytes[0] === 0xFF && bytes[1] === 0xFE) {
+var u2 = "";
+for (var j = 2; j + 1 < bytes.length; j += 2) u2 += String.fromCharCode(bytes[j] | (bytes[j + 1] << 8));
+return u2;
+}
+var out = "";
+for (var k = 0; k < bytes.length; k++) {
+var code = bytes[k];
+var mapped = PDFDOC_SPECIALS[code];
+out += String.fromCharCode(mapped === undefined ? code : mapped);
+}
+return out;
+}
+function clean(value) {
+if (value === null || value === undefined) return "";
+return String(value).replace(/\u0000/g, "").replace(/\r\n?/g, "\n").trim();
+}
+function normalizeKeywords(value) {
+if (Array.isArray(value)) return value.map(clean).filter(Boolean).join(", ");
+var text = clean(value).replace(/\s*[,;]\s*/g, ", ");
+return text.replace(/^,\s*|,\s*$/g, "").replace(/(,\s*){2,}/g, ", ").trim();
+}
+function isFieldSet(meta, field) {
+if (!meta) return false;
+var raw = meta[field.key];
+if (field.kind === "keywords") return normalizeKeywords(raw).length > 0;
+return clean(raw).length > 0;
+}
+function getFieldValue(meta, field) {
+if (!meta) return NOT_SET;
+var raw = meta[field.key];
+if (field.kind === "date") return formatDateValue(raw);
+if (field.kind === "keywords") return normalizeKeywords(raw) || NOT_SET;
+return clean(raw) || NOT_SET;
+}
+function countSetFields(meta) {
+var count = 0;
+INFO_FIELDS.forEach(function (field) { if (isFieldSet(meta, field)) count += 1; });
+return count;
+}
+function removedFieldLabels(meta) {
+return INFO_FIELDS.filter(function (field) { return isFieldSet(meta, field); }).map(function (field) { return field.label; });
+}
+function pad2(n) { return String(n).padStart(2, "0"); }
+function parsePdfDateInfo(value) {
+var text = clean(value);
+if (!text) return null;
+var match = /^(?:D:)?(\d{4})(\d{2})?(\d{2})?(\d{2})?(\d{2})?(\d{2})?(Z|[+-]\d{2}(?:'?\d{2}'?)?)?$/.exec(text);
+if (!match) return null;
+var year = Number(match[1]);
+var month = match[2] ? Number(match[2]) : 1;
+var day = match[3] ? Number(match[3]) : 1;
+var hour = match[4] ? Number(match[4]) : 0;
+var minute = match[5] ? Number(match[5]) : 0;
+var second = match[6] ? Number(match[6]) : 0;
+if (!Number.isFinite(year) || month < 1 || month > 12 || day < 1 || day > 31 || hour > 23 || minute > 59 || second > 59) return null;
+var base = Date.UTC(year, month - 1, day, hour, minute, second);
+var check = new Date(base);
+if (check.getUTCFullYear() !== year || check.getUTCMonth() !== month - 1 || check.getUTCDate() !== day) return null;
+var offsetMinutes = 0;
+var zone = match[7] || "";
+if (zone && zone !== "Z") {
+var sign = zone.charAt(0) === "-" ? -1 : 1;
+var digits = zone.slice(1).replace(/'/g, "");
+var offH = Number(digits.slice(0, 2));
+var offM = digits.length > 2 ? Number(digits.slice(2, 4)) : 0;
+if (!Number.isFinite(offH) || !Number.isFinite(offM) || offH > 23 || offM > 59) return null;
+offsetMinutes = sign * (offH * 60 + offM);
+}
+var utc = base - offsetMinutes * 60000;
+if (!Number.isFinite(utc)) return null;
+return { date: new Date(utc), hasTime: Boolean(match[4] || match[5] || match[6]) };
+}
+function parseIsoDateInfo(value) {
+var text = clean(value);
+if (!/^\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})?)?$/.test(text)) return null;
+var date = new Date(text);
+if (Number.isNaN(date.getTime())) return null;
+return { date: date, hasTime: /[T ]\d{2}:\d{2}/.test(text) };
+}
+function formatDateInfo(info) {
+if (!info || !info.date || Number.isNaN(info.date.getTime())) return "";
+var d = info.date;
+var head = MONTHS[d.getUTCMonth()] + " " + d.getUTCDate() + ", " + d.getUTCFullYear();
+if (!info.hasTime) return head;
+return head + ", " + pad2(d.getUTCHours()) + ":" + pad2(d.getUTCMinutes()) + " UTC";
+}
+function formatDateValue(value) {
+var text = clean(value);
+if (!text) return NOT_SET;
+var info = parsePdfDateInfo(text) || parseIsoDateInfo(text);
+if (!info) return text;
+return formatDateInfo(info) || text;
+}
+function formatBytes(bytes) {
+var n = Number(bytes);
+if (!Number.isFinite(n) || n < 0) return "0 B";
+if (n < 1024) return Math.round(n) + " B";
+var units = ["KB", "MB", "GB", "TB"];
+var value = n;
+var idx = -1;
+do { value /= 1024; idx += 1; } while (value >= 1024 && idx < units.length - 1);
+var shown = value >= 100 ? Math.round(value) : Math.round(value * 10) / 10;
+return shown + " " + units[idx];
+}
+function pluralizePages(count) {
+var n = Number(count) || 0;
+return n + (n === 1 ? " page" : " pages");
+}
+function isPdfFile(name, type) {
+var lower = clean(name).toLowerCase();
+var mime = clean(type).toLowerCase();
+return /\.pdf$/.test(lower) || mime === "application/pdf" || mime === "application/x-pdf";
+}
+function validateFile(file) {
+if (!file) return { ok: false, code: "empty", message: MSG.errPick };
+if (!isPdfFile(file.name, file.type)) return { ok: false, code: "not-pdf", message: MSG.errNotPdf };
+if (!Number.isFinite(Number(file.size)) || Number(file.size) <= 0) return { ok: false, code: "empty", message: MSG.errEmptyFile };
+return { ok: true, code: "ok", message: "" };
+}
+function sanitizeDownloadName(name) {
+var raw = clean(name).split(/[\\/]/).pop() || "document";
+raw = raw.replace(/\.pdf$/i, "");
+raw = raw.replace(/[\u0000-\u001f\u007f<>:"/\\|?*]+/g, "-").replace(/\s+/g, " ").trim();
+raw = raw.replace(/^[.\s-]+|[.\s-]+$/g, "");
+if (!raw || /^\.+$/.test(raw)) raw = "document";
+if (raw.length > 120) raw = raw.slice(0, 120).replace(/[.\s-]+$/g, "") || "document";
+return raw + "-cleaned.pdf";
+}
+function extraInfoKeyNames(names) {
+if (!Array.isArray(names)) return [];
+return names.map(function (name) { return String(name).replace(/^\//, ""); })
+.filter(function (name) { return name && STANDARD_INFO_KEYS.indexOf(name) === -1; });
+}
+function summaryText(meta, xmpFieldCount, extraCount) {
+var parts = [countSetFields(meta) + MSG.fieldsOf];
+if (xmpFieldCount > 0) parts.push(xmpFieldCount === 1 ? MSG.fieldCountOne : xmpFieldCount + MSG.fieldCountMany);
+if (extraCount > 0) parts.push(extraCount === 1 ? MSG.extraOne : extraCount + MSG.extraMany);
+return parts.join(" \u00b7 ");
+}
+function pdfError(code) {
+var err = new Error(code);
+err.code = code;
+return err;
+}
+function skipWs(ctx) {
+var b = ctx.b;
+var n = b.length;
+while (ctx.i < n) {
+var c = b[ctx.i];
+if (PDF_WS[c]) { ctx.i += 1; continue; }
+if (c === 37) { while (ctx.i < n && b[ctx.i] !== 10 && b[ctx.i] !== 13) ctx.i += 1; continue; }
+break;
+}
+}
+function readToken(ctx) {
+var b = ctx.b;
+var n = b.length;
+var start = ctx.i;
+while (ctx.i < n && !PDF_WS[b[ctx.i]] && !PDF_DELIM[b[ctx.i]]) ctx.i += 1;
+return latin1Slice(b, start, ctx.i);
+}
+function readIntToken(ctx) {
+var start = ctx.i;
+var token = readToken(ctx);
+if (!/^[+-]?\d+$/.test(token)) { ctx.i = start; return null; }
+var value = Number(token);
+if (!Number.isFinite(value)) { ctx.i = start; return null; }
+return value;
+}
+function decodeName(raw) {
+return raw.replace(/#([0-9A-Fa-f]{2})/g, function (m, hex) { return String.fromCharCode(parseInt(hex, 16)); });
+}
+function encodeName(name) {
+var out = "";
+for (var i = 0; i < name.length; i++) {
+var ch = name.charAt(i);
+var code = name.charCodeAt(i);
+if (code > 126 || code < 33 || PDF_DELIM[code] || ch === "#") out += "#" + (code < 16 ? "0" : "") + code.toString(16).toUpperCase();
+else out += ch;
+}
+return out;
+}
+function parseLiteralString(ctx) {
+var b = ctx.b;
+var n = b.length;
+var out = [];
+var depth = 1;
+ctx.i += 1;
+while (ctx.i < n) {
+var c = b[ctx.i];
+ctx.i += 1;
+if (c === 92) {
+if (ctx.i >= n) break;
+var e = b[ctx.i];
+ctx.i += 1;
+if (e === 110) out.push(10);
+else if (e === 114) out.push(13);
+else if (e === 116) out.push(9);
+else if (e === 98) out.push(8);
+else if (e === 102) out.push(12);
+else if (e === 40 || e === 41 || e === 92) out.push(e);
+else if (e >= 48 && e <= 55) {
+var val = e - 48;
+var count = 1;
+while (count < 3 && ctx.i < n && b[ctx.i] >= 48 && b[ctx.i] <= 55) { val = val * 8 + (b[ctx.i] - 48); ctx.i += 1; count += 1; }
+out.push(val & 0xFF);
+} else if (e === 13) { if (ctx.i < n && b[ctx.i] === 10) ctx.i += 1; }
+else if (e !== 10) out.push(e);
+} else if (c === 40) { depth += 1; out.push(c); }
+else if (c === 41) { depth -= 1; if (depth === 0) break; out.push(c); }
+else if (c === 13) { out.push(10); if (ctx.i < n && b[ctx.i] === 10) ctx.i += 1; }
+else out.push(c);
+}
+return Uint8Array.from(out);
+}
+function parseHexString(ctx) {
+var b = ctx.b;
+var n = b.length;
+var out = [];
+var hi = -1;
+ctx.i += 1;
+while (ctx.i < n) {
+var c = b[ctx.i];
+ctx.i += 1;
+if (c === 62) break;
+if (PDF_WS[c]) continue;
+var v = hexValue(c);
+if (v < 0) break;
+if (hi < 0) hi = v;
+else { out.push((hi << 4) | v); hi = -1; }
+}
+if (hi >= 0) out.push(hi << 4);
+return Uint8Array.from(out);
+}
+function hexValue(c) {
+if (c >= 48 && c <= 57) return c - 48;
+if (c >= 65 && c <= 70) return c - 55;
+if (c >= 97 && c <= 102) return c - 87;
+return -1;
+}
+function parseValue(ctx, depth) {
+ctx.steps += 1;
+if (ctx.steps > LIMITS.parseSteps || depth > LIMITS.dictDepth) throw pdfError("too-complex");
+skipWs(ctx);
+var b = ctx.b;
+if (ctx.i >= b.length) throw pdfError("invalid");
+var c = b[ctx.i];
+if (c === 60) {
+if (b[ctx.i + 1] === 60) return parseDict(ctx, depth);
+return { t: "str", v: parseHexString(ctx) };
+}
+if (c === 91) {
+ctx.i += 1;
+var arr = [];
+while (true) {
+skipWs(ctx);
+if (ctx.i >= b.length) throw pdfError("invalid");
+if (b[ctx.i] === 93) { ctx.i += 1; break; }
+arr.push(parseValue(ctx, depth + 1));
+}
+return { t: "arr", v: arr };
+}
+if (c === 40) return { t: "str", v: parseLiteralString(ctx) };
+if (c === 47) {
+ctx.i += 1;
+return { t: "name", v: decodeName(readToken(ctx)) };
+}
+if (c === 43 || c === 45 || c === 46 || (c >= 48 && c <= 57)) return parseNumberOrRef(ctx);
+var word = readToken(ctx);
+if (!word) throw pdfError("invalid");
+if (word === "true") return { t: "bool", v: true };
+if (word === "false") return { t: "bool", v: false };
+if (word === "null") return { t: "null" };
+return { t: "kw", v: word };
+}
+function parseDict(ctx, depth) {
+ctx.i += 2;
+var map = new Map();
+while (true) {
+skipWs(ctx);
+var b = ctx.b;
+if (ctx.i >= b.length) throw pdfError("invalid");
+if (b[ctx.i] === 62) {
+if (b[ctx.i + 1] !== 62) throw pdfError("invalid");
+ctx.i += 2;
+break;
+}
+if (b[ctx.i] !== 47) { parseValue(ctx, depth + 1); continue; }
+ctx.i += 1;
+var key = decodeName(readToken(ctx));
+map.set(key, parseValue(ctx, depth + 1));
+}
+return { t: "dict", v: map };
+}
+function parseNumberOrRef(ctx) {
+var start = ctx.i;
+var token = readToken(ctx);
+if (!/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(token)) { ctx.i = start; throw pdfError("invalid"); }
+var value = Number(token);
+if (!Number.isFinite(value)) { ctx.i = start; throw pdfError("invalid"); }
+if (/^\d+$/.test(token)) {
+var afterNum = ctx.i;
+skipWs(ctx);
+var genStart = ctx.i;
+var genTok = readToken(ctx);
+if (/^\d+$/.test(genTok)) {
+skipWs(ctx);
+var flagStart = ctx.i;
+var r = readToken(ctx);
+if (r === "R") return { t: "ref", n: value, g: Number(genTok) };
+ctx.i = flagStart;
+ctx.i = afterNum;
+} else { ctx.i = genStart; ctx.i = afterNum; }
+}
+return { t: "num", v: value };
+}
+function parseIndirectAt(bytes, offset) {
+if (!Number.isFinite(offset) || offset < 0 || offset >= bytes.length) return null;
+var ctx = { b: bytes, i: offset, steps: 0 };
+skipWs(ctx);
+var num = readIntToken(ctx);
+if (num === null) return null;
+skipWs(ctx);
+var gen = readIntToken(ctx);
+if (gen === null) return null;
+skipWs(ctx);
+if (readToken(ctx) !== "obj") return null;
+var value = parseValue(ctx, 0);
+skipWs(ctx);
+if (value.t === "dict") {
+var save = ctx.i;
+if (readToken(ctx) === "stream") {
+if (bytes[ctx.i] === 13) ctx.i += 1;
+if (bytes[ctx.i] === 10) ctx.i += 1;
+var rawStart = ctx.i;
+var rawEnd = findStreamEnd(bytes, rawStart, value.v.get("Length"));
+return { num: num, gen: gen, value: { t: "stream", dict: value, rawStart: rawStart, rawEnd: rawEnd } };
+}
+ctx.i = save;
+}
+return { num: num, gen: gen, value: value };
+}
+function findStreamEnd(bytes, rawStart, lengthNode) {
+if (lengthNode && lengthNode.t === "num" && Number.isFinite(lengthNode.v) && lengthNode.v >= 0) {
+var end = rawStart + Math.floor(lengthNode.v);
+if (end <= bytes.length) {
+var p = end;
+while (p < bytes.length && PDF_WS[bytes[p]]) p += 1;
+if (matchKeyword(bytes, p, "endstream")) return end;
+}
+}
+var idx = indexOfAscii(bytes, "endstream", rawStart);
+if (idx < 0) return bytes.length;
+var e = idx;
+if (e > rawStart && bytes[e - 1] === 10) e -= 1;
+if (e > rawStart && bytes[e - 1] === 13) e -= 1;
+return e;
+}
+function matchKeyword(bytes, pos, word) {
+if (pos < 0 || pos + word.length > bytes.length) return false;
+for (var i = 0; i < word.length; i++) if (bytes[pos + i] !== word.charCodeAt(i)) return false;
+var next = bytes[pos + word.length];
+return next === undefined || PDF_WS[next] || PDF_DELIM[next];
+}
+function indexOfAscii(bytes, word, from) {
+var first = word.charCodeAt(0);
+var limit = bytes.length - word.length;
+for (var i = Math.max(0, from); i <= limit; i++) {
+if (bytes[i] !== first) continue;
+var ok = true;
+for (var j = 1; j < word.length; j++) if (bytes[i + j] !== word.charCodeAt(j)) { ok = false; break; }
+if (ok) return i;
+}
+return -1;
+}
+function readUInt(data, pos, width) {
+var v = 0;
+for (var i = 0; i < width; i++) v = v * 256 + (data[pos + i] || 0);
+return v;
+}
+async function inflateBytes(bytes) {
+if (typeof DecompressionStream !== "function" || typeof Blob !== "function" || typeof Response !== "function") return { ok: false };
+var formats = ["deflate", "deflate-raw"];
+for (var i = 0; i < formats.length; i++) {
+try {
+var ds = new DecompressionStream(formats[i]);
+var stream = new Blob([bytes]).stream().pipeThrough(ds);
+var reader = stream.getReader();
+var parts = [];
+var total = 0;
+var tooBig = false;
+try {
+for (;;) {
+var step = await reader.read();
+if (step.done) break;
+total += step.value.length;
+if (total > LIMITS.inflateBytes) { tooBig = true; break; }
+parts.push(step.value);
+}
+} finally {
+if (tooBig) { try { await reader.cancel(); } catch (cancelError) {   } }
+}
+if (tooBig) return { ok: false };
+var joined = new Uint8Array(total);
+var pos = 0;
+parts.forEach(function (part) { joined.set(part, pos); pos += part.length; });
+return { ok: true, bytes: joined };
+} catch (error) {   }
+}
+return { ok: false };
+}
+function applyPngPredictor(data, opts) {
+var colors = opts.colors > 0 ? opts.colors : 1;
+var columns = opts.columns > 0 ? opts.columns : 1;
+var rowLen = colors * columns;
+if (rowLen <= 0 || rowLen > 65536) return null;
+var rows = Math.floor(data.length / (rowLen + 1));
+if (rows === 0) return new Uint8Array(0);
+var out = new Uint8Array(rows * rowLen);
+var prev = new Uint8Array(rowLen);
+for (var r = 0; r < rows; r++) {
+var ft = data[r * (rowLen + 1)];
+var inPos = r * (rowLen + 1) + 1;
+var row = out.subarray(r * rowLen, (r + 1) * rowLen);
+for (var x = 0; x < rowLen; x++) {
+var raw = data[inPos + x];
+var left = x >= colors ? row[x - colors] : 0;
+var up = prev[x];
+var upLeft = x >= colors ? prev[x - colors] : 0;
+var val;
+if (ft === 0) val = raw;
+else if (ft === 1) val = raw + left;
+else if (ft === 2) val = raw + up;
+else if (ft === 3) val = raw + ((left + up) >> 1);
+else if (ft === 4) {
+var p = left + up - upLeft;
+var pa = Math.abs(p - left), pb = Math.abs(p - up), pc = Math.abs(p - upLeft);
+val = raw + (pa <= pb && pa <= pc ? left : (pb <= pc ? up : upLeft));
+} else return null;
+row[x] = val & 0xFF;
+}
+prev = row;
+}
+return out;
+}
+async function decodeStreamBytes(stream, bytes) {
+var dict = stream.dict.v;
+var data = bytes.subarray(stream.rawStart, stream.rawEnd);
+var filterNode = dict.get("Filter");
+var filterNames = [];
+if (filterNode && filterNode.t === "name") filterNames = [filterNode.v];
+else if (filterNode && filterNode.t === "arr") filterNames = filterNode.v.filter(function (x) { return x.t === "name"; }).map(function (x) { return x.v; });
+var parmsNode = dict.get("DecodeParms");
+for (var idx = 0; idx < filterNames.length; idx++) {
+var name = filterNames[idx];
+if (name === "FlateDecode" || name === "Fl") {
+var inf = await inflateBytes(data);
+if (!inf.ok) return null;
+data = inf.bytes;
+var parms = parmsNode;
+if (parms && parms.t === "arr") parms = parms.v[idx] || null;
+if (parms && parms.t === "dict") {
+var pred = parms.v.get("Predictor");
+var pv = pred && pred.t === "num" ? pred.v : 1;
+if (pv >= 10) {
+var cols = parms.v.get("Columns");
+var colors = parms.v.get("Colors");
+var bpc = parms.v.get("BitsPerComponent");
+if (bpc && bpc.t === "num" && bpc.v !== 8) return null;
+var unfiltered = applyPngPredictor(data, {
+columns: cols && cols.t === "num" ? cols.v : 1,
+colors: colors && colors.t === "num" ? colors.v : 1
+});
+if (!unfiltered) return null;
+data = unfiltered;
+} else if (pv !== 1) return null;
+}
+} else if (name === "ASCIIHexDecode" || name === "AHx") {
+var hexOut = decodeAsciiHex(data);
+if (!hexOut) return null;
+data = hexOut;
+} else {
+return null;
+}
+}
+return data;
+}
+function decodeAsciiHex(data) {
+var out = [];
+var hi = -1;
+for (var k = 0; k < data.length; k++) {
+var c = data[k];
+if (c === 62) break;
+if (PDF_WS[c]) continue;
+var v = hexValue(c);
+if (v < 0) return null;
+if (hi < 0) hi = v;
+else { out.push((hi << 4) | v); hi = -1; }
+}
+if (hi >= 0) out.push(hi << 4);
+return Uint8Array.from(out);
+}
+async function readXrefSection(doc, offset) {
+var bytes = doc.bytes;
+if (!Number.isFinite(offset) || offset < 0 || offset >= bytes.length) return null;
+var ctx = { b: bytes, i: offset, steps: 0 };
+skipWs(ctx);
+if (matchKeyword(bytes, ctx.i, "xref")) {
+ctx.i += 4;
+while (true) {
+skipWs(ctx);
+if (matchKeyword(bytes, ctx.i, "trailer")) { ctx.i += 7; break; }
+var start = readIntToken(ctx);
+if (start === null) return null;
+skipWs(ctx);
+var count = readIntToken(ctx);
+if (count === null || count < 0 || count > LIMITS.pages * 4) return null;
+for (var k = 0; k < count; k++) {
+skipWs(ctx);
+var off = readIntToken(ctx);
+skipWs(ctx);
+var gen = readIntToken(ctx);
+skipWs(ctx);
+var flag = readToken(ctx);
+if (off === null || gen === null || (flag !== "n" && flag !== "f")) return null;
+var num = start + k;
+if (!doc.xref.has(num)) doc.xref.set(num, flag === "n" ? { type: 1, offset: off, gen: gen } : { type: 0 });
+}
+}
+var trailerNode = parseValue(ctx, 0);
+if (trailerNode.t !== "dict") return null;
+var prev = trailerNode.v.get("Prev");
+var stm = trailerNode.v.get("XRefStm");
+var hybrid = stm && stm.t === "num" ? stm.v : null;
+if (!doc.hybridSeen) doc.hybridSeen = new Set();
+if (hybrid !== null && hybrid !== offset && !doc.hybridSeen.has(hybrid) && doc.hybridSeen.size < LIMITS.xrefSections) {
+doc.hybridSeen.add(hybrid);
+await readXrefSection(doc, hybrid);
+}
+return { trailer: trailerNode.v, prev: prev && prev.t === "num" ? prev.v : null };
+}
+var obj = parseIndirectAt(bytes, offset);
+if (!obj || obj.value.t !== "stream") return null;
+var d = obj.value.dict.v;
+var typeNode = d.get("Type");
+if (!typeNode || typeNode.t !== "name" || typeNode.v !== "XRef") return null;
+var data = await decodeStreamBytes(obj.value, bytes);
+if (!data) return null;
+var wNode = d.get("W");
+if (!wNode || wNode.t !== "arr" || wNode.v.length < 3) return null;
+var w = wNode.v.map(function (x) { return x.t === "num" ? x.v : 0; });
+if (w[0] < 0 || w[1] < 0 || w[2] < 0 || w[0] + w[1] + w[2] <= 0 || w[0] > 4 || w[1] > 8 || w[2] > 8) return null;
+var indexNode = d.get("Index");
+var ranges = [];
+if (indexNode && indexNode.t === "arr") {
+for (var ii = 0; ii + 1 < indexNode.v.length; ii += 2) {
+var a = indexNode.v[ii], b2 = indexNode.v[ii + 1];
+if (a.t !== "num" || b2.t !== "num") return null;
+ranges.push([a.v, b2.v]);
+}
+} else {
+var sizeNode = d.get("Size");
+if (!sizeNode || sizeNode.t !== "num") return null;
+ranges.push([0, sizeNode.v]);
+}
+var pos = 0;
+var entryLen = w[0] + w[1] + w[2];
+for (var rr = 0; rr < ranges.length; rr++) {
+var first = ranges[rr][0], cnt = ranges[rr][1];
+if (cnt < 0 || cnt > LIMITS.pages * 4) return null;
+for (var e2 = 0; e2 < cnt; e2++) {
+if (pos + entryLen > data.length) return null;
+var f1 = w[0] > 0 ? readUInt(data, pos, w[0]) : 1;
+var f2 = w[1] > 0 ? readUInt(data, pos + w[0], w[1]) : 0;
+var f3 = w[2] > 0 ? readUInt(data, pos + w[0] + w[1], w[2]) : 0;
+pos += entryLen;
+var onum = first + e2;
+if (doc.xref.has(onum)) continue;
+if (f1 === 0) doc.xref.set(onum, { type: 0 });
+else if (f1 === 1) doc.xref.set(onum, { type: 1, offset: f2, gen: f3 });
+else if (f1 === 2) { if (f2 > 0 && f3 >= 0) doc.xref.set(onum, { type: 2, objStm: f2, index: f3 }); }
+}
+}
+var prevNode = d.get("Prev");
+return { trailer: d, prev: prevNode && prevNode.t === "num" ? prevNode.v : null };
+}
+async function readXrefChain(doc) {
+var bytes = doc.bytes;
+var tailStart = Math.max(0, bytes.length - 4096);
+var tail = latin1Slice(bytes, tailStart, bytes.length);
+var at = tail.lastIndexOf("startxref");
+if (at < 0) return false;
+var m = /startxref\s+(\d+)/.exec(tail.slice(at));
+if (!m) return false;
+var offset = Number(m[1]);
+var seen = new Set();
+for (var n = 0; n < LIMITS.xrefSections; n++) {
+if (!Number.isFinite(offset) || offset < 0 || offset >= bytes.length || seen.has(offset)) break;
+seen.add(offset);
+var sec = await readXrefSection(doc, offset);
+if (!sec) return doc.xref.size > 0 && n > 0;
+sec.trailer.forEach(function (value, key) { if (!doc.trailer.has(key)) doc.trailer.set(key, value); });
+if (sec.prev === null || sec.prev === undefined) break;
+offset = sec.prev;
+}
+return doc.xref.size > 0;
+}
+async function readObjStm(doc, stmNum) {
+var stream = await getObject(doc, stmNum);
+var result = new Map();
+if (!stream || stream.t !== "stream" || doc.objStmDone.has(stmNum)) return doc.objStmCache.get(stmNum) || result;
+var dict = stream.dict.v;
+var nNode = dict.get("N");
+var firstNode = dict.get("First");
+if (!nNode || nNode.t !== "num" || !firstNode || firstNode.t !== "num") return result;
+var count = Math.floor(nNode.v);
+var first = Math.floor(firstNode.v);
+if (!(count >= 0) || count > LIMITS.objStmObjects || !(first >= 0)) return result;
+var data = await decodeStreamBytes(stream, doc.bytes);
+if (!data || first > data.length) return result;
+var head = { b: data, i: 0, steps: 0 };
+var pairs = [];
+for (var k = 0; k < count; k++) {
+skipWs(head);
+var onum = readIntToken(head);
+skipWs(head);
+var rel = readIntToken(head);
+if (onum === null || rel === null) break;
+pairs.push([onum, rel]);
+}
+for (var p = 0; p < pairs.length; p++) {
+var at = first + pairs[p][1];
+if (at < 0 || at >= data.length) continue;
+try {
+var ctx = { b: data, i: at, steps: 0 };
+result.set(pairs[p][0], parseValue(ctx, 0));
+} catch (error) {   }
+}
+doc.objStmCache.set(stmNum, result);
+doc.objStmDone.add(stmNum);
+return result;
+}
+async function getObject(doc, num) {
+if (doc.cache.has(num)) return doc.cache.get(num);
+var entry = doc.xref.get(num);
+var value = null;
+if (entry && entry.type === 1) {
+var parsed = parseIndirectAt(doc.bytes, entry.offset);
+if (parsed && parsed.num === num) value = parsed.value;
+} else if (entry && entry.type === 2) {
+var members = await readObjStm(doc, entry.objStm);
+if (members.has(num)) value = members.get(num);
+}
+doc.cache.set(num, value);
+return value;
+}
+async function resolveValue(doc, node) {
+var cur = node;
+var hops = 0;
+while (cur && cur.t === "ref" && hops < LIMITS.refChain) {
+cur = await getObject(doc, cur.n);
+hops += 1;
+}
+if (cur && cur.t === "ref") return null;
+return cur || null;
+}
+async function loadPdfDocument(bytes) {
+if (!(bytes instanceof Uint8Array) || bytes.length < 8) return { ok: false, error: MSG.errInvalid };
+var head = latin1Slice(bytes, 0, Math.min(bytes.length, 1024));
+if (head.indexOf("%PDF-") === -1) return { ok: false, error: MSG.errInvalid };
+try {
+var doc = { bytes: bytes, xref: new Map(), trailer: new Map(), cache: new Map(), objStmCache: new Map(), objStmDone: new Set(), rootRef: null, catalog: null };
+var okXref = await readXrefChain(doc);
+if (!okXref) return { ok: false, error: MSG.errInvalid };
+if (doc.trailer.has("Encrypt")) return { ok: false, error: MSG.errEncrypted };
+var root = doc.trailer.get("Root");
+if (!root) return { ok: false, error: MSG.errInvalid };
+doc.rootRef = root;
+var catalog = await resolveValue(doc, root);
+if (!catalog || catalog.t !== "dict") return { ok: false, error: MSG.errInvalid };
+doc.catalog = catalog;
+return { ok: true, doc: doc };
+} catch (error) {
+var code = error && error.code;
+if (code === "too-complex") return { ok: false, error: MSG.errTooComplex };
+if (code === "decompress") return { ok: false, error: MSG.errDecompress };
+return { ok: false, error: MSG.errInvalid };
+}
+}
+function pdfValueToText(node) {
+if (!node) return "";
+if (node.t === "str") return decodePdfTextBytes(node.v);
+if (node.t === "name") return node.v;
+if (node.t === "num") return String(node.v);
+if (node.t === "bool") return node.v ? "true" : "false";
+if (node.t === "arr") return node.v.map(pdfValueToText).filter(Boolean).join(", ");
+return "";
+}
+async function readInfoMetadata(doc) {
+var raw = {};
+INFO_FIELDS.forEach(function (field) { raw[field.key] = ""; });
+var extraKeys = [];
+var infoNode = doc.trailer.get("Info");
+var info = infoNode ? await resolveValue(doc, infoNode) : null;
+var hasInfo = Boolean(info && info.t === "dict");
+if (hasInfo) {
+for (var k = 0; k < INFO_FIELDS.length; k++) {
+var field = INFO_FIELDS[k];
+var val = await resolveValue(doc, info.v.get(field.pdfName));
+raw[field.key] = clean(pdfValueToText(val));
+}
+extraKeys = extraInfoKeyNames(Array.from(info.v.keys()));
+}
+return { raw: raw, extraKeys: extraKeys, hasInfo: hasInfo };
+}
+async function countPageTree(doc, node, depth, seen) {
+if (!node || node.t !== "dict" || depth > LIMITS.pageDepth) return 0;
+var kidsNode = node.v.get("Kids");
+if (!kidsNode) return 1;
+var kids = await resolveValue(doc, kidsNode);
+if (!kids || kids.t !== "arr") return 1;
+var total = 0;
+for (var i = 0; i < kids.v.length; i++) {
+var ref = kids.v[i];
+if (ref && ref.t === "ref") {
+if (seen.has(ref.n)) continue;
+seen.add(ref.n);
+}
+var child = await resolveValue(doc, ref);
+var sub = await countPageTree(doc, child, depth + 1, seen);
+total += sub;
+if (total > LIMITS.pages) break;
+}
+return total;
+}
+async function readPageCount(doc) {
+var pages = await resolveValue(doc, doc.catalog.v.get("Pages"));
+if (!pages || pages.t !== "dict") return 0;
+var count = await countPageTree(doc, pages, 0, new Set());
+if (count > 0) return count;
+var countNode = await resolveValue(doc, pages.v.get("Count"));
+if (countNode && countNode.t === "num" && Number.isFinite(countNode.v) && countNode.v >= 0) return Math.floor(countNode.v);
+return 0;
+}
+function xmpNodesByQName(xmlDoc, qname) {
+var direct = [];
+try { direct = Array.prototype.slice.call(xmlDoc.getElementsByTagName(qname)); } catch (error) { direct = []; }
+if (direct.length) return direct;
+var prefix = qname.split(":")[0];
+var local = qname.split(":").pop();
+var all = [];
+try { all = Array.prototype.slice.call(xmlDoc.getElementsByTagName("*")); } catch (error) { all = []; }
+return all.filter(function (el) {
+if (el.localName && el.localName !== local) return false;
+if (el.nodeName === qname) return true;
+return (el.prefix || "") === prefix;
+});
+}
+function textOfXmpNode(node, isList) {
+if (!node) return "";
+if (isList) {
+var items = [];
+try { items = Array.prototype.slice.call(node.getElementsByTagName("rdf:li")); } catch (error) { items = []; }
+if (!items.length) {
+var all = [];
+try { all = Array.prototype.slice.call(node.getElementsByTagName("*")); } catch (error) { all = []; }
+items = all.filter(function (el) { return el.localName === "li"; });
+}
+if (items.length) return items.map(function (li) { return clean(li.textContent || ""); }).filter(Boolean).join(", ");
+}
+return clean(node.textContent || "");
+}
+async function readXmpMetadata(doc) {
+var metaNode = doc.catalog.v.get("Metadata");
+if (!metaNode) return { found: false, parsed: false, fields: [] };
+var stream = await resolveValue(doc, metaNode);
+if (!stream || stream.t !== "stream") return { found: true, parsed: false, fields: [] };
+var data = null;
+try { data = await decodeStreamBytes(stream, doc.bytes); } catch (error) { data = null; }
+if (!data) return { found: true, parsed: false, fields: [] };
+if (data.length > LIMITS.xmpBytes) return { found: true, parsed: false, tooBig: true, fields: [] };
+var text = decodeUtf8(data);
+if (!clean(text)) return { found: true, parsed: false, fields: [] };
+if (typeof DOMParser !== "function") return { found: true, parsed: false, fields: [] };
+var xmlDoc = null;
+try { xmlDoc = new DOMParser().parseFromString(text, "application/xml"); } catch (error) { xmlDoc = null; }
+if (!xmlDoc || xmlDoc.getElementsByTagName("parsererror").length) return { found: true, parsed: false, fields: [] };
+var fields = [];
+XMP_FIELDS.forEach(function (spec) {
+var nodes = xmpNodesByQName(xmlDoc, spec.qname);
+if (!nodes.length) return;
+var value = textOfXmpNode(nodes[0], spec.list);
+if (!value) return;
+if (spec.key === "creationDate" || spec.key === "modificationDate") value = formatDateValue(value);
+if (!value || value === NOT_SET) return;
+fields.push({ key: spec.key, label: spec.label, value: value });
+});
+return { found: true, parsed: true, fields: fields };
+}
+function formatPdfNumber(value) {
+if (!Number.isFinite(value)) return "0";
+if (Number.isInteger(value)) return String(value);
+var text = value.toFixed(6).replace(/0+$/, "").replace(/\.$/, "");
+return text === "-0" ? "0" : text;
+}
+function serializeValue(node) {
+if (!node || node.t === "null") return "null";
+if (node.t === "bool") return node.v ? "true" : "false";
+if (node.t === "num") return formatPdfNumber(node.v);
+if (node.t === "ref") return node.n + " " + (node.g || 0) + " R";
+if (node.t === "name") return "/" + encodeName(node.v);
+if (node.t === "str") return serializeString(node.v);
+if (node.t === "arr") return "[ " + node.v.map(serializeValue).join(" ") + " ]";
+if (node.t === "dict") {
+var parts = [];
+node.v.forEach(function (value, key) { parts.push("/" + encodeName(key) + " " + serializeValue(value)); });
+return "<< " + parts.join(" ") + " >>";
+}
+return "null";
+}
+function serializeString(bytes) {
+var plain = bytes.length <= 200;
+for (var i = 0; i < bytes.length && plain; i++) {
+var c = bytes[i];
+if (c < 32 || c > 126 || c === 40 || c === 41 || c === 92) plain = false;
+}
+if (plain) return "(" + latin1Slice(bytes, 0, bytes.length) + ")";
+var hex = "";
+for (var j = 0; j < bytes.length; j++) hex += (bytes[j] < 16 ? "0" : "") + bytes[j].toString(16).toUpperCase();
+return "<" + hex + ">";
+}
+function serializeStream(stream, src) {
+var len = stream.rawEnd - stream.rawStart;
+var parts = [];
+stream.dict.v.forEach(function (value, key) {
+if (key === "Length") return;
+parts.push("/" + encodeName(key) + " " + serializeValue(value));
+});
+parts.push("/Length " + len);
+var head = "<< " + parts.join(" ") + " >>\nstream\n";
+return { head: head, data: src.subarray(stream.rawStart, stream.rawEnd) };
+}
+function cloneDictWithout(dictNode, dropKey) {
+var map = new Map();
+dictNode.v.forEach(function (value, key) { if (key !== dropKey) map.set(key, value); });
+return { t: "dict", v: map };
+}
+function pushRefs(value, stack) {
+if (!value) return;
+if (value.t === "ref") { stack.push(value.n); return; }
+if (value.t === "arr") { value.v.forEach(function (x) { pushRefs(x, stack); }); return; }
+if (value.t === "dict") { value.v.forEach(function (x) { pushRefs(x, stack); }); return; }
+if (value.t === "stream") value.dict.v.forEach(function (x) { pushRefs(x, stack); });
+}
+async function collectReachable(doc, rootNum, drop) {
+var seen = new Set();
+var stack = [rootNum];
+while (stack.length) {
+var num = stack.pop();
+if (seen.has(num) || drop.has(num)) continue;
+if (!(num >= 0 && num <= LIMITS.maxObjNum)) continue;
+var entry = doc.xref.get(num);
+if (!entry || (entry.type !== 1 && entry.type !== 2)) continue;
+seen.add(num);
+var value = null;
+if (entry.type === 1) {
+var parsed = parseIndirectAt(doc.bytes, entry.offset);
+if (parsed && parsed.num === num) value = parsed.value;
+} else {
+var members = await readObjStm(doc, entry.objStm);
+value = members.get(num) || null;
+}
+pushRefs(value, stack);
+}
+return seen;
+}
+async function buildCleanedPdf(doc) {
+var rootRef = doc.rootRef;
+if (!rootRef || rootRef.t !== "ref" || !(rootRef.n >= 0 && rootRef.n <= LIMITS.maxObjNum)) throw pdfError("invalid");
+var drop = new Set();
+var infoNode = doc.trailer.get("Info");
+if (infoNode && infoNode.t === "ref") drop.add(infoNode.n);
+var metaNode = doc.catalog.v.get("Metadata");
+if (metaNode && metaNode.t === "ref") drop.add(metaNode.n);
+var reachable = await collectReachable(doc, rootRef.n, drop);
+var numbers = [];
+reachable.forEach(function (num) { numbers.push(num); });
+numbers.sort(function (a, b) { return a - b; });
+var objs = [];
+for (var k = 0; k < numbers.length; k++) {
+var num = numbers[k];
+if (drop.has(num)) continue;
+var entry = doc.xref.get(num);
+var gen = 0;
+var value = null;
+if (entry.type === 1) {
+var parsed = parseIndirectAt(doc.bytes, entry.offset);
+if (!parsed || parsed.num !== num) continue;
+value = parsed.value;
+gen = parsed.gen;
+} else {
+var members = await readObjStm(doc, entry.objStm);
+if (!members.has(num)) continue;
+value = members.get(num);
+}
+if (value && value.t === "stream") {
+var stType = value.dict.v.get("Type");
+if (stType && stType.t === "name" && (stType.v === "XRef" || stType.v === "ObjStm")) continue;
+}
+if (value && value.t === "dict") {
+var dtType = value.v.get("Type");
+if (dtType && dtType.t === "name" && dtType.v === "ObjStm") continue;
+}
+if (num === rootRef.n) {
+if (!value || value.t !== "dict") throw pdfError("invalid");
+value = cloneDictWithout(value, "Metadata");
+}
+objs.push({ num: num, gen: gen, value: value });
+}
+var size = rootRef.n + 1;
+objs.forEach(function (o) { if (o.num + 1 > size) size = o.num + 1; });
+var chunks = [];
+var offset = 0;
+var header = "%PDF-1.7\n%\u00E2\u00E3\u00CF\u00D3\n";
+var headerBytes = asciiBytes(header);
+chunks.push(headerBytes);
+offset += headerBytes.length;
+var offsets = new Map();
+for (var j = 0; j < objs.length; j++) {
+var o2 = objs[j];
+offsets.set(o2.num, offset);
+var headBytes = asciiBytes(o2.num + " " + (o2.gen || 0) + " obj\n");
+chunks.push(headBytes);
+offset += headBytes.length;
+var body;
+if (o2.value && o2.value.t === "stream") {
+var st = serializeStream(o2.value, doc.bytes);
+var stHead = asciiBytes(st.head);
+var stTail = asciiBytes("\nendstream\n");
+chunks.push(stHead, st.data, stTail);
+offset += stHead.length + st.data.length + stTail.length;
+} else {
+body = asciiBytes(serializeValue(o2.value) + "\n");
+chunks.push(body);
+offset += body.length;
+}
+var endBytes = asciiBytes("endobj\n");
+chunks.push(endBytes);
+offset += endBytes.length;
+}
+var xrefOffset = offset;
+var xref = "xref\n0 " + size + "\n0000000000 65535 f \n";
+for (var n2 = 1; n2 < size; n2++) {
+var off = offsets.get(n2);
+if (off === undefined) xref += "0000000000 65535 f \n";
+else xref += padOffset(off) + " 00000 n \n";
+}
+var trailer = "trailer\n<< /Size " + size + " /Root " + serializeValue(rootRef) + " >>\nstartxref\n" + xrefOffset + "\n%%EOF\n";
+chunks.push(asciiBytes(xref + trailer));
+var total = 0;
+chunks.forEach(function (c) { total += c.length; });
+var out = new Uint8Array(total);
+var at = 0;
+chunks.forEach(function (c) { out.set(c, at); at += c.length; });
+return out;
+}
+function asciiBytes(text) {
+var out = new Uint8Array(text.length);
+for (var i = 0; i < text.length; i++) { var c = text.charCodeAt(i); out[i] = c < 128 ? c : 63; }
+return out;
+}
+function padOffset(offset) { return String(offset).padStart(10, "0"); }
+async function verifyCleanedPdf(cleanedBytes, expectedPages) {
+var loaded = await loadPdfDocument(cleanedBytes);
+if (!loaded.ok) return { ok: false, remaining: ["Unreadable output"], xmpLeft: true, pages: 0 };
+var doc = loaded.doc;
+var info = await readInfoMetadata(doc);
+var xmp = await readXmpMetadata(doc);
+var remaining = [];
+INFO_FIELDS.forEach(function (field) { if (isFieldSet(info.raw, field)) remaining.push(field.label); });
+if (info.extraKeys.length) remaining.push("Extra Info keys");
+var pages = await readPageCount(doc);
+return { ok: remaining.length === 0 && !xmp.found && pages === expectedPages, remaining: remaining, xmpLeft: xmp.found, pages: pages };
+}
+function buildSummaryText(data) {
+var lines = [];
+lines.push(MSG.summaryHeading);
+lines.push(MSG.summaryFile + (clean(data.fileName) || "document.pdf") + " (" + formatBytes(data.fileSize) + ")");
+lines.push(MSG.summaryPages + pluralizePages(data.pageCount));
+INFO_FIELDS.forEach(function (field) {
+lines.push(field.label + ": " + getFieldValue(data.meta, field));
+});
+var xmp = data.xmp;
+var xmpText;
+if (!xmp) xmpText = MSG.summaryXmpNotChecked;
+else if (!xmp.found) xmpText = MSG.summaryXmpNotFound;
+else if (xmp.tooBig) xmpText = MSG.summaryXmpTooBig;
+else if (!xmp.parsed) xmpText = MSG.summaryXmpNotParsed;
+else xmpText = MSG.summaryXmpFoundFields + xmp.fields.length + MSG.summaryXmpFieldsSuffix;
+lines.push(MSG.summaryXmp + xmpText);
+if (xmp && xmp.found && xmp.parsed) {
+xmp.fields.forEach(function (item) { lines.push("  XMP " + item.label + ": " + item.value); });
+}
+return lines.join("\n") + "\n";
+}
+function buildStripResult(info) {
+var parts = [];
+parts.push(MSG.resultSavedPrefix + info.downloadName + " \u00b7 " + formatBytes(info.cleanedBytes) + ".");
+if (info.removed.length) parts.push(MSG.resultRemovedPrefix + info.removed.join(", ") + ".");
+else parts.push(MSG.resultNoInfo);
+if (info.extraKeys.length) parts.push(MSG.resultExtraPrefix + info.extraKeys.length + (info.extraKeys.length === 1 ? MSG.resultExtraKeyOne : MSG.resultExtraKeyMany));
+parts.push(info.hadXmp ? MSG.resultXmpRemoved : MSG.resultXmpNone);
+var verifyText;
+if (info.verify && info.verify.ok) {
+verifyText = MSG.verifyOkPrefix + " " + MSG.verifyPagesPrefix + pluralizePages(info.pageCount) + MSG.verifyPagesSuffix;
+} else if (info.verify) {
+verifyText = MSG.verifyCheckPrefix + info.verify.remaining.join(", ") + (info.verify.xmpLeft ? ", XMP" : "") + "). " + MSG.verifyPagesPrefix + pluralizePages(info.pageCount) + MSG.verifyPagesSuffix;
+} else {
+verifyText = MSG.verifyPagesPrefix + pluralizePages(info.pageCount) + MSG.verifyPagesSuffix;
+}
+return { title: MSG.resultTitle, text: parts.join(" "), verify: verifyText };
+}
+(function () {
+var el = {
+fileInput: document.getElementById("file-input"),
+dropzone: document.getElementById("dropzone"),
+dropTitle: document.getElementById("drop-title"),
+dropHint: document.getElementById("drop-hint"),
+stripBtn: document.getElementById("strip-btn"),
+resetBtn: document.getElementById("reset-btn"),
+copyBtn: document.getElementById("copy-btn"),
+summaryBtn: document.getElementById("summary-btn"),
+status: document.getElementById("status-msg"),
+metaStatus: document.getElementById("meta-status"),
+metaPages: document.getElementById("meta-pages"),
+xmpLine: document.getElementById("xmp-line"),
+xmpDetails: document.getElementById("xmp-details"),
+xmpSummary: document.getElementById("xmp-summary"),
+xmpList: document.getElementById("xmp-list"),
+resultBox: document.getElementById("result-box"),
+resultTitle: document.getElementById("result-title"),
+resultText: document.getElementById("result-text"),
+verifyText: document.getElementById("verify-text"),
+summaryText: document.getElementById("summary-text"),
+announce: document.getElementById("announce")
+};
+var META_IDS = {
+title: "meta-title", author: "meta-author", subject: "meta-subject", keywords: "meta-keywords",
+creator: "meta-creator", producer: "meta-producer", creationDate: "meta-creation", modificationDate: "meta-modification"
+};
+var metaEls = {};
+Object.keys(META_IDS).forEach(function (key) { metaEls[key] = document.getElementById(META_IDS[key]); });
+var state = { loaded: false, fileName: "", fileSize: 0, doc: null, meta: null, extraKeys: [], xmp: null, pageCount: 0, loading: false, stripping: false, seq: 0 };
+function setStatus(message, kind) {
+el.status.textContent = message || "";
+el.status.className = "status" + (kind ? " " + kind : "");
+}
+function announce(message) {
+if (!el.announce) return;
+el.announce.textContent = "";
+window.setTimeout(function () { el.announce.textContent = message; }, 20);
+}
+function clearNode(node) {
+if (!node) return;
+while (node.firstChild) node.removeChild(node.firstChild);
+}
+function applyBusy(busy) {
+el.dropzone.setAttribute("aria-busy", busy ? "true" : "false");
+el.fileInput.disabled = busy;
+el.resetBtn.disabled = busy && state.stripping ? true : false;
+updateButtons();
+}
+function updateButtons() {
+var ready = state.loaded && !state.loading && !state.stripping;
+el.stripBtn.disabled = !ready;
+el.copyBtn.disabled = !state.loaded || state.loading || state.stripping;
+el.summaryBtn.disabled = !state.loaded || state.loading || state.stripping;
+el.stripBtn.textContent = state.stripping ? MSG.stripping : MSG.stripLabel;
+}
+function resetMetaCells() {
+INFO_FIELDS.forEach(function (field) {
+var node = metaEls[field.key];
+if (!node) return;
+node.textContent = EMPTY_LABEL;
+node.classList.add("is-missing");
+node.removeAttribute("title");
+});
+el.metaPages.textContent = EMPTY_LABEL;
+el.metaPages.classList.add("is-missing");
+}
+function renderMeta(meta, pageCount) {
+INFO_FIELDS.forEach(function (field) {
+var node = metaEls[field.key];
+if (!node) return;
+var value = getFieldValue(meta, field);
+node.textContent = value;
+node.classList.toggle("is-missing", value === NOT_SET);
+if (value !== NOT_SET) node.setAttribute("title", value); else node.removeAttribute("title");
+});
+var pages = pluralizePages(pageCount);
+el.metaPages.textContent = pages;
+el.metaPages.classList.remove("is-missing");
+el.metaPages.setAttribute("title", pages);
+}
+function renderXmp(xmp) {
+clearNode(el.xmpList);
+if (!state.loaded || !xmp) {
+el.xmpLine.textContent = MSG.xmpNotChecked;
+el.xmpDetails.hidden = true;
+el.xmpDetails.open = false;
+return;
+}
+if (!xmp.found) {
+el.xmpLine.textContent = MSG.xmpNotFound;
+el.xmpDetails.hidden = true;
+el.xmpDetails.open = false;
+return;
+}
+if (xmp.tooBig) {
+el.xmpLine.textContent = MSG.xmpTooBig;
+el.xmpDetails.hidden = true;
+el.xmpDetails.open = false;
+return;
+}
+el.xmpLine.textContent = MSG.xmpFound + (xmp.fields.length ? MSG.xmpCommonPrefix + (xmp.fields.length === 1 ? MSG.xmpCommonOne : xmp.fields.length + MSG.xmpCommonMany) + MSG.xmpCommonSuffix : "");
+el.xmpDetails.hidden = false;
+el.xmpDetails.open = false;
+el.xmpSummary.textContent = xmp.fields.length ? MSG.xmpView : MSG.xmpEmpty;
+if (xmp.fields.length) {
+xmp.fields.forEach(function (item) {
+var row = document.createElement("div");
+row.className = "xmp-item";
+var dt = document.createElement("dt");
+dt.textContent = item.label;
+var dd = document.createElement("dd");
+dd.textContent = item.value;
+row.appendChild(dt);
+row.appendChild(dd);
+el.xmpList.appendChild(row);
+});
+} else {
+var rowEmpty = document.createElement("div");
+rowEmpty.className = "xmp-item";
+var ddEmpty = document.createElement("dd");
+ddEmpty.textContent = MSG.xmpNoFields;
+rowEmpty.appendChild(ddEmpty);
+el.xmpList.appendChild(rowEmpty);
+}
+}
+function hideResult() {
+el.resultBox.hidden = true;
+el.resultTitle.textContent = MSG.resultTitle;
+el.resultText.textContent = "";
+el.verifyText.textContent = "";
+el.summaryText.hidden = true;
+el.summaryText.value = "";
+}
+function setDropIdle() {
+el.dropzone.classList.remove("is-dragover");
+el.dropTitle.textContent = MSG.dropTitle;
+el.dropHint.textContent = MSG.dropHint;
+}
+function resetAll(keepStatus) {
+state.seq += 1;
+state.loaded = false;
+state.fileName = "";
+state.fileSize = 0;
+state.doc = null;
+state.meta = null;
+state.extraKeys = [];
+state.xmp = null;
+state.pageCount = 0;
+state.loading = false;
+state.stripping = false;
+if (!keepStatus) setStatus("", "");
+resetMetaCells();
+el.metaStatus.textContent = MSG.noPdf;
+renderXmp(null);
+setDropIdle();
+hideResult();
+applyBusy(false);
+}
+function finishLoadError(seq, message) {
+if (seq !== state.seq) return;
+resetAll(true);
+setStatus(message, "err");
+announce(message);
+}
+async function loadFile(file) {
+var seq = ++state.seq;
+state.loading = true;
+state.stripping = false;
+state.loaded = false;
+state.doc = null;
+state.meta = null;
+state.extraKeys = [];
+state.xmp = null;
+state.pageCount = 0;
+resetMetaCells();
+renderXmp(null);
+hideResult();
+el.metaStatus.textContent = MSG.reading;
+setStatus(MSG.reading, "");
+applyBusy(true);
+var basic = validateFile(file);
+if (!basic.ok) { finishLoadError(seq, basic.message); return; }
+var bytes;
+try {
+bytes = new Uint8Array(await file.arrayBuffer());
+} catch (error) {
+finishLoadError(seq, MSG.errRead);
+return;
+}
+if (seq !== state.seq) return;
+var loaded = await loadPdfDocument(bytes);
+if (seq !== state.seq) return;
+if (!loaded.ok) { finishLoadError(seq, loaded.error); return; }
+var info = await readInfoMetadata(loaded.doc);
+var xmp = await readXmpMetadata(loaded.doc);
+var pages = await readPageCount(loaded.doc);
+if (seq !== state.seq) return;
+state.loading = false;
+state.loaded = true;
+state.fileName = file.name || "document.pdf";
+state.fileSize = Number(file.size) || bytes.length;
+state.doc = loaded.doc;
+state.meta = info.raw;
+state.extraKeys = info.extraKeys;
+state.xmp = xmp;
+state.pageCount = pages;
+renderMeta(info.raw, pages);
+renderXmp(xmp);
+el.metaStatus.textContent = summaryText(info.raw, xmp.fields.length, info.extraKeys.length) + (xmp.found && !xmp.fields.length ? MSG.xmpBlockFound : "");
+el.dropTitle.textContent = state.fileName;
+el.dropTitle.setAttribute("title", state.fileName);
+el.dropHint.textContent = MSG.loadedHintPrefix + pluralizePages(pages) + " \u00b7 " + formatBytes(state.fileSize);
+setStatus("", "");
+applyBusy(false);
+announce(MSG.announceLoadedPrefix + state.fileName + ". " + pluralizePages(pages) + ". " + countSetFields(info.raw) + MSG.fieldsOf + ".");
+}
+function handleFileList(fileList) {
+var files = fileList ? Array.prototype.slice.call(fileList) : [];
+if (!files.length) return;
+if (files.length > 1) announce(MSG.multiFile);
+loadFile(files[0]);
+}
+function downloadData(data, name, mime) {
+var blob = data instanceof Blob ? data : new Blob([data], { type: mime });
+var url = URL.createObjectURL(blob);
+var link = document.createElement("a");
+link.href = url;
+link.download = name;
+link.rel = "noopener";
+link.style.display = "none";
+document.body.appendChild(link);
+link.click();
+window.setTimeout(function () {
+try { link.remove(); } catch (error) {   }
+try { URL.revokeObjectURL(url); } catch (error) {   }
+}, 1500);
+}
+async function stripAndDownload() {
+if (!state.loaded || state.stripping || state.loading || !state.doc) return;
+var seq = state.seq;
+state.stripping = true;
+hideResult();
+setStatus(MSG.stripping, "");
+applyBusy(true);
+try {
+var cleaned = await buildCleanedPdf(state.doc);
+if (seq !== state.seq) return;
+var verify = await verifyCleanedPdf(cleaned, state.pageCount);
+if (seq !== state.seq) return;
+var dlName = sanitizeDownloadName(state.fileName);
+downloadData(cleaned, dlName, MSG.pdfMime);
+var result = buildStripResult({
+downloadName: dlName,
+cleanedBytes: cleaned.length,
+removed: removedFieldLabels(state.meta),
+extraKeys: state.extraKeys,
+hadXmp: Boolean(state.xmp && state.xmp.found),
+verify: verify,
+pageCount: state.pageCount
+});
+el.resultTitle.textContent = result.title;
+el.resultText.textContent = result.text;
+el.verifyText.textContent = result.verify;
+el.resultBox.hidden = false;
+setStatus("", "");
+announce(MSG.announceStrippedPrefix + dlName + MSG.announceStrippedSuffix);
+} catch (error) {
+if (seq !== state.seq) return;
+setStatus(MSG.errStrip, "err");
+announce(MSG.errStrip);
+} finally {
+if (seq === state.seq) {
+state.stripping = false;
+applyBusy(false);
+}
+}
+}
+function currentSummary() {
+if (!state.loaded || !state.meta) return "";
+return buildSummaryText({ fileName: state.fileName, fileSize: state.fileSize, pageCount: state.pageCount, meta: state.meta, xmp: state.xmp });
+}
+async function copySummary() {
+var text = currentSummary();
+if (!text) { setStatus(MSG.errNoSummary, "err"); return; }
+try {
+if (!navigator.clipboard || typeof navigator.clipboard.writeText !== "function") throw new Error("no clipboard");
+await navigator.clipboard.writeText(text);
+setStatus(MSG.copied, "ok");
+announce(MSG.copied);
+} catch (error) {
+el.summaryText.value = text;
+el.summaryText.hidden = false;
+setStatus(MSG.errCopy, "err");
+announce(MSG.errCopy);
+el.summaryText.focus();
+el.summaryText.select();
+}
+}
+function downloadSummary() {
+var text = currentSummary();
+if (!text) { setStatus(MSG.errNoSummary, "err"); return; }
+downloadData(new Blob([text], { type: MSG.textMime }), MSG.summaryDownloadName, MSG.textMime);
+setStatus(MSG.summarySaved, "ok");
+announce(MSG.announceSummarySaved + MSG.summaryDownloadName + MSG.announceStrippedSuffix);
+}
+function clearAll() {
+if (state.loading || state.stripping) return;
+el.fileInput.value = "";
+resetAll(false);
+setStatus(MSG.cleared, "");
+announce(MSG.cleared);
+el.fileInput.focus();
+}
+el.fileInput.addEventListener("change", function (event) {
+var files = el.fileInput.files ? Array.prototype.slice.call(el.fileInput.files) : [];
+el.fileInput.value = "";
+if (files.length) handleFileList(files);
+});
+el.dropzone.addEventListener("click", function (event) {
+if (event.target === el.fileInput) return;
+if (state.loading || state.stripping) return;
+el.fileInput.click();
+});
+function onDragOver(event) {
+event.preventDefault();
+if (state.loading || state.stripping) return;
+el.dropzone.classList.add("is-dragover");
+}
+function onDragLeave(event) {
+event.preventDefault();
+if (event.relatedTarget && el.dropzone.contains(event.relatedTarget)) return;
+el.dropzone.classList.remove("is-dragover");
+}
+function onDrop(event) {
+event.preventDefault();
+el.dropzone.classList.remove("is-dragover");
+if (state.loading || state.stripping) return;
+var dt = event.dataTransfer;
+if (!dt || !dt.files || !dt.files.length) return;
+handleFileList(dt.files);
+}
+el.dropzone.addEventListener("dragenter", onDragOver);
+el.dropzone.addEventListener("dragover", onDragOver);
+el.dropzone.addEventListener("dragleave", onDragLeave);
+el.dropzone.addEventListener("drop", onDrop);
+window.addEventListener("dragover", function (event) { event.preventDefault(); });
+window.addEventListener("drop", function (event) { event.preventDefault(); });
+el.stripBtn.addEventListener("click", function () { stripAndDownload(); });
+el.resetBtn.addEventListener("click", function () { clearAll(); });
+el.copyBtn.addEventListener("click", function () { copySummary(); });
+el.summaryBtn.addEventListener("click", function () { downloadSummary(); });
+document.addEventListener("keydown", function (event) {
+if (event.key === "Escape") clearAll();
+});
+function applyTheme(theme) {
+document.documentElement.dataset.theme = theme;
+document.getElementById("themeBtn").setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
+document.getElementById("themeLabel").textContent = theme === "dark" ? "Light" : "Dark";
+}
+(function initTheme() {
+var choice = null;
+var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+applyTheme(mq && mq.matches ? "dark" : "light");
+if (mq) {
+var followSystem = function (ev) { if (!choice) applyTheme(ev.matches ? "dark" : "light"); };
+if (mq.addEventListener) mq.addEventListener("change", followSystem);
+else if (mq.addListener) mq.addListener(followSystem);
+}
+document.getElementById("themeBtn").addEventListener("click", function () {
+var current = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+choice = current === "dark" ? "light" : "dark";
+applyTheme(choice);
+});
+})();
+(function hideWebOnlyOnFile() {
+if (location.protocol !== "file:") return;
+document.querySelectorAll("[data-web-only]").forEach(function (node) { node.hidden = true; });
+document.querySelectorAll(".brand, a[data-category]").forEach(function (a) { a.removeAttribute("href"); });
+})();
+resetAll(false);
+})();
+</script></body></html>

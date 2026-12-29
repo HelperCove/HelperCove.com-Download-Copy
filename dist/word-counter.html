@@ -1,0 +1,496 @@
+<!--
+================================================================================
+ZONE 1: METADATA & AUDIT RECEIPT (HelperCove v2)
+Tool Name:        Word Counter / Character Counter
+Tool Slug:        word-counter
+Version:          2.0.0
+License:          GNU AGPL-3.0 (Public Utility - Zero Ads, Zero Tracking)
+Formula/Source:   Word/time rules ported from live helpercove.com WordSpeakingTimeCounter assets/calc.js (2026-12-26);
+                  reading/speaking seconds = words / WPM * 60, rounded to the nearest second (heuristic estimate)
+CSP profile:      P0 (connect-src 'none')
+Model(s):         none
+Audit Receipt:
+  Builder+Annotator: Freebuff (Step 1 BUILDER / SELF_SMOKE)  2026-12-26  reports/review/word-counter-build.md
+  Lead:      pending
+  Security:  pending
+  QA:        pending
+  Fix rounds: n/a    Final sign-off: pending
+SHA-256 (dist):   97ea2d5c85e2590bac0068966bb416fd1b16596a17b99d893c1b3660e3abe9d8
+================================================================================
+-->
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Word Counter / Character Counter - HelperCove (Private, Offline)</title><style>
+/* ===== ZONE 2 START: CSS (system fonts, high contrast) ===== */
+:root{color-scheme:light;--bg:#ffffff;--ink:#111111;--muted:#404040;--line:#111111;--link:#0849b8;--accent:#111111;--on-accent:#ffffff;--focus:#0849b8;--logo-wave:#ffffff;--ok:#0d6330;--err:#a8201a;--warn:#9c3d00;--c-pdf:#a8201a;--on-pdf:#ffffff;--c-img:#0849b8;--on-img:#ffffff;--c-av:#0d6330;--on-av:#ffffff;--c-text:#1f1f1f;--on-text:#ffffff;--c-money:#ffc21a;--on-money:#000000;--c-work:#9c3d00;--on-work:#ffffff;--c-home:#005d66;--on-home:#ffffff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121212;--ink:#ffffff;--muted:#cccccc;--line:#ffffff;--link:#93bbff;--accent:#ffffff;--on-accent:#000000;--focus:#ffc21a;--logo-wave:#000000;--ok:#74dd93;--err:#ff9a92;--warn:#ffc21a;--c-pdf:#ff9a92;--on-pdf:#000000;--c-img:#93bbff;--on-img:#000000;--c-av:#74dd93;--on-av:#000000;--c-text:#e8e8e8;--on-text:#000000;--c-money:#ffc21a;--on-money:#000000;--c-work:#ffa566;--on-work:#000000;--c-home:#63d6e0;--on-home:#000000}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121212;--ink:#ffffff;--muted:#cccccc;--line:#ffffff;--link:#93bbff;--accent:#ffffff;--on-accent:#000000;--focus:#ffc21a;--logo-wave:#000000;--ok:#74dd93;--err:#ff9a92;--warn:#ffc21a;--c-pdf:#ff9a92;--on-pdf:#000000;--c-img:#93bbff;--on-img:#000000;--c-av:#74dd93;--on-av:#000000;--c-text:#e8e8e8;--on-text:#000000;--c-money:#ffc21a;--on-money:#000000;--c-work:#ffa566;--on-work:#000000;--c-home:#63d6e0;--on-home:#000000}
+:root{--body:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--display:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--r:14px;--bw:2px;--max:1120px}
+.hue-pdf{--hue:var(--c-pdf);--on-hue:var(--on-pdf)}
+.hue-img{--hue:var(--c-img);--on-hue:var(--on-img)}
+.hue-av{--hue:var(--c-av);--on-hue:var(--on-av)}
+.hue-text{--hue:var(--c-text);--on-hue:var(--on-text)}
+.hue-money{--hue:var(--c-money);--on-hue:var(--on-money)}
+.hue-work{--hue:var(--c-work);--on-hue:var(--on-work)}
+.hue-home{--hue:var(--c-home);--on-hue:var(--on-home)}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 var(--body);overflow-wrap:break-word}
+a{color:var(--link);text-underline-offset:.18em}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0 0 .5em;text-wrap:balance}
+h1{font-weight:900;letter-spacing:-.02em}
+h2{font-weight:800}
+button,input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:var(--bw) solid var(--line);border-radius:var(--r);min-height:44px}
+input,select,textarea{padding:.45rem .7rem;width:100%}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+input[type=range]{padding:0;border:0;accent-color:var(--accent)}
+input[type=checkbox],input[type=radio]{width:auto;min-height:0}
+button,.pill{cursor:pointer;padding:.5rem 1rem;font-weight:700;border-radius:28px}
+button:disabled{cursor:not-allowed;border-style:dashed;background:var(--bg);color:var(--muted);border-color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;border:var(--bw) solid var(--line);color:var(--ink);text-decoration:none}
+.btn-main{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.actions .btn-main{background:var(--hue);color:var(--on-hue);border-color:var(--hue);min-height:56px;font-size:1.1rem;flex:1 1 220px}
+.hue-money .actions .btn-main{border-color:var(--line)}
+.actions .btn-main:disabled{background:var(--bg);color:var(--muted);border-color:var(--muted)}
+button:hover,.pill:hover,summary:hover{text-decoration:underline;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.skip{position:absolute;left:8px;top:-90px;background:var(--bg);color:var(--ink);border:3px solid var(--ink);padding:.6rem 1rem;z-index:9;font-weight:700}
+.skip:focus{top:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding-inline:16px}
+.head{border-bottom:2px solid var(--line)}
+.head .wrap{display:flex;align-items:center;gap:.5rem .9rem;flex-wrap:wrap;padding-block:12px}
+.brand{display:flex;align-items:center;gap:.55rem;font:800 1.3rem/1 var(--display);color:inherit;text-decoration:none;margin-right:auto}
+.head nav a{color:inherit;font-weight:600}
+@media(max-width:420px){.head .wrap{gap:8px}.brand{font-size:1.1rem;gap:.35rem}.brand svg{width:26px;height:26px}.head button{padding-inline:.6rem}.head nav a{font-size:.92rem}}
+.band{background:var(--hue);color:var(--on-hue);padding-block:24px;margin-bottom:24px}
+.band h1{margin:0 0 .2em;font-size:clamp(2rem,7vw,3rem)}
+.band p{margin:0;font-size:1.1rem}
+.band a{color:inherit;font-weight:700}
+.band :focus-visible{outline-color:var(--on-hue)}
+.controls{border:3px solid var(--line);border-radius:var(--r);padding:16px}
+.stage{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.stage.two{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}}
+.fields{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.fields>*{min-width:0}
+.fields .full{grid-column:1/-1}
+label,.lab{display:block;font-weight:700;margin-bottom:.25rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-width:56px;padding-inline:.6rem}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.note{color:var(--muted);font-size:.92rem}
+.status.ok{color:var(--ok)}
+.status.err{color:var(--err);font-weight:700}
+.warn{color:var(--warn);font-weight:700}
+.keep{border:3px solid var(--line);border-radius:var(--r);padding:16px;margin-top:28px;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+.keep p{margin:0}
+.keep h2{margin:0;font-size:1.2rem}
+.get{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.inspect{font-size:.85rem}
+.prose{max-width:68ch;margin-top:32px}
+.prose table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;vertical-align:top;padding:.5rem .6rem .5rem 0;border-bottom:1px solid var(--line)}
+details{border:var(--bw) solid var(--line);border-radius:var(--r);margin-bottom:10px}
+summary{cursor:pointer;padding:.75rem .9rem;font-weight:700;min-height:44px}
+details>p{margin:0;padding:0 .9rem .9rem;max-width:68ch}
+.foot{margin-top:40px;padding-block:24px 32px;border-top:var(--bw) solid var(--line)}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+/* Page-specific CSS (shared variables only) */
+.status{margin-top:.75rem;min-height:1.4em}
+.panel{border:3px solid var(--line);border-radius:var(--r);padding:16px;min-width:0}
+.field-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.field-head label{margin:0}
+.btn-sm{padding:.3rem .85rem;font-size:.92rem;min-height:44px}
+textarea#draftInput{min-height:190px;resize:vertical}
+.sliders{display:grid;gap:12px;margin-top:16px}
+.slider-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center}
+.slider-row label{grid-column:1/-1;margin:0}
+.slider-row input[type=range]{grid-column:1/2;min-width:0}
+.slider-row output{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stats{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr));margin:0}
+.stat{border:2px solid var(--line);border-radius:var(--r);padding:10px 12px;min-width:0}
+.stat.wide{grid-column:1/-1}
+.stat .k,.time .k{display:block;color:var(--muted);font-size:.85rem;font-weight:700}
+.stat .v,.time .v{display:block;font:800 1.3rem/1.2 var(--display);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.times{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px}
+.time{border:2px solid var(--line);border-radius:var(--r);padding:10px 12px;min-width:0}
+.time .note{display:block;margin-top:2px}
+.panel .note{margin:12px 0 0}
+.copy-status{margin:.35rem 0 0}
+/* ===== ZONE 2 END ===== */
+</style></head><body class="tool hue-text"><a class="skip" href="#main">Skip to content</a><header class="head"><div class="wrap"><a class="brand" href="index.html" data-home><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" rx="7" fill="currentColor"/><path d="M7 21c3-8 7-8 9-2s6 6 9-3" fill="none" stroke="var(--logo-wave)" stroke-width="3" stroke-linecap="round"/></svg><span>HelperCove</span></a><nav aria-label="Site" data-web-only><a href="index.html">All tools</a></nav><button type="button" id="themeBtn" aria-label="Switch to dark theme"><span id="themeLabel">Dark</span></button></div></header><main id="main" tabindex="-1"><div class="band"><div class="wrap"><p><a href="index.html#text" data-category>Writing, code and study</a></p><h1>Word Counter / Character Counter</h1><p>Count words, characters, sentences and paragraphs as you type. Check reading time and speaking time at your own WPM. Your text never leaves this device.</p></div></div><div class="wrap"><section class="stage two" aria-label="Word counter workspace"><div class="controls"><div class="field-head"><label for="draftInput">Your script or draft</label><button type="button" class="btn-sm" id="exampleBtn">Example</button></div><textarea id="draftInput" rows="9" placeholder="Paste or type your script, post, or draft here. Counts and times update as you type." spellcheck="true" autocapitalize="sentences" aria-describedby="copyStatus"></textarea><div class="sliders"><div class="slider-row"><label for="speakingWpm">Speaking WPM</label><input type="range" id="speakingWpm" min="100" max="220" step="1" value="150" aria-valuetext="150 words per minute"><output id="speakingWpmValue" for="speakingWpm">150 WPM</output></div><div class="slider-row"><label for="readingWpm">Reading WPM</label><input type="range" id="readingWpm" min="120" max="400" step="1" value="200" aria-valuetext="200 words per minute"><output id="readingWpmValue" for="readingWpm">200 WPM</output></div></div><div class="actions"><button id="copySummaryBtn" type="button" class="btn-main" disabled>Copy summary</button><button id="downloadBtn" type="button" disabled>Download summary (.txt)</button><button id="clearBtn" type="button" disabled>Clear</button></div></div><div class="panel"><p class="lab" id="countsLabel">Counts</p><div class="stats" role="group" aria-labelledby="countsLabel"><div class="stat"><span class="k">Words</span><strong class="v" id="statWords">0</strong></div><div class="stat"><span class="k">Characters (with spaces)</span><strong class="v" id="statChars">0</strong></div><div class="stat"><span class="k">Characters (no spaces)</span><strong class="v" id="statCharsNoSpaces">0</strong></div><div class="stat"><span class="k">Sentences</span><strong class="v" id="statSentences">0</strong></div><div class="stat wide"><span class="k">Paragraphs</span><strong class="v" id="statParagraphs">0</strong></div></div><div class="times" role="group" aria-label="Time estimates"><div class="time"><span class="k">Reading time</span><strong class="v" id="statReading">0s</strong><span class="note" id="readingNote">at 200 WPM</span></div><div class="time"><span class="k">Speaking time</span><strong class="v" id="statSpeaking">0s</strong><span class="note" id="speakingNote">at 150 WPM</span></div></div><p class="note">Reading and speaking times are estimates based on the selected WPM and delivery style.</p><p id="copyStatus" class="status copy-status" role="status" aria-live="polite"></p><p class="note">Private by design: counts and times are calculated in this browser. Your text is never uploaded.</p></div></section><div class="keep" data-web-only><div><h2>Keep a copy</h2><p>One file. Works without internet.</p><p class="note">Running v2.0.0 — check helpercove.com for updates.</p></div><div class="get"><a class="pill" href="word-counter.html" download="helpercove-word-counter.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>Download this tool</a><a class="inspect" href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/src/word-counter.html" rel="noopener noreferrer">Inspect Annotated Source</a></div></div><section class="prose" aria-labelledby="howTitle"><h2 id="howTitle">How this counter works</h2><p>Words are groups of letters or numbers. Hyphenated words such as state-of-the-art, contractions such as don't, decimals such as 3.14, and numbers such as 1,200 each count as one word. Characters are shown with spaces and without spaces. Sentences split at periods, question marks, exclamation marks and ellipses, with common abbreviations and decimals protected. Paragraphs are blocks separated by blank lines.</p><p>Reading time is the word count divided by your reading WPM, and speaking time is the word count divided by your speaking WPM. Both are rounded to the nearest second and shown as minutes and seconds. Move either slider to match your pace, then press Copy summary to keep the numbers with your draft.</p><h2 id="refTitle">Quick reference</h2><table><thead><tr><th scope="col">Task</th><th scope="col">What to do</th></tr></thead><tbody><tr><td>Paste a draft</td><td>Type or paste your script, post or notes into the box. Counts and times update as you type.</td></tr><tr><td>Set speaking speed</td><td>Move the Speaking WPM slider from 100 to 220. The default is 150 WPM.</td></tr><tr><td>Set reading speed</td><td>Move the Reading WPM slider from 120 to 400. The default is 200 WPM.</td></tr><tr><td>Copy or download</td><td>Copy summary copies all counts and times as plain text. Download summary saves the same lines as helpercove-word-counter.txt.</td></tr><tr><td>Start over</td><td>Press Clear (or Escape outside the text box) to empty the box. Your WPM settings stay where they are.</td></tr></tbody></table><p>For narration, 150 WPM is a comfortable middle pace. Slow explainers often sit near 120 WPM, while energetic short-form scripts can reach 180 WPM. For silent reading, 200 WPM is a common starting point; technical or careful reading is slower. Both numbers are estimates based on your selected WPM and delivery style.</p><h2 id="faqTitle">Questions</h2><details><summary>Is my text uploaded?</summary><p>No. Counts and time estimates are calculated in your browser. Your script or draft is never sent to a server, and no account is needed.</p></details><details><summary>How are words counted?</summary><p>Words are counted as groups of letters or numbers. Hyphenated words such as state-of-the-art, contractions such as don't, decimals such as 3.14, and numbers such as 1,200 each count as one word.</p></details><details><summary>How are reading and speaking times calculated?</summary><p>Reading time is the word count divided by your reading WPM, and speaking time is the word count divided by your speaking WPM. Both are rounded to the nearest second and shown as minutes and seconds.</p></details><details><summary>What WPM should I use?</summary><p>The default is 150 WPM for speaking and 200 WPM for reading. Slow narration can sit near 120 WPM, conversation near 150 WPM, and fast narration near 180 WPM. Move either slider to match your delivery.</p></details><details><summary>How are sentences and paragraphs counted?</summary><p>Sentences split at periods, question marks, exclamation marks and ellipses, with common abbreviations and decimals protected. Paragraphs are blocks separated by blank lines.</p></details><details><summary>Are the times exact?</summary><p>No. Reading and speaking times are estimates based on your selected WPM and delivery style. Pauses, emphasis and visuals can change the real duration.</p></details><details><summary>Is there a text size limit?</summary><p>Up to 200,000 characters are counted per paste. Longer text is cut at the limit for the counts, and the tool shows a note that it was cut. The text in the box is not changed.</p></details></section></div></main><footer class="foot"><div class="wrap"><p><a href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/audit/word-counter/AUDIT.md" rel="noopener noreferrer">View Audit Ledger</a></p><details><summary>Verify privacy</summary><p>Press F12 &rarr; Network &rarr; run the tool &rarr; confirm 0 requests. The browser itself blocks any network call (connect-src 'none'). You can disconnect Wi-Fi and it still works.</p></details><details><summary>Support HelperCove (optional, no ads)</summary><p>Free public utility software. Support is optional: GitHub Sponsors or Ko-fi. No popups, no account walls.</p></details></div></footer><script>
+"use strict";
+const LIMITS = Object.freeze({
+SPEAKING_MIN: 100,
+SPEAKING_MAX: 220,
+SPEAKING_DEFAULT: 150,
+READING_MIN: 120,
+READING_MAX: 400,
+READING_DEFAULT: 200,
+MAX_INPUT_CHARS: 200000,
+DOWNLOAD_NAME: "helpercove-word-counter.txt",
+REVOKE_DELAY_MS: 1000
+});
+const MSG = Object.freeze({
+EXAMPLE_TEXT: "Welcome back, everyone. Today we're testing a state-of-the-art 3D camera that costs $1,200 \u2014 and yes, it's worth it.\n\nFirst, we'll unbox the kit and check every lens. Then we'll shoot three scenes in low light, compare the footage, and share our honest verdict. Stay tuned!",
+WPM_SUFFIX: " WPM",
+WPM_ARIA_SUFFIX: " words per minute",
+NOTE_AT: "at ",
+READING_NOTE: "at 200 WPM",
+SPEAKING_NOTE: "at 150 WPM",
+SUMMARY: {
+words: "Words: ",
+chars: "Characters (with spaces): ",
+charsNoSpaces: "Characters (no spaces): ",
+sentences: "Sentences: ",
+paragraphs: "Paragraphs: ",
+reading: "Reading time: ",
+speaking: "Speaking time: ",
+open: " (",
+close: ")"
+},
+DOWNLOAD_TITLE: "Word Counter / Character Counter - summary",
+DOWNLOAD_FOOTER: "Generated offline by HelperCove Word Counter / Character Counter.",
+COPY_OK: "Copied summary to clipboard.",
+COPY_FAIL: "Could not copy automatically. Select the summary and copy it.",
+DOWNLOAD_OK: "Downloaded helpercove-word-counter.txt.",
+DOWNLOAD_FAIL: "Could not create the download. Use Copy summary instead.",
+CLEARED: "Cleared. Counts are back to zero.",
+LIMIT_CUT: "Text is over 200,000 characters. Only the first 200,000 characters are counted."
+});
+const WORD_RE = /[\p{L}\p{N}]+(?:(?:['\u2019\-]|\.(?=\d)|,(?=\d))[\p{L}\p{N}]+)*/gu;
+function normalizeLineEndings(text) {
+return String(text == null ? "" : text).replace(/\r\n?/g, "\n");
+}
+function clampInputText(raw) {
+const s = String(raw == null ? "" : raw);
+if (s.length <= LIMITS.MAX_INPUT_CHARS) return { text: s, cut: false };
+return { text: s.slice(0, LIMITS.MAX_INPUT_CHARS), cut: true };
+}
+function countWords(text) {
+const s = normalizeLineEndings(text);
+if (!s.trim()) return 0;
+const matches = s.match(WORD_RE);
+return matches ? matches.length : 0;
+}
+function countCharacters(text) {
+return Array.from(normalizeLineEndings(text)).length;
+}
+function countCharactersNoSpaces(text) {
+return Array.from(normalizeLineEndings(text).replace(/\s+/g, "")).length;
+}
+function countSentences(text) {
+const s = normalizeLineEndings(text).trim();
+if (!s) return 0;
+let protectedText = s.replace(/\b(?:Mr|Mrs|Ms|Dr|Prof|Sr|Jr|St|vs|etc|e\.g|i\.e|a\.m|p\.m)\./gi, function (m) {
+return m.replace(/\./g, "\u0001");
+});
+protectedText = protectedText.replace(/(\d)\.(?=\d)/g, "$1\u0001");
+return protectedText.split(/[.!?\u2026]+/).map(function (part) {
+return part.trim();
+}).filter(Boolean).length;
+}
+function countParagraphs(text) {
+const s = normalizeLineEndings(text).trim();
+if (!s) return 0;
+return s.split(/\n[ \t]*\n+/).map(function (block) {
+return block.trim();
+}).filter(function (block) {
+return /[\p{L}\p{N}]/u.test(block);
+}).length;
+}
+function clampWpm(value, min, max, fallback) {
+let n = typeof value === "string" && value.trim() === "" ? NaN : Number(value);
+if (!isFinite(n)) n = fallback;
+n = Math.round(n);
+if (n < min) n = min;
+if (n > max) n = max;
+return n;
+}
+function normalizeSpeakingWpm(value) {
+return clampWpm(value, LIMITS.SPEAKING_MIN, LIMITS.SPEAKING_MAX, LIMITS.SPEAKING_DEFAULT);
+}
+function normalizeReadingWpm(value) {
+return clampWpm(value, LIMITS.READING_MIN, LIMITS.READING_MAX, LIMITS.READING_DEFAULT);
+}
+function secondsFor(words, wpm) {
+let w = Number(words);
+if (!isFinite(w) || w < 0) w = 0;
+const p = Number(wpm);
+if (!isFinite(p) || p <= 0) return 0;
+return Math.round((w / p) * 60);
+}
+function readingSeconds(words, readingWpm) {
+return secondsFor(words, normalizeReadingWpm(readingWpm));
+}
+function speakingSeconds(words, speakingWpm) {
+return secondsFor(words, normalizeSpeakingWpm(speakingWpm));
+}
+function formatDuration(seconds) {
+let n = Number(seconds);
+if (!isFinite(n) || n <= 0) return "0s";
+n = Math.round(n);
+if (n < 60) return n + "s";
+const h = Math.floor(n / 3600);
+const m = Math.floor((n % 3600) / 60);
+const s = n % 60;
+if (h > 0) return h + "h " + m + "m " + s + "s";
+return m + "m " + s + "s";
+}
+function formatNumber(n) {
+let v = Number(n);
+if (!isFinite(v) || v < 0) v = 0;
+v = Math.round(v);
+return String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+}
+function wpmLabel(wpm) {
+return wpm + MSG.WPM_SUFFIX;
+}
+function wpmAria(wpm) {
+return wpm + MSG.WPM_ARIA_SUFFIX;
+}
+function analyzeText(text, options) {
+const opts = options || {};
+const speakingWpm = normalizeSpeakingWpm(opts.speakingWpm);
+const readingWpm = normalizeReadingWpm(opts.readingWpm);
+const words = countWords(text);
+const chars = countCharacters(text);
+const charsNoSpaces = countCharactersNoSpaces(text);
+const sentences = countSentences(text);
+const paragraphs = countParagraphs(text);
+const readSec = readingSeconds(words, readingWpm);
+const speakSec = speakingSeconds(words, speakingWpm);
+return {
+words: words,
+chars: chars,
+charsNoSpaces: charsNoSpaces,
+sentences: sentences,
+paragraphs: paragraphs,
+speakingWpm: speakingWpm,
+readingWpm: readingWpm,
+readingSeconds: readSec,
+speakingSeconds: speakSec,
+readingLabel: formatDuration(readSec),
+speakingLabel: formatDuration(speakSec),
+wordsLabel: formatNumber(words),
+charsLabel: formatNumber(chars),
+charsNoSpacesLabel: formatNumber(charsNoSpaces),
+sentencesLabel: formatNumber(sentences),
+paragraphsLabel: formatNumber(paragraphs),
+readingWpmLabel: wpmLabel(readingWpm),
+speakingWpmLabel: wpmLabel(speakingWpm),
+readingNote: MSG.NOTE_AT + readingWpm + MSG.WPM_SUFFIX,
+speakingNote: MSG.NOTE_AT + speakingWpm + MSG.WPM_SUFFIX
+};
+}
+function summaryText(stats) {
+const s = stats || analyzeText("");
+const L = MSG.SUMMARY;
+return [
+L.words + s.wordsLabel,
+L.chars + s.charsLabel,
+L.charsNoSpaces + s.charsNoSpacesLabel,
+L.sentences + s.sentencesLabel,
+L.paragraphs + s.paragraphsLabel,
+L.reading + s.readingLabel + L.open + s.readingNote + L.close,
+L.speaking + s.speakingLabel + L.open + s.speakingNote + L.close
+].join("\n");
+}
+function summaryFileText(stats) {
+return [MSG.DOWNLOAD_TITLE, "", summaryText(stats), "", MSG.DOWNLOAD_FOOTER, ""].join("\n");
+}
+const el = {
+input: document.getElementById("draftInput"),
+exampleBtn: document.getElementById("exampleBtn"),
+speakingWpm: document.getElementById("speakingWpm"),
+speakingWpmValue: document.getElementById("speakingWpmValue"),
+readingWpm: document.getElementById("readingWpm"),
+readingWpmValue: document.getElementById("readingWpmValue"),
+statWords: document.getElementById("statWords"),
+statChars: document.getElementById("statChars"),
+statCharsNoSpaces: document.getElementById("statCharsNoSpaces"),
+statSentences: document.getElementById("statSentences"),
+statParagraphs: document.getElementById("statParagraphs"),
+statReading: document.getElementById("statReading"),
+statSpeaking: document.getElementById("statSpeaking"),
+readingNote: document.getElementById("readingNote"),
+speakingNote: document.getElementById("speakingNote"),
+clearBtn: document.getElementById("clearBtn"),
+copySummaryBtn: document.getElementById("copySummaryBtn"),
+downloadBtn: document.getElementById("downloadBtn"),
+copyStatus: document.getElementById("copyStatus")
+};
+const state = {
+stats: null,
+speakingWpm: LIMITS.SPEAKING_DEFAULT,
+readingWpm: LIMITS.READING_DEFAULT,
+cut: false
+};
+function setStatus(text, kind) {
+el.copyStatus.textContent = text;
+el.copyStatus.className = "status copy-status" + (kind ? " " + kind : "");
+}
+function syncWpm() {
+state.speakingWpm = normalizeSpeakingWpm(el.speakingWpm.value);
+state.readingWpm = normalizeReadingWpm(el.readingWpm.value);
+el.speakingWpm.value = String(state.speakingWpm);
+el.readingWpm.value = String(state.readingWpm);
+el.speakingWpm.setAttribute("aria-valuetext", wpmAria(state.speakingWpm));
+el.readingWpm.setAttribute("aria-valuetext", wpmAria(state.readingWpm));
+el.speakingWpmValue.textContent = wpmLabel(state.speakingWpm);
+el.readingWpmValue.textContent = wpmLabel(state.readingWpm);
+}
+function render() {
+const clamped = clampInputText(el.input.value);
+const stats = analyzeText(clamped.text, { speakingWpm: state.speakingWpm, readingWpm: state.readingWpm });
+state.stats = stats;
+state.cut = clamped.cut;
+el.statWords.textContent = stats.wordsLabel;
+el.statChars.textContent = stats.charsLabel;
+el.statCharsNoSpaces.textContent = stats.charsNoSpacesLabel;
+el.statSentences.textContent = stats.sentencesLabel;
+el.statParagraphs.textContent = stats.paragraphsLabel;
+el.statReading.textContent = stats.readingLabel;
+el.statSpeaking.textContent = stats.speakingLabel;
+el.readingNote.textContent = stats.readingNote;
+el.speakingNote.textContent = stats.speakingNote;
+const hasChars = stats.chars > 0;
+el.clearBtn.disabled = !hasChars;
+el.copySummaryBtn.disabled = !hasChars;
+el.downloadBtn.disabled = !hasChars;
+if (clamped.cut) setStatus(MSG.LIMIT_CUT, "err");
+}
+function fallbackCopy(text) {
+const area = document.createElement("textarea");
+area.value = text;
+area.setAttribute("readonly", "");
+area.style.position = "fixed";
+area.style.top = "0";
+area.style.left = "-9999px";
+area.style.opacity = "0";
+document.body.appendChild(area);
+let ok = false;
+try {
+area.focus();
+area.select();
+ok = document.execCommand("copy");
+} catch (error) {
+ok = false;
+}
+area.remove();
+return ok;
+}
+function copyText(text) {
+if (!text) return;
+function finish(ok) {
+setStatus(ok ? MSG.COPY_OK : MSG.COPY_FAIL, ok ? "ok" : "err");
+}
+function useFallback() {
+finish(fallbackCopy(text));
+}
+if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+try {
+const result = navigator.clipboard.writeText(text);
+if (result && typeof result.then === "function") {
+result.then(function () { finish(true); }, useFallback);
+} else {
+finish(true);
+}
+} catch (error) {
+useFallback();
+}
+return;
+}
+useFallback();
+}
+function downloadSummary() {
+if (!state.stats || state.stats.chars === 0) return;
+try {
+const blob = new Blob([summaryFileText(state.stats)], { type: "text/plain;charset=utf-8" });
+const url = URL.createObjectURL(blob);
+const link = document.createElement("a");
+link.href = url;
+link.download = LIMITS.DOWNLOAD_NAME;
+link.rel = "noopener";
+document.body.appendChild(link);
+link.click();
+link.remove();
+setTimeout(function () { URL.revokeObjectURL(url); }, LIMITS.REVOKE_DELAY_MS);
+setStatus(MSG.DOWNLOAD_OK, "ok");
+} catch (error) {
+setStatus(MSG.DOWNLOAD_FAIL, "err");
+}
+}
+function resetText() {
+if (!state.stats || state.stats.chars === 0) return false;
+el.input.value = "";
+render();
+setStatus(MSG.CLEARED, "");
+el.input.focus();
+return true;
+}
+el.input.addEventListener("input", function () {
+setStatus("", "");
+render();
+});
+el.exampleBtn.addEventListener("click", function () {
+el.input.value = MSG.EXAMPLE_TEXT;
+setStatus("", "");
+render();
+el.input.focus();
+try { el.input.setSelectionRange(0, 0); } catch (error) {   }
+el.input.scrollTop = 0;
+});
+el.clearBtn.addEventListener("click", function () {
+resetText();
+});
+[el.speakingWpm, el.readingWpm].forEach(function (slider) {
+slider.addEventListener("input", function () {
+syncWpm();
+render();
+});
+});
+el.copySummaryBtn.addEventListener("click", function () {
+if (!state.stats || state.stats.chars === 0) return;
+setStatus("", "");
+copyText(summaryText(state.stats));
+});
+el.downloadBtn.addEventListener("click", function () {
+downloadSummary();
+});
+document.addEventListener("keydown", function (event) {
+if (event.key !== "Escape") return;
+const t = event.target;
+if (t === el.input || t === el.speakingWpm || t === el.readingWpm) return;
+resetText();
+});
+el.speakingWpm.value = String(LIMITS.SPEAKING_DEFAULT);
+el.readingWpm.value = String(LIMITS.READING_DEFAULT);
+syncWpm();
+render();
+function applyTheme(theme) {
+document.documentElement.dataset.theme = theme;
+document.getElementById("themeBtn").setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
+document.getElementById("themeLabel").textContent = theme === "dark" ? "Light" : "Dark";
+}
+(function initTheme() {
+var choice = null;
+var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+applyTheme(mq && mq.matches ? "dark" : "light");
+if (mq) {
+var followSystem = function (ev) { if (!choice) applyTheme(ev.matches ? "dark" : "light"); };
+if (mq.addEventListener) mq.addEventListener("change", followSystem);
+else if (mq.addListener) mq.addListener(followSystem);
+}
+document.getElementById("themeBtn").addEventListener("click", function () {
+var current = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+choice = current === "dark" ? "light" : "dark";
+applyTheme(choice);
+});
+})();
+(function hideWebOnlyOnFile() {
+if (location.protocol !== "file:") return;
+document.querySelectorAll("[data-web-only]").forEach(function (node) { node.hidden = true; });
+document.querySelectorAll(".brand, a[data-category]").forEach(function (a) { a.removeAttribute("href"); });
+})();
+</script></body></html>
