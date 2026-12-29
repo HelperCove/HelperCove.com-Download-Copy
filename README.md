@@ -35,7 +35,7 @@ To check all files at once, run `python -I scripts/build_and_stamp.py --dist-rep
 
 ## Funding
 
-Donations only. No ads, no trackers, no paid sponsors.
+Funded by donations and a small number of sponsors. No ads anywhere, and no sponsor content on the tools or main pages. Sponsor logos appear only at the end of the About page and on a separate Sponsors page. No trackers, no affiliate links.
 
 - Ko-fi: <https://ko-fi.com/helpercove>
 - GitHub Sponsors: <https://github.com/sponsors/HelperCove>
