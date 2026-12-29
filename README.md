@@ -1,6 +1,6 @@
 # HelperCove.com — Download Copy (clean, stamped)
 
-Clean, stamped downloads of the free [HelperCove](https://helpercove.com) tools. **Use them offline:** each file is one self-contained page with its security policy inside. This repo holds **122 tool pages and 6 site pages** (home, about, privacy, contact, terms, status).
+Clean, stamped downloads of the free [HelperCove](https://helpercove.com) tools. **Use them offline:** each file is one self-contained page with its security policy inside. This repo holds **122 tool pages and 7 site pages** (home, about, privacy, contact, terms, status, sponsors).
 
 [![Tools](https://img.shields.io/badge/tools-122%20published-brightgreen)](https://helpercove.com/status.html) [![Licence](https://img.shields.io/badge/licence-AGPL--3.0-blue)](LICENSE)
 
@@ -35,7 +35,7 @@ To check all files at once, run `python -I scripts/build_and_stamp.py --dist-rep
 
 ## Funding
 
-Funded by donations and a small number of sponsors. No ads anywhere, and no sponsor content on the tools or main pages. Sponsor logos appear only at the end of the About page and on a separate Sponsors page. No trackers, no affiliate links.
+Funded by donations. There are no sponsors at this time. No ads anywhere, and no sponsor content on the tools or main pages. If HelperCove gets sponsors in the future, their logos would appear only at the end of the About page and on the Sponsors page. No trackers, no affiliate links.
 
 - Ko-fi: <https://ko-fi.com/helpercove>
 - GitHub Sponsors: <https://github.com/sponsors/HelperCove>
