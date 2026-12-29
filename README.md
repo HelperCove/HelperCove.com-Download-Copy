@@ -1,6 +1,6 @@
 # HelperCove.com — Download Copy (clean, stamped)
 
-Clean, stamped downloads of the free [HelperCove](https://helpercove.com) tools. **Use them offline:** each file is one self-contained page with its security policy inside. This repo holds **122 tool pages and 7 site pages** (home, about, privacy, contact, terms, status, sponsors).
+Clean, stamped downloads of the free [HelperCove](https://helpercove.com) tools. **Use them offline:** each file is one self-contained page with its security policy inside. This repo holds **122 tool pages and 16 site pages** (home, about, privacy, contact, terms, status, sponsors, and 9 category pages such as `pdf-tools` and `image-tools`).
 
 [![Tools](https://img.shields.io/badge/tools-122%20published-brightgreen)](https://helpercove.com/status.html) [![Licence](https://img.shields.io/badge/licence-AGPL--3.0-blue)](LICENSE)
 
