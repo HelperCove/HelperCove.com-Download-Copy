@@ -1,28 +1,30 @@
 <!--
 ================================================================================
-ZONE 1: METADATA & AUDIT RECEIPT (HelperCove v2)
-Tool Name:        Audio to Text - Type a Transcript (No AI)
-Tool Slug:        audio-to-text   (AI twin: audio-to-text-ai)
+ZONE 1: METADATA & AUDIT RECEIPT (HelperCove v2) - LOCAL AI TOOL (P1)
+Tool Name:        Audio to Text - Speech Recognition (Local AI)
+Tool Slug:        audio-to-text   (no-AI twin: audio-to-text-no-ai)
 Version:          2.0.0
 License:          GNU AGPL-3.0 (Public Utility - Zero Ads, Zero Tracking)
-Formula/Source:   Own code (AGPL-3.0, same project). File bytes are decoded with the
-                  Web Audio API (decodeAudioData) and played with AudioBufferSourceNode
-                  so playback works under the P0 policy (no media-src). Timestamp
-                  math follows the SubRip (.srt) format HH:MM:SS,mmm. File
-                  downloads use the shared v2 helper HCImg. No speech
-                  recognition, no model, no network.
-CSP profile:      P0 (connect-src 'none')
-Model(s):         none
+Formula/Source:   OpenAI Whisper tiny.en (MIT) via the Xenova/whisper-tiny.en
+                  quantized ONNX files (commit 79fb389fc764e7c395bd330e9531d9d32ada7049),
+                  run by @xenova/transformers 2.17.2 (Apache-2.0) with its bundled
+                  onnxruntime-web 1.14.0 (MIT) wasm backend. Audio is decoded and
+                  resampled to 16 kHz mono with the Web Audio API. Transcript
+                  timestamps use SubRip (.srt) and WebVTT (.vtt) formats. Optional
+                  start/end range; editable segments with split and merge.
+                  Own code (AGPL-3.0, same project). No network except the model files.
+CSP profile:      P1 (local AI: connect-src 'self' and the HelperCove R2 model hosts for model files only)
+Model(s):         whisper-tiny-en-q8-v1  (registry: manifests/models.json)
 Audit Receipt:
-  Builder+Annotator: Freebuff Desktop (claude-sonnet-4-5)  2026-12-24  reports/review/audio-to-text-build.md
+  Builder+Annotator: Freebuff Desktop  2026-12-29  reports/review/audio-to-text-build.md
   Lead:      <model>  <date>  <verdict>  findings n / fixed n / accepted n
   Security:  <model>  <date>  <verdict>  rounds n
-  QA:        <model>  <date>  <verdict>  Big5 PASS  Fallback n/a
+  QA:        <model>  <date>  <verdict>  Big5 PASS  Fallback PASS|FAIL
   Fix rounds: n    Final sign-off: <model> <date>
-SHA-256 (dist):   3c2f343db819f5ca361dba9e615784dd4d11829e1bb7dcea17c4e38498d0e904
+SHA-256 (dist):   cbc0ace294937992840a378d45cd28ec6f1f1960bc6b784f783f3ff5c447ac39
 ================================================================================
 -->
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Audio to Text - Type a Transcript (No AI) - HelperCove v2 (Private, Offline)</title><meta name="description" content="Play a recording, slow it down, loop a section, jump back and insert timestamps while you type the transcript yourself. No AI, no upload, works offline."><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'self' https://pub-5d3dfa4a6dfa419cbe8f46b3ed601a97.r2.dev https://pub-8d7449961dbf4dbd95bd5059d01eaf68.r2.dev; worker-src blob:; media-src blob:;"><meta name="hc-models" content="whisper-tiny-en-q8-v1"><meta name="hc-fallback" content="audio-to-text-no-ai"><title>Audio to Text - Speech Recognition (Local AI) - HelperCove</title><meta name="description" content="Turn English speech into text from audio or video files with a small Whisper model that runs only on your device. Optional start and end range, editable segments, download TXT, SRT or VTT. No upload, no account, works offline once the model is loaded."><style>
 /* ===== ZONE 2 START: CSS (design B "Signs"; shared block + page CSS) ===== */
 :root{color-scheme:light;--bg:#ffffff;--ink:#111111;--muted:#404040;--line:#111111;--link:#0849b8;--accent:#111111;--on-accent:#ffffff;--focus:#0849b8;--logo-wave:#ffffff;--ok:#0d6330;--err:#a8201a;--warn:#9c3d00;--c-pdf:#a8201a;--on-pdf:#ffffff;--c-img:#0849b8;--on-img:#ffffff;--c-av:#0d6330;--on-av:#ffffff;--c-text:#1f1f1f;--on-text:#ffffff;--c-money:#ffc21a;--on-money:#000000;--c-work:#9c3d00;--on-work:#ffffff;--c-home:#005d66;--on-home:#ffffff}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121212;--ink:#ffffff;--muted:#cccccc;--line:#ffffff;--link:#93bbff;--accent:#ffffff;--on-accent:#000000;--focus:#ffc21a;--logo-wave:#000000;--ok:#74dd93;--err:#ff9a92;--warn:#ffc21a;--c-pdf:#ff9a92;--on-pdf:#000000;--c-img:#93bbff;--on-img:#000000;--c-av:#74dd93;--on-av:#000000;--c-text:#e8e8e8;--on-text:#000000;--c-money:#ffc21a;--on-money:#000000;--c-work:#ffa566;--on-work:#000000;--c-home:#63d6e0;--on-home:#000000}}
@@ -115,693 +117,183 @@ details>p{margin:0;padding:0 .9rem .9rem;max-width:68ch}
 .hint{margin:0;font-size:.86rem;color:var(--muted)}
 .privacy-note{margin:14px 0 0;font-size:.88rem;color:var(--muted)}
 @media(max-width:460px){.drop-actions button,.actions button{flex:1 1 100%}}
-.panel{margin-top:14px;border:2px solid var(--line);border-radius:var(--r);padding:12px;display:flex;flex-direction:column;gap:10px}
-.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
-.row label,.row output,.row span{font-size:.92rem;margin-bottom:0}
-.row label{display:inline;font-weight:700}
-.row output{font-weight:800;font-variant-numeric:tabular-nums;min-width:3.2em;text-align:right}
-.row input[type=range]{flex:1 1 120px;min-width:100px}
-.row input[type=number]{width:5.6em}
-.time{font-variant-numeric:tabular-nums;font-weight:700;font-size:.95rem;min-width:4.2em;text-align:center}
-.check{display:inline-flex;align-items:center;gap:.3rem;cursor:pointer;font-weight:600;margin:0}
-.check input{width:1.1rem;height:1.1rem;accent-color:var(--accent)}
-.group-label{font-weight:700}
-.hint kbd{font:inherit;font-weight:700;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:0 .3rem}
+.ai-tag{display:inline-block;font-size:.42em;font-weight:700;border:2px solid currentColor;border-radius:16px;padding:.1em .6em;vertical-align:middle;margin-left:.35em;line-height:1.3}
+#model-box p{margin:0 0 6px}
+#model-box p:last-child{margin-bottom:0}
+progress{width:100%;height:.8rem;accent-color:var(--accent)}
+.range-row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;margin-top:12px}
+.range-row .field{flex:1 1 160px;min-width:0}
+.range-row label{font-size:.92rem;margin-bottom:.2rem}
+.range-actions{display:flex;gap:8px;flex-wrap:wrap}
+.segments{margin-top:14px;border:2px solid var(--line);border-radius:var(--r);padding:12px;display:flex;flex-direction:column;gap:10px}
+.segments h3{margin:0;font-size:1rem}
+.seg-row{border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.seg-times{display:flex;flex-wrap:wrap;gap:10px}
+.seg-times label{display:flex;align-items:center;gap:6px;font-size:.88rem;margin:0;font-weight:700}
+.seg-times input{width:6.5em;min-height:38px}
+.seg-text{min-height:64px;resize:vertical}
+.seg-actions{display:flex;flex-wrap:wrap;gap:8px}
+.seg-actions button{min-height:38px;padding:.35rem .8rem;font-size:.9rem}
 /* ===== ZONE 2 END ===== */
-</style></head><body class="tool hue-av"><a class="skip" href="#main">Skip to content</a><header class="head"><div class="wrap"><a class="brand" href="index.html"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" rx="7" fill="currentColor"/><path d="M7 21c3-8 7-8 9-2s6 6 9-3" fill="none" stroke="var(--logo-wave)" stroke-width="3" stroke-linecap="round"/></svg><span>HelperCove</span></a><nav aria-label="Site" data-web-only><a href="index.html">All tools</a></nav><button type="button" id="themeBtn" aria-label="Switch to dark theme"><span id="themeLabel">Dark</span></button></div></header><main id="main" tabindex="-1"><div class="band"><div class="wrap"><p><a href="index.html#av">Audio and video</a></p><h1>Audio to Text - Type a Transcript</h1><p>No AI: this helps you type a transcript yourself; it does not turn speech into text for you.</p></div></div><div class="wrap"><section class="stage two" id="toolCard" aria-labelledby="toolHeading"><h2 id="toolHeading" class="sr">Audio player and transcript typing workspace</h2><div class="controls"><div class="drop" id="dropzone" tabindex="0" role="group" aria-label="Drop an audio file here or press Enter to choose a file"><strong>Drop an audio file here or choose a file</strong><span class="drop-hint">MP3, WAV, M4A or OGG, up to 100 MB and 1 hour. Files stay on this device.</span><div class="drop-actions"><button type="button" id="chooseBtn">Choose audio</button><button type="button" id="resetBtn">Reset</button></div><input type="file" id="fileInput" class="sr" accept="audio/mpeg,audio/mp3,audio/wav,audio/x-wav,audio/mp4,audio/m4a,audio/ogg,audio/aac,.mp3,.wav,.m4a,.ogg,.oga" tabindex="-1" aria-hidden="true"><p class="file-meta" id="fileMeta" hidden></p></div><p class="status" id="status-msg" role="status" aria-live="polite">Choose an audio file to start.</p><div class="panel" aria-label="Playback controls"><div class="row"><button type="button" id="playBtn" disabled>Play</button><span class="time" id="timeNow" aria-live="off">0:00</span><input type="range" id="seekRange" min="0" max="0" step="0.1" value="0" aria-label="Seek position" disabled><span class="time" id="timeDur">0:00</span></div><div class="row"><label for="speedRange">Speed</label><input type="range" id="speedRange" min="0.25" max="2" step="0.05" value="1" aria-label="Playback speed"><output id="speedOut" for="speedRange">1x</output><label for="jumpInput">Jump back (seconds)</label><input type="number" id="jumpInput" min="1" max="30" step="1" value="5" inputmode="numeric"><button type="button" id="jumpBackBtn" disabled>Jump back</button></div><div class="row"><span class="group-label">Loop a section</span><label class="check"><input type="checkbox" id="loopCheck" disabled> Loop on</label><label for="loopAInput">A</label><input type="text" id="loopAInput" placeholder="0:00" value="0:00" aria-label="Loop start time, minutes:seconds"><button type="button" id="setABtn" disabled>Set A</button><label for="loopBInput">B</label><input type="text" id="loopBInput" placeholder="0:10" value="0:00" aria-label="Loop end time, minutes:seconds"><button type="button" id="setBBtn" disabled>Set B</button></div><p class="hint">Shortcuts while you are not typing: <kbd>Space</kbd> play or pause, <kbd>J</kbd> or <kbd>&larr;</kbd> jump back, <kbd>T</kbd> insert a timestamp. Inside the text box, <kbd>Ctrl</kbd>+<kbd>Enter</kbd> inserts a timestamp.</p></div></div><div class="controls"><div class="text-panel"><label for="textArea">Transcript</label><textarea id="textArea" rows="12" spellcheck="true" placeholder="Type what you hear here. Start a line with a timestamp such as [0:12] when a new cue begins, or use Insert timestamp."></textarea><p class="meta" id="wordCount" aria-live="polite">0 words &middot; 0 characters</p><div class="actions"><button type="button" id="insertTsBtn" disabled>Insert timestamp</button><button type="button" id="copyBtn">Copy text</button><button type="button" class="btn-main" id="run-btn">Download .txt</button><button type="button" id="srtBtn">Download .srt</button><button type="button" id="clearTextBtn">Clear text</button></div></div><p class="privacy-note"><strong>Local only.</strong> The recording is decoded and played by your browser. Your transcript stays in this tab. The page's security policy blocks every network connection.</p></div></section><div class="keep" data-web-only><div><h2>Keep a copy</h2><p>One file. Works without internet.</p><p class="note">Running v2.0.0 — check helpercove.com for updates.</p></div><div class="get"><a class="pill" href="audio-to-text.html" download="helpercove-audio-to-text.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>Download this tool</a><a class="inspect" href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/src/audio-to-text.html" rel="noopener noreferrer">Inspect Annotated Source</a></div></div><section class="prose" aria-label="How to use this tool"><p>Open a recording, slow it down, loop a hard section, jump back a few seconds and insert timestamps while you type what you hear. Then copy or download the text as .txt or .srt.</p><p>100% on your device. Nothing is uploaded. No ads. No tracking. Works offline.</p><p>Need automatic transcription? <a href="audio-to-text-ai.html" data-home>Open the AI version</a> (it downloads a small speech-recognition model once). This page never loads a model.</p><h2>How to use this tool</h2><ol><li><strong>Open a recording.</strong> Drop an MP3, WAV, M4A or OGG file in, or choose a file. The audio is decoded by your browser and never uploaded.</li><li><strong>Play at your pace.</strong> Use the Speed slider from 0.25x to 2x. Press <strong>J</strong> (or <strong>&larr;</strong>) or the <strong>Jump back</strong> button to replay the last few seconds. Set the step from 1 to 30 seconds.</li><li><strong>Loop a hard part.</strong> Set <strong>A</strong> and <strong>B</strong> at the current time (or type times like <code>1:05</code>), then tick <strong>Loop on</strong>. Playback jumps back to A each time it reaches B.</li><li><strong>Type and stamp.</strong> Type what you hear. Use <strong>Insert timestamp</strong> or <strong>T</strong> to add the current time, like <code>[1:05]</code>, at the cursor.</li><li><strong>Save your work.</strong><strong>Copy text</strong>, <strong>Download .txt</strong> for the plain transcript, or <strong>Download .srt</strong> for subtitles built from the timestamp lines.</li></ol><h2>How the .srt file is built</h2><p>Each line that starts with a timestamp like <code>[1:05]</code> or <code>[1:05:20]</code> starts a subtitle cue. Lines below it belong to the same cue, and a blank line ends the cue. A cue runs until the next timestamp; the last cue lasts 3 seconds (or stops at the end of the audio). Text before the first timestamp becomes a cue that starts at 0:00.</p><h2>Size and memory limits</h2><p>This page accepts files up to 100 MB and recordings up to 1 hour long. The browser keeps the decoded sound in memory while the page is open: roughly 0.35 MB per second for stereo audio. On a phone, short recordings under about 20 minutes work best.</p><h2>What this tool does not do</h2><p>This page does not recognise speech. It has no AI model and does not turn audio into text. It is a clear player and a clean typing box for people who write transcripts by hand. If you want automatic transcription, use the <a href="audio-to-text-ai.html" data-home>AI version</a>.</p></section></div></main><footer class="foot"><div class="wrap"><p><a href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/audit/audio-to-text/AUDIT.md" rel="noopener noreferrer">View Audit Ledger</a></p><details><summary>Verify privacy</summary><p>Press <strong>F12</strong> &rarr; open the <strong>Network</strong> tab &rarr; use this tool &rarr; confirm <strong>0 requests</strong> are made. The page sets <code>connect-src 'none'</code> in its Content Security Policy, so the browser blocks any network call. You can also disconnect Wi-Fi and run it offline.</p></details><details><summary>Support HelperCove (optional, no ads)</summary><p>This tool is free public utility software. If it saved you time, you can support ongoing audits on GitHub Sponsors or Ko-fi. No popups, no account walls.</p></details></div></footer><script>
+</style></head><body class="tool hue-av"><a class="skip" href="#main">Skip to content</a><header class="head"><div class="wrap"><a class="brand" href="index.html"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" rx="7" fill="currentColor"/><path d="M7 21c3-8 7-8 9-2s6 6 9-3" fill="none" stroke="var(--logo-wave)" stroke-width="3" stroke-linecap="round"/></svg><span>HelperCove</span></a><nav aria-label="Site" data-web-only><a href="index.html">All tools</a></nav><button type="button" id="themeBtn" aria-label="Switch to dark theme"><span id="themeLabel">Dark</span></button></div></header><main id="main" tabindex="-1"><div class="band"><div class="wrap"><p><a href="index.html#av">Audio and video</a></p><h1>Audio to Text - Speech Recognition <span class="ai-tag">local AI</span></h1><p>Local AI: a small English speech model turns your recording into text on this device. Nothing is uploaded.</p></div></div><div class="wrap"><section class="stage" id="toolCard" aria-labelledby="toolHeading"><h2 id="toolHeading" class="sr">Speech to text workspace</h2><div class="controls" id="model-box" aria-label="AI model information"><p><strong id="model-name">Whisper tiny.en (English, quantized ONNX)</strong> &middot; <span id="model-size"></span> &middot; licence <span id="model-licence"></span></p><p class="note" id="model-quality"></p><p class="note" id="model-ram"></p><p class="note">Runs only on your device. Nothing is uploaded. The model files are fetched from HelperCove's model host, and only after you click the button.</p><p class="note">Speed on a normal laptop CPU: about 4 seconds for 10 seconds of clear speech (about 0.4 times real time).</p><div class="actions"><button type="button" id="model-load-btn">Download model and enable AI</button><button type="button" id="model-cancel-btn" hidden>Cancel download</button></div><progress id="model-progress" max="100" value="0" aria-label="Model download progress" hidden></progress><p class="note"><a id="fallback-link" href="audio-to-text-no-ai.html" data-home>Prefer no AI? Type the transcript yourself with the no-AI version.</a></p></div><div class="controls"><div class="drop" id="dropzone" tabindex="0" role="group" aria-label="Drop an audio or video file here or press Enter to choose a file"><strong>Drop an audio or video file here or choose a file</strong><span class="drop-hint">MP3, WAV, M4A, OGG, FLAC, AAC, Opus, MP4, WebM, MOV or MKV (sound track only), up to 500 MB and 60 minutes. Files stay on this device.</span><div class="drop-actions"><button type="button" id="chooseBtn">Choose audio or video</button></div><input type="file" id="fileInput" class="sr" accept="audio/*,video/*,.mp3,.wav,.m4a,.ogg,.oga,.flac,.aac,.opus,.mp4,.m4v,.mov,.webm,.mkv" tabindex="-1" aria-hidden="true"><p class="file-meta" id="fileMeta" hidden></p></div><p class="status" id="status-msg" role="status" aria-live="polite">Load an audio or video file, then click Download model and enable AI.</p><div class="range-row" aria-label="Optional start and end range"><div class="field"><label for="rangeStart">Start (optional)</label><input type="text" id="rangeStart" inputmode="decimal" placeholder="0:00" autocomplete="off" aria-describedby="rangeHint"></div><div class="field"><label for="rangeEnd">End (optional)</label><input type="text" id="rangeEnd" inputmode="decimal" placeholder="whole file" autocomplete="off" aria-describedby="rangeHint"></div><div class="range-actions"><button type="button" id="fullRangeBtn">Use full recording</button></div></div><p class="hint" id="rangeHint">Optional: type a start and end time (seconds, or m:ss / h:mm:ss) to transcribe only that part. Leave both empty for the whole file. Timestamps stay in the original recording's time.</p><div class="actions"><button type="button" class="btn-main" id="run-btn">Transcribe audio</button><button type="button" id="cancelRunBtn" hidden>Cancel transcription</button><button type="button" id="resetBtn">Reset</button></div><progress id="runProgress" max="100" value="0" aria-label="Transcription progress" hidden></progress><div class="text-panel"><label for="tool-input">Transcript (you can edit it here)</label><textarea id="tool-input" rows="12" spellcheck="true" placeholder="Recognised text with timestamps appears here. Fix any words you like, then copy or download."></textarea><p class="meta" id="wordCount" aria-live="polite">0 words &middot; 0 characters</p><p class="meta" id="speedNote" hidden></p><div class="actions"><button type="button" id="copyBtn">Copy text</button><button type="button" id="downloadTxtBtn">Download .txt</button><button type="button" id="downloadSrtBtn">Download .srt</button><button type="button" id="downloadVttBtn">Download .vtt</button></div><p class="hint">Each recognised segment starts with a timestamp like [0:05]. Edit words in the box, or use the segment list below to change times, split a segment or merge it with the next. The .srt and .vtt files use the same cues.</p><div class="segments" id="segments" aria-label="Editable segments"><h3>Segments (times are approximate)</h3><p class="hint" id="segEmpty">Transcribe a recording to get timed segments. Change a start or end time in seconds, edit the text, split one segment into two, or merge a segment with the next.</p><div id="segmentList"></div><p class="meta" id="segmentStatus" aria-live="polite"></p></div></div><p class="privacy-note"><strong>Local only.</strong> The audio is decoded, resampled and transcribed inside this tab by the model. Nothing is uploaded. The page's security policy allows requests only to the model files listed in its manifest, from HelperCove's model host.</p></div></section><div class="keep" data-web-only><div><h2>Keep a copy</h2><p>The AI version needs its model files from the HelperCove model host. You can download the no-AI version.</p><p class="note">Running v2.0.0 — check helpercove.com for updates.</p></div><div class="get"><a class="pill" href="audio-to-text-no-ai.html" data-home download="helpercove-audio-to-text-no-ai.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>Download the no-AI version</a><a class="inspect" href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/src/audio-to-text.html" rel="noopener noreferrer">Inspect Annotated Source</a></div></div><section class="prose" aria-label="How to use this tool"><p>Load an audio recording or a video file (the sound track is used) and a small Whisper model turns English speech into text on your device. Supported inputs include MP3, WAV, M4A, OGG, FLAC, AAC, Opus, MP4, WebM, MOV and MKV. English speech only. You get text with timestamps, editable segments, and Download .txt, .srt and .vtt.</p><p>No account, no ads, no tracking. Prefer to type the transcript yourself? <a href="audio-to-text-no-ai.html" data-home>Use the no-AI version</a>, which never loads a model. It is a typing aid with a player; it does not transcribe speech.</p><h2>How to use this tool</h2><ol><li><strong>Download the model once.</strong> Click <strong>Download model and enable AI</strong>. The page fetches the 60 MB model and engine files from HelperCove's model host, checks each file's checksum, and starts the engine on your device. You can cancel at any time.</li><li><strong>Load a recording.</strong> Drop an audio or video file in, or choose a file. The browser decodes the sound locally and resamples it to 16 kHz mono. Video files use their sound track only.</li><li><strong>Optional range.</strong> Type a start and end time in the range boxes to transcribe only part of the file, or leave them empty for the whole recording. Timestamps keep the original recording's times.</li><li><strong>Transcribe.</strong> Click <strong>Transcribe audio</strong>. Long files are processed in 2-minute parts so memory stays flat; the progress bar shows each part. Cancel stops the work right away.</li><li><strong>Check and edit.</strong> Fix words in the text box, or use the segment list to change start and end times, <strong>Split</strong> one segment into two, or <strong>Merge next</strong> to join two segments. The text box and all downloads follow your edits.</li><li><strong>Save.</strong> Use <strong>Copy text</strong>, <strong>Download .txt</strong>, <strong>Download .srt</strong> for SubRip subtitles, or <strong>Download .vtt</strong> for WebVTT subtitles.</li></ol><h2>What this model is good at, and what it is not</h2><ul><li><strong>Good:</strong> clear English speech, quiet room, one or two speakers, ordinary pace.</li><li><strong>Weak:</strong> heavy background noise, music, strong accents, overlapping speakers, and any language other than English. Whisper can also invent plausible words for silence or noise; always check the text.</li><li><strong>Timestamps:</strong> start and end times come from the model and are approximate (about a second or so). Check them before you use the subtitles. Splitting a segment sets the split at the middle of its time and at the nearest word boundary.</li><li><strong>English only:</strong> only the English model is shipped on this page.</li><li><strong>Video:</strong> only the sound track is decoded. A video file works when this browser can decode its audio codec; some MOV, MKV and FLAC files may not decode.</li></ul><h2>Limits and memory</h2><p>The file limit is 500 MB and the recording limit is 60 minutes. A longer recording is refused with a clear message before any transcription starts; use the start and end range boxes to transcribe a part, or split it into shorter files. The audio is held in memory while the page is open: 60 minutes is about 230 MB as 16 kHz mono samples, and decoding a large file can need more memory for a short time. The model needs about 1 GB of free memory on the device. To transcribe a long talk, use the range boxes or split it into shorter files.</p><h2>Privacy and offline use</h2><p>This page has no server and no analytics. Before any model file is used, its size and SHA-256 checksum are checked against the page's own model list. If a file is missing or does not match, the page refuses to use it and points you to the <a href="audio-to-text-no-ai.html" data-home>no-AI version</a>. After the model files are loaded, the browser makes no network requests and you can work offline. The model is not kept between visits; each new visit downloads it again from HelperCove's model host.</p></section></div></main><footer class="foot"><div class="wrap"><p><a href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/audit/audio-to-text/AUDIT.md" rel="noopener noreferrer">View Audit Ledger</a></p><details><summary>Verify privacy</summary><p>This page may request only its own model files (listed in the model box above) from HelperCove's model host. Press <strong>F12</strong> &rarr; <strong>Network</strong> to confirm. Your audio and text never leave your device.</p></details><details><summary>Support HelperCove (optional, no ads)</summary><p>This tool is free public utility software. If it saved you time, you can support ongoing audits on GitHub Sponsors or Ko-fi. No popups, no account walls.</p></details></div></footer><script>
 "use strict";
-const HCImg = (() => {
-"use strict";
-const MiB = 1024 * 1024;
-const LIMITS = Object.freeze({
-maxFileBytes: 50 * MiB,
-maxPixels: 64000000,
-maxCanvasSide: 16384,
-maxCanvasArea: 16700000,
-maxBatchBytes: 256 * MiB,
-maxBatchFiles: 300
-});
-const MIME = Object.freeze({
-jpeg: "image/jpeg", jpg: "image/jpeg", png: "image/png", webp: "image/webp",
-avif: "image/avif", bmp: "image/bmp", gif: "image/gif", ico: "image/x-icon"
-});
-const EXT = Object.freeze({
-jpeg: "jpg", jpg: "jpg", png: "png", webp: "webp", avif: "avif", bmp: "bmp", gif: "gif", ico: "ico"
-});
-const FALLBACK = Object.freeze({ avif: "WebP, JPEG, or PNG", jpeg: "PNG or WebP", webp: "JPEG or PNG" });
-function fail(message, code) {
-const error = new Error(message);
-error.userMessage = message;
-if (code) error.code = code;
-return error;
-}
-function messageOf(error, fallback) {
-if (error && typeof error.userMessage === "string" && error.userMessage) return error.userMessage;
-if (error && typeof error.message === "string" && error.message) return error.message;
-return fallback || "Something went wrong.";
-}
-function nextTick() { return new Promise(function (resolve) { setTimeout(resolve, 0); }); }
-const MEMORY_BUDGET = 256 * MiB;
-let liveBytes = 0;
-const canvasBytes = new WeakMap();
-function reserveBytes(bytes) {
-const n = Math.ceil(Number(bytes) || 0);
-if (n <= 0) return 0;
-if (liveBytes + n > MEMORY_BUDGET) {
-throw fail("Not enough working memory left: this job allows 256 MB of decoded images, canvases and saved outputs at once. Use smaller images or a smaller output size, or clear finished files first.", "memory");
-}
-liveBytes += n;
-return n;
-}
-function releaseBytes(bytes) {
-const n = Math.ceil(Number(bytes) || 0);
-if (n <= 0) return;
-liveBytes = Math.max(0, liveBytes - n);
-}
-function memoryUsed() { return liveBytes; }
-function memoryRemaining() { return Math.max(0, MEMORY_BUDGET - liveBytes); }
-function canon(format) {
-const key = String(format || "").toLowerCase();
-if (key === "jpg") return "jpeg";
-return Object.prototype.hasOwnProperty.call(MIME, key) ? key : "";
-}
-function mimeOf(format) { const key = canon(format); return key ? MIME[key] : null; }
-function extOfFormat(format) { const key = canon(format); return key ? EXT[key] : ""; }
-function labelOf(format) {
-const key = canon(format);
-return key === "jpeg" ? "JPEG" : key === "png" ? "PNG" : key === "webp" ? "WebP" : key === "avif" ? "AVIF" : key === "gif" ? "GIF" : key === "bmp" ? "BMP" : key === "ico" ? "ICO" : String(format || "image");
-}
-function unsupportedHint(format) {
-const key = canon(format);
-return "This browser cannot encode " + labelOf(key) + " images natively here. Choose " + (FALLBACK[key] || "another format") + " instead.";
-}
-function formatBytes(bytes) {
-const value = Number(bytes);
-if (!isFinite(value)) return "0 B";
-const sign = value < 0 ? "-" : "";
-const abs = Math.abs(value);
-if (abs < 1024) return sign + Math.round(abs) + " B";
-const kb = abs / 1024;
-if (kb < 1024) return sign + (kb < 100 ? kb.toFixed(1) : Math.round(kb)) + " KB";
-const mb = kb / 1024;
-if (mb < 1024) return sign + mb.toFixed(1) + " MB";
-return sign + (mb / 1024).toFixed(2) + " GB";
-}
-function extOf(name) {
-const base = String(name == null ? "" : name).split(/[\\/]/).pop();
-const dot = base.lastIndexOf(".");
-return dot > 0 ? base.slice(dot + 1).toLowerCase() : "";
-}
-function baseName(name, fallback) {
-let base = String(name == null ? "" : name).split(/[\\/]/).pop();
-const dot = base.lastIndexOf(".");
-if (dot > 0) base = base.slice(0, dot);
-return base || (fallback || "image");
-}
-function sanitizePart(text) {
-return String(text == null ? "" : text)
-.replace(/[\\/:*?"<>|\u0000-\u001f\u007f]+/g, "-")
-.replace(/\s+/g, " ")
-.trim()
-.replace(/^\.+/, "")
-.replace(/[. ]+$/g, "");
-}
-function sanitizeFileName(name, fallback) {
-const clean = sanitizePart(name);
-return (clean || fallback || "download.bin").slice(0, 140);
-}
-function sanitizeSuffix(value) {
-return String(value == null ? "" : value)
-.replace(/[\\/:*?"<>|\u0000-\u001f\u007f]+/g, "-")
-.replace(/\s+/g, " ")
-.replace(/[. -]+$/g, "")
-.trim();
-}
-function asciiBaseName(name, fallback) {
-const base = baseName(name, "").replace(/[^A-Za-z0-9-]+/g, "-").replace(/-+/g, "-").replace(/^-+|-+$/g, "");
-return base || (fallback || "image");
-}
-function outputName(originalName, suffix, format) {
-const base = sanitizePart(baseName(originalName)) || "image";
-return base + sanitizeSuffix(suffix) + "." + extOfFormat(format);
-}
-function uniqueNames(names) {
-const seen = Object.create(null);
-return (names || []).map(function (raw) {
-const name = String(raw);
-const key = name.toLowerCase();
-if (!seen[key]) { seen[key] = 1; return name; }
-const dot = name.lastIndexOf(".");
-const stem = dot > 0 ? name.slice(0, dot) : name;
-const ext = dot > 0 ? name.slice(dot) : "";
-let count = seen[key];
-let candidate;
-do { count += 1; candidate = stem + " (" + count + ")" + ext; } while (seen[candidate.toLowerCase()]);
-seen[key] = count;
-seen[candidate.toLowerCase()] = 1;
-return candidate;
-});
-}
-function uniqueName(name, used) {
-let candidate = String(name);
-if (!used.has(candidate.toLowerCase())) { used.add(candidate.toLowerCase()); return candidate; }
-const dot = candidate.lastIndexOf(".");
-const stem = dot > 0 ? candidate.slice(0, dot) : candidate;
-const ext = dot > 0 ? candidate.slice(dot) : "";
-let n = 2;
-candidate = stem + "-" + n + ext;
-while (used.has(candidate.toLowerCase())) { n += 1; candidate = stem + "-" + n + ext; }
-used.add(candidate.toLowerCase());
-return candidate;
-}
-function stamp(date) {
-const d = date instanceof Date ? date : new Date();
-const pad = function (n, len) { let s = String(n); while (s.length < len) s = "0" + s; return s; };
-return String(d.getFullYear()) + pad(d.getMonth() + 1, 2) + pad(d.getDate(), 2) + "-" + pad(d.getHours(), 2) + pad(d.getMinutes(), 2);
-}
-function stampedName(prefix, ext, date) {
-return sanitizeFileName(prefix, "helpercove") + "-" + stamp(date) + "." + String(ext || "bin").replace(/^\.+/, "");
-}
-function sniff(input) {
-if (!input) return null;
-const b = input instanceof Uint8Array ? input : new Uint8Array(input);
-if (b.length >= 8 && b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4E && b[3] === 0x47 && b[4] === 0x0D && b[5] === 0x0A && b[6] === 0x1A && b[7] === 0x0A) return "png";
-if (b.length >= 3 && b[0] === 0xFF && b[1] === 0xD8 && b[2] === 0xFF) return "jpeg";
-if (b.length >= 6 && b[0] === 0x47 && b[1] === 0x49 && b[2] === 0x46 && b[3] === 0x38 && (b[4] === 0x37 || b[4] === 0x39) && b[5] === 0x61) return "gif";
-if (b.length >= 2 && b[0] === 0x42 && b[1] === 0x4D) return "bmp";
-if (b.length >= 12 && b[0] === 0x52 && b[1] === 0x49 && b[2] === 0x46 && b[3] === 0x46 && b[8] === 0x57 && b[9] === 0x45 && b[10] === 0x42 && b[11] === 0x50) return "webp";
-if (b.length >= 6 && b[0] === 0x00 && b[1] === 0x00 && b[2] === 0x01 && b[3] === 0x00 && (b[4] !== 0 || b[5] !== 0)) return "ico";
-if (b.length >= 12 && b[4] === 0x66 && b[5] === 0x74 && b[6] === 0x79 && b[7] === 0x70) {
-const stop = Math.min(b.length, 64);
-for (let off = 8; off + 4 <= stop; off += (off === 8 ? 8 : 4)) {
-if (b[off] === 0x61 && b[off + 1] === 0x76 && b[off + 2] === 0x69 && (b[off + 3] === 0x66 || b[off + 3] === 0x73)) return "avif";
-}
-}
-return null;
-}
-function probeAvif(b) {
-if (b.length < 16) return null;
-const view = new DataView(b.buffer, b.byteOffset, b.byteLength);
-let steps = 0;
-function scan(start, end, depth) {
-if (depth > 8) return null;
-let pos = start;
-while (pos + 8 <= end && steps < 20000) {
-steps += 1;
-let size = view.getUint32(pos, false);
-const type = String.fromCharCode(b[pos + 4], b[pos + 5], b[pos + 6], b[pos + 7]);
-let header = 8;
-if (size === 1) {
-if (pos + 16 > end) break;
-const hi = view.getUint32(pos + 8, false);
-size = hi * 4294967296 + view.getUint32(pos + 12, false);
-header = 16;
-} else if (size === 0) {
-size = end - pos;
-}
-if (size < header || pos + size > end) break;
-const cs = pos + header, ce = pos + size;
-if (type === "ispe") {
-if (ce - cs >= 12) {
-const w = view.getUint32(cs + 4, false), h = view.getUint32(cs + 8, false);
-if (w > 0 && h > 0) return { width: w, height: h };
-}
-} else if (type === "meta") {
-if (cs + 4 <= ce) { const found = scan(cs + 4, ce, depth + 1); if (found) return found; }
-} else if (type === "iprp" || type === "ipco") {
-const found = scan(cs, ce, depth + 1);
-if (found) return found;
-}
-pos = ce;
-}
-return null;
-}
-return scan(0, b.length, 0);
-}
-function probeDimensions(input) {
-if (!input) return null;
-const b = input instanceof Uint8Array ? input : new Uint8Array(input);
-const view = function () { return new DataView(b.buffer, b.byteOffset, b.byteLength); };
-if (b.length >= 24 && b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4E && b[3] === 0x47) {
-const v = view();
-return { width: v.getUint32(16, false), height: v.getUint32(20, false) };
-}
-if (b.length >= 10 && b[0] === 0x47 && b[1] === 0x49 && b[2] === 0x46 && b[3] === 0x38) {
-return { width: b[6] | (b[7] << 8), height: b[8] | (b[9] << 8) };
-}
-if (b.length >= 26 && b[0] === 0x42 && b[1] === 0x4D) {
-const v = view();
-return { width: Math.abs(v.getInt32(18, true)), height: Math.abs(v.getInt32(22, true)) };
-}
-if (b.length >= 4 && b[0] === 0xFF && b[1] === 0xD8) {
-let i = 2;
-while (i + 9 < b.length) {
-if (b[i] !== 0xFF) { i += 1; continue; }
-let m = b[i + 1];
-while (m === 0xFF && i + 2 < b.length) { i += 1; m = b[i + 1]; }
-if (m === 0xD8 || m === 0x01 || (m >= 0xD0 && m <= 0xD7)) { i += 2; continue; }
-if (m === 0xD9 || m === 0xDA) break;
-if (i + 3 >= b.length) break;
-const len = (b[i + 2] << 8) | b[i + 3];
-if (len < 2) break;
-if (m >= 0xC0 && m <= 0xCF && m !== 0xC4 && m !== 0xC8 && m !== 0xCC && i + 8 < b.length) {
-return { width: (b[i + 7] << 8) | b[i + 8], height: (b[i + 5] << 8) | b[i + 6] };
-}
-i += 2 + len;
-}
-return null;
-}
-if (b.length >= 30 && b[0] === 0x52 && b[1] === 0x49 && b[2] === 0x46 && b[3] === 0x46 && b[8] === 0x57 && b[9] === 0x45 && b[10] === 0x42 && b[11] === 0x50) {
-const fourcc = String.fromCharCode(b[12], b[13], b[14], b[15]);
-if (fourcc === "VP8X") return { width: 1 + (b[24] | (b[25] << 8) | (b[26] << 16)), height: 1 + (b[27] | (b[28] << 8) | (b[29] << 16)) };
-if (fourcc === "VP8 ") return { width: (b[26] | (b[27] << 8)) & 0x3FFF, height: (b[28] | (b[29] << 8)) & 0x3FFF };
-if (fourcc === "VP8L" && b[20] === 0x2F) {
-const bits = (b[21] | (b[22] << 8) | (b[23] << 16) | (b[24] << 24)) >>> 0;
-return { width: (bits & 0x3FFF) + 1, height: ((bits >>> 14) & 0x3FFF) + 1 };
-}
-return null;
-}
-if (b.length >= 22 && b[0] === 0x00 && b[1] === 0x00 && b[2] === 0x01 && b[3] === 0x00) {
-const count = b[4] | (b[5] << 8);
-if (!count) return null;
-return { width: b[6] === 0 ? 256 : b[6], height: b[7] === 0 ? 256 : b[7] };
-}
-if (b.length >= 12 && b[4] === 0x66 && b[5] === 0x74 && b[6] === 0x79 && b[7] === 0x70) {
-return probeAvif(b);
-}
-return null;
-}
-function looksLikeMarkup(b) {
-if (!b || !b.length) return false;
-let i = 0;
-while (i < b.length && i < 64 && (b[i] === 0x20 || b[i] === 0x09 || b[i] === 0x0A || b[i] === 0x0D)) i += 1;
-if (i >= b.length || b[i] !== 0x3C) return false;
-const rest = String.fromCharCode.apply(null, Array.prototype.slice.call(b, i, Math.min(b.length, i + 16))).toLowerCase();
-return rest.indexOf("<svg") === 0 || rest.indexOf("<?xml") === 0 || rest.indexOf("<!doctype") === 0 || rest.indexOf("<!--") === 0 || rest.indexOf("<html") === 0;
-}
-function makeHandle(image, width, height, name, size, type, close) {
-return { image: image, width: width, height: height, name: name, size: size, type: type, close: close };
-}
-function checkFile(file, opts) {
-opts = opts || {};
-if (!file) return { ok: false, error: "Choose an image first." };
-const maxBytes = Math.min(Number(opts.maxBytes) > 0 ? Number(opts.maxBytes) : LIMITS.maxFileBytes, LIMITS.maxFileBytes);
-const size = Number(file.size);
-if (!isFinite(size) || size <= 0) return { ok: false, error: "That file is empty. Choose another image." };
-if (size > maxBytes) return { ok: false, error: "That image is over " + Math.round(maxBytes / MiB) + " MB. Choose a smaller file." };
-return { ok: true };
-}
-const DEFAULT_ALLOWED = ["jpeg", "png", "webp", "gif", "bmp", "avif", "ico"];
-const HEADER_START_BYTES = 262144;
-const HEADER_MAX_BYTES = 4 * 1024 * 1024;
-async function readHead(file, length) {
-return new Uint8Array(await file.slice(0, Math.min(Number(file.size) || 0, length)).arrayBuffer());
-}
-async function load(file, opts) {
-opts = opts || {};
-const basic = checkFile(file, opts);
-if (!basic.ok) throw fail(basic.error, "bad-file");
-const maxPixels = Math.min(Number(opts.maxPixels) > 0 ? Number(opts.maxPixels) : LIMITS.maxPixels, LIMITS.maxPixels);
-const name = String(file.name || "image");
-const size = Number(file.size) || 0;
-const type = String(file.type || "");
-const allowed = (Array.isArray(opts.allowed) && opts.allowed.length ? opts.allowed : DEFAULT_ALLOWED)
-.map(canon).filter(Boolean);
-if (type.toLowerCase() === "image/svg+xml") throw fail("SVG files are not supported here. Choose a raster image such as JPG, PNG or WebP.", "unsupported-format");
-let head = null;
-try { head = await readHead(file, HEADER_START_BYTES); } catch (e) { head = null; }
-if (!head || !head.length) throw fail("That file is empty. Choose another image.", "bad-file");
-if (looksLikeMarkup(head)) throw fail("SVG and XML files are not supported here. Choose a raster image such as JPG, PNG or WebP.", "unsupported-format");
-const format = sniff(head);
-if (!format) throw fail("This file is not a supported image. Its contents do not match any accepted image format.", "bad-signature");
-if (allowed.indexOf(format) === -1) {
-throw fail(labelOf(format) + " files are not accepted here. Choose " + allowed.map(labelOf).join(", ") + ".", "unsupported-format");
-}
-let dims = probeDimensions(head);
-let readSize = HEADER_START_BYTES;
-while ((!dims || !(dims.width > 0) || !(dims.height > 0)) && (format === "jpeg" || format === "avif") && readSize < HEADER_MAX_BYTES && readSize < size) {
-readSize = Math.min(HEADER_MAX_BYTES, readSize * 4);
-try { head = await readHead(file, readSize); } catch (e) { break; }
-dims = probeDimensions(head);
-}
-head = null;
-if (!dims || !isFinite(dims.width) || !isFinite(dims.height) || !(dims.width > 0) || !(dims.height > 0)) {
-throw fail("Could not read the image size from the file header. The file may be damaged or not a real " + labelOf(format) + " image.", "dimensions");
-}
-if (dims.width > 1000000 || dims.height > 1000000) {
-throw fail("The image header reports an impossible size (" + dims.width + " \u00d7 " + dims.height + "). The file may be damaged.", "dimensions");
-}
-if (dims.width * dims.height > maxPixels) {
-const mp = Math.round(dims.width * dims.height / 100000) / 10;
-throw fail("This image is " + dims.width + " \u00d7 " + dims.height + " (" + mp + " MP), over the " + Math.round(maxPixels / 10000) / 100 + " MP limit for this browser tool. Resize or compress it first.", "too-large");
-}
-let held = reserveBytes(dims.width * dims.height * 4);
-let released = false;
-let bitmap = null;
-let element = null;
-let url = "";
-const releaseHeld = function () { if (!released) { released = true; releaseBytes(held); held = 0; } };
-const close = function () {
-releaseHeld();
-if (bitmap && typeof bitmap.close === "function") { try { bitmap.close(); } catch (e) {   } }
-if (element) { try { element.src = ""; } catch (e2) {   } }
-if (url) { URL.revokeObjectURL(url); url = ""; }
-};
-if (typeof createImageBitmap === "function") {
-try {
-bitmap = await createImageBitmap(file, { imageOrientation: "from-image" });
-} catch (first) {
-try { bitmap = await createImageBitmap(file); } catch (second) { bitmap = null; }
-}
-}
-if (!bitmap) {
-if (typeof Image !== "function" || typeof URL === "undefined") { releaseHeld(); throw fail("Could not decode this image. It may be corrupt or in a format this browser does not support.", "decode"); }
-url = URL.createObjectURL(file);
-element = await new Promise(function (resolve) {
-const img = new Image();
-img.decoding = "async";
-img.onload = function () { resolve(img); };
-img.onerror = function () { resolve(null); };
-img.src = url;
-});
-if (!element) {
-close();
-throw fail("Could not decode this image. It may be corrupt or in a format this browser does not support.", "decode");
-}
-}
-const width = Number(bitmap ? bitmap.width : element.naturalWidth) || 0;
-const height = Number(bitmap ? bitmap.height : element.naturalHeight) || 0;
-if (!(width > 0) || !(height > 0) || !isFinite(width) || !isFinite(height)) {
-close();
-throw fail("Could not read the image size. The file may be damaged.", "dimensions");
-}
-const actual = width * height * 4;
-if (actual > held) {
-try { reserveBytes(actual - held); held = actual; } catch (e) { close(); throw e; }
-} else if (actual < held) {
-releaseBytes(held - actual); held = actual;
-}
-if (width * height > maxPixels) {
-const mp = Math.round(width * height / 100000) / 10;
-close();
-throw fail("This image is " + width + " \u00d7 " + height + " (" + mp + " MP), over the " + Math.round(maxPixels / 10000) / 100 + " MP limit for this browser tool. Resize or compress it first.", "too-large");
-}
-return makeHandle(bitmap || element, width, height, name, size, type, close);
-}
-function fitCanvasSize(width, height, limits) {
-limits = limits || {};
-const maxSide = Math.min(Number(limits.maxSide) > 0 ? Number(limits.maxSide) : LIMITS.maxCanvasSide, LIMITS.maxCanvasSide);
-const maxArea = Math.min(Number(limits.maxArea) > 0 ? Number(limits.maxArea) : LIMITS.maxCanvasArea, LIMITS.maxCanvasArea);
-let w = Math.floor(Number(width) || 0);
-let h = Math.floor(Number(height) || 0);
-if (!(w >= 1) || !(h >= 1)) return { width: 0, height: 0, scaled: false, ok: false };
-if (w <= maxSide && h <= maxSide && w * h <= maxArea) return { width: w, height: h, scaled: false, ok: true };
-const scale = Math.min(maxSide / w, maxSide / h, Math.sqrt(maxArea / (w * h)));
-w = Math.max(1, Math.floor(w * scale));
-h = Math.max(1, Math.floor(h * scale));
-while (w * h > maxArea && h > 1) h -= 1;
-return { width: w, height: h, scaled: true, ok: true };
-}
-function fitsCanvas(width, height) {
-const w = Math.floor(Number(width) || 0);
-const h = Math.floor(Number(height) || 0);
-return w >= 1 && h >= 1 && w <= LIMITS.maxCanvasSide && h <= LIMITS.maxCanvasSide && w * h <= LIMITS.maxCanvasArea;
-}
-function makeCanvas(width, height) {
-const w = Math.floor(Number(width) || 0);
-const h = Math.floor(Number(height) || 0);
-if (!(w >= 1) || !(h >= 1)) throw fail("The image size must be at least 1 \u00d7 1 pixel.", "bad-size");
-if (!fitsCanvas(w, h)) {
-throw fail("An output of " + w + " \u00d7 " + h + " is over the browser canvas limit (" + Math.round(LIMITS.maxCanvasArea / 100000) / 10 + " MP and " + LIMITS.maxCanvasSide.toLocaleString("en-US") + " px per side). Choose a smaller size.", "canvas-limit");
-}
-const bytes = w * h * 4;
-reserveBytes(bytes);
-let canvas;
-try {
-canvas = document.createElement("canvas");
-canvas.width = w;
-canvas.height = h;
-} catch (e) {
-releaseBytes(bytes);
-throw fail("This browser could not create a " + w + " \u00d7 " + h + " canvas. Choose a smaller size.", "canvas-failed");
-}
-canvasBytes.set(canvas, bytes);
-return canvas;
-}
-function freeCanvas(canvas) {
-if (!canvas) return;
-const bytes = canvasBytes.get(canvas);
-if (bytes !== undefined) { canvasBytes.delete(canvas); releaseBytes(bytes); }
-try { canvas.width = 0; canvas.height = 0; } catch (e) {   }
-}
-function drawResized(ctx, source, sx, sy, sw, sh, dx, dy, dw, dh) {
-if (!(sw > 0) || !(sh > 0) || !(dw > 0) || !(dh > 0)) return;
-ctx.imageSmoothingEnabled = true;
-if ("imageSmoothingQuality" in ctx) ctx.imageSmoothingQuality = "high";
-let cur = source, csx = sx, csy = sy, csw = sw, csh = sh;
-let prev = null;
-let guard = 0;
-try {
-while ((csw / dw > 2 || csh / dh > 2) && guard < 12) {
-guard += 1;
-const iw = Math.max(Math.ceil(dw), Math.ceil(csw / 2));
-const ih = Math.max(Math.ceil(dh), Math.ceil(csh / 2));
-if (!(iw < csw || ih < csh)) break;
-const fit = fitCanvasSize(iw, ih);
-if (!fit.ok || fit.scaled) break;
-let temp;
-try { temp = makeCanvas(fit.width, fit.height); } catch (e) { if (e && e.code === "memory") break; throw e; }
-let tctx = null;
-try { tctx = temp.getContext("2d"); } catch (e2) { tctx = null; }
-if (!tctx) { freeCanvas(temp); break; }
-tctx.imageSmoothingEnabled = true;
-if ("imageSmoothingQuality" in tctx) tctx.imageSmoothingQuality = "high";
-tctx.drawImage(cur, csx, csy, csw, csh, 0, 0, fit.width, fit.height);
-if (prev) { freeCanvas(prev); prev = null; }
-prev = temp;
-cur = temp; csx = 0; csy = 0; csw = fit.width; csh = fit.height;
-if (fit.width === dw && fit.height === dh) break;
-}
-ctx.drawImage(cur, csx, csy, csw, csh, dx, dy, dw, dh);
-} finally {
-if (prev) freeCanvas(prev);
-}
-}
-function renderRegion(source, sx, sy, sw, sh, dw, dh, opts) {
-opts = opts || {};
-const canvas = makeCanvas(dw, dh);
-try {
-const ctx = canvas.getContext("2d");
-if (!ctx) throw fail("2D canvas is not available in this browser.", "no-canvas");
-if (opts.background) { ctx.fillStyle = opts.background; ctx.fillRect(0, 0, dw, dh); }
-else ctx.clearRect(0, 0, dw, dh);
-drawResized(ctx, source, sx, sy, sw, sh, 0, 0, dw, dh);
-} catch (error) {
-freeCanvas(canvas);
-throw error;
-}
-return canvas;
-}
-function toBlob(canvas, mime, quality) {
-return new Promise(function (resolve) {
-try {
-if (quality === undefined || quality === null) {
-canvas.toBlob(function (blob) { resolve(blob || null); }, mime);
-} else {
-canvas.toBlob(function (blob) { resolve(blob || null); }, mime, quality);
-}
-} catch (e) { resolve(null); }
-});
-}
-async function encode(canvas, format, quality) {
-const key = canon(format);
-const mime = key ? MIME[key] : "";
-if (!mime) throw fail("Unsupported output format.", "bad-format");
-let q;
-if (key === "jpeg" || key === "webp" || key === "avif") {
-let n = Number(quality);
-if (!isFinite(n)) n = 82;
-if (n > 1) n = n / 100;
-q = Math.min(1, Math.max(0.01, n));
-}
-const blob = await toBlob(canvas, mime, q);
-if (!blob || !blob.size) throw fail("Could not encode this image as " + labelOf(key) + ".", "encode-failed");
-if (blob.type !== mime) throw fail(unsupportedHint(key), "unsupported-format");
-return blob;
-}
-const supportCache = Object.create(null);
-async function supports(format) {
-const key = canon(format);
-if (!key) return false;
-if (typeof supportCache[key] === "boolean") return supportCache[key];
-let ok = false;
-try {
-const c = document.createElement("canvas");
-c.width = 2; c.height = 2;
-const cx = c.getContext("2d");
-if (cx) { cx.fillStyle = "#3366aa"; cx.fillRect(0, 0, 2, 2); }
-const blob = await encode(c, key, 70);
-ok = Boolean(blob && blob.size > 0);
-freeCanvas(c);
-} catch (e) { ok = false; }
-supportCache[key] = ok;
-return ok;
-}
-function supportsAvif() { return supports("avif"); }
-async function reencode(source, width, height, format, quality, opts) {
-opts = opts || {};
-const key = canon(format);
-const sw = Number(opts.sw) > 0 ? Number(opts.sw) : (source.naturalWidth || source.width);
-const sh = Number(opts.sh) > 0 ? Number(opts.sh) : (source.naturalHeight || source.height);
-const sx = Number.isFinite(Number(opts.sx)) ? Number(opts.sx) : 0;
-const sy = Number.isFinite(Number(opts.sy)) ? Number(opts.sy) : 0;
-const background = opts.background !== undefined ? opts.background : (key === "jpeg" ? "#ffffff" : null);
-const canvas = renderRegion(source, sx, sy, sw, sh, width, height, { background: background });
-try {
-const blob = await encode(canvas, key, quality);
-return { blob: blob, width: Math.floor(width), height: Math.floor(height), format: key };
-} finally {
-freeCanvas(canvas);
-}
-}
-async function runQueue(items, worker, opts) {
-opts = opts || {};
-const list = Array.from(items || []);
-const results = [];
-const yieldMs = Number(opts.yieldMs) > 0 ? Number(opts.yieldMs) : 40;
-let lastYield = Date.now();
-for (let i = 0; i < list.length; i++) {
-if (opts.isCancelled && opts.isCancelled()) {
-const skipped = { ok: false, cancelled: true, error: "Canceled before this file." };
-results.push(skipped);
-if (opts.onDone) opts.onDone(i + 1, list.length, list[i], skipped);
-continue;
-}
-if (opts.onStart) opts.onStart(i + 1, list.length, list[i]);
-let outcome;
-try {
-const value = await worker(list[i], i, list.length);
-outcome = { ok: true, value: value };
-} catch (error) {
-outcome = { ok: false, error: messageOf(error, "Could not process this file.") };
-}
-results.push(outcome);
-if (opts.onDone) opts.onDone(i + 1, list.length, list[i], outcome);
-if (Date.now() - lastYield >= yieldMs) { await nextTick(); lastYield = Date.now(); }
-}
-return results;
-}
-async function zipBlobs(entries, opts) {
-opts = opts || {};
-const cancelled = function () { return Boolean(opts.isCancelled && opts.isCancelled()); };
-if (typeof HCZip === "undefined" || !HCZip || typeof HCZip.zip !== "function") {
-throw fail("ZIP support is not loaded in this page.", "no-zip");
-}
-const list = Array.from(entries || []);
-if (!list.length) throw fail("There are no finished files to put in a ZIP yet.", "empty-zip");
-if (list.length > HCZip.MAX_ENTRIES) throw fail("Too many files for one ZIP archive (limit " + HCZip.MAX_ENTRIES + ").", "too-many");
-const used = new Set();
-const packed = [];
-let total = 0;
-for (let i = 0; i < list.length; i++) {
-if (cancelled()) throw fail("Canceled.", "canceled");
-const entry = list[i] || {};
-const blob = entry.blob;
-if (!blob) throw fail("A file in the ZIP has no data.", "bad-entry");
-if (blob.size > HCZip.MAX_STREAM) {
-throw fail('"' + (entry.name || "A file") + '" is over 64 MB, too large for a ZIP entry. Download it on its own.', "too-large");
-}
-total += blob.size;
-if (total > HCZip.MAX_TOTAL) {
-throw fail("The finished files add up to more than 256 MB, too large for one ZIP. Download them one by one, or clear some files first.", "too-large");
-}
-const bytes = new Uint8Array(await blob.arrayBuffer());
-if (cancelled()) throw fail("Canceled.", "canceled");
-packed.push({ name: uniqueName(sanitizeFileName(entry.name || ("file-" + (i + 1) + ".bin")), used), data: bytes });
-}
-const zipBytes = await HCZip.zip(packed, { method: opts.method || "store", onProgress: opts.onProgress });
-if (cancelled()) throw fail("Canceled.", "canceled");
-return new Blob([zipBytes], { type: "application/zip" });
-}
-function saveBlob(blob, filename) {
-if (!blob) return false;
-const url = URL.createObjectURL(blob);
-const link = document.createElement("a");
-link.href = url;
-link.download = sanitizeFileName(filename || "download.bin");
-link.rel = "noopener";
-link.style.display = "none";
-document.body.appendChild(link);
-try { link.click(); } catch (e) {   }
-link.remove();
-setTimeout(function () { URL.revokeObjectURL(url); }, 6000);
-return true;
-}
-return {
-LIMITS: LIMITS, MIME: MIME, EXT: EXT,
-memory: {
-budget: MEMORY_BUDGET, used: memoryUsed, remaining: memoryRemaining,
-reserve: function (bytes) { return reserveBytes(bytes); }, release: releaseBytes
-},
-fail: fail, messageOf: messageOf, nextTick: nextTick,
-canon: canon, mimeOf: mimeOf, extOfFormat: extOfFormat, labelOf: labelOf, unsupportedHint: unsupportedHint,
-formatBytes: formatBytes,
-extOf: extOf, baseName: baseName, sanitizePart: sanitizePart, sanitizeFileName: sanitizeFileName,
-sanitizeSuffix: sanitizeSuffix, asciiBaseName: asciiBaseName, outputName: outputName,
-uniqueNames: uniqueNames, uniqueName: uniqueName, stamp: stamp, stampedName: stampedName,
-sniff: sniff, probeDimensions: probeDimensions, checkFile: checkFile, load: load,
-fitCanvasSize: fitCanvasSize, fitsCanvas: fitsCanvas, makeCanvas: makeCanvas, freeCanvas: freeCanvas,
-drawResized: drawResized, renderRegion: renderRegion, toBlob: toBlob, encode: encode,
-supports: supports, supportsAvif: supportsAvif, reencode: reencode,
-runQueue: runQueue, zipBlobs: zipBlobs, saveBlob: saveBlob
-};
-})();
-var MAX_AUDIO_MB = 100;
-var MAX_AUDIO_BYTES = MAX_AUDIO_MB * 1024 * 1024;
+const MODEL_TABLE = {"whisper-tiny-en-q8-v1":{"name":"Whisper tiny.en (English, quantized ONNX)","base":"https://pub-5d3dfa4a6dfa419cbe8f46b3ed601a97.r2.dev/","licence":"MIT","files":[{"path":"transformers.min.js","bytes":897938,"sha256":"bcf7cf304e51f470ed59409622b9d6ffbad80dfcf5baf6a40c919e4b9c4ff812"},{"path":"ort-wasm-simd.wasm","bytes":10014674,"sha256":"9bd07bababc65f53d061f457233eeae501be7ceb8a2adb9eef52d87fe776d865"},{"path":"ort-wasm.wasm","bytes":9223228,"sha256":"bbdcb6b3c7d294577d806077630460be4e13ca35a345acb5e81188e9649fa74a"},{"path":"config.json","bytes":2202,"sha256":"37a1073be00d19118c06557896c7c148598f4d8277edc0f5bc07c9f5554839f1"},{"path":"generation_config.json","bytes":1590,"sha256":"132c95ba9db45f4498f2eab3fea7c1d6a174005010f8f6b7d20cfd5e9795996b"},{"path":"preprocessor_config.json","bytes":339,"sha256":"a6a76d28c93edb273669eb9e0b0636a2bddbb1272c3261e47b7ca6dfdbac1b8d"},{"path":"tokenizer.json","bytes":2128494,"sha256":"c6ee8f089220a5b1188f6426456772572671c6141ae007eecb83c6a8349f5deb"},{"path":"tokenizer_config.json","bytes":835,"sha256":"e082c1ad251541bf277967a703252cddd4bb37a71a43737e03d050c22ec08238"},{"path":"onnx/encoder_model_quantized.onnx","bytes":10124913,"sha256":"8cc3c6f8563d1b3fbd2c5af9f64c2bed8b020bc593c402d1ef53b9f08fbf1b90"},{"path":"onnx/decoder_model_merged_quantized.onnx","bytes":30727382,"sha256":"dbb2e063b7fbc41d9803b9698f93ecb035c50cbb3fb87b56cb131e4a5eb99059"},{"path":"LICENSE-transformers.txt","bytes":11358,"sha256":"cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"},{"path":"LICENSE-onnxruntime.txt","bytes":1073,"sha256":"2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c"}],"min_ram_mb":1024,"quality_note":"Good for clear English speech. Weak on heavy noise, strong accents, music and languages other than English."}};
+var MODEL_ID = "whisper-tiny-en-q8-v1";
+var RUNTIME_FILE = "transformers.min.js";
+var SAMPLE_RATE = 16000;
+var MAX_FILE_MB = 500;
+var MAX_FILE_BYTES = MAX_FILE_MB * 1024 * 1024;
 var MAX_DURATION_SEC = 3600;
-var MIN_SPEED = 0.25;
-var MAX_SPEED = 2;
-var MIN_JUMP_SEC = 1;
-var MAX_JUMP_SEC = 30;
-var DEFAULT_JUMP_SEC = 5;
+var SLICE_SEC = 120;
+var CHUNK_LENGTH_SEC = 30;
+var STRIDE_LENGTH_SEC = 5;
 var DEFAULT_CUE_SEC = 3;
-var MIN_LOOP_SEC = 0.2;
-var TICK_MS = 100;
-var END_EPSILON_SEC = 0.02;
-var ALLOWED_EXTENSIONS = ["mp3", "wav", "m4a", "ogg", "oga"];
-var ALLOWED_MIME = ["audio/mpeg", "audio/mp3", "audio/wav", "audio/x-wav", "audio/wave", "audio/mp4", "audio/m4a", "audio/x-m4a", "audio/ogg", "audio/aac", "video/mp4", "video/ogg"];
+var MIN_RANGE_SEC = 0.5;
+var ALLOWED_EXTENSIONS = ["mp3", "wav", "m4a", "ogg", "oga", "flac", "aac", "opus", "mp4", "m4v", "mov", "webm", "mkv"];
 var MSG = {
-NO_FILE: "Choose an audio file first.",
-NOT_AUDIO: "That file does not look like audio. Choose an MP3, WAV, M4A or OGG file.",
-FILE_EMPTY: "That file is empty. Choose another audio file.",
-FILE_TOO_BIG: "That audio file is over 100 MB. Choose a smaller file.",
-TOO_LONG: "That recording is longer than 1 hour, the limit for this page. Split it or shorten it first.",
-DECODE_FAIL: "Could not play this file. It may be corrupt or not a real audio file.",
-LOADING: "Opening audio locally...",
-READY: "Audio ready. Play it and type what you hear.",
-BAD_TIME: "Use a time like 0:12, 1:05 or 1:02:05 for A and B.",
-LOOP_RANGE: "B must be later than A. Set both times again, then tick Loop on.",
-LOOP_ON: "Loop on. Playback repeats between A and B.",
-LOOP_OFF: "Loop off.",
-LOOP_SET: "Loop times updated.",
-TIME_SET: "Time saved to the list.",
-JUMPED: "Jumped back ",
-TIMESTAMP_ADDED: "Timestamp inserted at the cursor.",
-NO_AUDIO_PLAY: "Choose an audio file before you play or loop.",
-NO_TEXT: "There is no transcript text yet. Type what you hear first.",
+LOADING_MODEL: "Downloading model files from the HelperCove model host...",
+STARTING_ENGINE: "Starting the AI engine on your device...",
+READY_MODEL: "Model ready. Runs only on your device.",
+LOAD_FAIL: "Could not load the model files. The no-AI version still works.",
+HASH_FAIL: "Model checksum does not match. Refusing to use it. The no-AI version still works.",
+OOM: "Not enough memory for this model or this recording. Close other tabs, or use the no-AI version.",
+CANCELLED: "Model download cancelled.",
+CANCELLED_RUN: "Transcription cancelled. No text was added.",
+WORKER_FAIL: "Speech recognition stopped with an error. Try again, or use the no-AI version.",
+NOT_LOADED: "AI model not loaded yet. Click 'Download model and enable AI' first, or use the no-AI version.",
+NO_AUDIO: "Load an audio or video file first, then click Transcribe audio.",
+NO_FILE: "Choose an audio or video file first.",
+NOT_AUDIO: "That file does not look like audio or video. Choose MP3, WAV, M4A, OGG, FLAC, AAC, Opus, MP4, WebM, MOV or MKV.",
+FILE_EMPTY: "That file is empty. Choose another audio or video file.",
+FILE_TOO_BIG: "That file is over 500 MB. Choose a smaller file.",
+TOO_LONG: "That recording is longer than 60 minutes, the limit for this page. Split it into shorter parts, or use the start and end range boxes to transcribe only part of it.",
+DECODE_FAIL: "Could not decode audio from this file. It may be corrupt, or this browser may not have the codec for its sound (some MOV, MKV and FLAC files need a codec the browser does not have). Try MP3, WAV, M4A/AAC, OGG, WebM or a video that plays here.",
+LOADING_AUDIO: "Opening audio locally...",
+AUDIO_READY: "Audio ready. Click Transcribe audio when the model is loaded.",
+TRANSCRIBING: "Transcribing on your device...",
+EMPTY_RESULT: "No speech was recognised. The clip may be silent, very quiet, in another language, or not clear English. The text box is empty.",
+NO_TEXT: "There is no transcript text yet. Transcribe an audio file or type in the text box first.",
 COPIED: "Transcript copied to the clipboard.",
 COPY_FAIL: "Could not copy automatically. Select the text and press Ctrl+C.",
 DOWNLOADED: "Download started: ",
-SRT_EMPTY: "There is no text to build subtitles from.",
-CLEARED: "Transcript cleared.",
-RESET_DONE: "Reset. Choose an audio file to start."
+DOWNLOAD_FAIL: "Could not create the download in this browser.",
+RESET_DONE: "Reset. The model stays ready; choose an audio or video file to start.",
+RANGE_FORMAT: "Use seconds (for example 12.5), m:ss (for example 1:05) or h:mm:ss (for example 1:02:05) in the range boxes, or leave both empty for the whole file.",
+RANGE_START_BAD: "The range start must be at or after the start of the recording and before its end.",
+RANGE_END_BAD: "The range end must be at or before the end of the recording.",
+RANGE_ORDER: "The range end must be after the range start.",
+RANGE_SHORT: "Choose a range of at least 0.5 seconds.",
+SEG_SPLIT_ONE: "A one-word segment cannot be split.",
+SEG_SPLIT_OK: "Split into two segments.",
+SEG_MERGED: "Merged with the next segment.",
+SEG_DELETED: "Segment deleted.",
+SEG_TIME_OK: "Segment time updated.",
+SEG_EDIT_OK: "Segment text updated."
 };
-function clampNumber(value, min, max) {
-var n = Number(value);
-if (!isFinite(n)) return min;
-return Math.min(max, Math.max(min, n));
+async function sha256Hex(buf) {
+const d = await crypto.subtle.digest("SHA-256", buf);
+return Array.from(new Uint8Array(d)).map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
 }
-function formatClock(seconds) {
+async function loadModel(id, signal, onProgress) {
+const m = MODEL_TABLE[id];
+if (!m || !Array.isArray(m.files) || !m.files.length) return { ok: false, error: MSG.LOAD_FAIL };
+const total = m.files.reduce(function (a, f) { return a + f.bytes; }, 0);
+let done = 0;
+const files = {};
+try {
+for (const f of m.files) {
+const res = await fetch(m.base + f.path, { signal: signal });
+if (!res.ok) return { ok: false, error: MSG.LOAD_FAIL };
+const buf = await res.arrayBuffer();
+if (buf.byteLength !== f.bytes || (await sha256Hex(buf)) !== f.sha256) return { ok: false, error: MSG.HASH_FAIL };
+files[f.path] = buf;
+done += buf.byteLength;
+onProgress(done, total);
+}
+return { ok: true, files: files };
+} catch (e) {
+if (e && e.name === "AbortError") return { ok: false, error: MSG.CANCELLED };
+if (e instanceof RangeError) return { ok: false, error: MSG.OOM };
+return { ok: false, error: MSG.LOAD_FAIL };
+}
+}
+function buildWorkerSource(runtimeText) {
+const mBase = (MODEL_TABLE[MODEL_ID] && MODEL_TABLE[MODEL_ID].base) || ("models/" + MODEL_ID + "/");
+const absBase = new URL(mBase, location.href).href;
+const idPath = "/" + MODEL_ID + "/";
+const rootBase = absBase.endsWith(idPath) ? absBase.slice(0, absBase.length - idPath.length) + "/" : absBase;
+const glue = [
+"",
+"const HC_MODEL_ID = " + JSON.stringify(MODEL_ID) + ";",
+"const HC_MODEL_BASE = " + JSON.stringify(absBase) + ";",
+"const HC_MODEL_ROOT = " + JSON.stringify(rootBase) + ";",
+"let hcFiles = null;",
+"self.fetch = async function (url, init) {",
+"  let u;",
+"  try { u = new URL(String(url), 'https://local.invalid/'); } catch (e) { throw new Error('blocked request'); }",
+"  const mark = '/' + HC_MODEL_ID + '/';",
+"  const at = u.pathname.indexOf(mark);",
+"  const name = at >= 0 ? u.pathname.slice(at + mark.length) : u.pathname.split('/').pop();",
+"  if (!hcFiles || !name || !Object.prototype.hasOwnProperty.call(hcFiles, name)) throw new Error('blocked request: ' + name);",
+"  const bytes = new Uint8Array(hcFiles[name]);",
+"  const ct = name.endsWith('.wasm') ? 'application/wasm' : name.endsWith('.json') ? 'application/json' : 'application/octet-stream';",
+"  return new Response(bytes, { headers: { 'Content-Type': ct } });",
+"};",
+"const hcEnv = __webpack_exports__env;",
+"const hcPipeline = __webpack_exports__pipeline;",
+"hcEnv.allowRemoteModels = false;",
+"hcEnv.allowLocalModels = true;",
+"hcEnv.useBrowserCache = false;",
+"hcEnv.localModelPath = HC_MODEL_ROOT;",
+"hcEnv.backends.onnx.wasm.wasmPaths = HC_MODEL_BASE;",
+"hcEnv.backends.onnx.wasm.numThreads = 1;",
+"hcEnv.backends.onnx.wasm.proxy = false;",
+"let hcTranscriber = null;",
+"self.onmessage = async function (e) {",
+"  const m = e.data || {};",
+"  try {",
+"    if (m.type === 'init') {",
+"      hcFiles = m.files;",
+"      hcTranscriber = await hcPipeline('automatic-speech-recognition', HC_MODEL_ID, { quantized: true });",
+"      self.postMessage({ type: 'ready' });",
+"    } else if (m.type === 'slice') {",
+"      const out = await hcTranscriber(m.audio, { return_timestamps: true, chunk_length_s: " + CHUNK_LENGTH_SEC + ", stride_length_s: " + STRIDE_LENGTH_SEC + " });",
+"      self.postMessage({ type: 'slice', index: m.index, text: out && out.text ? out.text : '', chunks: out && out.chunks ? out.chunks : [] });",
+"    }",
+"  } catch (err) {",
+"    self.postMessage({ type: 'error', message: String(err && err.message || err) });",
+"  }",
+"};",
+""
+].join("\n");
+return runtimeText + "\n" + glue;
+}
+function workerErrorMessage(raw) {
+const text = String(raw || "");
+if (/memory|allocation|RangeError|out of bounds|Array buffer/i.test(text)) return MSG.OOM;
+if (/blocked request/i.test(text)) return MSG.LOAD_FAIL;
+return MSG.WORKER_FAIL;
+}
+function validateAudioFile(file) {
+if (!file) return MSG.NO_FILE;
+const size = Number(file.size);
+if (!isFinite(size) || size <= 0) return MSG.FILE_EMPTY;
+if (size > MAX_FILE_BYTES) return MSG.FILE_TOO_BIG;
+const type = String(file.type || "").toLowerCase();
+const name = String(file.name || "").toLowerCase();
+const dot = name.lastIndexOf(".");
+const ext = dot >= 0 ? name.slice(dot + 1) : "";
+if (type.indexOf("audio/") === 0 || type.indexOf("video/") === 0) return "";
+if (ALLOWED_EXTENSIONS.indexOf(ext) >= 0) return "";
+return MSG.NOT_AUDIO;
+}
+function durationError(duration) {
+const sec = Number(duration);
+if (!isFinite(sec) || sec <= 0) return MSG.DECODE_FAIL;
+if (sec > MAX_DURATION_SEC) return MSG.TOO_LONG;
+return "";
+}
+function formatStamp(seconds) {
 var total = Number(seconds);
 if (!isFinite(total) || total < 0) total = 0;
 total = Math.floor(total);
@@ -815,422 +307,803 @@ return m + ":" + ss;
 function formatSrtTime(seconds) {
 var total = Number(seconds);
 if (!isFinite(total) || total < 0) total = 0;
-var ms = Math.round(total * 1000);
-var h = Math.floor(ms / 3600000);
-var m = Math.floor((ms % 3600000) / 60000);
-var s = Math.floor((ms % 60000) / 1000);
-var milli = ms % 1000;
+var msTotal = Math.round(total * 1000);
+var ms = msTotal % 1000;
+var secTotal = Math.floor(msTotal / 1000);
+var s = secTotal % 60;
+var m = Math.floor(secTotal / 60) % 60;
+var h = Math.floor(secTotal / 3600);
 var pad2 = function (n) { return n < 10 ? "0" + n : String(n); };
 var pad3 = function (n) { return n < 10 ? "00" + n : n < 100 ? "0" + n : String(n); };
-return pad2(h) + ":" + pad2(m) + ":" + pad2(s) + "," + pad3(milli);
+return pad2(h) + ":" + pad2(m) + ":" + pad2(s) + "," + pad3(ms);
 }
-function parseTimeInput(text) {
-if (typeof text !== "string") return null;
-var t = text.trim();
-if (!t) return null;
-var parts = t.split(":");
-if (parts.length > 3) return null;
-var total = 0;
-for (var i = 0; i < parts.length; i++) {
-var part = parts[i];
-if (!/^\d+$/.test(part)) return null;
-var n = Number(part);
-if (i > 0 && n > 59) return null;
-total = total * 60 + n;
+function formatVttTime(seconds) {
+return formatSrtTime(seconds).replace(",", ".");
 }
-if (!isFinite(total) || total < 0) return null;
-return total;
+function parseStamp(text) {
+const parts = String(text || "").trim().split(":");
+if (parts.length < 2 || parts.length > 3) return null;
+for (let i = 0; i < parts.length; i++) {
+if (!/^\d{1,3}$/.test(parts[i])) return null;
 }
-function insertTimestamp(text, start, end, timeSec) {
-var src = typeof text === "string" ? text : "";
-var a = clampNumber(Math.floor(Number(start) || 0), 0, src.length);
-var b = clampNumber(Math.floor(Number(end) || 0), a, src.length);
-var mark = "[" + formatClock(timeSec) + "] ";
-var next = src.slice(0, a) + mark + src.slice(b);
-return { text: next, caret: a + mark.length };
+let h = 0, m, s;
+if (parts.length === 3) { h = Number(parts[0]); m = Number(parts[1]); s = Number(parts[2]); }
+else { m = Number(parts[0]); s = Number(parts[1]); }
+if (m > 59 || s > 59) return null;
+const total = h * 3600 + m * 60 + s;
+return isFinite(total) ? total : null;
+}
+function parseUserTime(text) {
+const s = String(text == null ? "" : text).trim();
+if (!s) return NaN;
+if (/^\d+(\.\d+)?$/.test(s)) {
+const v = Number(s);
+return isFinite(v) ? v : null;
+}
+const parts = s.split(":");
+if (parts.length < 2 || parts.length > 3) return null;
+for (let i = 0; i < parts.length - 1; i++) {
+if (!/^\d{1,3}$/.test(parts[i])) return null;
+}
+const last = parts[parts.length - 1];
+if (!/^\d{1,2}(\.\d+)?$/.test(last)) return null;
+const sec = Number(last);
+if (!(sec < 60)) return null;
+let h = 0, m = 0;
+if (parts.length === 3) { h = Number(parts[0]); m = Number(parts[1]); if (m > 59) return null; }
+else { m = Number(parts[0]); }
+const total = h * 3600 + m * 60 + sec;
+return isFinite(total) ? total : null;
+}
+function computeRange(startText, endText, duration) {
+const dur = Number(duration);
+if (!isFinite(dur) || dur <= 0) return { ok: false, error: MSG.NO_AUDIO };
+const sv = parseUserTime(startText), ev = parseUserTime(endText);
+if (sv === null || ev === null) return { ok: false, error: MSG.RANGE_FORMAT };
+const start = Number.isNaN(sv) ? 0 : sv;
+const end = Number.isNaN(ev) ? dur : ev;
+if (!isFinite(start) || start < 0 || start >= dur) return { ok: false, error: MSG.RANGE_START_BAD };
+if (!isFinite(end) || end > dur + 0.0001) return { ok: false, error: MSG.RANGE_END_BAD };
+if (end <= start) return { ok: false, error: MSG.RANGE_ORDER };
+if (end - start < MIN_RANGE_SEC) return { ok: false, error: MSG.RANGE_SHORT };
+return { ok: true, start: Math.max(0, start), end: Math.min(dur, end), error: "" };
+}
+function cleanChunkText(raw) {
+var text = String(raw == null ? "" : raw);
+text = text.replace(/<\|[^|]*\|>/g, " ");
+text = text.replace(/\[\s*(blank[_\s]*audio|silence|music|applause|laughter|noise|inaudible|no[_ ]speech)\s*\]/gi, " ");
+return text.replace(/\s+/g, " ").trim();
+}
+function round2(n) {
+const v = Number(n);
+if (!isFinite(v)) return 0;
+return Math.round(v * 100) / 100;
+}
+function segmentsFromChunks(chunks, baseStart, limit) {
+const lo = Number(baseStart) || 0;
+const hi = isFinite(Number(limit)) && Number(limit) > lo ? Number(limit) : lo + 1;
+const out = [];
+if (Array.isArray(chunks)) {
+for (let i = 0; i < chunks.length; i++) {
+const c = chunks[i] || {};
+const text = cleanChunkText(c.text);
+if (!text) continue;
+const ts = Array.isArray(c.timestamp) ? c.timestamp : [null, null];
+const sNum = Number(ts[0]), eNum = Number(ts[1]);
+let s = isFinite(sNum) && ts[0] !== null && ts[0] !== undefined ? sNum : lo;
+let e = isFinite(eNum) && ts[1] !== null && ts[1] !== undefined ? eNum : hi;
+s = Math.min(hi, Math.max(lo, s));
+e = Math.min(hi, Math.max(s, e));
+if (!(e > s)) e = Math.min(hi, s + 0.5);
+if (!(e > s)) s = Math.max(lo, e - 0.5);
+out.push({ start: round2(s), end: round2(e), text: text });
+}
+}
+out.sort(function (a, b) { return a.start - b.start || a.end - b.end; });
+for (let j = 0; j < out.length; j++) {
+if (j < out.length - 1 && out[j].end > out[j + 1].start) out[j].end = out[j + 1].start;
+if (!(out[j].end > out[j].start)) out[j].end = round2(Math.min(hi, out[j].start + 0.05));
+}
+return out;
+}
+function transcriptTextFromSegments(segments) {
+if (!Array.isArray(segments)) return "";
+const lines = [];
+for (let i = 0; i < segments.length; i++) {
+const s = segments[i] || {};
+const text = String(s.text == null ? "" : s.text).replace(/\s+/g, " ").trim();
+if (!text) continue;
+lines.push("[" + formatStamp(s.start) + "] " + text);
+}
+return lines.join("\n");
+}
+function parseTranscriptText(text, duration, limit) {
+const source = String(text == null ? "" : text);
+if (!source.trim()) return [];
+const rawLines = source.split(/\r?\n/);
+const cues = [];
+let current = null;
+const stampRe = /^\s*\[(\d{1,3}(?::\d{1,2}){1,2})\]\s*(.*)$/;
+for (let i = 0; i < rawLines.length; i++) {
+const line = rawLines[i];
+const m = stampRe.exec(line);
+if (m) {
+const start = parseStamp(m[1]);
+if (start !== null) {
+current = { start: start, lines: [] };
+cues.push(current);
+if (m[2].trim()) current.lines.push(m[2].trim());
+continue;
+}
+}
+const plain = line.trim();
+if (!plain) continue;
+if (!current) { current = { start: 0, lines: [] }; cues.push(current); }
+current.lines.push(plain);
+}
+const usable = cues.filter(function (c) { return c.lines.length > 0; });
+if (!usable.length) return [];
+const dur = Number(duration);
+const lim = Number(limit);
+const cap = isFinite(lim) && lim > 0 ? lim : (isFinite(dur) && dur > 0 ? dur : 0);
+const out = [];
+for (let i = 0; i < usable.length; i++) {
+const cue = usable[i];
+let start = Math.max(0, cue.start);
+if (cap > 0) start = Math.min(start, cap);
+let end;
+if (i + 1 < usable.length) end = usable[i + 1].start;
+else end = start + DEFAULT_CUE_SEC;
+if (cap > 0 && end > cap) end = cap;
+if (!(end > start)) end = start + (cap > 0 ? Math.min(0.5, Math.max(0.05, cap - start)) : 0.5);
+if (!(end > start)) end = start + 0.05;
+out.push({ start: round2(start), end: round2(end), text: cue.lines.join(" ") });
+}
+return out;
+}
+function sanitizeSegments(segments, limit) {
+const hi = Number(limit) > 0 ? Number(limit) : 0;
+const out = [];
+if (!Array.isArray(segments)) return out;
+for (let i = 0; i < segments.length; i++) {
+const seg = segments[i];
+if (!seg || typeof seg !== "object") continue;
+let start = Number(seg.start);
+let end = Number(seg.end);
+if (!isFinite(start) || start < 0) start = 0;
+if (!isFinite(end)) end = start;
+if (hi > 0) { start = Math.min(start, hi); end = Math.min(end, hi); }
+if (!(end > start)) end = start + 0.5;
+if (hi > 0 && end > hi) end = hi;
+if (!(end > start)) start = Math.max(0, end - 0.05);
+if (!(end > start)) end = start + 0.05;
+out.push({ start: round2(start), end: round2(end), text: String(seg.text == null ? "" : seg.text).replace(/\s+/g, " ").trim() });
+}
+out.sort(function (a, b) { return a.start - b.start || a.end - b.end; });
+for (let j = 0; j < out.length - 1; j++) {
+if (out[j].end > out[j + 1].start) out[j].end = out[j + 1].start;
+if (!(out[j].end > out[j].start)) out[j].end = round2(Math.min(out[j + 1].start, out[j].start + 0.05));
+}
+return out;
+}
+function splitSegmentAt(seg) {
+if (!seg) return null;
+const words = cleanChunkText(seg.text).split(" ").filter(function (w) { return w; });
+if (words.length < 2) return null;
+const target = Math.max(1, Math.min(words.length - 1, Math.round(words.length * 0.5)));
+const ratio = Math.max(0.2, Math.min(0.8, target / words.length));
+let mid = round2(seg.start + (seg.end - seg.start) * ratio);
+if (!(mid > seg.start) || !(mid < seg.end)) mid = round2((seg.start + seg.end) / 2);
+if (!(mid > seg.start) || !(mid < seg.end)) return null;
+return [
+{ start: seg.start, end: mid, text: words.slice(0, target).join(" ") },
+{ start: mid, end: seg.end, text: words.slice(target).join(" ") }
+];
+}
+function buildSrt(segments, duration) {
+if (!Array.isArray(segments) || !segments.length) return "";
+const dur = Number(duration);
+const hasDur = isFinite(dur) && dur > 0;
+const blocks = [];
+for (let i = 0; i < segments.length; i++) {
+const seg = segments[i] || {};
+const text = String(seg.text == null ? "" : seg.text).replace(/\s+/g, " ").trim();
+if (!text) continue;
+const start = Math.max(0, Number(seg.start) || 0);
+let end = Number(seg.end);
+if (!isFinite(end) || !(end > start)) end = start + DEFAULT_CUE_SEC;
+if (hasDur && end > dur) end = Math.max(start, dur);
+if (!(end > start)) end = start + 0.05;
+const arrow = " \u002d\u002d> ";
+blocks.push(String(blocks.length + 1) + "\n" + formatSrtTime(start) + arrow + formatSrtTime(end) + "\n" + text);
+}
+return blocks.length ? blocks.join("\n\n") + "\n" : "";
+}
+function buildVtt(segments, duration) {
+if (!Array.isArray(segments) || !segments.length) return "";
+const dur = Number(duration);
+const hasDur = isFinite(dur) && dur > 0;
+const blocks = [];
+for (let i = 0; i < segments.length; i++) {
+const seg = segments[i] || {};
+const text = String(seg.text == null ? "" : seg.text).replace(/\s+/g, " ").trim();
+if (!text) continue;
+const start = Math.max(0, Number(seg.start) || 0);
+let end = Number(seg.end);
+if (!isFinite(end) || !(end > start)) end = start + DEFAULT_CUE_SEC;
+if (hasDur && end > dur) end = Math.max(start, dur);
+if (!(end > start)) end = start + 0.05;
+const arrow = " \u002d\u002d> ";
+blocks.push(formatVttTime(start) + arrow + formatVttTime(end) + "\n" + text);
+}
+return blocks.length ? "WEBVTT\n\n" + blocks.join("\n\n") + "\n" : "";
 }
 function wordStats(text) {
-if (typeof text !== "string") return { words: 0, chars: 0 };
-var trimmed = text.trim();
-var words = trimmed ? trimmed.split(/\s+/).length : 0;
-return { words: words, chars: text.length };
+const s = typeof text === "string" ? text : "";
+const cleaned = s.replace(/\[\d{1,3}(?::\d{1,2}){1,2}\]/g, " ");
+const trimmed = cleaned.trim();
+return { words: trimmed ? trimmed.split(/\s+/).length : 0, chars: s.length };
+}
+function formatDuration(seconds) {
+return formatStamp(seconds);
 }
 function transcriptFileName(audioName, ext) {
-var suffix = ext === "srt" ? ".srt" : "-transcript.txt";
-var base = HCImg.asciiBaseName(audioName || "", "transcript");
-return HCImg.sanitizeFileName((base || "transcript") + suffix, "transcript" + (ext === "srt" ? ".srt" : ".txt"));
+let text = String(audioName || "").trim();
+const slash = Math.max(text.lastIndexOf("/"), text.lastIndexOf("\\"));
+if (slash >= 0) text = text.slice(slash + 1);
+const dot = text.lastIndexOf(".");
+if (dot > 0) text = text.slice(0, dot);
+text = text.replace(/[\u0000-\u001f\\/:*?"<>|]+/g, " ").trim().slice(0, 60).trim();
+if (!text) text = "transcript";
+if (text === "transcript") return "transcript." + String(ext || "txt");
+return text + "-transcript." + String(ext || "txt");
 }
-function validateAudioFile(file) {
-if (!file) return { ok: false, error: MSG.NO_FILE };
-var size = Number(file.size);
-if (!isFinite(size) || size <= 0) return { ok: false, error: MSG.FILE_EMPTY };
-if (size > MAX_AUDIO_BYTES) return { ok: false, error: MSG.FILE_TOO_BIG };
-var type = String(file.type || "").toLowerCase();
-var name = String(file.name || "").toLowerCase();
-var dot = name.lastIndexOf(".");
-var ext = dot >= 0 ? name.slice(dot + 1) : "";
-if (ALLOWED_MIME.indexOf(type) >= 0) return { ok: true, error: "" };
-if ((type === "" || type === "application/octet-stream") && ALLOWED_EXTENSIONS.indexOf(ext) >= 0) return { ok: true, error: "" };
-return { ok: false, error: MSG.NOT_AUDIO };
+function percentOf(done, total) {
+const d = Number(done), t = Number(total);
+if (!isFinite(d) || !isFinite(t) || t <= 0) return 0;
+return Math.max(0, Math.min(100, Math.round(100 * d / t)));
 }
-function validateLoopRange(aText, bText, duration) {
-var a = parseTimeInput(aText);
-var b = parseTimeInput(bText);
-if (a === null || b === null) return { ok: false, error: MSG.BAD_TIME };
-var dur = Number(duration);
-if (isFinite(dur) && dur > 0) { a = Math.min(a, dur); b = Math.min(b, dur); }
-if (b - a < MIN_LOOP_SEC) return { ok: false, error: MSG.LOOP_RANGE };
-return { ok: true, a: a, b: b };
-}
-function buildSrt(text, duration) {
-if (typeof text !== "string" || !text.trim()) return { ok: false, error: MSG.SRT_EMPTY };
-var dur = Number(duration);
-if (!isFinite(dur) || dur <= 0) dur = 0;
-var lines = text.split(/\r?\n/);
-var raw = [];
-var current = null;
-var stampRe = /^\s*\[(\d{1,2}:\d{2}(?::\d{2})?)\]\s*(.*)$/;
-for (var i = 0; i < lines.length; i++) {
-var line = lines[i];
-var match = stampRe.exec(line);
-if (match) {
-if (current) raw.push(current);
-var startText = parseTimeInput(match[1]);
-current = { start: startText === null ? 0 : startText, parts: match[2] ? [match[2]] : [] };
-} else if (!line.trim()) {
-if (current) { raw.push(current); current = null; }
-} else if (current) {
-current.parts.push(line.trim());
-} else {
-current = { start: 0, parts: [line.trim()] };
-}
-}
-if (current) raw.push(current);
-var cues = [];
-for (var j = 0; j < raw.length; j++) {
-var body = raw[j].parts.join(" ").trim();
-if (!body) continue;
-cues.push({ start: raw[j].start, text: body });
-}
-if (!cues.length) return { ok: false, error: MSG.SRT_EMPTY };
-var out = [];
-for (var k = 0; k < cues.length; k++) {
-var start = Math.max(0, cues[k].start);
-var end = k + 1 < cues.length ? cues[k + 1].start : start + DEFAULT_CUE_SEC;
-if (dur > 0 && end > dur) end = dur;
-if (end <= start) end = start + DEFAULT_CUE_SEC;
-out.push((k + 1) + "\n" + formatSrtTime(start) + " \u002d-> " + formatSrtTime(end) + "\n" + cues[k].text + "\n");
-}
-return { ok: true, value: out.join("\n") };
-}
-function setStatus(message, tone) {
-var el = document.getElementById("status-msg");
-el.textContent = message || "";
-el.className = "status" + (tone ? " is-" + tone : "");
-}
-(function initAudioToText() {
-var E = {
+(function initAudioToTextAi() {
+const E = {
+modelName: document.getElementById("model-name"), modelSize: document.getElementById("model-size"),
+modelLicence: document.getElementById("model-licence"), modelQuality: document.getElementById("model-quality"),
+modelRam: document.getElementById("model-ram"), modelLoadBtn: document.getElementById("model-load-btn"),
+modelCancelBtn: document.getElementById("model-cancel-btn"), modelProgress: document.getElementById("model-progress"),
+fallbackLink: document.getElementById("fallback-link"),
 dropzone: document.getElementById("dropzone"), chooseBtn: document.getElementById("chooseBtn"),
-resetBtn: document.getElementById("resetBtn"), fileInput: document.getElementById("fileInput"),
-fileMeta: document.getElementById("fileMeta"), statusMsg: document.getElementById("status-msg"),
-playBtn: document.getElementById("playBtn"), timeNow: document.getElementById("timeNow"),
-timeDur: document.getElementById("timeDur"), seekRange: document.getElementById("seekRange"),
-speedRange: document.getElementById("speedRange"), speedOut: document.getElementById("speedOut"),
-jumpInput: document.getElementById("jumpInput"), jumpBackBtn: document.getElementById("jumpBackBtn"),
-loopCheck: document.getElementById("loopCheck"), loopAInput: document.getElementById("loopAInput"),
-loopBInput: document.getElementById("loopBInput"), setABtn: document.getElementById("setABtn"),
-setBBtn: document.getElementById("setBBtn"), textArea: document.getElementById("textArea"),
-wordCount: document.getElementById("wordCount"), insertTsBtn: document.getElementById("insertTsBtn"),
-copyBtn: document.getElementById("copyBtn"), downloadBtn: document.getElementById("run-btn"),
-srtBtn: document.getElementById("srtBtn"), clearTextBtn: document.getElementById("clearTextBtn")
+fileInput: document.getElementById("fileInput"), fileMeta: document.getElementById("fileMeta"),
+rangeStart: document.getElementById("rangeStart"), rangeEnd: document.getElementById("rangeEnd"),
+fullRangeBtn: document.getElementById("fullRangeBtn"),
+statusMsg: document.getElementById("status-msg"), runBtn: document.getElementById("run-btn"),
+cancelRunBtn: document.getElementById("cancelRunBtn"), resetBtn: document.getElementById("resetBtn"),
+runProgress: document.getElementById("runProgress"), toolInput: document.getElementById("tool-input"),
+wordCount: document.getElementById("wordCount"), speedNote: document.getElementById("speedNote"),
+copyBtn: document.getElementById("copyBtn"), downloadTxtBtn: document.getElementById("downloadTxtBtn"),
+downloadSrtBtn: document.getElementById("downloadSrtBtn"), downloadVttBtn: document.getElementById("downloadVttBtn"),
+segmentList: document.getElementById("segmentList"), segEmpty: document.getElementById("segEmpty"),
+segmentStatus: document.getElementById("segmentStatus")
 };
-var state = {
-ctx: null, buffer: null, source: null, srcToken: 0, playing: false,
-offset: 0, startedAt: 0, rate: 1, duration: 0, loaded: false,
-name: "", loadSeq: 0, loopA: null, loopB: null, loopOn: false,
-jumpSec: DEFAULT_JUMP_SEC, seeking: false, tickId: 0,
-decoding: false, pendingFile: null
+const state = {
+modelReady: false, modelFiles: null, loadingModel: false, loadCtl: null,
+worker: null, workerUrl: "", engineReady: false, initWaiter: null, pending: null,
+running: false, runSeq: 0, fileSeq: 0,
+audio: null, duration: 0, fileName: "", limitSec: 0, segments: []
 };
-function ensureContext() {
-if (state.ctx) return state.ctx;
-var Ctor = window.AudioContext || window.webkitAudioContext;
-if (!Ctor) return null;
-try { state.ctx = new Ctor(); } catch (e) { state.ctx = null; }
-return state.ctx;
+function setStatus(message, tone) {
+E.statusMsg.textContent = message;
+E.statusMsg.className = "status" + (tone ? " is-" + tone : "");
 }
-function stopSource() {
-state.srcToken += 1;
-if (state.source) {
-try { state.source.onended = null; } catch (e) {   }
-try { state.source.stop(); } catch (e2) {   }
-try { state.source.disconnect(); } catch (e3) {   }
+function setProgress(el, percent) {
+if (!el) return;
+if (percent === null) { el.value = 0; el.hidden = true; return; }
+el.value = percentOf(percent, 100);
+el.hidden = false;
 }
-state.source = null;
-state.playing = false;
+function showModelInfo() {
+const mt = MODEL_TABLE[MODEL_ID];
+if (mt) {
+const bytes = mt.files.reduce(function (a, f) { return a + f.bytes; }, 0);
+E.modelName.textContent = mt.name;
+E.modelSize.textContent = (bytes / 1048576).toFixed(1) + " MB";
+E.modelLicence.textContent = mt.licence;
+E.modelQuality.textContent = mt.quality_note;
+E.modelRam.textContent = "Needs about " + mt.min_ram_mb + " MB of free memory on your device.";
+} else {
+E.modelSize.textContent = "";
+E.modelQuality.textContent = MSG.LOAD_FAIL;
 }
-function getPosition() {
-if (!state.loaded) return 0;
-if (!state.playing) return clampNumber(state.offset, 0, state.duration);
-var pos = state.offset + (state.ctx.currentTime - state.startedAt) * state.rate;
-return clampNumber(pos, 0, state.duration);
 }
-function setControlsEnabled(on) {
-E.playBtn.disabled = !on;
-E.seekRange.disabled = !on;
-E.jumpBackBtn.disabled = !on;
-E.loopCheck.disabled = !on;
-E.setABtn.disabled = !on;
-E.setBBtn.disabled = !on;
-E.insertTsBtn.disabled = !on;
-if (!on) E.playBtn.textContent = "Play";
+function stopWorker(answer) {
+const w = state.worker;
+state.worker = null;
+state.engineReady = false;
+if (w) {
+try { w.onmessage = null; w.onerror = null; w.terminate(); } catch (e) {   }
 }
-function refreshPlayback() {
-var pos = getPosition();
-E.timeNow.textContent = formatClock(pos);
-if (!state.seeking && state.loaded) E.seekRange.value = String(pos);
+if (state.workerUrl) {
+try { URL.revokeObjectURL(state.workerUrl); } catch (e) {   }
+state.workerUrl = "";
 }
-function updateWordCount() {
-var s = wordStats(E.textArea.value);
-E.wordCount.textContent = s.words + (s.words === 1 ? " word" : " words") + " \u00b7 " + s.chars + (s.chars === 1 ? " character" : " characters");
+const waiter = state.initWaiter;
+state.initWaiter = null;
+const pending = state.pending;
+state.pending = null;
+if (waiter) waiter(answer);
+if (pending) pending(answer);
 }
-function startAt(position) {
-stopSource();
-var ctx = state.ctx;
-if (!ctx || !state.buffer) return;
-var pos = clampNumber(position, 0, state.duration);
-var source = ctx.createBufferSource();
-source.buffer = state.buffer;
-source.playbackRate.value = state.rate;
-source.connect(ctx.destination);
-var token = ++state.srcToken;
-source.onended = function () { if (token === state.srcToken) handleNaturalEnd(); };
-state.source = source;
-state.playing = true;
-state.offset = pos;
-state.startedAt = ctx.currentTime - pos / state.rate;
-try { source.start(0, pos); } catch (e) { state.playing = false; state.source = null; }
+function failWorker(errorText) {
+stopWorker({ ok: false, error: errorText || MSG.WORKER_FAIL });
 }
-function handleNaturalEnd() {
-state.playing = false;
-state.source = null;
-state.offset = state.duration;
-E.playBtn.textContent = "Play";
-if (state.loopOn && state.loopA !== null && state.loopB !== null && state.loaded) {
-startAt(state.loopA);
-if (state.playing) E.playBtn.textContent = "Pause";
-}
-refreshPlayback();
-}
-async function play() {
-if (!state.loaded) { setStatus(MSG.NO_AUDIO_PLAY, "error"); return; }
-var ctx = ensureContext();
-if (!ctx) { setStatus(MSG.DECODE_FAIL, "error"); return; }
-if (ctx.state === "suspended") { try { await ctx.resume(); } catch (e) {   } }
-if (state.playing) return;
-var pos = getPosition();
-if (pos >= state.duration - END_EPSILON_SEC) pos = state.loopOn && state.loopA !== null ? state.loopA : 0;
-startAt(pos);
-E.playBtn.textContent = state.playing ? "Pause" : "Play";
-refreshPlayback();
-}
-function pause() {
-if (!state.playing) return;
-var pos = getPosition();
-stopSource();
-state.offset = pos;
-E.playBtn.textContent = "Play";
-refreshPlayback();
-}
-async function togglePlay() {
-if (state.playing) pause();
-else await play();
-}
-function seekTo(seconds) {
-if (!state.loaded) return;
-var target = clampNumber(seconds, 0, state.duration);
-if (state.playing) startAt(target);
-else state.offset = target;
-refreshPlayback();
-}
-function tick() {
-if (!state.loaded) return;
-var pos = getPosition();
-if (state.playing && state.loopOn && state.loopA !== null && state.loopB !== null && pos >= state.loopB) {
-startAt(state.loopA);
-E.playBtn.textContent = state.playing ? "Pause" : "Play";
-refreshPlayback();
+function attachWorker(w) {
+w.onmessage = function (event) {
+const m = event && event.data ? event.data : {};
+if (m.type === "ready") {
+state.engineReady = true;
+if (state.initWaiter) { const done = state.initWaiter; state.initWaiter = null; done({ ok: true }); }
 return;
 }
-if (!state.seeking) E.seekRange.value = String(pos);
-E.timeNow.textContent = formatClock(pos);
+if (m.type === "slice") {
+if (state.pending) {
+const done = state.pending;
+state.pending = null;
+done({ ok: true, chunks: Array.isArray(m.chunks) ? m.chunks : [], text: typeof m.text === "string" ? m.text : "" });
 }
-function releaseBuffer() {
-stopSource();
-state.buffer = null;
-state.loaded = false;
-state.duration = 0;
-state.offset = 0;
-}
-async function decodeAndLoad(file) {
-var check = validateAudioFile(file);
-if (!check.ok) { setStatus(check.error || MSG.NO_FILE, "error"); return; }
-var seq = ++state.loadSeq;
-releaseBuffer();
-state.name = String(file.name || "audio");
-state.loopA = null; state.loopB = null; state.loopOn = false;
-E.loopCheck.checked = false;
-E.seekRange.max = "0"; E.seekRange.value = "0";
-E.timeNow.textContent = "0:00"; E.timeDur.textContent = "0:00";
-E.loopAInput.value = "0:00"; E.loopBInput.value = "0:00";
-E.fileMeta.hidden = true;
-setControlsEnabled(false);
-setStatus(MSG.LOADING, "");
-var ctx = ensureContext();
-if (!ctx) { setStatus(MSG.DECODE_FAIL, "error"); return; }
-var bytes;
-try {
-bytes = await file.arrayBuffer();
-} catch (e) {
-if (seq === state.loadSeq) setStatus(MSG.DECODE_FAIL, "error");
 return;
 }
-if (seq !== state.loadSeq) return;
-var decoded;
+if (m.type === "error") { failWorker(workerErrorMessage(m.message)); return; }
+};
+w.onerror = function () { failWorker(MSG.WORKER_FAIL); };
+}
+function ensureWorker(files) {
+if (state.worker && state.engineReady) return Promise.resolve({ ok: true });
+if (!files || !files[RUNTIME_FILE]) return Promise.resolve({ ok: false, error: MSG.LOAD_FAIL });
 try {
-decoded = await new Promise(function (resolve, reject) {
-var p = ctx.decodeAudioData(bytes, resolve, reject);
-if (p && typeof p.catch === "function") p.catch(reject);
+const runtimeText = new TextDecoder().decode(new Uint8Array(files[RUNTIME_FILE]));
+const src = buildWorkerSource(runtimeText);
+const url = URL.createObjectURL(new Blob([src], { type: "text/javascript" }));
+const w = new Worker(url, { type: "module" });
+state.worker = w;
+state.workerUrl = url;
+state.engineReady = false;
+attachWorker(w);
+return new Promise(function (resolve) {
+state.initWaiter = resolve;
+try { w.postMessage({ type: "init", files: files }); }
+catch (e) { failWorker(MSG.OOM); }
 });
-} catch (e2) {
-if (seq === state.loadSeq) setStatus(MSG.DECODE_FAIL, "error");
+} catch (e) {
+return Promise.resolve({ ok: false, error: e instanceof RangeError ? MSG.OOM : MSG.LOAD_FAIL });
+}
+}
+E.modelLoadBtn.addEventListener("click", async function () {
+if (state.loadingModel) return;
+if (state.modelReady) { setStatus(MSG.READY_MODEL, "success"); return; }
+state.loadingModel = true;
+const ctl = new AbortController();
+state.loadCtl = ctl;
+E.modelLoadBtn.disabled = true;
+E.modelCancelBtn.hidden = false;
+setProgress(E.modelProgress, 0);
+setStatus(MSG.LOADING_MODEL, "");
+const result = await loadModel(MODEL_ID, ctl.signal, function (done, total) {
+const pct = percentOf(done, total);
+setProgress(E.modelProgress, pct);
+setStatus(MSG.LOADING_MODEL + " " + pct + "%", "");
+});
+if (result.ok && ctl.signal.aborted) result.ok = false, result.error = MSG.CANCELLED;
+if (!result.ok) {
+state.loadingModel = false;
+state.loadCtl = null;
+E.modelLoadBtn.disabled = false;
+E.modelCancelBtn.hidden = true;
+setProgress(E.modelProgress, null);
+setStatus(result.error, "error");
 return;
 }
-if (seq !== state.loadSeq) return;
-var dur = Number(decoded && decoded.duration);
-if (!decoded || !isFinite(dur) || dur <= 0) { setStatus(MSG.DECODE_FAIL, "error"); return; }
-if (dur > MAX_DURATION_SEC) { setStatus(MSG.TOO_LONG, "error"); return; }
-state.buffer = decoded;
-state.loaded = true;
-state.duration = dur;
-state.offset = 0;
-E.seekRange.max = String(dur);
-E.timeDur.textContent = formatClock(dur);
-E.loopBInput.value = formatClock(Math.min(dur, 10));
-E.fileMeta.hidden = false;
-E.fileMeta.textContent = "Loaded: " + state.name + " (" + formatClock(dur) + ")";
-setControlsEnabled(true);
-refreshPlayback();
-setStatus(MSG.READY, "success");
-}
-async function loadAudioFile(file) {
-if (state.decoding) {
-state.pendingFile = file;
-state.loadSeq += 1;
-setStatus(MSG.LOADING, "");
+setStatus(MSG.STARTING_ENGINE, "");
+const init = await ensureWorker(result.files);
+state.loadingModel = false;
+state.loadCtl = null;
+E.modelCancelBtn.hidden = true;
+setProgress(E.modelProgress, null);
+if (init.ok && ctl.signal.aborted) { stopWorker({ ok: false, error: MSG.CANCELLED }); init.ok = false; init.error = MSG.CANCELLED; }
+if (!init.ok) {
+state.modelReady = false;
+state.modelFiles = null;
+E.modelLoadBtn.disabled = false;
+setStatus(init.error, "error");
 return;
 }
-state.decoding = true;
+state.modelReady = true;
+state.modelFiles = result.files;
+E.modelLoadBtn.disabled = false;
+E.modelLoadBtn.textContent = "Model loaded";
+setStatus(MSG.READY_MODEL, "success");
+});
+E.modelCancelBtn.addEventListener("click", function () {
+if (!state.loadCtl) return;
+state.loadCtl.abort();
+if (state.initWaiter) stopWorker({ ok: false, error: MSG.CANCELLED });
+});
+async function decodeAudio(buffer) {
 try {
-await decodeAndLoad(file);
-} finally {
-state.decoding = false;
-var next = state.pendingFile;
-state.pendingFile = null;
-if (next) loadAudioFile(next);
+const probe = new OfflineAudioContext(1, 1, SAMPLE_RATE);
+const decoded = await probe.decodeAudioData(buffer);
+const duration = Number(decoded.duration);
+const limitError = durationError(duration);
+if (limitError) return { ok: false, error: limitError };
+const length = Math.max(1, Math.ceil(duration * SAMPLE_RATE));
+const off = new OfflineAudioContext(1, length, SAMPLE_RATE);
+const src = off.createBufferSource();
+src.buffer = decoded;
+src.connect(off.destination);
+src.start();
+const rendered = await off.startRendering();
+const audio = new Float32Array(rendered.getChannelData(0));
+return { ok: true, audio: audio, duration: duration };
+} catch (e) {
+return { ok: false, error: MSG.DECODE_FAIL };
 }
 }
-function jumpBack() {
-if (!state.loaded) { setStatus(MSG.NO_AUDIO_PLAY, "error"); return; }
-var step = clampNumber(E.jumpInput.value, MIN_JUMP_SEC, MAX_JUMP_SEC);
-state.jumpSec = step;
-E.jumpInput.value = String(step);
-var pos = getPosition();
-seekTo(Math.max(0, pos - step));
-setStatus(MSG.JUMPED + step + " s.", "");
-}
-function applyLoopSetting() {
-if (!E.loopCheck.checked) {
-state.loopOn = false;
-setStatus(MSG.LOOP_OFF, "");
+async function handleAudioFile(file) {
+const basic = validateAudioFile(file);
+if (basic) { setStatus(basic, "error"); return; }
+const token = ++state.fileSeq;
+state.audio = null;
+state.duration = 0;
+state.fileName = "";
+state.limitSec = 0;
+state.segments = [];
+setProgress(E.runProgress, null);
+E.speedNote.hidden = true;
+E.speedNote.textContent = "";
+E.segmentStatus.textContent = "";
+setStatus(MSG.LOADING_AUDIO, "");
+let buffer;
+try {
+buffer = await file.arrayBuffer();
+} catch (e) {
+if (token === state.fileSeq) setStatus(MSG.DECODE_FAIL, "error");
 return;
 }
-if (!state.loaded) { E.loopCheck.checked = false; setStatus(MSG.NO_AUDIO_PLAY, "error"); return; }
-var range = validateLoopRange(E.loopAInput.value, E.loopBInput.value, state.duration);
-if (!range.ok) {
-E.loopCheck.checked = false;
-state.loopOn = false;
-setStatus(range.error, "error");
-return;
-}
-state.loopA = range.a; state.loopB = range.b; state.loopOn = true;
-E.loopAInput.value = formatClock(range.a);
-E.loopBInput.value = formatClock(range.b);
-var now = getPosition();
-if (now < range.a || now >= range.b) seekTo(range.a);
-setStatus(MSG.LOOP_ON, "success");
-}
-function insertTimestampAtCursor() {
-if (!state.loaded) { setStatus(MSG.NO_AUDIO_PLAY, "error"); return; }
-var time = getPosition();
-var result = insertTimestamp(E.textArea.value, E.textArea.selectionStart, E.textArea.selectionEnd, time);
-E.textArea.value = result.text;
-E.textArea.focus();
-E.textArea.setSelectionRange(result.caret, result.caret);
+if (token !== state.fileSeq) return;
+const decoded = await decodeAudio(buffer);
+if (token !== state.fileSeq) return;
+if (!decoded.ok) { setStatus(decoded.error, "error"); return; }
+state.audio = decoded.audio;
+state.duration = decoded.duration;
+state.limitSec = decoded.duration;
+state.fileName = String(file.name || "audio");
+E.rangeStart.value = "";
+E.rangeEnd.value = "";
+E.toolInput.value = "";
+renderSegments();
 updateWordCount();
-setStatus(MSG.TIMESTAMP_ADDED, "success");
+E.fileMeta.hidden = false;
+E.fileMeta.textContent = "Loaded: " + state.fileName + " (" + formatDuration(decoded.duration) + ")";
+setStatus(MSG.AUDIO_READY, "success");
 }
-async function copyText() {
-var text = E.textArea.value;
-if (!text.trim()) { setStatus(MSG.NO_TEXT, "error"); return; }
+function requestSlice(worker, audio, index) {
+return new Promise(function (resolve) {
+state.pending = resolve;
 try {
-if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
-await navigator.clipboard.writeText(text);
-setStatus(MSG.COPIED, "success");
+worker.postMessage({ type: "slice", index: index, audio: audio });
+} catch (e) {
+state.pending = null;
+resolve({ ok: false, error: MSG.OOM });
+}
+});
+}
+async function runTranscription() {
+if (!state.modelReady) { setStatus(MSG.NOT_LOADED, "error"); return; }
+if (state.running) return;
+if (!state.audio) { setStatus(MSG.NO_AUDIO, "error"); return; }
+const rng = computeRange(E.rangeStart.value, E.rangeEnd.value, state.duration);
+if (!rng.ok) { setStatus(rng.error, "error"); return; }
+state.running = true;
+const token = ++state.runSeq;
+E.runBtn.disabled = true;
+E.cancelRunBtn.hidden = false;
+E.speedNote.hidden = true;
+setProgress(E.runProgress, 0);
+try {
+if (!state.worker) {
+setStatus(MSG.STARTING_ENGINE, "");
+const init = await ensureWorker(state.modelFiles);
+if (token !== state.runSeq) return;
+if (!init.ok) { setStatus(init.error, "error"); return; }
+}
+setStatus(MSG.TRANSCRIBING + " 0%", "");
+const startSample = Math.max(0, Math.floor(rng.start * SAMPLE_RATE));
+const endSample = Math.min(state.audio.length, Math.ceil(rng.end * SAMPLE_RATE));
+if (endSample - startSample < Math.round(MIN_RANGE_SEC * SAMPLE_RATE)) { setStatus(MSG.RANGE_SHORT, "error"); return; }
+const work = state.audio.slice(startSample, endSample);
+const sliceSamples = SLICE_SEC * SAMPLE_RATE;
+const total = Math.max(1, Math.ceil(work.length / sliceSamples));
+const chunks = [];
+const t0 = performance.now();
+for (let i = 0; i < total; i++) {
+if (token !== state.runSeq || !state.worker) return;
+const from = i * sliceSamples;
+const to = Math.min(work.length, from + sliceSamples);
+const sliceDuration = (to - from) / SAMPLE_RATE;
+const base = rng.start + from / SAMPLE_RATE;
+const r = await requestSlice(state.worker, work.slice(from, to), i);
+if (token !== state.runSeq) return;
+if (!r.ok) { setStatus(r.error || MSG.WORKER_FAIL, "error"); return; }
+const parts = Array.isArray(r.chunks) ? r.chunks : [];
+for (let j = 0; j < parts.length; j++) {
+const c = parts[j] || {};
+const ts = Array.isArray(c.timestamp) ? c.timestamp : [null, null];
+const sNum = Number(ts[0]);
+const eNum = Number(ts[1]);
+const s = isFinite(sNum) && ts[0] !== null && ts[0] !== undefined ? Math.max(0, sNum) : 0;
+const e = isFinite(eNum) && ts[1] !== null && ts[1] !== undefined ? Math.min(sliceDuration, Math.max(s, eNum)) : sliceDuration;
+chunks.push({ timestamp: [Math.min(rng.end, base + s), Math.min(rng.end, base + e)], text: String(c.text == null ? "" : c.text) });
+}
+const pct = percentOf(i + 1, total);
+setProgress(E.runProgress, pct);
+setStatus(MSG.TRANSCRIBING + " " + pct + "% (part " + (i + 1) + " of " + total + ")", "");
+}
+state.limitSec = rng.end;
+state.segments = segmentsFromChunks(chunks, rng.start, rng.end);
+E.segmentStatus.textContent = "";
+syncTextFromSegments();
+renderSegments();
+const elapsed = (performance.now() - t0) / 1000;
+const span = Math.max(0.001, rng.end - rng.start);
+const rate = elapsed / span;
+const rangeNote = (rng.start > 0.001 || rng.end < state.duration - 0.001) ? " (range " + formatStamp(rng.start) + " to " + formatStamp(rng.end) + ")" : "";
+E.speedNote.hidden = false;
+E.speedNote.textContent = "Transcribed " + formatDuration(span) + " of audio" + rangeNote + " in " + elapsed.toFixed(1) + " s (" + rate.toFixed(2) + " times real time).";
+if (!E.toolInput.value.trim()) setStatus(MSG.EMPTY_RESULT, "warn");
+else setStatus("Done. Transcribed on your device. Check the words and fix any mistakes.", "success");
+} finally {
+if (token === state.runSeq) {
+state.running = false;
+E.runBtn.disabled = false;
+E.cancelRunBtn.hidden = true;
+setProgress(E.runProgress, null);
+}
+}
+}
+function cancelTranscription() {
+if (!state.running) return;
+state.runSeq += 1;
+state.running = false;
+stopWorker({ ok: false, error: MSG.CANCELLED_RUN, cancelled: true });
+E.cancelRunBtn.hidden = true;
+E.runBtn.disabled = false;
+setProgress(E.runProgress, null);
+setStatus(MSG.CANCELLED_RUN, "warn");
+}
+E.cancelRunBtn.addEventListener("click", cancelTranscription);
+E.runBtn.addEventListener("click", runTranscription);
+function updateWordCount() {
+const s = wordStats(E.toolInput.value);
+E.wordCount.textContent = s.words + " words \u00b7 " + s.chars + " characters";
+}
+function syncTextFromSegments() {
+E.toolInput.value = transcriptTextFromSegments(state.segments);
+updateWordCount();
+}
+function syncSegmentsFromText() {
+const text = E.toolInput.value;
+if (!text.trim()) { state.segments = []; return; }
+const cap = state.limitSec > 0 ? state.limitSec : state.duration;
+state.segments = parseTranscriptText(text, state.duration, cap);
+}
+function setSegmentStatus(message) {
+if (E.segmentStatus) E.segmentStatus.textContent = message || "";
+}
+function renderSegments() {
+if (!E.segmentList) return;
+E.segmentList.textContent = "";
+const segs = state.segments;
+if (E.segEmpty) E.segEmpty.hidden = segs.length > 0;
+for (let i = 0; i < segs.length; i++) {
+const seg = segs[i];
+const row = document.createElement("div");
+row.className = "seg-row";
+row.setAttribute("data-index", String(i));
+const times = document.createElement("div");
+times.className = "seg-times";
+const l1 = document.createElement("label");
+l1.textContent = "Start (s) ";
+const i1 = document.createElement("input");
+i1.type = "number"; i1.min = "0"; i1.step = "0.1"; i1.value = String(seg.start);
+i1.setAttribute("data-field", "start");
+i1.setAttribute("aria-label", "Segment " + (i + 1) + " start time in seconds");
+l1.appendChild(i1);
+const l2 = document.createElement("label");
+l2.textContent = "End (s) ";
+const i2 = document.createElement("input");
+i2.type = "number"; i2.min = "0"; i2.step = "0.1"; i2.value = String(seg.end);
+i2.setAttribute("data-field", "end");
+i2.setAttribute("aria-label", "Segment " + (i + 1) + " end time in seconds");
+l2.appendChild(i2);
+times.appendChild(l1); times.appendChild(l2);
+const ta = document.createElement("textarea");
+ta.className = "seg-text"; ta.rows = 2;
+ta.setAttribute("data-field", "text");
+ta.setAttribute("aria-label", "Segment " + (i + 1) + " text");
+ta.spellcheck = true;
+ta.value = seg.text;
+const acts = document.createElement("div");
+acts.className = "seg-actions";
+const bSplit = document.createElement("button");
+bSplit.type = "button"; bSplit.textContent = "Split"; bSplit.setAttribute("data-action", "split");
+bSplit.setAttribute("aria-label", "Split segment " + (i + 1) + " into two");
+const bMerge = document.createElement("button");
+bMerge.type = "button"; bMerge.textContent = "Merge next"; bMerge.setAttribute("data-action", "merge");
+bMerge.setAttribute("aria-label", "Merge segment " + (i + 1) + " with the next segment");
+bMerge.disabled = i >= segs.length - 1;
+const bDel = document.createElement("button");
+bDel.type = "button"; bDel.textContent = "Delete"; bDel.setAttribute("data-action", "delete");
+bDel.setAttribute("aria-label", "Delete segment " + (i + 1));
+acts.appendChild(bSplit); acts.appendChild(bMerge); acts.appendChild(bDel);
+row.appendChild(times); row.appendChild(ta); row.appendChild(acts);
+E.segmentList.appendChild(row);
+}
+}
+E.segmentList.addEventListener("input", function (event) {
+const target = event.target;
+if (!target || target.getAttribute("data-field") !== "text") return;
+const row = target.closest ? target.closest(".seg-row") : null;
+if (!row) return;
+const idx = Number(row.getAttribute("data-index"));
+if (!(idx >= 0 && idx < state.segments.length)) return;
+state.segments[idx].text = String(target.value || "").replace(/\s+/g, " ").trim();
+syncTextFromSegments();
+setSegmentStatus(MSG.SEG_EDIT_OK);
+});
+E.segmentList.addEventListener("change", function (event) {
+const target = event.target;
+if (!target) return;
+const field = target.getAttribute("data-field");
+if (field !== "start" && field !== "end") return;
+const row = target.closest ? target.closest(".seg-row") : null;
+if (!row) return;
+const idx = Number(row.getAttribute("data-index"));
+if (!(idx >= 0 && idx < state.segments.length)) return;
+const value = Number(target.value);
+if (!isFinite(value)) { renderSegments(); setSegmentStatus(MSG.SEG_TIME_OK); return; }
+const cap = state.limitSec > 0 ? state.limitSec : state.duration;
+const seg = state.segments[idx];
+if (field === "start") seg.start = Math.max(0, Math.min(value, seg.end));
+else seg.end = Math.min(cap > 0 ? cap : value, Math.max(value, seg.start));
+state.segments = sanitizeSegments(state.segments, cap);
+syncTextFromSegments();
+renderSegments();
+setSegmentStatus(MSG.SEG_TIME_OK);
+});
+E.segmentList.addEventListener("click", function (event) {
+const btn = event.target && event.target.closest ? event.target.closest("button[data-action]") : null;
+if (!btn) return;
+const row = btn.closest(".seg-row");
+if (!row) return;
+const idx = Number(row.getAttribute("data-index"));
+if (!(idx >= 0 && idx < state.segments.length)) return;
+const action = btn.getAttribute("data-action");
+const cap = state.limitSec > 0 ? state.limitSec : state.duration;
+if (action === "split") {
+const two = splitSegmentAt(state.segments[idx]);
+if (!two) { setSegmentStatus(MSG.SEG_SPLIT_ONE); return; }
+state.segments.splice(idx, 1, two[0], two[1]);
+setSegmentStatus(MSG.SEG_SPLIT_OK);
+} else if (action === "merge") {
+if (idx >= state.segments.length - 1) return;
+const a = state.segments[idx], b = state.segments[idx + 1];
+const merged = { start: a.start, end: b.end, text: (String(a.text).trim() + " " + String(b.text).trim()).trim() };
+state.segments.splice(idx, 2, merged);
+setSegmentStatus(MSG.SEG_MERGED);
+} else if (action === "delete") {
+state.segments.splice(idx, 1);
+setSegmentStatus(MSG.SEG_DELETED);
+} else {
 return;
 }
-} catch (e) {   }
-E.textArea.focus();
-E.textArea.select();
-setStatus(MSG.COPY_FAIL, "warn");
+state.segments = sanitizeSegments(state.segments, cap);
+syncTextFromSegments();
+renderSegments();
+});
+E.toolInput.addEventListener("input", function () {
+syncSegmentsFromText();
+renderSegments();
+updateWordCount();
+setSegmentStatus("");
+});
+E.fullRangeBtn.addEventListener("click", function () {
+E.rangeStart.value = "";
+E.rangeEnd.value = "";
+setStatus(state.audio ? MSG.AUDIO_READY : "Load an audio or video file, then click Download model and enable AI.", "");
+});
+function downloadText(filename, text, mime) {
+try {
+const blob = new Blob([text], { type: mime });
+const url = URL.createObjectURL(blob);
+const a = document.createElement("a");
+a.href = url;
+a.download = filename;
+a.rel = "noopener";
+document.body.appendChild(a);
+a.click();
+a.remove();
+setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+return true;
+} catch (e) {
+return false;
 }
-function downloadTxt() {
-var text = E.textArea.value;
+}
+function currentSegments() {
+if (state.segments.length) return state.segments;
+syncSegmentsFromText();
+return state.segments;
+}
+E.copyBtn.addEventListener("click", async function () {
+const text = E.toolInput.value;
 if (!text.trim()) { setStatus(MSG.NO_TEXT, "error"); return; }
-var name = transcriptFileName(state.name, "txt");
-HCImg.saveBlob(new Blob([text], { type: "text/plain;charset=utf-8" }), name);
-setStatus(MSG.DOWNLOADED + name, "success");
+try {
+const write = navigator.clipboard && navigator.clipboard.writeText
+? navigator.clipboard.writeText(text)
+: Promise.reject(new Error("no clipboard"));
+await Promise.race([
+write,
+new Promise(function (_, reject) { setTimeout(function () { reject(new Error("clipboard timeout")); }, 1500); })
+]);
+setStatus(MSG.COPIED, "success");
+} catch (e) {
+setStatus(MSG.COPY_FAIL, "error");
 }
-function downloadSrt() {
-var built = buildSrt(E.textArea.value, state.loaded ? state.duration : 0);
-if (!built.ok) { setStatus(built.error || MSG.SRT_EMPTY, "error"); return; }
-var name = transcriptFileName(state.name, "srt");
-HCImg.saveBlob(new Blob([built.value], { type: "application/x-subrip;charset=utf-8" }), name);
-setStatus(MSG.DOWNLOADED + name, "success");
-}
-function resetAll() {
-state.loadSeq += 1;
-state.pendingFile = null;
-releaseBuffer();
-state.name = "";
-state.loopA = null; state.loopB = null; state.loopOn = false; state.seeking = false;
+});
+E.downloadTxtBtn.addEventListener("click", function () {
+const text = E.toolInput.value;
+if (!text.trim()) { setStatus(MSG.NO_TEXT, "error"); return; }
+const name = transcriptFileName(state.fileName, "txt");
+if (downloadText(name, text, "text/plain;charset=utf-8")) setStatus(MSG.DOWNLOADED + name, "success");
+else setStatus(MSG.DOWNLOAD_FAIL, "error");
+});
+E.downloadSrtBtn.addEventListener("click", function () {
+if (!E.toolInput.value.trim()) { setStatus(MSG.NO_TEXT, "error"); return; }
+const srt = buildSrt(currentSegments(), state.limitSec > 0 ? state.limitSec : state.duration);
+if (!srt) { setStatus(MSG.NO_TEXT, "error"); return; }
+const name = transcriptFileName(state.fileName, "srt");
+if (downloadText(name, srt, "application/x-subrip;charset=utf-8")) setStatus(MSG.DOWNLOADED + name, "success");
+else setStatus(MSG.DOWNLOAD_FAIL, "error");
+});
+E.downloadVttBtn.addEventListener("click", function () {
+if (!E.toolInput.value.trim()) { setStatus(MSG.NO_TEXT, "error"); return; }
+const vtt = buildVtt(currentSegments(), state.limitSec > 0 ? state.limitSec : state.duration);
+if (!vtt) { setStatus(MSG.NO_TEXT, "error"); return; }
+const name = transcriptFileName(state.fileName, "vtt");
+if (downloadText(name, vtt, "text/vtt;charset=utf-8")) setStatus(MSG.DOWNLOADED + name, "success");
+else setStatus(MSG.DOWNLOAD_FAIL, "error");
+});
+E.resetBtn.addEventListener("click", function () {
+if (state.running) cancelTranscription();
+state.fileSeq += 1;
+state.audio = null;
+state.duration = 0;
+state.fileName = "";
+state.limitSec = 0;
+state.segments = [];
 E.fileInput.value = "";
 E.fileMeta.hidden = true;
-E.loopCheck.checked = false;
-E.loopAInput.value = "0:00"; E.loopBInput.value = "0:00";
-E.timeNow.textContent = "0:00"; E.timeDur.textContent = "0:00";
-E.seekRange.max = "0"; E.seekRange.value = "0";
-E.speedRange.value = "1"; state.rate = 1; E.speedOut.textContent = "1x";
-E.jumpInput.value = String(DEFAULT_JUMP_SEC); state.jumpSec = DEFAULT_JUMP_SEC;
-E.textArea.value = "";
-setControlsEnabled(false);
+E.fileMeta.textContent = "";
+E.rangeStart.value = "";
+E.rangeEnd.value = "";
+E.toolInput.value = "";
+E.segmentStatus.textContent = "";
+E.speedNote.hidden = true;
+E.speedNote.textContent = "";
+setProgress(E.runProgress, null);
+renderSegments();
 updateWordCount();
-setStatus(MSG.RESET_DONE, "");
-E.chooseBtn.focus();
-}
+setStatus(state.modelReady ? MSG.RESET_DONE : "Choose an audio or video file, then click Download model and enable AI.", "");
+});
 E.chooseBtn.addEventListener("click", function () { E.fileInput.click(); });
-E.resetBtn.addEventListener("click", resetAll);
 E.fileInput.addEventListener("change", function () {
-if (E.fileInput.files && E.fileInput.files[0]) loadAudioFile(E.fileInput.files[0]);
+if (E.fileInput.files && E.fileInput.files[0]) handleAudioFile(E.fileInput.files[0]);
 });
 E.dropzone.addEventListener("keydown", function (event) {
 if (event.target !== E.dropzone) return;
@@ -1241,86 +1114,19 @@ E.dropzone.addEventListener("dragleave", function () { E.dropzone.classList.remo
 E.dropzone.addEventListener("drop", function (event) {
 event.preventDefault();
 E.dropzone.classList.remove("is-dragover");
-var files = event.dataTransfer && event.dataTransfer.files;
-if (files && files[0]) loadAudioFile(files[0]);
-else setStatus(MSG.NO_FILE, "error");
+const files = event.dataTransfer && event.dataTransfer.files;
+if (files && files[0]) handleAudioFile(files[0]);
 });
 document.addEventListener("dragover", function (event) { event.preventDefault(); });
 document.addEventListener("drop", function (event) { event.preventDefault(); });
-E.playBtn.addEventListener("click", function () { togglePlay(); });
-E.seekRange.addEventListener("input", function () {
-state.seeking = true;
-var target = clampNumber(E.seekRange.value, 0, state.duration || 0);
-seekTo(target);
-E.timeNow.textContent = formatClock(target);
-});
-E.seekRange.addEventListener("change", function () { state.seeking = false; });
-E.speedRange.addEventListener("input", function () {
-var v = clampNumber(E.speedRange.value, MIN_SPEED, MAX_SPEED);
-if (state.playing && state.ctx) {
-var pos = getPosition();
-state.rate = v;
-if (state.source) state.source.playbackRate.value = v;
-state.offset = pos;
-state.startedAt = state.ctx.currentTime - pos / v;
-} else {
-state.rate = v;
-}
-E.speedOut.textContent = v + "x";
-});
-E.jumpBackBtn.addEventListener("click", jumpBack);
-E.jumpInput.addEventListener("change", function () {
-state.jumpSec = clampNumber(E.jumpInput.value, MIN_JUMP_SEC, MAX_JUMP_SEC);
-E.jumpInput.value = String(state.jumpSec);
-});
-E.setABtn.addEventListener("click", function () {
-if (!state.loaded) { setStatus(MSG.NO_AUDIO_PLAY, "error"); return; }
-E.loopAInput.value = formatClock(getPosition());
-setStatus(MSG.TIME_SET, "");
-});
-E.setBBtn.addEventListener("click", function () {
-if (!state.loaded) { setStatus(MSG.NO_AUDIO_PLAY, "error"); return; }
-E.loopBInput.value = formatClock(getPosition());
-setStatus(MSG.TIME_SET, "");
-});
-E.loopCheck.addEventListener("change", applyLoopSetting);
-E.loopAInput.addEventListener("change", function () { if (E.loopCheck.checked) applyLoopSetting(); });
-E.loopBInput.addEventListener("change", function () { if (E.loopCheck.checked) applyLoopSetting(); });
-E.textArea.addEventListener("input", updateWordCount);
-E.insertTsBtn.addEventListener("click", insertTimestampAtCursor);
-E.copyBtn.addEventListener("click", copyText);
-E.downloadBtn.addEventListener("click", downloadTxt);
-E.srtBtn.addEventListener("click", downloadSrt);
-E.clearTextBtn.addEventListener("click", function () {
-E.textArea.value = "";
-updateWordCount();
-setStatus(MSG.CLEARED, "");
-E.textArea.focus();
-});
-function handleShortcut(event) {
-if (event.altKey || event.metaKey) return;
-var target = event.target;
-var tag = String(target && target.tagName || "").toLowerCase();
-var typing = tag === "textarea" || tag === "input" || tag === "select";
-if (event.ctrlKey) {
-if (event.key === "Enter" && target === E.textArea) { event.preventDefault(); insertTimestampAtCursor(); }
-return;
-}
-if (typing) return;
-if (event.key === " " || event.code === "Space") { event.preventDefault(); togglePlay(); }
-else if (event.key === "j" || event.key === "J" || event.key === "ArrowLeft") { event.preventDefault(); jumpBack(); }
-else if (event.key === "t" || event.key === "T") { event.preventDefault(); insertTimestampAtCursor(); }
-}
-document.addEventListener("keydown", handleShortcut);
 window.addEventListener("pagehide", function () {
-state.loadSeq += 1;
-if (state.tickId) { clearInterval(state.tickId); state.tickId = 0; }
-releaseBuffer();
-if (state.ctx) { try { state.ctx.close(); } catch (e) {   } state.ctx = null; }
+state.runSeq += 1;
+if (state.loadCtl) state.loadCtl.abort();
+stopWorker({ ok: false, error: MSG.CANCELLED_RUN, cancelled: true });
 });
-state.tickId = setInterval(tick, TICK_MS);
-E.speedOut.textContent = "1x";
+showModelInfo();
 updateWordCount();
+renderSegments();
 })();
 function isDarkTheme() {
 var root = document.documentElement;
@@ -1351,7 +1157,12 @@ paintThemeButton();
 if (location.protocol !== "file:") return;
 var nodes = document.querySelectorAll("[data-web-only]");
 for (var i = 0; i < nodes.length; i++) nodes[i].hidden = true;
+var twinHref = "audio-to-text-no-ai.html";
+var twinHosted = "https://helpercove.com/audio-to-text-no-ai.html";
 var links = document.querySelectorAll(".brand, .band a, .head nav a, a[data-home]");
-for (var j = 0; j < links.length; j++) links[j].removeAttribute("href");
+for (var j = 0; j < links.length; j++) {
+if (links[j].getAttribute("href") === twinHref) links[j].setAttribute("href", twinHosted);
+else links[j].removeAttribute("href");
+}
 })();
 </script></body></html>
