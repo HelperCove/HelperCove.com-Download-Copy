@@ -1,10 +1,22 @@
 # HelperCove.com — Download Copy (clean, stamped)
 
-Clean, stamped downloads of the free [HelperCove](https://helpercove.com) tools. **Use them offline:** each file is one self-contained page with its security policy intact.
+Clean, stamped downloads of the free [HelperCove](https://helpercove.com) tools. **Use them offline:** each file is one self-contained page with its security policy inside. This repo holds **122 tool pages and 6 site pages** (home, about, privacy, contact, terms, status).
 
-`dist/<slug>.html` is the tool page. `dist/models/<id>/` holds model files for tools that use a small local AI model.
+[![Tools](https://img.shields.io/badge/tools-122%20published-brightgreen)](https://helpercove.com/status.html) [![Licence](https://img.shields.io/badge/licence-AGPL--3.0-blue)](LICENSE)
 
-**Never edit these files by hand.** They are generated from the annotated source in [HelperCove.com-Reference-Copy](https://github.com/HelperCove/HelperCove.com-Reference-Copy).
+**Never edit these files by hand.** They are generated from the annotated source in [HelperCove.com-Reference-Copy](https://github.com/HelperCove/HelperCove.com-Reference-Copy). The Reference repo also has the audit ledgers, review reports and screenshots.
+
+## What is here
+
+| Path | Contents |
+|---|---|
+| `dist/<slug>.html` | One file per tool and site page. Open it in a browser to use it with no network connection. |
+| `dist/models/<id>/` | Small local AI model files for the 2 AI tools. |
+| `manifests/tools.json` | Sizes, security profile, status, build date and SHA-256 stamp for each tool. |
+| `LICENSE` | GNU AGPL-3.0 licence. |
+| `TRADEMARKS.md` | Policy for the HelperCove name and logo. |
+
+Security profiles: 105 pages are **P0** (no AI, no network), 15 are **P2** (no AI; WASM or workers allowed, still no network), and 2 are **P1** (small local AI model; each has a no-AI twin). All 122 tools show `PASSING` status.
 
 ## Verify a file
 
@@ -12,11 +24,14 @@ Clean, stamped downloads of the free [HelperCove](https://helpercove.com) tools.
 2. Take the SHA-256 of the result.
 3. It must equal the stamp. The same hash is listed in `manifests/tools.json` and on the live status page.
 
+To check all files at once, run `python -I scripts/build_and_stamp.py --dist-repo ../HelperCove.com-Download-Copy --verify` in the Reference Copy.
+
 ## Links
 
 - Website and tools: <https://helpercove.com/>
 - Status, sizes and stamps: <https://helpercove.com/status.html>
 - Live downloads: `https://helpercove.com/dist/<slug>.html`
+- Source, audits and screenshots: <https://github.com/HelperCove/HelperCove.com-Reference-Copy>
 
 ## Funding
 
