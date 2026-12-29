@@ -9,12 +9,12 @@ License:          GNU AGPL-3.0 (Public Utility - Zero Ads, Zero Tracking)
 Formula/Source:   Presets, resize math, savings badges and queue rules are
                   adapted from HelperCove's own ImageWebPAVIFCompressor
                   assets/calc.js and assets/app.js (AGPL-3.0, same project). Every
-                  image is redrawn on a canvas and re-encoded in the page with
-                  the browser's built-in encoders. AVIF is used only when the
-                  browser encodes it natively through canvas.toBlob; the
-                  original compiled AVIF codec module is not included.
-                  No library or network is used.
-CSP profile:      P0 (connect-src 'none')
+                  image is redrawn on a canvas in the page and encoded by a
+                  pool of up to 4 blob Web Workers with the browser's built-in
+                  encoders. AVIF is used only when the browser encodes it
+                  natively; no AVIF WASM codec is included (no vetted encoder
+                  in the repo). No library or network is used.
+CSP profile:      P2 (connect-src 'none'; wasm-unsafe-eval, worker-src blob:, media-src blob:)
 Model(s):         none
 Audit Receipt:
   Builder+Annotator: Freebuff Desktop (Claude)  2026-12-24  reports/review/compress-image-build.md
@@ -22,17 +22,17 @@ Audit Receipt:
   Security:  <model>  <date>  <verdict>  rounds n
   QA:        <model>  <date>  <verdict>  Big5 PASS  Fallback n/a
   Fix rounds: n    Final sign-off: <model> <date>
-SHA-256 (dist):   0182e544d590f33b7b24ba9bd7b6cd537757ce7031a51258e365900b4ad6bf71
+SHA-256 (dist):   1ecf93a442cab983327e6b712b3b447464d8ccc7e71b03bfdd86535df7bf2721
 /* ===== ZONE 1 END ===== */
 ================================================================================
 -->
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Compress Image - Convert WebP, AVIF, JPEG, PNG - HelperCove v2 (Private, Offline)</title><meta name="description" content="Bulk compress and resize JPG, PNG, WebP, and AVIF images to WebP, AVIF, JPEG, or PNG in your browser. Presets, live savings, before/after compare, and ZIP download. Nothing is uploaded; zero ads."><script type="application/ld+json">
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none'; worker-src blob:; media-src blob:"><title>Compress Image - Convert WebP, AVIF, JPEG, PNG - HelperCove v2 (Private, Offline)</title><meta name="description" content="Bulk compress and resize JPG, PNG, WebP, and AVIF images to WebP, AVIF, JPEG, or PNG in your browser. Presets, live savings, before/after compare, and ZIP download. Nothing is uploaded; zero ads."><script type="application/ld+json">
 {
 "@context": "https://schema.org",
 "@type": "FAQPage",
 "mainEntity": [
 { "@type": "Question", "name": "Are my images uploaded anywhere?", "acceptedAnswer": { "@type": "Answer", "text": "No. All decoding, resizing, metadata stripping, and encoding run in your browser. Files never leave your device, and the page makes no external requests." } },
-{ "@type": "Question", "name": "How many images can I convert at once?", "acceptedAnswer": { "@type": "Answer", "text": "There is no paywall or daily limit. This version converts up to 300 images or 256 MB of input per batch, one at a time in the page, so large folders stay within your device's memory. You can cancel at any time." } },
+{ "@type": "Question", "name": "How many images can I convert at once?", "acceptedAnswer": { "@type": "Answer", "text": "There is no paywall or daily limit. This version converts up to 300 images or 256 MB of input per batch. Up to 4 background workers encode images in parallel, capped by your device's CPU count and the number of images. Large outputs run one at a time to stay within memory. You can cancel at any time." } },
 { "@type": "Question", "name": "Does the converter strip EXIF and GPS metadata?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Each image is redrawn onto a canvas and re-encoded, which removes EXIF, GPS, camera, and date metadata. Modern browsers also apply EXIF orientation before stripping it." } },
 { "@type": "Question", "name": "Should I use WebP or AVIF?", "acceptedAnswer": { "@type": "Answer", "text": "WebP is fast and widely supported with good compression. AVIF often makes smaller files at similar quality, especially for photos, but it is only available here when your browser has its own AVIF encoder. If it does not, the tool tells you and suggests WebP, JPEG, or PNG." } },
 { "@type": "Question", "name": "Why is my output file larger than the original?", "acceptedAnswer": { "@type": "Answer", "text": "Re-encoding an already optimized small PNG can produce a larger file at high quality. The size badge turns amber and the row suggests lowering quality to 80% or trying WebP or AVIF instead." } },
@@ -207,7 +207,7 @@ dialog.compare::backdrop { background: rgba(0, 0, 0, .7); }
 .support-note{border-top:2px solid var(--line);padding-top:14px;margin-top:24px;max-width:68ch}
 .signoff{font-weight:600;margin:0 0 12px;max-width:72ch}
 /* ===== ZONE 2 END ===== */
-</style></head><body class="tool hue-img"><a class="skip" href="#main">Skip to content</a><header class="head"><div class="wrap"><a class="brand" href="index.html" data-home><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" rx="7" fill="currentColor"/><path d="M7 21c3-8 7-8 9-2s6 6 9-3" fill="none" stroke="var(--logo-wave)" stroke-width="3" stroke-linecap="round"/></svg><span>HelperCove</span></a><nav aria-label="Site" data-web-only><a href="index.html">All tools</a></nav><button type="button" id="themeBtn" aria-label="Switch to dark theme"><span id="themeLabel">Dark</span></button></div></header><main id="main" tabindex="-1"><div class="band"><div class="wrap"><p><a href="index.html#img" data-home>Images and design</a></p><h1>Compress Image - WebP, AVIF, JPEG &amp; PNG Converter</h1><p class="trust">Runs right in your browser—your files and browsing stay private, with zero tracking.</p><p>Resize, strip metadata, and convert JPG, PNG, WebP, or AVIF images. Everything runs locally in your browser.</p></div></div><div class="wrap"><p class="save-row" data-web-only><a class="pill" href="compress-image.html" download="helpercove-compress-image.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>Save offline copy</a></p><section class="stage" aria-labelledby="pageHeading"><h2 id="pageHeading" class="sr">Bulk image compressor workspace</h2><div class="controls" id="toolCard"><div class="drop" id="dropzone"><p class="note drop-trust">Drop your file here. It stays right on your device and is never uploaded anywhere.</p><div class="drop-copy"><strong>Drop images or a folder here</strong><span class="drop-hint">JPG, PNG, WebP, or AVIF, up to 50 MB each. Nothing is uploaded.</span></div><div class="drop-actions actions"><button type="button" class="btn btn-main" id="chooseFilesBtn">Choose files</button><button type="button" class="btn" id="chooseFolderBtn">Choose folder</button></div><input type="file" id="fileInput" class="sr" accept="image/jpeg,image/png,image/webp,image/avif,.jpg,.jpeg,.png,.webp,.avif" multiple tabindex="-1" aria-hidden="true"><input type="file" id="folderInput" class="sr" webkitdirectory multiple tabindex="-1" aria-hidden="true"></div><p class="status" id="statusMessage" role="status" aria-live="polite">Add images to convert.</p><div class="preset-row" id="presetRow" role="group" aria-label="Presets"></div><div class="options"><div class="field"><label for="formatSelect">Output format</label><select id="formatSelect"><option value="webp" selected>WebP</option><option value="avif">AVIF</option><option value="jpeg">JPEG</option><option value="png">PNG</option></select></div><div class="field"><label for="qualityRange">Quality</label><div class="range-row"><input type="range" id="qualityRange" min="10" max="100" step="1" value="82"><output id="qualityOut" for="qualityRange">82%</output></div></div><div class="field"><label for="resizeMode">Resize mode</label><select id="resizeMode"><option value="original">Keep Original Size</option><option value="maxWidth" selected>Max Width (px)</option><option value="maxHeight">Max Height (px)</option><option value="scale">Scale %</option></select></div><div class="field"><label for="resizeValue" id="resizeValueLabel">Max width (px)</label><input type="number" id="resizeValue" inputmode="numeric" min="16" max="10000" step="1" value="1600"><p class="field-error" id="resizeError" role="alert"></p></div><div class="field"><label for="suffixInput">Filename suffix (optional)</label><input type="text" id="suffixInput" maxlength="40" placeholder="-compressed" autocomplete="off"></div><div class="field check-field"><input type="checkbox" id="allowUpscale"><label for="allowUpscale">Allow upscaling small images</label></div></div><p class="format-hint" id="formatHint" hidden></p><div class="action-row"><button type="button" class="btn" id="downloadZipBtn" disabled>Download All (.ZIP)</button><button type="button" class="btn" id="cancelBtn" hidden>Cancel</button><button type="button" class="btn" id="clearAllBtn" disabled>Clear all</button></div><div class="progress-row"><progress id="jobProgress" max="100" value="0" aria-label="Conversion progress"></progress><span id="progressText" role="status" aria-live="polite">Ready.</span></div><p class="summary" id="summaryLine">Total Saved: 0 B (0% smaller) across 0 images</p><div class="queue-head"><h2 id="queueHeading">Converted images</h2></div><div class="empty" id="emptyState"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="8.5" cy="9.5" r="1.5"></circle><path d="M21 15l-5-5L5 20"></path></svg><strong>No images yet</strong><span>Drop JPG, PNG, WebP, or AVIF files above. Results and sizes update as you change the controls.</span></div><ul class="queue" id="queueList" aria-labelledby="queueHeading" hidden></ul><p class="privacy-note"><strong>Local only.</strong> Files are opened and converted in this browser tab. Nothing is uploaded to a server, and the page's security policy blocks every network connection.</p></div></section><div class="keep" data-web-only><div><h2>Keep a copy</h2><p>One file. Works without internet.</p></div><div class="get"><a class="pill" href="compress-image.html" download="helpercove-compress-image.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>Download this tool</a><a class="inspect" href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/src/compress-image.html" rel="noopener noreferrer">Inspect Annotated Source</a></div></div><p class="note fun-fact">Fun fact: Once this page loads, you can even turn off your Wi-Fi—the tool will keep working right on your device.</p><p class="support-note" data-web-only>Glad we could help. HelperCove is free and ad-free—if it saved you some time today, you can <a href="sponsors.html">chip in to help keep the lights on</a>.</p><section class="prose" aria-label="Compress Image guide"><h2>How to convert images to WebP, AVIF, JPEG, or PNG locally</h2><ol><li><strong>Pick a preset or set your own controls.</strong> Web Optimized uses WebP at 82% quality with a 1600 px max width. Shopify Product uses 2048 px, Blog / Hero uses AVIF at 1200 px, and Social / OG Image uses JPEG at 1200 px.</li><li><strong>Add files or a folder.</strong> Use Choose files, Choose folder, or drag and drop. Supported inputs are JPG, PNG, WebP, and AVIF. Small images are never upscaled unless you tick the upscaling box.</li><li><strong>Review live sizes and savings.</strong> The queue shows original dimensions, original size, new size, and a green or amber savings badge. Changing quality, format, size, or suffix re-runs the queue after a short pause.</li><li><strong>Compare and download.</strong> Use Compare on any finished image to drag a before/after split slider. Download one image, or use Download All (.ZIP) to save every finished output with unique names.</li></ol><p>Each image is decoded on your device, drawn onto a canvas at the target size, and encoded into the selected format. Because the image is redrawn and re-encoded, EXIF, GPS, camera, and date metadata are removed along the way.</p><h2>WebP vs AVIF vs JPEG vs PNG</h2><div class="table-wrap"><table><thead><tr><th scope="col">Format</th><th scope="col">Best for</th><th scope="col">Notes</th></tr></thead><tbody><tr><td><strong>WebP</strong></td><td>General web images, product photos, thumbnails</td><td>Fast encoding, strong compression, good browser support, supports transparency.</td></tr><tr><td><strong>AVIF</strong></td><td>Hero images and photo-heavy pages</td><td>Often smaller than WebP at similar quality. This version uses AVIF only when your browser has a built-in AVIF encoder; otherwise the tool says so and you can pick WebP, JPEG, or PNG.</td></tr><tr><td><strong>JPEG</strong></td><td>Maximum compatibility and photo sharing</td><td>No transparency; transparent areas are filled white. Quality applies to the encoder.</td></tr><tr><td><strong>PNG</strong></td><td>Lossless images, screenshots, sharp graphics</td><td>Keeps transparency and ignores the quality slider. Files may be larger than lossy formats.</td></tr></tbody></table></div><h2>Privacy, EXIF, and browser limits</h2><ul><li><strong>No upload, no accounts:</strong> this converter does not send image data over the network. It does not use accounts, daily limits, or watermarks.</li><li><strong>One image at a time in the page:</strong> images are converted one after another in this tab and the page shows progress with a Cancel button. You can keep working and cancel at any time; finished images stay available.</li><li><strong>Output size limits:</strong> each output can be up to 12,000 px on a side and 16.7 megapixels (about 4096 &times; 4096), the safe canvas limit for phones. Larger targets are refused with a message before any pixels are made.</li><li><strong>Input limits:</strong> up to 50 MB per image, 64 megapixels per image, 300 images, and 256 MB total per batch. Extra files over a limit are skipped with a message.</li><li><strong>Already optimized files:</strong> if a tiny, already-optimized image grows when converted at high quality, its badge turns amber and suggests lowering quality to 80% or trying a different format. Re-encoding a very small file can add container overhead.</li><li><strong>AVIF note:</strong> the original site encoded AVIF with a compiled codec module. HelperCove v2's strict security policy blocks compiled modules, so AVIF output here relies on your browser's own encoder. If your browser has none, the tool tells you plainly.</li><li><strong>Large batches:</strong> very large batches still use memory on your device. Convert in smaller groups or close other heavy tabs if a large folder feels slow.</li></ul><h2 id="faqHeading">Frequently asked questions</h2><details><summary>Are my images uploaded anywhere?</summary><p>No. All decoding, resizing, metadata stripping, and encoding run in your browser. Files never leave your device, and the page makes no external requests.</p></details><details><summary>How many images can I convert at once?</summary><p>There is no paywall or daily limit. This version converts up to 300 images or 256 MB of input per batch, one at a time in the page, so large folders stay within your device's memory. You can cancel at any time.</p></details><details><summary>Does the converter strip EXIF and GPS metadata?</summary><p>Yes. Each image is redrawn onto a canvas and re-encoded, which removes EXIF, GPS, camera, and date metadata. Modern browsers also apply EXIF orientation before stripping it.</p></details><details><summary>Should I use WebP or AVIF?</summary><p>WebP is fast and widely supported with good compression. AVIF often makes smaller files at similar quality, especially for photos, but it is only available here when your browser has its own AVIF encoder. If it does not, the tool tells you and suggests WebP, JPEG, or PNG.</p></details><details><summary>Why is my output file larger than the original?</summary><p>Re-encoding an already optimized small PNG can produce a larger file at high quality. The size badge turns amber and the row suggests lowering quality to 80% or trying WebP or AVIF instead.</p></details><details><summary>Can I convert a whole folder and download a ZIP?</summary><p>Yes. Choose a folder or drop one onto the drop area. Every supported image joins the queue, and Download All (.ZIP) bundles all finished outputs with unique names.</p></details><details><summary>Is this tool free, and is anything uploaded?</summary><p>Yes. It is free to use with no monthly fee. Everything runs in your browser with no upload: your files and inputs stay on your device.</p></details></section></div></main><footer class="foot"><div class="wrap"><p class="signoff">HelperCove — Private, browser-based tools made to help. Your files and browsing always stay yours.</p><p><a href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/audit/compress-image/AUDIT.md" rel="noopener noreferrer">View Audit Ledger</a></p><details><summary>► Verify privacy</summary><p>Press <strong>F12</strong> &rarr; open the <strong>Network</strong> tab &rarr; run this tool &rarr; confirm <strong>0 requests</strong> are made. This file enforces <code>connect-src 'none'</code> in its Content Security Policy, so the browser itself blocks any external network call. You can also disconnect Wi-Fi and run the file offline.</p></details><details><summary>► Support HelperCove (optional, no ads)</summary><p>This tool is free public utility software. If it saved you time, you can support ongoing audits on GitHub Sponsors or Ko-fi. No popups, no account walls.</p></details></div></footer><dialog class="compare" id="compareDialog" aria-labelledby="compareTitle"><div class="compare-head"><h2 id="compareTitle">Compare before and after</h2><button type="button" class="btn btn-small" id="compareCloseBtn">Close</button></div><p class="compare-name" id="compareName"></p><div class="compare-stage" id="compareStage"><img class="compare-layer" id="compareBefore" alt="Before conversion"><div class="compare-after-wrap" id="compareAfterWrap"><img class="compare-layer" id="compareAfter" alt="After conversion"></div><div class="compare-divider" id="compareDivider" aria-hidden="true"></div></div><div class="compare-tags"><span>Before</span><span>After</span></div><label for="compareRange" class="sr">Reveal after image</label><input type="range" class="compare-range" id="compareRange" min="0" max="100" value="50"><div class="compare-close-row"></div></dialog><script>
+</style></head><body class="tool hue-img"><a class="skip" href="#main">Skip to content</a><header class="head"><div class="wrap"><a class="brand" href="index.html" data-home><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" rx="7" fill="currentColor"/><path d="M7 21c3-8 7-8 9-2s6 6 9-3" fill="none" stroke="var(--logo-wave)" stroke-width="3" stroke-linecap="round"/></svg><span>HelperCove</span></a><nav aria-label="Site" data-web-only><a href="index.html">All tools</a></nav><button type="button" id="themeBtn" aria-label="Switch to dark theme"><span id="themeLabel">Dark</span></button></div></header><main id="main" tabindex="-1"><div class="band"><div class="wrap"><p><a href="index.html#img" data-home>Images and design</a></p><h1>Compress Image - WebP, AVIF, JPEG &amp; PNG Converter</h1><p class="trust">Runs right in your browser—your files and browsing stay private, with zero tracking.</p><p>Resize, strip metadata, and convert JPG, PNG, WebP, or AVIF images. Everything runs locally in your browser.</p></div></div><div class="wrap"><p class="save-row" data-web-only><a class="pill" href="compress-image.html" download="helpercove-compress-image.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>Save offline copy</a></p><section class="stage" aria-labelledby="pageHeading"><h2 id="pageHeading" class="sr">Bulk image compressor workspace</h2><div class="controls" id="toolCard"><div class="drop" id="dropzone"><p class="note drop-trust">Drop your file here. It stays right on your device and is never uploaded anywhere.</p><div class="drop-copy"><strong>Drop images or a folder here</strong><span class="drop-hint">JPG, PNG, WebP, or AVIF, up to 50 MB each. Nothing is uploaded.</span></div><div class="drop-actions actions"><button type="button" class="btn btn-main" id="chooseFilesBtn">Choose files</button><button type="button" class="btn" id="chooseFolderBtn">Choose folder</button></div><input type="file" id="fileInput" class="sr" accept="image/jpeg,image/png,image/webp,image/avif,.jpg,.jpeg,.png,.webp,.avif" multiple tabindex="-1" aria-hidden="true"><input type="file" id="folderInput" class="sr" webkitdirectory multiple tabindex="-1" aria-hidden="true"></div><p class="status" id="statusMessage" role="status" aria-live="polite">Add images to convert.</p><div class="preset-row" id="presetRow" role="group" aria-label="Presets"></div><div class="options"><div class="field"><label for="formatSelect">Output format</label><select id="formatSelect"><option value="webp" selected>WebP</option><option value="avif">AVIF</option><option value="jpeg">JPEG</option><option value="png">PNG</option></select></div><div class="field"><label for="qualityRange">Quality</label><div class="range-row"><input type="range" id="qualityRange" min="10" max="100" step="1" value="82"><output id="qualityOut" for="qualityRange">82%</output></div></div><div class="field"><label for="resizeMode">Resize mode</label><select id="resizeMode"><option value="original">Keep Original Size</option><option value="maxWidth" selected>Max Width (px)</option><option value="maxHeight">Max Height (px)</option><option value="scale">Scale %</option></select></div><div class="field"><label for="resizeValue" id="resizeValueLabel">Max width (px)</label><input type="number" id="resizeValue" inputmode="numeric" min="16" max="10000" step="1" value="1600"><p class="field-error" id="resizeError" role="alert"></p></div><div class="field"><label for="suffixInput">Filename suffix (optional)</label><input type="text" id="suffixInput" maxlength="40" placeholder="-compressed" autocomplete="off"></div><div class="field check-field"><input type="checkbox" id="allowUpscale"><label for="allowUpscale">Allow upscaling small images</label></div></div><p class="format-hint" id="formatHint" hidden></p><p class="note" id="limitsNote"><strong>Limits:</strong> up to 50 MB and 64 megapixels per image; 300 images or 256 MB per batch; each output up to 12,000 px on a side and 16.7 megapixels (about 4096 &times; 4096); finished outputs up to 256 MB in memory for the ZIP. Up to 4 background workers encode in parallel, capped by your CPU core count and the number of images; large outputs run one at a time. AVIF works only when your browser has its own AVIF encoder; if it does not, the page says so and never switches format for you.</p><p class="note boundary">Tip: For very large files, a desktop browser with more memory handles them best.</p><div class="action-row"><button type="button" class="btn" id="downloadZipBtn" disabled>Download All (.ZIP)</button><button type="button" class="btn" id="cancelBtn" hidden>Cancel</button><button type="button" class="btn" id="clearAllBtn" disabled>Clear all</button></div><div class="progress-row"><progress id="jobProgress" max="100" value="0" aria-label="Conversion progress"></progress><span id="progressText" role="status" aria-live="polite">Ready.</span></div><p class="summary" id="summaryLine">Total Saved: 0 B (0% smaller) across 0 images</p><div class="queue-head"><h2 id="queueHeading">Converted images</h2></div><div class="empty" id="emptyState"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="8.5" cy="9.5" r="1.5"></circle><path d="M21 15l-5-5L5 20"></path></svg><strong>No images yet</strong><span>Drop JPG, PNG, WebP, or AVIF files above. Results and sizes update as you change the controls.</span></div><ul class="queue" id="queueList" aria-labelledby="queueHeading" hidden></ul><p class="privacy-note"><strong>Local only.</strong> Files are opened and converted in this browser tab. Nothing is uploaded to a server, and the page's security policy blocks every network connection.</p></div></section><div class="keep" data-web-only><div><h2>Keep a copy</h2><p>One file. Works without internet.</p></div><div class="get"><a class="pill" href="compress-image.html" download="helpercove-compress-image.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>Download this tool</a><a class="inspect" href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/src/compress-image.html" rel="noopener noreferrer">Inspect Annotated Source</a></div></div><p class="note fun-fact">Fun fact: Once this page loads, you can even turn off your Wi-Fi—the tool will keep working right on your device.</p><p class="support-note" data-web-only>Glad we could help. HelperCove is free and ad-free—if it saved you some time today, you can <a href="sponsors.html">chip in to help keep the lights on</a>.</p><section class="prose" aria-label="Compress Image guide"><h2>How to convert images to WebP, AVIF, JPEG, or PNG locally</h2><ol><li><strong>Pick a preset or set your own controls.</strong> Web Optimized uses WebP at 82% quality with a 1600 px max width. Shopify Product uses 2048 px, Blog / Hero uses AVIF at 1200 px, and Social / OG Image uses JPEG at 1200 px.</li><li><strong>Add files or a folder.</strong> Use Choose files, Choose folder, or drag and drop. Supported inputs are JPG, PNG, WebP, and AVIF. Small images are never upscaled unless you tick the upscaling box.</li><li><strong>Review live sizes and savings.</strong> The queue shows original dimensions, original size, new size, and a green or amber savings badge. Changing quality, format, size, or suffix re-runs the queue after a short pause.</li><li><strong>Compare and download.</strong> Use Compare on any finished image to drag a before/after split slider. Download one image, or use Download All (.ZIP) to save every finished output with unique names.</li></ol><p>Each image is decoded on your device, drawn onto a canvas at the target size, and encoded into the selected format. Because the image is redrawn and re-encoded, EXIF, GPS, camera, and date metadata are removed along the way.</p><h2>WebP vs AVIF vs JPEG vs PNG</h2><div class="table-wrap"><table><thead><tr><th scope="col">Format</th><th scope="col">Best for</th><th scope="col">Notes</th></tr></thead><tbody><tr><td><strong>WebP</strong></td><td>General web images, product photos, thumbnails</td><td>Fast encoding, strong compression, good browser support, supports transparency.</td></tr><tr><td><strong>AVIF</strong></td><td>Hero images and photo-heavy pages</td><td>Often smaller than WebP at similar quality. This version uses AVIF only when your browser has a built-in AVIF encoder; otherwise the tool says so and you can pick WebP, JPEG, or PNG.</td></tr><tr><td><strong>JPEG</strong></td><td>Maximum compatibility and photo sharing</td><td>No transparency; transparent areas are filled white. Quality applies to the encoder.</td></tr><tr><td><strong>PNG</strong></td><td>Lossless images, screenshots, sharp graphics</td><td>Keeps transparency and ignores the quality slider. Files may be larger than lossy formats.</td></tr></tbody></table></div><h2>Privacy, EXIF, and browser limits</h2><ul><li><strong>No upload, no accounts:</strong> this converter does not send image data over the network. It does not use accounts, daily limits, or watermarks.</li><li><strong>Parallel background workers:</strong> up to 4 blob Web Workers encode images at the same time (the pool is capped by your CPU core count and the number of images). Decoding, previews and resizing stay in the page one image at a time, so the 256 MB memory budget stays exact. Large outputs run one at a time. Cancel stops every worker at once; finished images stay available.</li><li><strong>Output size limits:</strong> each output can be up to 12,000 px on a side and 16.7 megapixels (about 4096 &times; 4096), the safe canvas limit for phones. Larger targets are refused with a message before any pixels are made.</li><li><strong>Input limits:</strong> up to 50 MB per image, 64 megapixels per image, 300 images, and 256 MB total per batch. Extra files over a limit are skipped with a message.</li><li><strong>Already optimized files:</strong> if a tiny, already-optimized image grows when converted at high quality, its badge turns amber and suggests lowering quality to 80% or trying a different format. Re-encoding a very small file can add container overhead.</li><li><strong>AVIF note:</strong> the original site encoded AVIF with a compiled codec module. No vetted AVIF codec binary is bundled in this version, so AVIF output relies on your browser's own encoder. If your browser has none, the tool tells you plainly and never saves another format under an AVIF name.</li><li><strong>Large batches:</strong> very large batches still use memory on your device. Convert in smaller groups or close other heavy tabs if a large folder feels slow.</li></ul><h2 id="faqHeading">Frequently asked questions</h2><details><summary>Are my images uploaded anywhere?</summary><p>No. All decoding, resizing, metadata stripping, and encoding run in your browser. Files never leave your device, and the page makes no external requests.</p></details><details><summary>How many images can I convert at once?</summary><p>There is no paywall or daily limit. This version converts up to 300 images or 256 MB of input per batch. Up to 4 background workers encode images in parallel, capped by your device's CPU count and the number of images. Large outputs run one at a time to stay within memory. You can cancel at any time.</p></details><details><summary>Does the converter strip EXIF and GPS metadata?</summary><p>Yes. Each image is redrawn onto a canvas and re-encoded, which removes EXIF, GPS, camera, and date metadata. Modern browsers also apply EXIF orientation before stripping it.</p></details><details><summary>Should I use WebP or AVIF?</summary><p>WebP is fast and widely supported with good compression. AVIF often makes smaller files at similar quality, especially for photos, but it is only available here when your browser has its own AVIF encoder. If it does not, the tool tells you and suggests WebP, JPEG, or PNG.</p></details><details><summary>Why is my output file larger than the original?</summary><p>Re-encoding an already optimized small PNG can produce a larger file at high quality. The size badge turns amber and the row suggests lowering quality to 80% or trying WebP or AVIF instead.</p></details><details><summary>Can I convert a whole folder and download a ZIP?</summary><p>Yes. Choose a folder or drop one onto the drop area. Every supported image joins the queue, and Download All (.ZIP) bundles all finished outputs with unique names.</p></details><details><summary>Is this tool free, and is anything uploaded?</summary><p>Yes. It is free to use with no monthly fee. Everything runs in your browser with no upload: your files and inputs stay on your device.</p></details></section></div></main><footer class="foot"><div class="wrap"><p class="signoff">HelperCove — Private, browser-based tools made to help. Your files and browsing always stay yours.</p><p><a href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/audit/compress-image/AUDIT.md" rel="noopener noreferrer">View Audit Ledger</a></p><details><summary>► Verify privacy</summary><p>Press <strong>F12</strong> &rarr; open the <strong>Network</strong> tab &rarr; run this tool &rarr; confirm <strong>0 requests</strong> are made. This file enforces <code>connect-src 'none'</code> in its Content Security Policy, so the browser itself blocks any external network call. You can also disconnect Wi-Fi and run the file offline.</p></details><details><summary>► Support HelperCove (optional, no ads)</summary><p>This tool is free public utility software. If it saved you time, you can support ongoing audits on GitHub Sponsors or Ko-fi. No popups, no account walls.</p></details></div></footer><dialog class="compare" id="compareDialog" aria-labelledby="compareTitle"><div class="compare-head"><h2 id="compareTitle">Compare before and after</h2><button type="button" class="btn btn-small" id="compareCloseBtn">Close</button></div><p class="compare-name" id="compareName"></p><div class="compare-stage" id="compareStage"><img class="compare-layer" id="compareBefore" alt="Before conversion"><div class="compare-after-wrap" id="compareAfterWrap"><img class="compare-layer" id="compareAfter" alt="After conversion"></div><div class="compare-divider" id="compareDivider" aria-hidden="true"></div></div><div class="compare-tags"><span>Before</span><span>After</span></div><label for="compareRange" class="sr">Reveal after image</label><input type="range" class="compare-range" id="compareRange" min="0" max="100" value="50"><div class="compare-close-row"></div></dialog><script>
 "use strict";
 const HCZip = (() => {
 "use strict";
@@ -1112,6 +1112,8 @@ var MAX_OUTPUT_DIMENSION = 12000;
 var CANVAS_MAX_PIXELS = 16700000;
 var PREVIEW_MAX_SIDE = 512;
 var ACCEPTED_FORMATS = ["jpeg", "png", "webp", "avif"];
+var POOL_MAX_WORKERS = 4;
+var POOL_MAX_PIXELS = 16700000;
 var ZIP_FILE_NAME = "optimized-images.zip";
 var MAX_RETAINED_OUTPUT_BYTES = 256 * 1024 * 1024;
 var DROP_MAX_TOTAL = 2000;
@@ -1128,7 +1130,7 @@ outputTooWide: "Output would exceed 12,000 px on one side. Lower the size or sca
 outputTooManyPixels: function (width, height) { return "Output " + width + " x " + height + " is over the 16.7 megapixel canvas limit. Lower the size or scale."; },
 largerHint: "Larger than original. Try 80% quality or a lower setting.",
 pngHint: "PNG is lossless and keeps transparency. The quality slider is ignored.",
-avifHint: "AVIF is encoded by your browser's own encoder. It can take a moment for the first image.",
+avifHint: "AVIF is encoded by your browser's own AVIF encoder. If your browser has none, this page tells you and never switches format for you.",
 emptyStatus: "Add images to convert.",
 ready: "Ready.",
 starting: "Starting...",
@@ -1280,6 +1282,45 @@ return p.format === s.format && p.quality === quality && p.resizeMode === s.resi
 });
 return found ? found.id : "";
 }
+var WORKER_SRC = [
+"self.onmessage = function (e) {",
+"  var d = e && e.data;",
+"  if (!d || !d.pixels || !(d.width > 0) || !(d.height > 0) || !d.mime) { self.postMessage({ ok: false, error: \"bad-request\" }); return; }",
+"  try {",
+"    if (typeof OffscreenCanvas !== \"function\" || typeof ImageData !== \"function\") { self.postMessage({ ok: false, error: \"no-offscreen\" }); return; }",
+"    var pixels = new Uint8ClampedArray(d.pixels);",
+"    var image = new ImageData(pixels, d.width, d.height);",
+"    var canvas = new OffscreenCanvas(d.width, d.height);",
+"    var ctx = canvas.getContext(\"2d\");",
+"    if (!ctx) { self.postMessage({ ok: false, error: \"no-context\" }); return; }",
+"    ctx.putImageData(image, 0, 0);",
+"    var opts = { type: d.mime };",
+"    if (d.quality !== undefined && d.quality !== null) opts.quality = d.quality;",
+"    canvas.convertToBlob(opts).then(function (blob) {",
+"      if (!blob || !blob.size) { self.postMessage({ ok: false, error: \"encode\" }); return; }",
+"      if (blob.type !== d.mime) { self.postMessage({ ok: false, error: \"unsupported\" }); return; }",
+"      blob.arrayBuffer().then(function (buf) {",
+"        if (!buf || !buf.byteLength) { self.postMessage({ ok: false, error: \"encode\" }); return; }",
+"        self.postMessage({ ok: true, buffer: buf, bytes: buf.byteLength }, [buf]);",
+"      }, function () { self.postMessage({ ok: false, error: \"encode\" }); });",
+"    }, function () { self.postMessage({ ok: false, error: \"encode\" }); });",
+"  } catch (err) { self.postMessage({ ok: false, error: \"worker\" }); }",
+"};"
+].join("\n");
+function poolSize(cpuCount, totalImages) {
+var cpu = Number(cpuCount);
+if (!isFinite(cpu) || cpu < 1) cpu = 2;
+var n = Math.min(POOL_MAX_WORKERS, Math.floor(cpu));
+var total = Number(totalImages);
+if (isFinite(total) && total > 0) n = Math.min(n, Math.floor(total));
+return Math.max(1, n);
+}
+function qualityFraction(value) {
+var n = Number(value);
+if (!isFinite(n)) n = 82;
+if (n > 1) n = n / 100;
+return Math.min(1, Math.max(0.01, n));
+}
 (function initCompressImage() {
 var E = {
 dropzone: document.getElementById("dropzone"),
@@ -1307,6 +1348,7 @@ themeBtn: document.getElementById("themeBtn"), themeLabel: document.getElementBy
 var state = {
 rows: [], rowSeq: 0, gen: 0, running: false, cancelRequested: false, pending: false,
 debounceTimer: 0, zipBusy: false, zipSeq: 0, avifSupported: true, compareRow: null,
+pool: null, inFlightPixels: 0,
 skipNote: "", themeChoice: "", settings: { format: "webp", quality: 82, resizeMode: "maxWidth", resizeValue: 1600, suffix: "", allowUpscaling: false }
 };
 var FORMAT_LABELS = { webp: "WebP", avif: "AVIF", jpeg: "JPEG", png: "PNG" };
@@ -1572,6 +1614,199 @@ limited: Boolean(target.limited), srcWidth: srcW, srcHeight: srcH
 handle.close();
 }
 }
+function createPool(size) {
+var url;
+try { url = URL.createObjectURL(new Blob([WORKER_SRC], { type: "text/javascript" })); }
+catch (e) { return null; }
+var count = Math.max(1, Math.min(POOL_MAX_WORKERS, Math.floor(Number(size) || 1)));
+var slots = [];
+for (var i = 0; i < count; i++) {
+var worker = null;
+try { worker = new Worker(url); } catch (e2) { worker = null; }
+slots.push({ worker: worker });
+}
+return { url: url, slots: slots };
+}
+function terminatePool() {
+var pool = state.pool;
+state.pool = null;
+state.inFlightPixels = 0;
+if (!pool) return;
+pool.slots.forEach(function (slot) {
+if (slot.cancel) { var cancel = slot.cancel; slot.cancel = null; cancel(); }
+if (slot.worker) { try { slot.worker.terminate(); } catch (e) {   } }
+});
+if (pool.url) { try { URL.revokeObjectURL(pool.url); } catch (e2) {   } }
+}
+function encodeOnWorker(slot, prepared, token) {
+return new Promise(function (resolve, reject) {
+if (!slot || !slot.worker) { reject(HCImg.fail(MSG.couldNotConvert, "no-worker")); return; }
+var done = false;
+var worker = slot.worker;
+function finish(err, value) {
+if (done) return;
+done = true;
+if (slot.cancel === cancelJob) slot.cancel = null;
+try { worker.onmessage = null; worker.onerror = null; worker.onmessageerror = null; } catch (e) {   }
+if (token !== state.gen && !err) { reject(HCImg.fail("Canceled.", "canceled")); return; }
+if (err) reject(err); else resolve(value);
+}
+function cancelJob() { finish(HCImg.fail("Canceled.", "canceled")); }
+slot.cancel = cancelJob;
+worker.onmessage = function (ev) {
+var d = ev && ev.data;
+if (!d || typeof d !== "object" || typeof d.ok !== "boolean") { finish(HCImg.fail(MSG.couldNotConvert, "worker")); return; }
+if (!d.ok) {
+if (d.error === "unsupported") finish(HCImg.fail(HCImg.unsupportedHint(prepared.format), "unsupported-format"));
+else finish(HCImg.fail(MSG.couldNotConvert, String(d.error || "worker")));
+return;
+}
+if (!d.buffer || !d.buffer.byteLength) { finish(HCImg.fail(MSG.couldNotConvert, "worker")); return; }
+finish(null, {
+blob: new Blob([d.buffer], { type: prepared.mime }), width: prepared.width, height: prepared.height,
+format: prepared.format, limited: prepared.limited, srcWidth: prepared.srcWidth, srcHeight: prepared.srcHeight
+});
+};
+worker.onerror = function () { finish(HCImg.fail(MSG.couldNotConvert, "worker")); };
+worker.onmessageerror = function () { finish(HCImg.fail(MSG.couldNotConvert, "worker")); };
+try {
+worker.postMessage({ width: prepared.width, height: prepared.height, pixels: prepared.imageData.data.buffer, mime: prepared.mime, quality: prepared.quality }, [prepared.imageData.data.buffer]);
+} catch (e3) { finish(HCImg.fail(MSG.couldNotConvert, "worker")); }
+});
+}
+async function prepareRow(row, settings, token) {
+var handle = await HCImg.load(row.file, { allowed: ACCEPTED_FORMATS });
+try {
+var srcW = handle.width;
+var srcH = handle.height;
+if (token !== state.gen) return null;
+row.srcWidth = srcW; row.srcHeight = srcH;
+if (!row.previewBlob) {
+try {
+var pv = await makeRowPreview(handle);
+if (token !== state.gen || state.rows.indexOf(row) === -1) return null;
+HCImg.memory.reserve(pv.size);
+row.previewReserved = pv.size;
+row.previewBlob = pv;
+row.previewUrl = URL.createObjectURL(pv);
+paintRowPreview(row);
+} catch (previewError) {   }
+}
+var target = computeTargetSize({ srcWidth: srcW, srcHeight: srcH, mode: settings.resizeMode, value: settings.resizeValue, allowUpscaling: settings.allowUpscaling });
+if (target.error) throw HCImg.fail(target.error);
+if (settings.format === "avif" && !(await HCImg.supports("avif"))) throw HCImg.fail(HCImg.unsupportedHint("avif"));
+if (token !== state.gen) return null;
+var fmt = getFormat(settings.format);
+var canvas = HCImg.renderRegion(handle.image, 0, 0, srcW, srcH, target.width, target.height, { background: fmt.id === "jpeg" ? "#ffffff" : null });
+var imageData;
+try {
+var ctx = canvas.getContext("2d");
+if (!ctx) throw HCImg.fail(MSG.couldNotConvert, "no-canvas");
+imageData = ctx.getImageData(0, 0, target.width, target.height);
+} finally {
+HCImg.freeCanvas(canvas);
+}
+return {
+imageData: imageData, pixels: target.width * target.height, width: target.width, height: target.height,
+format: fmt.id, mime: fmt.mime, quality: qualityFraction(settings.quality),
+limited: Boolean(target.limited), srcWidth: srcW, srcHeight: srcH
+};
+} finally {
+handle.close();
+}
+}
+async function runWithPool(rows, settings, token, hooks) {
+var total = rows.length;
+var size = poolSize(typeof navigator !== "undefined" ? navigator.hardwareConcurrency : 2, total);
+var pool = createPool(size);
+state.pool = pool;
+state.inFlightPixels = 0;
+var nextIndex = 0;
+var finishedCount = 0;
+var waiters = [];
+var prepareLock = Promise.resolve();
+function prepareExclusive(row) {
+var started = prepareLock.then(function () { return prepareRow(row, settings, token); }, function () { return prepareRow(row, settings, token); });
+prepareLock = started.then(function () { return null; }, function () { return null; });
+return started;
+}
+function wakeBudget() {
+var list = waiters;
+waiters = [];
+list.forEach(function (fn) { fn(); });
+}
+function waitBudget() { return new Promise(function (resolve) { waiters.push(resolve); }); }
+if (!pool) {
+await HCImg.runQueue(rows, function (row) { return convertRow(row, settings, token); }, {
+isCancelled: function () { return state.cancelRequested || token !== state.gen; },
+onStart: hooks.onStart,
+onDone: function (n, count, row, outcome) { finishedCount += 1; hooks.onDone(finishedCount, total, row, outcome); }
+});
+return;
+}
+async function runLane(slot) {
+while (token === state.gen) {
+if (state.cancelRequested) {
+if (nextIndex >= rows.length) break;
+var skipped = rows[nextIndex];
+nextIndex += 1;
+finishedCount += 1;
+hooks.onDone(finishedCount, total, skipped, { cancelled: true, before: true });
+continue;
+}
+if (nextIndex >= rows.length) break;
+var idx = nextIndex;
+nextIndex += 1;
+var row = rows[idx];
+hooks.onStart(idx + 1, total, row);
+var prepared;
+try {
+prepared = await prepareExclusive(row);
+} catch (err) {
+if (token !== state.gen) return;
+finishedCount += 1;
+hooks.onDone(finishedCount, total, row, { error: HCImg.messageOf(err, MSG.couldNotConvert) });
+continue;
+}
+if (token !== state.gen) return;
+if (!prepared) {
+finishedCount += 1;
+hooks.onDone(finishedCount, total, row, { cancelled: true, mid: true });
+continue;
+}
+while (token === state.gen && state.inFlightPixels > 0 && state.inFlightPixels + prepared.pixels > POOL_MAX_PIXELS) await waitBudget();
+if (token !== state.gen) return;
+if (state.cancelRequested) {
+finishedCount += 1;
+hooks.onDone(finishedCount, total, row, { cancelled: true, mid: true });
+continue;
+}
+state.inFlightPixels += prepared.pixels;
+var outcome;
+try {
+var value = await encodeOnWorker(slot, prepared, token);
+outcome = { ok: true, value: value };
+} catch (err2) {
+if (err2 && err2.code === "canceled") outcome = { cancelled: true, mid: true };
+else if (err2 && err2.code === "unsupported-format") outcome = { error: HCImg.messageOf(err2, MSG.couldNotConvert) };
+else {
+try {
+var alt = token === state.gen ? await convertRow(row, settings, token) : null;
+outcome = alt ? { ok: true, value: alt } : { cancelled: true, mid: true };
+} catch (err3) { outcome = { error: HCImg.messageOf(err3, MSG.couldNotConvert) }; }
+}
+} finally {
+state.inFlightPixels = Math.max(0, state.inFlightPixels - prepared.pixels);
+wakeBudget();
+}
+if (token !== state.gen) return;
+finishedCount += 1;
+hooks.onDone(finishedCount, total, row, outcome);
+}
+}
+await Promise.all(pool.slots.map(runLane));
+if (state.pool === pool) terminatePool();
+}
 function retainedOutputBytes() {
 return state.rows.reduce(function (sum, row) { return sum + (row.outBlob ? row.outSize : 0); }, 0);
 }
@@ -1586,6 +1821,7 @@ var settings = validSettings();
 if (!settings) { refreshSummary(); updateAllRows(); return; }
 state.settings = settings;
 var token = ++state.gen;
+terminatePool();
 state.zipSeq += 1;
 state.zipBusy = false;
 state.running = true;
@@ -1600,10 +1836,7 @@ E.progressText.textContent = rows.length ? MSG.starting : MSG.ready;
 if (!rows.length) { state.running = false; refreshSummary(); return; }
 var total = rows.length;
 var doneCount = 0;
-await HCImg.runQueue(rows, function (row) {
-return convertRow(row, settings, token);
-}, {
-isCancelled: function () { return state.cancelRequested || token !== state.gen; },
+var hooks = {
 onStart: function (n, count, row) {
 if (token !== state.gen) return;
 row.status = "processing";
@@ -1615,7 +1848,7 @@ if (token !== state.gen || state.rows.indexOf(row) === -1) return;
 doneCount = n;
 if (outcome.cancelled) {
 row.status = "canceled";
-row.error = MSG.cancelBefore;
+row.error = outcome.before ? MSG.cancelBefore : MSG.cancelMid;
 } else if (outcome.ok && outcome.value && !reserveOutput(row, outcome.value.blob.size)) {
 row.status = "error";
 row.error = MSG.outputBudget;
@@ -1644,8 +1877,20 @@ E.jobProgress.value = Math.round((n / count) * 100);
 updateRow(row);
 refreshSummary();
 }
+};
+if (typeof Worker === "function" && typeof URL !== "undefined" && typeof URL.createObjectURL === "function") {
+await runWithPool(rows, settings, token, hooks);
+} else {
+await HCImg.runQueue(rows, function (row) {
+return convertRow(row, settings, token);
+}, {
+isCancelled: function () { return state.cancelRequested || token !== state.gen; },
+onStart: hooks.onStart,
+onDone: hooks.onDone
 });
+}
 if (token !== state.gen) return;
+terminatePool();
 state.running = false;
 var done = state.rows.filter(function (row) { return row.status === "done"; }).length;
 var errors = state.rows.filter(function (row) { return row.status === "error"; }).length;
@@ -1680,6 +1925,7 @@ var settings = validSettings();
 if (!settings) {
 state.gen += 1;
 state.running = false;
+terminatePool();
 refreshSummary();
 updateAllRows();
 E.progressText.textContent = MSG.fixField;
@@ -1787,6 +2033,7 @@ state.rows.splice(idx, 1);
 if (!state.rows.length) {
 state.gen += 1;
 state.running = false;
+terminatePool();
 E.jobProgress.value = 0;
 E.progressText.textContent = MSG.ready;
 setStatus(MSG.emptyStatus, "");
@@ -1797,6 +2044,7 @@ refreshSummary();
 }
 function clearAll() {
 state.gen += 1;
+terminatePool();
 state.zipSeq += 1;
 state.zipBusy = false;
 state.running = false;
@@ -1935,6 +2183,7 @@ E.cancelBtn.addEventListener("click", function () {
 if (!state.running) return;
 state.cancelRequested = true;
 E.progressText.textContent = MSG.canceling;
+terminatePool();
 });
 E.clearAllBtn.addEventListener("click", clearAll);
 E.compareCloseBtn.addEventListener("click", closeCompare);

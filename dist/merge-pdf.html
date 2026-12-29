@@ -11,9 +11,11 @@ Formula/Source:   Merge, split/extract, reorder/rotate, and text-stamp modes are
                   (AGPL-3.0, same project). Pure helpers in Zone 3 (page ranges,
                   stamp geometry, file names) are ported from its calc.js.
                   PDF reading and writing use the shared HCPdf core
-                  (src/_shared/pdf-core.js, written for v2). No third-party
-                  library is bundled; pdf.js thumbnails are replaced by page
-                  cards (number, size, rotation, first text line).
+                  (src/_shared/pdf-core.js, written for v2). Page thumbnails
+                  use the shared approximate renderer
+                  (src/_shared/pdf-render.js, pure JS, no pdf.js, no worker):
+                  the first 200 pages get a small preview, later pages keep
+                  the text card with a paper-sheet icon.
 CSP profile:      P0 (connect-src 'none')
 Model(s):         none
 Audit Receipt:
@@ -22,7 +24,7 @@ Audit Receipt:
   Security:  <model>  <date>  <verdict>  rounds n
   QA:        <model>  <date>  <verdict>  Big5 PASS  Fallback n/a
   Fix rounds: n    Final sign-off: <model> <date>
-SHA-256 (dist):   1c36438505578ccbfd980901bf481cf1e88d899d5d54d9cc71e263f93147aab6
+SHA-256 (dist):   8733f07c0b4611768507182a3a1291f646d5eb3a8d249fdb5c92b0fad6b42d12
 /* ===== ZONE 1 END ===== */
 ================================================================================
 -->
@@ -162,14 +164,15 @@ details>p{margin:0;padding:0 .9rem .9rem;max-width:68ch}
 .range-row { display:flex; flex-wrap:wrap; gap:10px; align-items:flex-end; margin-top:14px; }
 .range-row .field { flex:1 1 200px; max-width:280px; }
 .field-error { margin:8px 0 0; color:var(--err); font-weight:700; font-size:.9rem; }
-/* Page cards: number, size, rotation and first text line (no picture thumbnails) */
+/* Page cards: small lazy preview (first 200 pages), number, size, rotation and first text line */
 .page-grid { margin-top:14px; display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:10px; }
 .page-card { display:flex; flex-direction:column; gap:6px; text-align:left; border:var(--bw) solid var(--line); border-radius:var(--r); padding:10px; min-width:0; min-height:0; background:var(--bg); color:var(--ink); }
 button.page-card { cursor:pointer; }
 .page-card[aria-pressed="true"] { border-color:var(--hue); outline:3px solid var(--hue); outline-offset:-3px; }
 .page-card.is-removed { opacity:.55; }
 .page-card.drag-over { border-color:var(--hue); outline:3px solid var(--hue); outline-offset:-3px; }
-.page-thumb { height:70px; display:flex; align-items:center; justify-content:center; border:var(--bw) dashed var(--line); border-radius:10px; }
+.page-thumb { height:150px; display:flex; align-items:center; justify-content:center; border:var(--bw) dashed var(--line); border-radius:10px; overflow:hidden; }
+.thumb-canvas { max-width:100%; max-height:100%; width:auto; height:auto; display:block; background:#fff; border:1px solid var(--line); border-radius:2px; }
 .page-sheet { background:var(--bg); border:1px solid var(--line); border-radius:2px; position:relative; overflow:hidden; }
 .page-sheet::after { content:""; position:absolute; left:12%; right:12%; top:45%; height:2px; background:var(--line); }
 .page-num { font-weight:800; font-size:.9rem; }
@@ -206,7 +209,7 @@ button.page-card { cursor:pointer; }
 .support-note{border-top:2px solid var(--line);padding-top:14px;margin-top:24px;max-width:68ch}
 .signoff{font-weight:600;margin:0 0 12px;max-width:72ch}
 /* ===== ZONE 2 END ===== */
-</style></head><body class="tool hue-pdf"><a class="skip" href="#main">Skip to content</a><header class="head"><div class="wrap"><a class="brand" href="index.html" data-web-link><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" rx="7" fill="currentColor"/><path d="M7 21c3-8 7-8 9-2s6 6 9-3" fill="none" stroke="var(--logo-wave)" stroke-width="3" stroke-linecap="round"/></svg><span>HelperCove</span></a><nav aria-label="Site" data-web-only><a href="index.html">All tools</a></nav><button type="button" id="themeBtn" aria-label="Switch to dark theme"><span id="themeLabel">Dark</span></button></div></header><main id="main" tabindex="-1"><div class="band"><div class="wrap"><p><a href="index.html#pdf" data-web-link>PDF and documents</a></p><h1>Merge PDF, Split, Rotate &amp; Stamp</h1><p class="trust">Runs right in your browser—your files and browsing stay private, with zero tracking.</p><p>Merge PDFs, extract page ranges, reorder or rotate pages, and add a text stamp — all in your browser. Free, private, and no signup.</p></div></div><div class="wrap"><p class="save-row" data-web-only><a class="pill" href="merge-pdf.html" download="helpercove-merge-pdf.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>Save offline copy</a></p><p class="note boundary">Tip: For very large files, a desktop browser with more memory handles them best.</p><section class="stage" aria-label="PDF workspace"><div class="controls" id="toolCard" aria-labelledby="toolHeading"><h2 id="toolHeading" class="sr-only">PDF merge, split, reorder, rotate and stamp workspace</h2><p class="note">Page cards replace image thumbnails: each card shows the page number, size, rotation, and first line of text.</p><div class="mode-tabs" role="tablist" aria-label="PDF tool mode"><button type="button" class="mode-tab" role="tab" id="tab-merge" data-mode="merge" aria-selected="true" aria-controls="panel-merge">Merge PDFs</button><button type="button" class="mode-tab" role="tab" id="tab-split" data-mode="split" aria-selected="false" aria-controls="panel-split" tabindex="-1">Split / Extract Pages</button><button type="button" class="mode-tab" role="tab" id="tab-reorder" data-mode="reorder" aria-selected="false" aria-controls="panel-reorder" tabindex="-1">Reorder &amp; Rotate</button><button type="button" class="mode-tab" role="tab" id="tab-stamp" data-mode="stamp" aria-selected="false" aria-controls="panel-stamp" tabindex="-1">Add Text Stamp / Watermark</button></div><div class="drop-zone" id="dropZone"><p class="note drop-trust">Drop your file here. It stays right on your device and is never uploaded anywhere.</p><label class="file-label" for="pdfInput">Drop PDFs here or choose files</label><input type="file" class="file-input" id="pdfInput" accept="application/pdf,.pdf" multiple><p class="drop-hint" id="dropHint">Add 2 or more PDFs. Nothing is uploaded.</p></div><div class="loaded-bar" id="singleBar" hidden><span class="loaded-name" id="singleName"></span><button type="button" class="btn btn-secondary btn-small" id="changeBtn">Change PDF</button><button type="button" class="btn btn-ghost btn-small" id="removeBtn">Remove</button></div><section class="panel" id="panel-merge" role="tabpanel" aria-labelledby="tab-merge"><p class="empty-hint" id="mergeEmpty">Add at least 2 PDFs to merge. Use the arrows to change the order.</p><ul class="file-list" id="mergeList" aria-label="PDFs to merge"></ul><div class="actions"><button type="button" class="btn btn-main" id="mergeBtn" disabled>Merge &amp; Download PDF</button><button type="button" class="btn btn-ghost" id="clearAllBtn">Clear all</button></div></section><section class="panel" id="panel-split" role="tabpanel" aria-labelledby="tab-split" hidden><p class="empty-hint" id="splitEmpty">Choose 1 PDF to select pages or type a range.</p><div class="range-row"><div class="field"><label class="field-label" for="rangeInput">Page range</label><input type="text" id="rangeInput" placeholder="1-3, 5" inputmode="numeric" autocomplete="off"></div><button type="button" class="btn btn-secondary btn-small" id="selectAllBtn" disabled>Select all</button><button type="button" class="btn btn-ghost btn-small" id="clearSelBtn" disabled>Clear</button></div><p class="field-error" id="rangeError" role="alert" hidden></p><div class="page-grid" id="splitGrid" aria-label="Pages to select"></div><p class="empty-hint">Click pages to select them, or type a range such as 1-3, 5.</p><div class="actions"><button type="button" class="btn btn-main" id="splitPdfBtn" disabled>Download Selected Pages (1 PDF)</button><button type="button" class="btn btn-secondary" id="splitZipBtn" disabled>Download Each Page Separately (.ZIP)</button></div></section><section class="panel" id="panel-reorder" role="tabpanel" aria-labelledby="tab-reorder" hidden><p class="empty-hint" id="reorderEmpty">Choose 1 PDF to reorder, rotate, or remove pages.</p><p class="empty-hint" id="reorderHint" hidden>Drag cards or use the arrows to reorder. Use ↻ to rotate 90° clockwise. Use Remove to delete a page.</p><div class="page-grid" id="reorderGrid" aria-label="Pages to reorder, rotate or remove"></div><div class="actions"><button type="button" class="btn btn-main" id="updatedBtn" disabled>Download Updated PDF</button><button type="button" class="btn btn-ghost" id="resetReorderBtn" disabled>Reset changes</button></div></section><section class="panel" id="panel-stamp" role="tabpanel" aria-labelledby="tab-stamp" hidden><p class="empty-hint" id="stampEmpty">Choose 1 PDF to add a text stamp or watermark.</p><div class="stamp-grid" id="stampFields" hidden><div class="field field-wide"><label class="field-label" for="stampText">Stamp text</label><input type="text" id="stampText" value="CONFIDENTIAL" maxlength="120" autocomplete="off"></div><div class="field"><label class="field-label" for="stampPosition">Position</label><select id="stampPosition"><option value="diagonal" selected>Diagonal Center</option><option value="top">Top Header</option><option value="bottom">Bottom Footer</option></select></div><div class="field"><label class="field-label" for="stampSize">Font size</label><input type="number" id="stampSize" value="48" min="8" max="200" step="1" inputmode="numeric"></div><div class="field"><label class="field-label" for="stampOpacity">Opacity <output id="opacityOut" for="stampOpacity">30%</output></label><input type="range" id="stampOpacity" min="15" max="60" step="1" value="30"></div><div class="field"><label class="field-label" for="stampPages">Pages</label><select id="stampPages"><option value="all" selected>All Pages</option><option value="custom">Custom range</option></select></div><div class="field field-wide" id="stampRangeBox" hidden><label class="field-label" for="stampRange">Custom page range</label><input type="text" id="stampRange" placeholder="1-3, 5" inputmode="numeric" autocomplete="off"><p class="empty-hint" style="margin-top:0;">The stamp is added to the selected pages only. Original PDF pages stay intact.</p></div></div><p class="field-error" id="stampError" role="alert" hidden></p><div class="actions"><button type="button" class="btn btn-main" id="stampBtn" disabled>Download Stamped PDF</button><button type="button" class="btn btn-ghost" id="resetStampBtn" disabled>Reset stamp</button></div></section><div class="status-line" id="status" role="status" aria-live="polite">Choose a PDF to start. Nothing is uploaded.</div><div class="progress-row" id="progressRow" hidden><progress id="progress" max="100" value="0" aria-label="Work progress"></progress><span id="progressText">0%</span><button type="button" class="btn btn-ghost btn-small" id="cancelBtn">Cancel</button></div><div class="notice error-box" id="errorBox" role="alert" hidden></div><div class="notice warn-box" id="warnBox" hidden></div><p class="stats-line" id="stats" hidden></p><p class="privacy-note"><strong>Local only.</strong> Files are opened, rewritten, and saved inside this page. No file, page, or text leaves your device.</p></div></section><div class="keep" data-web-only><div><h2>Keep a copy</h2><p>One file. Works without internet.</p></div><div class="get"><a class="pill" href="merge-pdf.html" download="helpercove-merge-pdf.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>Download this tool</a><a class="inspect" href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/src/merge-pdf.html" rel="noopener noreferrer">Inspect Annotated Source</a></div></div><p class="note fun-fact">Fun fact: Once this page loads, you can even turn off your Wi-Fi—the tool will keep working right on your device.</p><p class="support-note" data-web-only>Glad we could help. HelperCove is free and ad-free—if it saved you some time today, you can <a href="sponsors.html">chip in to help keep the lights on</a>.</p><section class="prose"><section class="content-section"><h2>How to merge, split, rotate, and stamp PDFs</h2><p>This workspace combines four everyday PDF page jobs in one place. Every operation runs locally in your browser tab, so your files stay in your browser.</p><h3>1. Merge PDFs</h3><p>Open the <strong>Merge PDFs</strong> tab and add two or more PDFs. Each file card shows the page count. Use the up and down arrows to set the order, remove a file if needed, and select <strong>Merge &amp; Download PDF</strong>. Pages keep their original size, orientation, and content.</p><h3>2. Split or extract pages</h3><p>Open <strong>Split / Extract Pages</strong> and add one PDF. Click page cards to select pages, or type a range in the box, such as <code>1-3, 5, 8-10</code>. Select <strong>Download Selected Pages (1 PDF)</strong> to save the selection in one file, or <strong>Download Each Page Separately (.ZIP)</strong> to save one PDF per selected page in a ZIP archive.</p><h3>3. Reorder, rotate, or remove pages</h3><p>Open <strong>Reorder &amp; Rotate</strong> and add one PDF. Drag page cards or use the arrow buttons to change their order. Select the rotate button to turn a page 90° clockwise, and use Remove to leave a page out of the finished PDF. Select <strong>Download Updated PDF</strong> when the order looks right.</p><h3>4. Add a text stamp or watermark</h3><p>Open <strong>Add Text Stamp / Watermark</strong> and add one PDF. Enter stamp text such as <code>CONFIDENTIAL</code>, <code>DRAFT</code>, or <code>COPY</code>. Choose Diagonal Center, Top Header, or Bottom Footer, then set the opacity (15%–60%), font size, and page range. Select <strong>Download Stamped PDF</strong>.</p><h2>Things to know</h2><ul><li>Password-protected or encrypted PDFs cannot be edited here. Unlock the file in your PDF reader and save a copy first.</li><li>Range examples that work: <code>4</code>, <code>1-3</code>, <code>1-3, 5, 8-10</code>. Repeated pages are listed once.</li><li>Page cards show the page number, size in points, rotation, and the first line of text found on the page. Picture thumbnails are not drawn; page operations never depend on a preview.</li><li>The tool adds no HelperCove name, logo, or watermark to output files. Only stamp mode adds the text you enter.</li><li>PDF processing rewrites the file structure. Text pages usually stay sharp, but file size can change slightly after a merge or split.</li></ul></section><section class="content-section" aria-labelledby="faqHeading"><h2 id="faqHeading">Frequently asked questions</h2><details><summary>How do I merge multiple PDFs without uploading them?</summary><p>Open the Merge PDFs tab, add two or more PDFs, and use the up and down buttons to set the page order. Select Merge &amp; Download PDF. Each PDF is read and combined in your browser tab, so no file is sent to a server.</p></details><details><summary>How do I extract or split specific pages from a PDF?</summary><p>Open the Split / Extract Pages tab and add one PDF. Click page cards or type a range such as 1-3, 5, 8-10. Download Selected Pages (1 PDF) saves the chosen pages as one PDF, and Download Each Page Separately (.ZIP) saves one PDF for each selected page in a ZIP file.</p></details><details><summary>How do I rotate, reorder, or delete pages in a PDF?</summary><p>Open the Reorder &amp; Rotate tab and add one PDF. Drag page cards or use the arrow buttons to change their order. Use the rotate button to turn a page 90 degrees clockwise, and use Remove to leave a page out of the output. Then select Download Updated PDF.</p></details><details><summary>How do I add a CONFIDENTIAL or DRAFT watermark to a PDF?</summary><p>Open the Add Text Stamp / Watermark tab and add one PDF. Enter stamp text such as CONFIDENTIAL, DRAFT, or COPY. Choose Diagonal Center, Top Header, or Bottom Footer, set the opacity from 15% to 60% and the font size, and pick all pages or a custom range. Select Download Stamped PDF.</p></details><details><summary>Why does the tool say my PDF is password-protected?</summary><p>A PDF with password protection or encryption cannot be edited until it is unlocked. Open the file in your PDF reader, enter its password, and save an unlocked copy first. Then add the unlocked copy to this tool.</p></details><details><summary>Does this tool add its own watermark or branding to my PDF?</summary><p>No. The tool never adds a HelperCove name, URL, logo, or watermark. A text stamp is added only when you use the stamp mode and enter the text yourself. Merging, splitting, reordering, rotating, and deleting keep your original page content.</p></details><details><summary>Is this tool free, and is anything uploaded?</summary><p>Yes. It is free to use with no monthly fee. Everything runs in your browser with no upload: your files and inputs stay on your device.</p></details></section><section class="content-section" aria-labelledby="relatedHeading"><h2 id="relatedHeading">Related tools</h2><ul><li><a href="https://helpercove.com/file-and-text/pdf-to-word/">PDF to Word Converter</a></li><li><a href="https://helpercove.com/file-and-text/compress-pdf/">Compress PDF</a></li><li><a href="https://helpercove.com/file-and-text/pdf-photo-squeezer/">PDF &amp; Photo Squeezer</a></li><li><a href="https://helpercove.com/file-and-text/">Browse all File &amp; Text tools</a></li></ul><p>For general information only. Not professional advice. Verify important files before you rely on them. See <a href="https://helpercove.com/terms/">Terms &amp; Disclaimer</a>.</p></section></section></div></main><footer class="foot"><div class="wrap"><p class="signoff">HelperCove — Private, browser-based tools made to help. Your files and browsing always stay yours.</p><p data-web-only><a href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/audit/merge-pdf/AUDIT.md" rel="noopener noreferrer">View Audit Ledger</a></p><details><summary>► Verify privacy</summary><p>Press <strong>F12</strong> &rarr; open the <strong>Network</strong> tab &rarr; run this tool &rarr; confirm <strong>0 requests</strong> are made. This file enforces <code>connect-src 'none'</code> in its Content Security Policy, so the browser itself blocks any external network call. You can also disconnect Wi-Fi and run this file offline.</p></details><details><summary>► Support HelperCove (optional, no ads)</summary><p>This tool is free public utility software. If it saved you time, you can support ongoing audits on GitHub Sponsors or Ko-fi. No popups, no account walls, no ads.</p></details></div></footer><script>
+</style></head><body class="tool hue-pdf"><a class="skip" href="#main">Skip to content</a><header class="head"><div class="wrap"><a class="brand" href="index.html" data-web-link><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" rx="7" fill="currentColor"/><path d="M7 21c3-8 7-8 9-2s6 6 9-3" fill="none" stroke="var(--logo-wave)" stroke-width="3" stroke-linecap="round"/></svg><span>HelperCove</span></a><nav aria-label="Site" data-web-only><a href="index.html">All tools</a></nav><button type="button" id="themeBtn" aria-label="Switch to dark theme"><span id="themeLabel">Dark</span></button></div></header><main id="main" tabindex="-1"><div class="band"><div class="wrap"><p><a href="index.html#pdf" data-web-link>PDF and documents</a></p><h1>Merge PDF, Split, Rotate &amp; Stamp</h1><p class="trust">Runs right in your browser—your files and browsing stay private, with zero tracking.</p><p>Merge PDFs, extract page ranges, reorder or rotate pages, and add a text stamp — all in your browser. Free, private, and no signup.</p></div></div><div class="wrap"><p class="save-row" data-web-only><a class="pill" href="merge-pdf.html" download="helpercove-merge-pdf.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>Save offline copy</a></p><p class="note boundary">Tip: For very large files, a desktop browser with more memory handles them best.</p><section class="stage" aria-label="PDF workspace"><div class="controls" id="toolCard" aria-labelledby="toolHeading"><h2 id="toolHeading" class="sr-only">PDF merge, split, reorder, rotate and stamp workspace</h2><p class="note">Page cards show a small page preview (the first 200 pages), the page number, size, rotation, and the first line of text.</p><div class="mode-tabs" role="tablist" aria-label="PDF tool mode"><button type="button" class="mode-tab" role="tab" id="tab-merge" data-mode="merge" aria-selected="true" aria-controls="panel-merge">Merge PDFs</button><button type="button" class="mode-tab" role="tab" id="tab-split" data-mode="split" aria-selected="false" aria-controls="panel-split" tabindex="-1">Split / Extract Pages</button><button type="button" class="mode-tab" role="tab" id="tab-reorder" data-mode="reorder" aria-selected="false" aria-controls="panel-reorder" tabindex="-1">Reorder &amp; Rotate</button><button type="button" class="mode-tab" role="tab" id="tab-stamp" data-mode="stamp" aria-selected="false" aria-controls="panel-stamp" tabindex="-1">Add Text Stamp / Watermark</button></div><div class="drop-zone" id="dropZone"><p class="note drop-trust">Drop your file here. It stays right on your device and is never uploaded anywhere.</p><label class="file-label" for="pdfInput">Drop PDFs here or choose files</label><input type="file" class="file-input" id="pdfInput" accept="application/pdf,.pdf" multiple><p class="drop-hint" id="dropHint">Add 2 or more PDFs. Nothing is uploaded.</p></div><div class="loaded-bar" id="singleBar" hidden><span class="loaded-name" id="singleName"></span><button type="button" class="btn btn-secondary btn-small" id="changeBtn">Change PDF</button><button type="button" class="btn btn-ghost btn-small" id="removeBtn">Remove</button></div><section class="panel" id="panel-merge" role="tabpanel" aria-labelledby="tab-merge"><p class="empty-hint" id="mergeEmpty">Add at least 2 PDFs to merge. Use the arrows to change the order.</p><ul class="file-list" id="mergeList" aria-label="PDFs to merge"></ul><div class="actions"><button type="button" class="btn btn-main" id="mergeBtn" disabled>Merge &amp; Download PDF</button><button type="button" class="btn btn-ghost" id="clearAllBtn">Clear all</button></div></section><section class="panel" id="panel-split" role="tabpanel" aria-labelledby="tab-split" hidden><p class="empty-hint" id="splitEmpty">Choose 1 PDF to select pages or type a range.</p><div class="range-row"><div class="field"><label class="field-label" for="rangeInput">Page range</label><input type="text" id="rangeInput" placeholder="1-3, 5" inputmode="numeric" autocomplete="off"></div><button type="button" class="btn btn-secondary btn-small" id="selectAllBtn" disabled>Select all</button><button type="button" class="btn btn-ghost btn-small" id="clearSelBtn" disabled>Clear</button></div><p class="field-error" id="rangeError" role="alert" hidden></p><div class="page-grid" id="splitGrid" aria-label="Pages to select"></div><p class="empty-hint">Click pages to select them, or type a range such as 1-3, 5.</p><div class="actions"><button type="button" class="btn btn-main" id="splitPdfBtn" disabled>Download Selected Pages (1 PDF)</button><button type="button" class="btn btn-secondary" id="splitZipBtn" disabled>Download Each Page Separately (.ZIP)</button></div></section><section class="panel" id="panel-reorder" role="tabpanel" aria-labelledby="tab-reorder" hidden><p class="empty-hint" id="reorderEmpty">Choose 1 PDF to reorder, rotate, or remove pages.</p><p class="empty-hint" id="reorderHint" hidden>Drag cards or use the arrows to reorder. Use ↻ to rotate 90° clockwise. Use Remove to delete a page.</p><div class="page-grid" id="reorderGrid" aria-label="Pages to reorder, rotate or remove"></div><div class="actions"><button type="button" class="btn btn-main" id="updatedBtn" disabled>Download Updated PDF</button><button type="button" class="btn btn-ghost" id="resetReorderBtn" disabled>Reset changes</button></div></section><section class="panel" id="panel-stamp" role="tabpanel" aria-labelledby="tab-stamp" hidden><p class="empty-hint" id="stampEmpty">Choose 1 PDF to add a text stamp or watermark.</p><div class="stamp-grid" id="stampFields" hidden><div class="field field-wide"><label class="field-label" for="stampText">Stamp text</label><input type="text" id="stampText" value="CONFIDENTIAL" maxlength="120" autocomplete="off"></div><div class="field"><label class="field-label" for="stampPosition">Position</label><select id="stampPosition"><option value="diagonal" selected>Diagonal Center</option><option value="top">Top Header</option><option value="bottom">Bottom Footer</option></select></div><div class="field"><label class="field-label" for="stampSize">Font size</label><input type="number" id="stampSize" value="48" min="8" max="200" step="1" inputmode="numeric"></div><div class="field"><label class="field-label" for="stampOpacity">Opacity <output id="opacityOut" for="stampOpacity">30%</output></label><input type="range" id="stampOpacity" min="15" max="60" step="1" value="30"></div><div class="field"><label class="field-label" for="stampPages">Pages</label><select id="stampPages"><option value="all" selected>All Pages</option><option value="custom">Custom range</option></select></div><div class="field field-wide" id="stampRangeBox" hidden><label class="field-label" for="stampRange">Custom page range</label><input type="text" id="stampRange" placeholder="1-3, 5" inputmode="numeric" autocomplete="off"><p class="empty-hint" style="margin-top:0;">The stamp is added to the selected pages only. Original PDF pages stay intact.</p></div></div><p class="field-error" id="stampError" role="alert" hidden></p><div class="actions"><button type="button" class="btn btn-main" id="stampBtn" disabled>Download Stamped PDF</button><button type="button" class="btn btn-ghost" id="resetStampBtn" disabled>Reset stamp</button></div></section><div class="status-line" id="status" role="status" aria-live="polite">Choose a PDF to start. Nothing is uploaded.</div><div class="progress-row" id="progressRow" hidden><progress id="progress" max="100" value="0" aria-label="Work progress"></progress><span id="progressText">0%</span><button type="button" class="btn btn-ghost btn-small" id="cancelBtn">Cancel</button></div><div class="notice error-box" id="errorBox" role="alert" hidden></div><div class="notice warn-box" id="warnBox" hidden></div><p class="stats-line" id="stats" hidden></p><p class="privacy-note"><strong>Local only.</strong> Files are opened, rewritten, and saved inside this page. No file, page, or text leaves your device.</p></div></section><div class="keep" data-web-only><div><h2>Keep a copy</h2><p>One file. Works without internet.</p></div><div class="get"><a class="pill" href="merge-pdf.html" download="helpercove-merge-pdf.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>Download this tool</a><a class="inspect" href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/src/merge-pdf.html" rel="noopener noreferrer">Inspect Annotated Source</a></div></div><p class="note fun-fact">Fun fact: Once this page loads, you can even turn off your Wi-Fi—the tool will keep working right on your device.</p><p class="support-note" data-web-only>Glad we could help. HelperCove is free and ad-free—if it saved you some time today, you can <a href="sponsors.html">chip in to help keep the lights on</a>.</p><section class="prose"><section class="content-section"><h2>How to merge, split, rotate, and stamp PDFs</h2><p>This workspace combines four everyday PDF page jobs in one place. Every operation runs locally in your browser tab, so your files stay in your browser.</p><h3>1. Merge PDFs</h3><p>Open the <strong>Merge PDFs</strong> tab and add two or more PDFs. Each file card shows the page count. Use the up and down arrows to set the order, remove a file if needed, and select <strong>Merge &amp; Download PDF</strong>. Pages keep their original size, orientation, and content.</p><h3>2. Split or extract pages</h3><p>Open <strong>Split / Extract Pages</strong> and add one PDF. Click page cards to select pages, or type a range in the box, such as <code>1-3, 5, 8-10</code>. Select <strong>Download Selected Pages (1 PDF)</strong> to save the selection in one file, or <strong>Download Each Page Separately (.ZIP)</strong> to save one PDF per selected page in a ZIP archive.</p><h3>3. Reorder, rotate, or remove pages</h3><p>Open <strong>Reorder &amp; Rotate</strong> and add one PDF. Drag page cards or use the arrow buttons to change their order. Select the rotate button to turn a page 90° clockwise, and use Remove to leave a page out of the finished PDF. Select <strong>Download Updated PDF</strong> when the order looks right.</p><h3>4. Add a text stamp or watermark</h3><p>Open <strong>Add Text Stamp / Watermark</strong> and add one PDF. Enter stamp text such as <code>CONFIDENTIAL</code>, <code>DRAFT</code>, or <code>COPY</code>. Choose Diagonal Center, Top Header, or Bottom Footer, then set the opacity (15%–60%), font size, and page range. Select <strong>Download Stamped PDF</strong>.</p><h2>Things to know</h2><ul><li>Password-protected or encrypted PDFs cannot be edited here. Unlock the file in your PDF reader and save a copy first.</li><li>Range examples that work: <code>4</code>, <code>1-3</code>, <code>1-3, 5, 8-10</code>. Repeated pages are listed once.</li><li>Page cards show a small approximate page preview for the first 200 pages, plus the page number, size in points, rotation, and the first line of text found on the page. Pages after 200 show a paper-sheet icon. The preview is approximate and page operations never depend on it.</li><li>The tool adds no HelperCove name, logo, or watermark to output files. Only stamp mode adds the text you enter.</li><li>PDF processing rewrites the file structure. Text pages usually stay sharp, but file size can change slightly after a merge or split.</li></ul></section><section class="content-section" aria-labelledby="faqHeading"><h2 id="faqHeading">Frequently asked questions</h2><details><summary>How do I merge multiple PDFs without uploading them?</summary><p>Open the Merge PDFs tab, add two or more PDFs, and use the up and down buttons to set the page order. Select Merge &amp; Download PDF. Each PDF is read and combined in your browser tab, so no file is sent to a server.</p></details><details><summary>How do I extract or split specific pages from a PDF?</summary><p>Open the Split / Extract Pages tab and add one PDF. Click page cards or type a range such as 1-3, 5, 8-10. Download Selected Pages (1 PDF) saves the chosen pages as one PDF, and Download Each Page Separately (.ZIP) saves one PDF for each selected page in a ZIP file.</p></details><details><summary>How do I rotate, reorder, or delete pages in a PDF?</summary><p>Open the Reorder &amp; Rotate tab and add one PDF. Drag page cards or use the arrow buttons to change their order. Use the rotate button to turn a page 90 degrees clockwise, and use Remove to leave a page out of the output. Then select Download Updated PDF.</p></details><details><summary>How do I add a CONFIDENTIAL or DRAFT watermark to a PDF?</summary><p>Open the Add Text Stamp / Watermark tab and add one PDF. Enter stamp text such as CONFIDENTIAL, DRAFT, or COPY. Choose Diagonal Center, Top Header, or Bottom Footer, set the opacity from 15% to 60% and the font size, and pick all pages or a custom range. Select Download Stamped PDF.</p></details><details><summary>Why does the tool say my PDF is password-protected?</summary><p>A PDF with password protection or encryption cannot be edited until it is unlocked. Open the file in your PDF reader, enter its password, and save an unlocked copy first. Then add the unlocked copy to this tool.</p></details><details><summary>Does this tool add its own watermark or branding to my PDF?</summary><p>No. The tool never adds a HelperCove name, URL, logo, or watermark. A text stamp is added only when you use the stamp mode and enter the text yourself. Merging, splitting, reordering, rotating, and deleting keep your original page content.</p></details><details><summary>Is this tool free, and is anything uploaded?</summary><p>Yes. It is free to use with no monthly fee. Everything runs in your browser with no upload: your files and inputs stay on your device.</p></details></section><section class="content-section" aria-labelledby="relatedHeading"><h2 id="relatedHeading">Related tools</h2><ul><li><a href="https://helpercove.com/file-and-text/pdf-to-word/">PDF to Word Converter</a></li><li><a href="https://helpercove.com/file-and-text/compress-pdf/">Compress PDF</a></li><li><a href="https://helpercove.com/file-and-text/pdf-photo-squeezer/">PDF &amp; Photo Squeezer</a></li><li><a href="https://helpercove.com/file-and-text/">Browse all File &amp; Text tools</a></li></ul><p>For general information only. Not professional advice. Verify important files before you rely on them. See <a href="https://helpercove.com/terms/">Terms &amp; Disclaimer</a>.</p></section></section></div></main><footer class="foot"><div class="wrap"><p class="signoff">HelperCove — Private, browser-based tools made to help. Your files and browsing always stay yours.</p><p data-web-only><a href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/audit/merge-pdf/AUDIT.md" rel="noopener noreferrer">View Audit Ledger</a></p><details><summary>► Verify privacy</summary><p>Press <strong>F12</strong> &rarr; open the <strong>Network</strong> tab &rarr; run this tool &rarr; confirm <strong>0 requests</strong> are made. This file enforces <code>connect-src 'none'</code> in its Content Security Policy, so the browser itself blocks any external network call. You can also disconnect Wi-Fi and run this file offline.</p></details><details><summary>► Support HelperCove (optional, no ads)</summary><p>This tool is free public utility software. If it saved you time, you can support ongoing audits on GitHub Sponsors or Ko-fi. No popups, no account walls, no ads.</p></details></div></footer><script>
 "use strict";
 /*!
 * HelperCove v2 shared PDF core (namespace HCPdf) - MIT, same project.
@@ -2518,6 +2521,955 @@ MSG_WRITER_BUDGET: MSG_WRITER_BUDGET,
 MSG_OUTPUT_BUDGET: MSG_OUTPUT_BUDGET
 };
 })();
+/*!
+* HelperCove v2 shared approximate PDF page renderer (namespace HCRender) - MIT, same project.
+* Replaces the pdf.js canvas preview without bundling a library, worker or WASM.
+* Works with HCPdf (src/_shared/pdf-core.js): it reuses the reader's decoded page content,
+* stream decoders, fonts, work budget, 64 MB per-stream / 256 MB per-document caps and Cancel
+* hooks, and draws an APPROXIMATE page preview on a 2D canvas. It is not a print engine.
+*
+* What is drawn: paths (q/Q/cm, w, dash, rgb/gray/cmyk, m/l/c/v/y/h/re, f/F/f-star/S/s/B/B-star/b/b-star,
+* W/W-star/n), text (BT/ET, Tf, Tc, Tw, Tz, TL, Ts, Tr, Tm, Td/TD, T-star, Tj/TJ, quotes), Form XObjects
+* (depth <= 16) and Image XObjects: DCT JPEG via createImageBitmap, 8-bit DeviceRGB /
+* DeviceGray raw pixels via ImageData. Not drawn (intentionally skipped, never thrown):
+* shading, patterns, Type3 fonts, exotic colour spaces, soft masks and inline images.
+*
+* Preview canvas limits: at most 4096 px per side and 16,777,216 pixels in total; a request is
+* scaled down to fit. Images over 100 MP are skipped. DCT JPEG dimensions are read from the
+* JPEG frame header (never trusted from the PDF dictionary alone); native RGBA plus the scaled
+* target bitmap are reserved against a 128 MB per-page budget before decoding, and the bitmap
+* cache has one 16 MB byte ceiling. Form XObjects keep an active-reference set per render, so a
+* repeated active Form or the depth-16 cap adds a "deep-form" notice instead of silently
+* skipping. Every content token and text glyph is charged to the document budget, and long
+* work pauses about every 50 ms so the page can repaint and notice Cancel. Unbalances or
+* damaged operators stop that page's pass only.
+* Zero network, zero storage, no globals beyond HCRender. Include with:
+*   /*@include _shared/pdf-render.js* /
+*/
+const HCRender = (function () {
+"use strict";
+const LABEL = "Approximate preview";
+const MAX_SIDE = 4096;
+const MAX_PIXELS = 16 * 1024 * 1024;
+const MAX_IMAGE_PIXELS = 100 * 1024 * 1024;
+const MAX_RAW_PREVIEW_PIXELS = 16 * 1024 * 1024;
+const MAX_IMAGE_DECODE_BYTES = 128 * 1024 * 1024;
+const MAX_CACHE_BYTES = 16 * 1024 * 1024;
+const MAX_FORM_DEPTH = 16;
+const MAX_GS_DEPTH = 256;
+const IDENTITY = [1, 0, 0, 1, 0, 0];
+function isNum(v) { return typeof v === "number" && Number.isFinite(v); }
+function normRotation(angle) {
+const n = Number(angle);
+if (!Number.isFinite(n)) return 0;
+return ((Math.round(n / 90) * 90) % 360 + 360) % 360;
+}
+function matMul(m1, m2) {
+return [
+m1[0] * m2[0] + m1[1] * m2[2],
+m1[0] * m2[1] + m1[1] * m2[3],
+m1[2] * m2[0] + m1[3] * m2[2],
+m1[2] * m2[1] + m1[3] * m2[3],
+m1[4] * m2[0] + m1[5] * m2[2] + m2[4],
+m1[4] * m2[1] + m1[5] * m2[3] + m2[5]
+];
+}
+function setTransform(ctx, m) {
+ctx.setTransform(m[0], m[1], m[2], m[3], m[4], m[5]);
+}
+async function getPageBox(doc, pageInfo) {
+const dict = pageInfo && pageInfo.dict ? pageInfo.dict : {};
+const inh = pageInfo && pageInfo.inherited ? pageInfo.inherited : {};
+const parseBox = function (raw) {
+if (!Array.isArray(raw) || raw.length < 4) return null;
+const b = raw.slice(0, 4).map(Number);
+if (!b.every(Number.isFinite)) return null;
+const w = Math.abs(b[2] - b[0]), h = Math.abs(b[3] - b[1]);
+if (w <= 0 || h <= 0 || w > 1e6 || h > 1e6) return null;
+return { x: Math.min(b[0], b[2]), y: Math.min(b[1], b[3]), width: w, height: h };
+};
+let raw = null;
+if (dict.CropBox !== undefined) { try { raw = await doc.resolve(dict.CropBox); } catch (e) { raw = null; } }
+let box = parseBox(raw);
+if (!box) {
+raw = null;
+try { raw = await doc.resolve(dict.MediaBox !== undefined ? dict.MediaBox : inh.MediaBox); } catch (e) { raw = null; }
+box = parseBox(raw);
+}
+return box || { x: 0, y: 0, width: 612, height: 792 };
+}
+async function getPageRotation(doc, pageInfo) {
+try {
+const raw = await doc.resolve(pageInfo && pageInfo.dict ? pageInfo.dict.Rotate : undefined);
+return normRotation(Number(raw) || 0);
+} catch (e) { return 0; }
+}
+function displaySize(box, rotation) {
+const r = normRotation(rotation);
+const w = box && isNum(box.width) && box.width > 0 ? box.width : 612;
+const h = box && isNum(box.height) && box.height > 0 ? box.height : 792;
+return r === 90 || r === 270 ? { width: h, height: w } : { width: w, height: h };
+}
+function fitScale(dispW, dispH, requested, maxSide, maxPixels) {
+const w = Math.max(1, Number(dispW) || 1), h = Math.max(1, Number(dispH) || 1);
+let s = Number(requested);
+if (!Number.isFinite(s) || s <= 0) s = 1;
+const sideCap = Math.min(maxSide || MAX_SIDE, MAX_SIDE);
+const pxCap = Math.min(maxPixels || MAX_PIXELS, MAX_PIXELS);
+s = Math.min(s, sideCap / Math.max(w, h), Math.sqrt(pxCap / (w * h)));
+if (!Number.isFinite(s) || s <= 0) s = 1 / Math.max(w, h);
+return s;
+}
+function baseMatrix(W, H, rotation, s) {
+switch (normRotation(rotation)) {
+case 90: return [0, s, s, 0, 0, 0];
+case 180: return [-s, 0, 0, s, s * W, 0];
+case 270: return [0, -s, -s, 0, s * H, s * W];
+default: return [s, 0, 0, -s, 0, s * H];
+}
+}
+const DELIMS = new Uint8Array(256);
+"()<>[]{}/%".split("").forEach(function (ch) { DELIMS[ch.charCodeAt(0)] = 1; });
+const WS = new Uint8Array(256);
+[0, 9, 10, 12, 13, 32].forEach(function (c) { WS[c] = 1; });
+class ContentReader {
+constructor(s, budget, pos) { this.s = s; this.pos = pos || 0; this.budget = budget || null; }
+_tick(units) { if (this.budget) this.budget.tick(units === undefined ? 1 : units); }
+skipWS() {
+this._tick(1);
+const s = this.s, n = s.length;
+let p = this.pos, guard = 0;
+while (p < n) {
+const c = s.charCodeAt(p);
+if (WS[c]) { p++; if ((++guard & 4095) === 0) this._tick(1); continue; }
+if (c === 37) {
+const nl = s.indexOf("\n", p + 1);
+const cr = s.indexOf("\r", p + 1);
+if (nl < 0 && cr < 0) p = n;
+else if (nl < 0) p = cr + 1;
+else if (cr < 0) p = nl + 1;
+else p = Math.min(nl, cr) + 1;
+this._tick(1);
+continue;
+}
+break;
+}
+this.pos = p;
+}
+readWord() {
+this._tick(1);
+const MAX_TOKEN = HCPdf.MAX_TOKEN_CHARS || 8 * 1024 * 1024;
+const s = this.s, n = s.length, start = this.pos;
+let p = start;
+while (p < n) {
+const c = s.charCodeAt(p);
+if (WS[c] || DELIMS[c]) break;
+p++;
+if (p - start > MAX_TOKEN) throw HCPdf.pdfError("budget", HCPdf.MSG_TOKEN_BUDGET || "TOKEN_BUDGET");
+if ((p & 4095) === 0) this._tick(1);
+}
+const word = s.slice(start, p);
+this.pos = p;
+return word;
+}
+readName() {
+this._tick(1);
+const MAX_TOKEN = HCPdf.MAX_TOKEN_CHARS || 8 * 1024 * 1024;
+const s = this.s, n = s.length, start = this.pos;
+let p = start + 1, out = "";
+while (p < n) {
+if (p - start > MAX_TOKEN || out.length > MAX_TOKEN) throw HCPdf.pdfError("budget", HCPdf.MSG_TOKEN_BUDGET || "TOKEN_BUDGET");
+if ((p & 4095) === 0) this._tick(1);
+const c = s.charCodeAt(p);
+if (WS[c] || DELIMS[c]) break;
+if (c === 35 && p + 2 < n) {
+const hex = s.slice(p + 1, p + 3);
+if (/^[0-9a-fA-F]{2}$/.test(hex)) { out += String.fromCharCode(parseInt(hex, 16)); p += 3; continue; }
+}
+out += s.charAt(p++);
+}
+this.pos = p;
+return new HCPdf.PdfName(out);
+}
+readLiteral() {
+this._tick(1);
+const MAX_TOKEN = HCPdf.MAX_TOKEN_CHARS || 8 * 1024 * 1024;
+const s = this.s, n = s.length, start = this.pos;
+let p = start + 1, depth = 1, out = "", steps = 0;
+while (p < n && depth > 0) {
+if (p - start > MAX_TOKEN || out.length > MAX_TOKEN) throw HCPdf.pdfError("budget", HCPdf.MSG_TOKEN_BUDGET || "TOKEN_BUDGET");
+if ((++steps & 4095) === 0) this._tick(1);
+const c = s.charCodeAt(p++);
+if (c === 92) {
+if (p >= n) break;
+const e = s.charCodeAt(p++);
+if (e === 110) out += "\n";
+else if (e === 114) out += "\r";
+else if (e === 116) out += "\t";
+else if (e === 98) out += "\b";
+else if (e === 102) out += "\f";
+else if (e === 13) { if (s.charCodeAt(p) === 10) p++; }
+else if (e === 10) {   }
+else if (e >= 48 && e <= 55) {
+let v = e - 48;
+for (let k = 0; k < 2 && p < n; k++) {
+const d = s.charCodeAt(p);
+if (d < 48 || d > 55) break;
+v = v * 8 + (d - 48); p++;
+}
+out += String.fromCharCode(v & 255);
+} else out += String.fromCharCode(e & 255);
+} else if (c === 40) { depth++; out += "("; }
+else if (c === 41) { depth--; if (depth > 0) out += ")"; }
+else out += String.fromCharCode(c & 255);
+}
+this.pos = p;
+return out;
+}
+readHex() {
+this._tick(1);
+const MAX_TOKEN = HCPdf.MAX_TOKEN_CHARS || 8 * 1024 * 1024;
+const s = this.s, n = s.length, start = this.pos;
+let p = start + 1, hex = "";
+while (p < n) {
+if (p - start > MAX_TOKEN) throw HCPdf.pdfError("budget", HCPdf.MSG_TOKEN_BUDGET || "TOKEN_BUDGET");
+if ((p & 4095) === 0) this._tick(1);
+const c = s.charCodeAt(p++);
+if (c === 62) break;
+if ((c >= 48 && c <= 57) || (c >= 65 && c <= 70) || (c >= 97 && c <= 102)) hex += s.charAt(p - 1);
+}
+this.pos = p;
+if ((hex.length & 1) !== 0) hex += "0";
+let out = "";
+for (let i = 0; i < hex.length; i += 2) out += String.fromCharCode(parseInt(hex.slice(i, i + 2), 16));
+return out;
+}
+readValue(depth) {
+const level = depth || 0;
+const maxDepth = HCPdf.MAX_PDF_DEPTH || 64;
+if (level > maxDepth) throw HCPdf.pdfError("parse", "This PDF has content nested too deeply to preview.");
+this._tick(1);
+const s = this.s, n = s.length;
+this.skipWS();
+if (this.pos >= n) return { op: true, v: "" };
+const c = s.charCodeAt(this.pos);
+if (c === 47) return { op: false, v: this.readName() };
+if (c === 40) return { op: false, v: this.readLiteral() };
+if (c === 60) {
+if (s.charCodeAt(this.pos + 1) === 60) {
+this.pos += 2;
+const dict = Object.create(null);
+for (let guard = 0; guard < 10000; guard++) {
+if ((guard & 1023) === 1023) this._tick(1);
+this.skipWS();
+if (this.pos >= n) break;
+if (s.charCodeAt(this.pos) === 62 && s.charCodeAt(this.pos + 1) === 62) { this.pos += 2; break; }
+if (s.charCodeAt(this.pos) !== 47) { this.readValue(level + 1); continue; }
+const key = this.readName().v;
+const val = this.readValue(level + 1);
+if (!val.op) dict[key] = val.v;
+}
+return { op: false, v: dict };
+}
+return { op: false, v: this.readHex() };
+}
+if (c === 91) {
+this.pos++;
+const arr = [];
+for (let guard = 0; guard < 100000; guard++) {
+if ((guard & 1023) === 1023) this._tick(1);
+this.skipWS();
+if (this.pos >= n) break;
+if (s.charCodeAt(this.pos) === 93) { this.pos++; break; }
+const item = this.readValue(level + 1);
+if (item.op) { if (!item.v) { this.pos++; continue; } break; }
+arr.push(item.v);
+}
+return { op: false, v: arr };
+}
+const word = this.readWord();
+if (!word) { this.pos++; return { op: true, v: "" }; }
+if (word === "true") return { op: false, v: true };
+if (word === "false") return { op: false, v: false };
+if (word === "null") return { op: false, v: null };
+if (/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(word)) {
+const num = parseFloat(word);
+return { op: false, v: Number.isFinite(num) ? num : 0 };
+}
+return { op: true, v: word };
+}
+}
+function defaultGS(ctm) {
+return {
+ctm: ctm.slice(),
+lineWidth: 1, lineCap: 0, lineJoin: 0, miter: 10,
+dash: [], dashPhase: 0,
+fillRGB: [0, 0, 0], strokeRGB: [0, 0, 0],
+fillAlpha: 1, strokeAlpha: 1,
+fillSkip: false, strokeSkip: false,
+font: null, fontSkip: false, fontName: "", bold: false, italic: false,
+fontSize: 0, charSpace: 0, wordSpace: 0, hScale: 1, leading: 0, rise: 0, renderMode: 0
+};
+}
+function cloneGS(g) {
+return {
+ctm: g.ctm.slice(), lineWidth: g.lineWidth, lineCap: g.lineCap, lineJoin: g.lineJoin, miter: g.miter,
+dash: g.dash.slice(), dashPhase: g.dashPhase,
+fillRGB: g.fillRGB.slice(), strokeRGB: g.strokeRGB.slice(),
+fillAlpha: g.fillAlpha, strokeAlpha: g.strokeAlpha,
+fillSkip: g.fillSkip, strokeSkip: g.strokeSkip,
+font: g.font, fontSkip: g.fontSkip, fontName: g.fontName, bold: g.bold, italic: g.italic,
+fontSize: g.fontSize, charSpace: g.charSpace, wordSpace: g.wordSpace,
+hScale: g.hScale, leading: g.leading, rise: g.rise, renderMode: g.renderMode
+};
+}
+function unit(n) { const v = Number(n); return Number.isFinite(v) ? Math.min(1, Math.max(0, v)) : 0; }
+function cssColor(rgb, alpha) {
+const a = Math.min(1, Math.max(0, Number.isFinite(alpha) ? alpha : 1));
+return "rgba(" + Math.round(unit(rgb[0]) * 255) + "," + Math.round(unit(rgb[1]) * 255) + "," + Math.round(unit(rgb[2]) * 255) + "," + a + ")";
+}
+function cmykToRgb(c, m, y, k) {
+const cc = unit(c), mm = unit(m), yy = unit(y), kk = unit(k);
+return [(1 - cc) * (1 - kk), (1 - mm) * (1 - kk), (1 - yy) * (1 - kk)];
+}
+function fontFamily(name) {
+const n = String(name || "");
+if (/courier|mono|fixed|consol/i.test(n)) return '"Courier New", Courier, monospace';
+if (/times|serif|roman|georgia/i.test(n)) return '"Times New Roman", Times, Georgia, serif';
+if (/symbol/i.test(n)) return '"Segoe UI Symbol", "Apple Symbols", Symbol, serif';
+if (/dingbat|zapf/i.test(n)) return '"Segoe UI Symbol", "Apple Symbols", Wingdings, serif';
+return "Arial, Helvetica, sans-serif";
+}
+async function readFontBaseName(doc, fontRes, resName) {
+try {
+const dict = await doc.resolve(fontRes ? fontRes[resName] : null);
+if (!dict || typeof dict !== "object") return "";
+const direct = await doc.resolve(dict.BaseFont);
+if (direct && direct.v) return String(direct.v);
+if (dict.DescendantFonts) {
+const arr = await doc.resolve(dict.DescendantFonts);
+if (Array.isArray(arr) && arr.length) {
+const cid = await doc.resolve(arr[0]);
+if (cid && cid.BaseFont && cid.BaseFont.v) return String(cid.BaseFont.v);
+}
+}
+} catch (e) {   }
+return "";
+}
+async function resolveDict(doc, ref) {
+try {
+const d = await doc.resolve(ref);
+return d && typeof d === "object" && !Array.isArray(d) && !(d instanceof HCPdf.PdfStream) ? d : null;
+} catch (e) { return null; }
+}
+function paintPath(ctx, gs, op, pathState, base) {
+if (!pathState.open) { pathState.pendingClip = false; return; }
+ctx.globalAlpha = 1;
+const combined = matMul(gs.ctm, base);
+setTransform(ctx, combined);
+if (pathState.pendingClip) {
+ctx.clip(pathState.pendingClipEvenOdd ? "evenodd" : "nonzero");
+pathState.pendingClip = false;
+}
+const closeFirst = op === "s" || op === "b" || op === "b*";
+if (closeFirst) ctx.closePath();
+const doFill = op === "f" || op === "F" || op === "f*" || op === "B" || op === "B*" || op === "b" || op === "b*";
+const doStroke = op === "S" || op === "s" || op === "B" || op === "B*" || op === "b" || op === "b*";
+const evenOdd = op === "f*" || op === "B*" || op === "b*";
+if (doFill && !gs.fillSkip) {
+ctx.fillStyle = cssColor(gs.fillRGB, gs.fillAlpha);
+ctx.fill(evenOdd ? "evenodd" : "nonzero");
+}
+if (doStroke && !gs.strokeSkip) {
+ctx.strokeStyle = cssColor(gs.strokeRGB, gs.strokeAlpha);
+ctx.lineWidth = isNum(gs.lineWidth) && gs.lineWidth > 0 ? gs.lineWidth : 1;
+ctx.lineCap = gs.lineCap === 1 ? "round" : gs.lineCap === 2 ? "square" : "butt";
+ctx.lineJoin = gs.lineJoin === 1 ? "round" : gs.lineJoin === 2 ? "bevel" : "miter";
+ctx.miterLimit = isNum(gs.miter) && gs.miter > 0 ? gs.miter : 10;
+try { ctx.setLineDash(Array.isArray(gs.dash) ? gs.dash : [], isNum(gs.dashPhase) ? gs.dashPhase : 0); } catch (e) { ctx.setLineDash([]); }
+ctx.stroke();
+}
+ctx.beginPath();
+pathState.open = false;
+pathState.curX = 0; pathState.curY = 0;
+}
+function drawImageUnit(ctx, gs, base, image) {
+const m = matMul(gs.ctm, base);
+ctx.save();
+setTransform(ctx, m);
+ctx.globalAlpha = unit(gs.fillAlpha);
+ctx.transform(1, 0, 0, -1, 0, 1);
+try { ctx.drawImage(image, 0, 0, 1, 1); } catch (e) {   }
+ctx.restore();
+}
+function jpegFrameSize(bytes) {
+if (!(bytes instanceof Uint8Array) || bytes.length < 4 || bytes[0] !== 0xFF || bytes[1] !== 0xD8) return null;
+let p = 2;
+while (p + 3 < bytes.length) {
+if (bytes[p] !== 0xFF) return null;
+while (p < bytes.length && bytes[p] === 0xFF) p += 1;
+if (p >= bytes.length) return null;
+const marker = bytes[p++];
+if (marker === 0x01 || (marker >= 0xD0 && marker <= 0xD7)) continue;
+if (marker === 0xD9 || marker === 0xDA) return null;
+if (p + 1 >= bytes.length) return null;
+const len = (bytes[p] << 8) | bytes[p + 1];
+if (len < 2 || p + len > bytes.length) return null;
+if (marker >= 0xC0 && marker <= 0xCF && marker !== 0xC4 && marker !== 0xC8 && marker !== 0xCC) {
+if (len < 8) return null;
+const height = (bytes[p + 3] << 8) | bytes[p + 4];
+const width = (bytes[p + 5] << 8) | bytes[p + 6];
+return width > 0 && height > 0 ? { width: width, height: height } : null;
+}
+p += len;
+}
+return null;
+}
+function closeImageCache(state) {
+if (!state || !state.imageCache) return;
+for (const rec of state.imageCache.values()) if (rec.image && rec.image.close) { try { rec.image.close(); } catch (e) {   } }
+state.imageCache.clear();
+state.imageCacheBytes = 0;
+state.imageDecodeReserved = 0;
+}
+async function drawImageXObject(ctx, doc, xo, gs, base, state) {
+const cacheKey = xo.num !== undefined && xo.num !== null ? "n" + xo.num : null;
+if (cacheKey && state.imageCache.has(cacheKey)) {
+const cached = state.imageCache.get(cacheKey);
+if (cached.image) drawImageUnit(ctx, gs, base, cached.image);
+return;
+}
+let width = Number(await doc.resolve(xo.dict.Width));
+let height = Number(await doc.resolve(xo.dict.Height));
+if (!Number.isFinite(width) || !Number.isFinite(height) || width <= 0 || height <= 0) return;
+width = Math.floor(width); height = Math.floor(height);
+if (width * height > MAX_IMAGE_PIXELS) return;
+const filtersRaw = await doc.resolve(xo.dict.Filter);
+const filterNames = [];
+if (Array.isArray(filtersRaw)) for (const f of filtersRaw) { const r = await doc.resolve(f); if (r && r.v) filterNames.push(String(r.v)); }
+else if (filtersRaw && filtersRaw.v) filterNames.push(String(filtersRaw.v));
+let image = null;
+let owned = false;
+let reserved = 0;
+const reserveDecode = function (need) {
+if (!Number.isFinite(need) || need <= 0) return false;
+const used = state.imageDecodeReserved || 0;
+if (used + need > MAX_IMAGE_DECODE_BYTES) { state.notices.add("image-budget"); return false; }
+state.imageDecodeReserved = used + need;
+reserved = need;
+return true;
+};
+try {
+if (filterNames.length === 1 && (filterNames[0] === "DCTDecode" || filterNames[0] === "DCT")) {
+if (typeof createImageBitmap !== "function" || typeof Blob !== "function") return;
+const frame = jpegFrameSize(xo.raw);
+if (!frame || frame.width !== width || frame.height !== height) { state.notices.add("image-dims"); return; }
+const sc = Math.min(1, 4096 / Math.max(width, height), Math.sqrt(8 * 1024 * 1024 / (width * height)));
+const rw = Math.max(1, Math.round(width * sc)), rh = Math.max(1, Math.round(height * sc));
+if (!reserveDecode(width * height * 4 + (sc < 1 ? rw * rh * 4 : 0))) return;
+const blob = new Blob([xo.raw], { type: "image/jpeg" });
+try {
+if (sc < 1) {
+try { image = await createImageBitmap(blob, { resizeWidth: rw, resizeHeight: rh, resizeQuality: "medium" }); }
+catch (e2) {
+if (state.isCancelled && state.isCancelled()) return;
+image = await createImageBitmap(blob);
+}
+} else image = await createImageBitmap(blob);
+} catch (e) { state.notices.add("image-decode"); return; }
+owned = true;
+if (state.isCancelled && state.isCancelled()) return;
+if (!image || !image.width || !image.height || image.width * image.height * 4 > reserved) { state.notices.add("image-dims"); return; }
+} else if (filterNames.length === 0 || (filterNames.length === 1 && /^(FlateDecode|Fl|ASCIIHexDecode|AHx|ASCII85Decode|A85|RunLengthDecode|RL)$/.test(filterNames[0]))) {
+const csRaw = await doc.resolve(xo.dict.ColorSpace);
+let comps = 0;
+const csDesc = async function (raw) {
+const cs = await doc.resolve(raw);
+if (cs instanceof HCPdf.PdfName) {
+if (cs.v === "DeviceRGB" || cs.v === "RGB" || cs.v === "CalRGB") return 3;
+if (cs.v === "DeviceGray" || cs.v === "G" || cs.v === "CalGray") return 1;
+return 0;
+}
+if (Array.isArray(cs) && cs.length) {
+const first = await doc.resolve(cs[0]);
+const nm = first instanceof HCPdf.PdfName ? first.v : "";
+if (nm === "CalRGB" || nm === "DeviceRGB" || nm === "RGB") return 3;
+if (nm === "CalGray" || nm === "DeviceGray" || nm === "G") return 1;
+if (nm === "ICCBased" && cs.length > 1) {
+const prof = await doc.resolve(cs[1]);
+if (prof instanceof HCPdf.PdfStream) {
+const n = Number(await doc.resolve(prof.dict.N));
+if (n === 1) return 1;
+if (n === 3) return 3;
+}
+}
+}
+return 0;
+};
+comps = await csDesc(csRaw);
+if (!comps) return;
+const bits = Number(await doc.resolve(xo.dict.BitsPerComponent));
+if (bits !== 8) return;
+if (width > 16384 || height > 16384 || width * height > MAX_RAW_PREVIEW_PIXELS) return;
+let data;
+try { data = await doc.decodeStream(xo); } catch (e) { if (HCPdf.isHardStop(e)) throw e; return; }
+if (!(data instanceof Uint8Array) || data.length < width * height * comps) return;
+if (state.isCancelled && state.isCancelled()) return;
+if (!reserveDecode(width * height * 4)) return;
+const imageData = new ImageData(width, height);
+const out = imageData.data;
+if (comps === 3) {
+for (let i = 0, j = 0, n = width * height; i < n; i++, j += 3) {
+out[i * 4] = data[j]; out[i * 4 + 1] = data[j + 1]; out[i * 4 + 2] = data[j + 2]; out[i * 4 + 3] = 255;
+}
+} else {
+for (let i = 0; i < width * height; i++) {
+const g = data[i]; out[i * 4] = g; out[i * 4 + 1] = g; out[i * 4 + 2] = g; out[i * 4 + 3] = 255;
+}
+}
+if (typeof document === "undefined") return;
+const tmp = document.createElement("canvas");
+tmp.width = width; tmp.height = height;
+tmp.getContext("2d").putImageData(imageData, 0, 0);
+image = tmp;
+} else {
+return;
+}
+if (cacheKey && image && reserved && (state.imageCacheBytes || 0) + reserved <= MAX_CACHE_BYTES && state.imageCache.size < 16) {
+state.imageCache.set(cacheKey, { image: image, reserved: reserved });
+state.imageCacheBytes = (state.imageCacheBytes || 0) + reserved;
+state.imageDecodeReserved = Math.max(0, (state.imageDecodeReserved || 0) - reserved);
+reserved = 0; owned = false;
+}
+drawImageUnit(ctx, gs, base, image);
+} finally {
+if (reserved) {
+state.imageDecodeReserved = Math.max(0, (state.imageDecodeReserved || 0) - reserved);
+reserved = 0;
+}
+if (owned && image && image.close) { try { image.close(); } catch (e) {   } }
+}
+}
+async function runContent(ctx, doc, content, resources, initialGS, base, depth, state) {
+if (depth > MAX_FORM_DEPTH) { state.notices.add("deep-form"); return; }
+const budget = doc.budget || HCPdf.makeBudget({ isCancelled: state.isCancelled });
+const res = resources && typeof resources === "object" && !(resources instanceof HCPdf.PdfStream) ? resources : {};
+const fontRes = await resolveDict(doc, res.Font);
+const xobjRes = await resolveDict(doc, res.XObject);
+const extRes = await resolveDict(doc, res.ExtGState);
+const colorRes = await resolveDict(doc, res.ColorSpace);
+const reader = new ContentReader(content, budget, 0);
+const gs = cloneGS(initialGS);
+const gsStack = [];
+let path = state.path || { open: false, pendingClip: false, pendingClipEvenOdd: false, curX: 0, curY: 0 };
+let tm = null, tlm = null;
+let args = [];
+let guard = 0;
+const charge = async function () {
+budget.tick(1);
+if (budget.due()) await budget.pause();
+if (state.isCancelled && state.isCancelled()) throw HCPdf.pdfError("cancelled", "Preview canceled.");
+};
+function moveLine(tx, ty) {
+if (!tlm) tlm = IDENTITY.slice();
+tlm = matMul([1, 0, 0, 1, tx, ty], tlm);
+tm = tlm.slice();
+}
+async function showText(raw) {
+if (typeof raw !== "string" || raw.length === 0) return;
+if (!tm) { tm = IDENTITY.slice(); tlm = tm.slice(); }
+const S = Number(gs.fontSize);
+if (!Number.isFinite(S) || S <= 0 || S > 100000) return;
+const f = gs.font || doc.defaultFont();
+const step = f.twoByte ? 2 : 1;
+const h = Number.isFinite(gs.hScale) && gs.hScale !== 0 ? gs.hScale : 1;
+const tc = Number.isFinite(gs.charSpace) ? gs.charSpace : 0;
+const tw = Number.isFinite(gs.wordSpace) ? gs.wordSpace : 0;
+const rise = Number.isFinite(gs.rise) ? gs.rise : 0;
+const mode = Number.isFinite(gs.renderMode) ? gs.renderMode : 0;
+const invisible = mode === 3 || mode === 7 || mode < 0 || mode > 7;
+const doFill = !invisible && (mode === 0 || mode === 2 || mode === 4 || mode === 6);
+const doStroke = !invisible && (mode === 1 || mode === 2 || mode === 5 || mode === 6);
+const family = fontFamily(gs.fontName);
+const italic = gs.italic ? "italic " : "";
+const bold = gs.bold ? "700 " : "";
+const fontCss = italic + bold + S + "px " + family;
+const controlRe = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g;
+let tx = 0;
+for (let i = 0; i + step <= raw.length; i += step) {
+if ((i & 63) === 0) {
+budget.tick(16);
+if (budget.due()) await budget.pause();
+if (state.isCancelled && state.isCancelled()) throw HCPdf.pdfError("cancelled", "Preview canceled.");
+}
+let code, ch;
+if (f.twoByte) {
+code = (raw.charCodeAt(i) & 255) * 256 + (raw.charCodeAt(i + 1) & 255);
+ch = f.toUnicode ? f.toUnicode.get(code) : undefined;
+if (ch === undefined) ch = "\uFFFD";
+} else {
+code = raw.charCodeAt(i) & 255;
+if (f.toUnicode && f.toUnicode.has(code)) ch = f.toUnicode.get(code);
+else ch = (f.enc && f.enc[code]) || "";
+}
+let w;
+try { w = f.widthOf(code); } catch (e) { w = undefined; }
+if (!(w > 0)) w = HCPdf.approxGlyphWidth(ch) * 1000;
+const adv = ((w / 1000) * S + tc + (code === 32 && !f.twoByte ? tw : 0)) * h;
+if (ch && !invisible && !gs.fontSkip && h !== 0 && (doFill || doStroke)) {
+const clean = String(ch).replace(controlRe, "");
+if (clean && clean.trim() !== "") {
+const G = [h, 0, 0, -1, tx, rise];
+const toCanvas = matMul(gs.ctm, base);
+const m = matMul(G, matMul(tm, toCanvas));
+ctx.save();
+try {
+setTransform(ctx, m);
+ctx.font = fontCss;
+ctx.textBaseline = "alphabetic";
+ctx.textAlign = "left";
+ctx.lineWidth = isNum(gs.lineWidth) && gs.lineWidth > 0 ? gs.lineWidth : 1;
+if (doFill && !gs.fillSkip) {
+ctx.globalAlpha = unit(gs.fillAlpha);
+ctx.fillStyle = cssColor(gs.fillRGB, 1);
+try { ctx.fillText(clean, 0, 0); } catch (e) {   }
+}
+if (doStroke && !gs.strokeSkip) {
+ctx.globalAlpha = unit(gs.strokeAlpha);
+ctx.strokeStyle = cssColor(gs.strokeRGB, 1);
+try { ctx.strokeText(clean, 0, 0); } catch (e) {   }
+}
+} finally { ctx.restore(); }
+}
+}
+tx += adv;
+}
+tm = matMul([1, 0, 0, 1, tx, 0], tm);
+}
+while (reader.pos < content.length) {
+if (++guard > 2000000) { state.notices.add("long-content"); break; }
+const tok = reader.readValue();
+if (!tok.op) { if (args.length < 4096) args.push(tok.v); continue; }
+const op = tok.v;
+if (!op) continue;
+await charge();
+if (op === "BI") {
+const idRe = /(?:^|\s)ID(?=\s)/g;
+idRe.lastIndex = reader.pos;
+const im = idRe.exec(content);
+if (!im) { reader.pos = content.length; break; }
+const eiRe = /\sEI(?=\s|$)/g;
+eiRe.lastIndex = im.index + im[0].length;
+const em = eiRe.exec(content);
+reader.pos = em ? em.index + em[0].length : content.length;
+args = [];
+continue;
+}
+const a = args;
+args = [];
+if (op === "q") {
+if (gsStack.length >= MAX_GS_DEPTH) { state.notices.add("deep-gs"); continue; }
+gsStack.push(cloneGS(gs));
+ctx.save();
+} else if (op === "Q") {
+if (!gsStack.length) continue;
+const prev = gsStack.pop();
+ctx.restore();
+for (const k of Object.keys(prev)) gs[k] = prev[k];
+} else if (op === "cm") {
+if (a.length >= 6) {
+const m = a.slice(-6).map(Number);
+if (m.every(Number.isFinite)) gs.ctm = matMul(m, gs.ctm);
+}
+} else if (op === "w") {
+const v = Number(a[a.length - 1]); if (Number.isFinite(v) && v >= 0) gs.lineWidth = Math.min(v, 10000);
+} else if (op === "J") {
+const v = Number(a[a.length - 1]); if (v === 0 || v === 1 || v === 2) gs.lineCap = v;
+} else if (op === "j") {
+const v = Number(a[a.length - 1]); if (v === 0 || v === 1 || v === 2) gs.lineJoin = v;
+} else if (op === "M") {
+const v = Number(a[a.length - 1]); if (Number.isFinite(v) && v > 0) gs.miter = Math.min(v, 100);
+} else if (op === "d") {
+const arr = a.length >= 2 && Array.isArray(a[a.length - 2]) ? a[a.length - 2] : [];
+const phase = Number(a[a.length - 1]) || 0;
+const vals = arr.slice(0, 64).map(Number).map(function (v) { return Number.isFinite(v) && v >= 0 ? v : 0; });
+gs.dash = vals; gs.dashPhase = Number.isFinite(phase) ? phase : 0;
+} else if (op === "rg") {
+if (a.length >= 3) { gs.fillRGB = [Number(a[a.length - 3]) || 0, Number(a[a.length - 2]) || 0, Number(a[a.length - 1]) || 0]; gs.fillSkip = false; }
+} else if (op === "RG") {
+if (a.length >= 3) { gs.strokeRGB = [Number(a[a.length - 3]) || 0, Number(a[a.length - 2]) || 0, Number(a[a.length - 1]) || 0]; gs.strokeSkip = false; }
+} else if (op === "g") {
+const v = Number(a[a.length - 1]) || 0; gs.fillRGB = [v, v, v]; gs.fillSkip = false;
+} else if (op === "G") {
+const v = Number(a[a.length - 1]) || 0; gs.strokeRGB = [v, v, v]; gs.strokeSkip = false;
+} else if (op === "k") {
+if (a.length >= 4) { gs.fillRGB = cmykToRgb(a[a.length - 4], a[a.length - 3], a[a.length - 2], a[a.length - 1]); gs.fillSkip = false; }
+} else if (op === "K") {
+if (a.length >= 4) { gs.strokeRGB = cmykToRgb(a[a.length - 4], a[a.length - 3], a[a.length - 2], a[a.length - 1]); gs.strokeSkip = false; }
+} else if (op === "cs" || op === "CS") {
+const nm = a.length ? a[a.length - 1] : null;
+let cname = nm instanceof HCPdf.PdfName ? nm.v : "";
+if (colorRes && nm instanceof HCPdf.PdfName) {
+const cr = await doc.resolve(colorRes[nm.v]);
+if (cr instanceof HCPdf.PdfName) cname = cr.v;
+else if (Array.isArray(cr) && cr.length && cr[0] instanceof HCPdf.PdfName) cname = cr[0].v;
+}
+const supported = cname === "DeviceRGB" || cname === "RGB" || cname === "DeviceGray" || cname === "G" || cname === "DeviceCMYK" || cname === "CMYK" || cname === "Pattern";
+if (op === "cs") { gs.fillSkip = !supported || cname === "Pattern"; if (cname === "DeviceGray" || cname === "G") gs.fillRGB = [0, 0, 0]; }
+else { gs.strokeSkip = !supported || cname === "Pattern"; if (cname === "DeviceGray" || cname === "G") gs.strokeRGB = [0, 0, 0]; }
+} else if (op === "sc" || op === "scn" || op === "SC" || op === "SCN") {
+const isFill = op === "sc" || op === "scn";
+if (a.some(function (v) { return typeof v !== "number" || !Number.isFinite(v); })) {
+if (isFill) gs.fillSkip = true; else gs.strokeSkip = true;
+} else {
+const nums = a.map(Number);
+let rgb = null;
+if (nums.length >= 4) rgb = cmykToRgb(nums[nums.length - 4], nums[nums.length - 3], nums[nums.length - 2], nums[nums.length - 1]);
+else if (nums.length === 3) rgb = [nums[0], nums[1], nums[2]];
+else if (nums.length === 1) rgb = [nums[0], nums[0], nums[0]];
+if (rgb) { if (isFill) { gs.fillRGB = rgb; gs.fillSkip = false; } else { gs.strokeRGB = rgb; gs.strokeSkip = false; } }
+}
+} else if (op === "gs") {
+const nm = a[a.length - 1];
+if (extRes && nm instanceof HCPdf.PdfName) {
+try {
+const d = await doc.resolve(extRes[nm.v]);
+if (d && typeof d === "object") {
+const ca = await doc.resolve(d.ca), CA = await doc.resolve(d.CA), LW = await doc.resolve(d.LW);
+if (isNum(ca)) gs.fillAlpha = unit(ca);
+if (isNum(CA)) gs.strokeAlpha = unit(CA);
+if (isNum(LW) && LW >= 0) gs.lineWidth = Math.min(LW, 10000);
+}
+} catch (e) { if (HCPdf.isHardStop(e)) throw e; }
+}
+} else if (op === "m" || op === "l" || op === "c" || op === "v" || op === "y" || op === "h" || op === "re") {
+setTransform(ctx, matMul(gs.ctm, base));
+if (!path.open) { ctx.beginPath(); path.open = true; }
+const n = a.map(Number);
+if (op === "m" && n.length >= 2 && n.slice(-2).every(Number.isFinite)) {
+path.curX = n[n.length - 2]; path.curY = n[n.length - 1]; ctx.moveTo(path.curX, path.curY);
+} else if (op === "l" && n.length >= 2 && n.slice(-2).every(Number.isFinite)) {
+path.curX = n[n.length - 2]; path.curY = n[n.length - 1]; ctx.lineTo(path.curX, path.curY);
+} else if (op === "c" && n.length >= 6 && n.slice(-6).every(Number.isFinite)) {
+const q = n.slice(-6); ctx.bezierCurveTo(q[0], q[1], q[2], q[3], q[4], q[5]); path.curX = q[4]; path.curY = q[5];
+} else if (op === "v" && n.length >= 4 && n.slice(-4).every(Number.isFinite)) {
+const q = n.slice(-4); ctx.bezierCurveTo(path.curX, path.curY, q[0], q[1], q[2], q[3]); path.curX = q[2]; path.curY = q[3];
+} else if (op === "y" && n.length >= 4 && n.slice(-4).every(Number.isFinite)) {
+const q = n.slice(-4); ctx.bezierCurveTo(q[0], q[1], q[2], q[3], q[2], q[3]); path.curX = q[2]; path.curY = q[3];
+} else if (op === "h") {
+ctx.closePath(); path.curX = 0; path.curY = 0;
+} else if (op === "re" && n.length >= 4 && n.slice(-4).every(Number.isFinite)) {
+const rr = n.slice(-4); ctx.rect(rr[0], rr[1], rr[2], rr[3]); path.curX = rr[0]; path.curY = rr[1];
+}
+} else if (op === "W" || op === "W*") {
+if (path.open) { path.pendingClip = true; path.pendingClipEvenOdd = op === "W*"; }
+} else if (op === "f" || op === "F" || op === "f*" || op === "S" || op === "s" || op === "B" || op === "B*" || op === "b" || op === "b*") {
+paintPath(ctx, gs, op, path, base);
+} else if (op === "n") {
+if (path.open) {
+if (path.pendingClip) {
+setTransform(ctx, matMul(gs.ctm, base));
+ctx.clip(path.pendingClipEvenOdd ? "evenodd" : "nonzero");
+}
+ctx.beginPath(); path.open = false; path.pendingClip = false;
+}
+} else if (op === "BT") {
+tm = IDENTITY.slice(); tlm = tm.slice();
+} else if (op === "ET") {
+tm = null; tlm = null;
+} else if (op === "Tf") {
+const nm = a.length >= 2 ? a[a.length - 2] : null;
+const sz = Number(a.length ? a[a.length - 1] : 10);
+gs.fontSize = Number.isFinite(sz) ? sz : 10;
+if (nm instanceof HCPdf.PdfName) {
+gs.fontSkip = false;
+try {
+const dict = fontRes ? await doc.resolve(fontRes[nm.v]) : null;
+const subtype = dict ? await doc.resolve(dict.Subtype) : null;
+if (subtype && subtype.v === "Type3") {
+gs.font = doc.defaultFont(); gs.fontSkip = true; gs.fontName = ""; gs.bold = false; gs.italic = false;
+} else {
+gs.font = fontRes ? await doc.getFont(fontRes, nm.v) : doc.defaultFont();
+gs.fontName = await readFontBaseName(doc, fontRes, nm.v);
+gs.bold = !!(gs.font && gs.font.bold); gs.italic = !!(gs.font && gs.font.italic);
+}
+} catch (e) {
+if (HCPdf.isHardStop(e)) throw e;
+gs.font = doc.defaultFont(); gs.fontSkip = false; gs.fontName = ""; gs.bold = false; gs.italic = false;
+}
+}
+} else if (op === "Tc") {
+const v = Number(a[a.length - 1]); if (Number.isFinite(v)) gs.charSpace = v;
+} else if (op === "Tw") {
+const v = Number(a[a.length - 1]); if (Number.isFinite(v)) gs.wordSpace = v;
+} else if (op === "Tz") {
+const v = Number(a[a.length - 1]); gs.hScale = Number.isFinite(v) ? Math.max(-1000, Math.min(1000, v / 100)) : 1;
+} else if (op === "TL") {
+const v = Number(a[a.length - 1]); if (Number.isFinite(v)) gs.leading = v;
+} else if (op === "Ts") {
+const v = Number(a[a.length - 1]); if (Number.isFinite(v)) gs.rise = v;
+} else if (op === "Tr") {
+const v = Number(a[a.length - 1]); if (Number.isInteger(v) && v >= 0 && v <= 7) gs.renderMode = v;
+} else if (op === "Td" || op === "TD") {
+const tx = Number(a[a.length - 2]) || 0, ty = Number(a[a.length - 1]) || 0;
+if (op === "TD") gs.leading = -ty;
+moveLine(tx, ty);
+} else if (op === "Tm") {
+if (a.length >= 6) {
+const m = a.slice(-6).map(Number);
+if (m.every(Number.isFinite)) { tm = m; tlm = m.slice(); }
+}
+} else if (op === "T*") {
+moveLine(0, -gs.leading);
+} else if (op === "Tj") {
+await showText(a[a.length - 1]);
+} else if (op === "TJ") {
+const arr = a[a.length - 1];
+if (Array.isArray(arr)) {
+if (!tm) { tm = IDENTITY.slice(); tlm = tm.slice(); }
+for (const el of arr) {
+if (typeof el === "string") await showText(el);
+else if (typeof el === "number" && Number.isFinite(el)) {
+tm = matMul([1, 0, 0, 1, (-el / 1000) * gs.fontSize * gs.hScale, 0], tm);
+}
+}
+}
+} else if (op === "'") {
+moveLine(0, -gs.leading);
+await showText(a[a.length - 1]);
+} else if (op === '"') {
+if (a.length >= 3) { const v1 = Number(a[a.length - 3]), v2 = Number(a[a.length - 2]); if (Number.isFinite(v1)) gs.wordSpace = v1; if (Number.isFinite(v2)) gs.charSpace = v2; }
+moveLine(0, -gs.leading);
+await showText(a[a.length - 1]);
+} else if (op === "Do") {
+const nm = a[a.length - 1];
+if (nm instanceof HCPdf.PdfName && xobjRes) {
+try {
+const xo = await doc.resolve(xobjRes[nm.v]);
+if (xo instanceof HCPdf.PdfStream) {
+const sub = await doc.resolve(xo.dict.Subtype);
+const subtype = sub && sub.v ? String(sub.v) : "";
+if (subtype === "Image") {
+ctx.beginPath(); path.open = false;
+await drawImageXObject(ctx, doc, xo, gs, base, state);
+} else if (subtype === "Form") {
+const active = state.activeForms || null;
+const formKey = xo.num !== undefined && xo.num !== null ? "n" + xo.num : xo;
+if (depth >= MAX_FORM_DEPTH || (active && active.has(formKey))) {
+state.notices.add("deep-form");
+} else {
+ctx.beginPath(); path.open = false;
+if (active) active.add(formKey);
+ctx.save();
+const savedPath = path;
+try {
+const bytes = await doc.decodeStream(xo);
+const formContent = HCPdf.bytesToLatin1(bytes);
+const matRaw = await doc.resolve(xo.dict.Matrix);
+let fm = IDENTITY.slice();
+if (Array.isArray(matRaw) && matRaw.length >= 6) {
+const mm = matRaw.slice(0, 6).map(Number);
+if (mm.every(Number.isFinite)) fm = mm;
+}
+let formRes = await doc.resolve(xo.dict.Resources);
+if (!formRes || typeof formRes !== "object" || Array.isArray(formRes) || formRes instanceof HCPdf.PdfStream) formRes = res;
+const formGS = cloneGS(gs);
+formGS.ctm = matMul(fm, gs.ctm);
+const bboxRaw = await doc.resolve(xo.dict.BBox);
+if (Array.isArray(bboxRaw) && bboxRaw.length >= 4) {
+const bb = bboxRaw.slice(0, 4).map(Number);
+if (bb.every(Number.isFinite)) {
+setTransform(ctx, matMul(formGS.ctm, base));
+ctx.beginPath();
+ctx.rect(Math.min(bb[0], bb[2]), Math.min(bb[1], bb[3]), Math.abs(bb[2] - bb[0]), Math.abs(bb[3] - bb[1]));
+ctx.clip();
+}
+}
+const childPath = { open: false, pendingClip: false, pendingClipEvenOdd: false, curX: 0, curY: 0 };
+state.path = childPath;
+await runContent(ctx, doc, formContent, formRes, formGS, base, depth + 1, state);
+} finally {
+state.path = savedPath;
+ctx.restore();
+if (active) active.delete(formKey);
+}
+}
+}
+}
+} catch (e) {
+if (HCPdf.isHardStop(e)) throw e;
+state.notices.add("xobject");
+}
+}
+}
+}
+while (gsStack.length) { ctx.restore(); gsStack.pop(); }
+if (state.path) state.path = path;
+}
+async function renderPage(doc, pageInfo, canvas, opts) {
+opts = opts || {};
+if (!doc || !pageInfo || typeof doc.readContents !== "function") throw HCPdf.pdfError("parse", "No loaded PDF page to preview.");
+if (!canvas || typeof canvas.getContext !== "function") throw HCPdf.pdfError("parse", "No preview canvas was provided.");
+const ctx = canvas.getContext("2d");
+if (!ctx) throw HCPdf.pdfError("unsupported", "This browser does not provide a 2D canvas preview.");
+const box = await getPageBox(doc, pageInfo);
+const rotation = opts.rotation !== undefined && opts.rotation !== null ? normRotation(opts.rotation) : await getPageRotation(doc, pageInfo);
+const disp = displaySize(box, rotation);
+const s = fitScale(disp.width, disp.height, opts.scale === undefined ? 1 : opts.scale, opts.maxSide, opts.maxPixels);
+const pxW = Math.max(1, Math.min(MAX_SIDE, Math.round(disp.width * s)));
+const pxH = Math.max(1, Math.min(MAX_SIDE, Math.round(disp.height * s)));
+canvas.width = pxW; canvas.height = pxH;
+const base = baseMatrix(box.width, box.height, rotation, s);
+ctx.save();
+ctx.setTransform(1, 0, 0, 1, 0, 0);
+ctx.globalAlpha = 1;
+ctx.fillStyle = opts.background || "#ffffff";
+ctx.fillRect(0, 0, pxW, pxH);
+ctx.restore();
+const notices = new Set();
+const state = {
+isCancelled: typeof opts.isCancelled === "function" ? opts.isCancelled : function () { return false; },
+imageCache: new Map(), imageCacheBytes: 0, imageDecodeReserved: 0, activeForms: new Set(),
+cacheOk: false, notices: notices, path: null
+};
+let content = "";
+try {
+content = await doc.readContents(pageInfo.dict.Contents);
+const inherited = pageInfo.inherited || {};
+let resRaw = pageInfo.dict.Resources !== undefined ? pageInfo.dict.Resources : inherited.Resources;
+let resources = await doc.resolve(resRaw);
+if (!resources || typeof resources !== "object" || Array.isArray(resources) || resources instanceof HCPdf.PdfStream) resources = {};
+const rootGS = defaultGS([1, 0, 0, 1, -box.x, -box.y]);
+ctx.save();
+try { await runContent(ctx, doc, content, resources, rootGS, base, 0, state); }
+finally { ctx.restore(); }
+} catch (e) {
+if (HCPdf.isHardStop(e)) {
+closeImageCache(state);
+throw e;
+}
+notices.add("damaged-content");
+}
+closeImageCache(state);
+return {
+ok: true, label: LABEL, approximated: true, box: box, rotation: rotation,
+displayWidth: disp.width, displayHeight: disp.height, scale: s,
+width: pxW, height: pxH, notices: Array.from(notices)
+};
+}
+async function renderPageNumber(doc, pageNumber, canvas, opts) {
+const pages = await doc.getPages();
+const idx = Math.floor(Number(pageNumber)) - 1;
+if (!Number.isInteger(idx) || idx < 0 || idx >= pages.length) throw HCPdf.pdfError("parse", "Page " + pageNumber + " does not exist in this PDF.");
+return renderPage(doc, pages[idx], canvas, opts);
+}
+return {
+LABEL: LABEL, MAX_SIDE: MAX_SIDE, MAX_PIXELS: MAX_PIXELS, MAX_IMAGE_PIXELS: MAX_IMAGE_PIXELS, MAX_FORM_DEPTH: MAX_FORM_DEPTH,
+normRotation: normRotation, fitScale: fitScale, displaySize: displaySize,
+getPageBox: getPageBox, getPageRotation: getPageRotation,
+renderPage: renderPage, renderPageNumber: renderPageNumber
+};
+})();
 const DASH_RE = /[\u2010-\u2015\u2212]/g;
 function isPdfFile(name, type) {
 const n = String(name || "").toLowerCase();
@@ -2528,7 +3480,7 @@ function pdfBaseName(name) {
 let raw = String(name == null ? "" : name).trim();
 raw = raw.replace(/^.*[\\/]/, "");
 raw = raw.replace(/\.pdf$/i, "");
-raw = raw.replace(/[\\/:*?"<>|\u0000-\u001f]+/g, "_");
+raw = raw.replace(/[\\/:*?"<>|\u0000-\u001f\u061c\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]+/g, "_");
 raw = raw.replace(/\s+/g, " ").replace(/^[.\s]+|[.\s]+$/g, "");
 if (raw.length > 80) raw = raw.slice(0, 80).replace(/[.\s]+$/g, "");
 return raw || "document";
@@ -2807,6 +3759,9 @@ const MAX_BATCH_BYTES = 500 * 1024 * 1024;
 const MAX_OUTPUT_BYTES = 500 * 1024 * 1024;
 const MAX_ZIP_BYTES = 200 * 1024 * 1024;
 const MAX_WRITER_SCRATCH = 256 * 1024 * 1024;
+const MAX_THUMB_PAGES = 200;
+const THUMB_MAX_SIDE = 200;
+const THUMB_MAX_PIXELS = 40000;
 const MSG = {
 tooBig: "This PDF is larger than 150 MB, which is more than this tool reads safely in a browser tab. Nothing was uploaded. Split the PDF into smaller files and try each part.",
 encrypted: "This PDF is password-protected or encrypted. Unlock it in your PDF reader, save an unlocked copy, then try again.",
@@ -2843,7 +3798,7 @@ return MSG.badPdf;
 }
 function setBusy(busy, label) {
 state.busy = busy;
-if (busy) state.cancelled = false;
+if (busy) { state.cancelled = false; cancelThumbs(); }
 els.progressRow.hidden = !busy;
 els.cancelBtn.disabled = !busy;
 if (busy) {
@@ -3068,6 +4023,7 @@ state.selected = [];
 els.rangeInput.value = "";
 els.rangeError.hidden = true; els.rangeError.textContent = "";
 hideStampError();
+cancelThumbs();
 renderSplitGrid();
 renderReorderGrid();
 let msg = "Loaded " + info.name + " (" + formatPageCount(info.pageCount) + ", " + formatBytes(info.bytes.length) + ").";
@@ -3086,6 +4042,7 @@ state.single = null;
 state.pages = []; state.selected = [];
 els.pdfInput.value = "";
 hideStampError(); hideWarn(); showStats("");
+cancelThumbs();
 renderSplitGrid(); renderReorderGrid();
 setStatus("Removed the PDF from this workspace.", "");
 updateUI();
@@ -3097,12 +4054,105 @@ const vh = rot === 90 || rot === 270 ? w : h;
 const scale = 60 / Math.max(vw || 1, vh || 1, 1);
 return { w: Math.max(14, Math.round((vw || 1) * scale)), h: Math.max(14, Math.round((vh || 1) * scale)) };
 }
-function makeThumb(meta, rotation) {
-const box = el("div", "page-thumb");
+function sheetNode(meta, rotation) {
 const sheet = el("div", "page-sheet");
 const sz = sheetSizes(meta.w, meta.h, rotation);
 sheet.style.width = sz.w + "px"; sheet.style.height = sz.h + "px";
-box.appendChild(sheet);
+return sheet;
+}
+const thumb = { job: 0, queue: [], running: false, doc: null, docSnap: null, scrollTimer: 0, items: new WeakMap() };
+function cancelThumbs() {
+thumb.job++;
+thumb.queue = [];
+thumb.items = new WeakMap();
+if (thumb.scrollTimer) { clearTimeout(thumb.scrollTimer); thumb.scrollTimer = 0; }
+closeThumbDoc();
+}
+function closeThumbDoc() { thumb.doc = null; thumb.docSnap = null; }
+function thumbHooks(job) {
+return { isCancelled: function () { return job !== thumb.job || state.busy || state.cancelled; }, yieldTo: yieldToBrowser, job: HCPdf.makeJobLedger() };
+}
+function thumbFallback(canvas) {
+const box = canvas && canvas.parentNode;
+if (!box || !state.single) return;
+const item = thumb.items.get(canvas);
+const pageIndex = item ? item.pageIndex : 0;
+const meta = state.single.pages[pageIndex] || { w: 612, h: 792 };
+box.textContent = "";
+box.appendChild(sheetNode(meta, item ? item.rotation : meta.rot));
+}
+function thumbVisible(canvas) {
+if (!canvas || !canvas.isConnected) return false;
+const r = canvas.getBoundingClientRect();
+const h = window.innerHeight || document.documentElement.clientHeight || 800;
+const w = window.innerWidth || document.documentElement.clientWidth || 1200;
+return r.width > 0 && r.height > 0 && r.bottom >= -200 && r.top <= h + 200 && r.right >= 0 && r.left <= w;
+}
+function queueThumb(canvas, pageIndex, rotation) {
+if (state.busy || !state.single || !Number.isInteger(pageIndex) || pageIndex < 0 || pageIndex >= MAX_THUMB_PAGES || pageIndex >= state.single.pages.length) return;
+const item = { canvas: canvas, pageIndex: pageIndex, rotation: normalizeRotation(rotation), job: thumb.job };
+thumb.items.set(canvas, item);
+thumb.queue.push(item);
+scheduleThumbs(0);
+}
+function scheduleThumbs(delay) {
+if (thumb.scrollTimer) return;
+thumb.scrollTimer = setTimeout(function () { thumb.scrollTimer = 0; pumpThumbs(); }, delay);
+}
+async function pumpThumbs() {
+if (thumb.running) return;
+thumb.running = true;
+const job = thumb.job;
+let failures = 0;
+try {
+while (job === thumb.job && !state.busy && state.single) {
+let at = -1;
+for (let i = 0; i < thumb.queue.length; i++) {
+const it = thumb.queue[i];
+if (it.job !== job || !it.canvas || !it.canvas.isConnected) { thumb.queue.splice(i, 1); i--; continue; }
+if (thumbVisible(it.canvas)) { at = i; break; }
+}
+if (at < 0) break;
+const item = thumb.queue.splice(at, 1)[0];
+const canvas = item.canvas;
+try {
+if (!thumb.doc || thumb.docSnap !== state.single) {
+closeThumbDoc();
+const doc = new HCPdf.PdfDocument(state.single.bytes, thumbHooks(job));
+await doc.load();
+if (job !== thumb.job || state.busy) break;
+thumb.doc = doc; thumb.docSnap = state.single;
+}
+const pages = await thumb.doc.getPages();
+const info = pages[item.pageIndex];
+if (!info) throw HCPdf.pdfError("parse", "Page " + (item.pageIndex + 1) + " is not in this PDF.");
+await HCRender.renderPage(thumb.doc, info, canvas, { rotation: item.rotation, maxSide: THUMB_MAX_SIDE, maxPixels: THUMB_MAX_PIXELS, isCancelled: function () { return job !== thumb.job || state.busy || state.cancelled; } });
+failures = 0;
+} catch (e) {
+if (job !== thumb.job) break;
+thumbFallback(canvas);
+failures++;
+if (failures >= 3) break;
+}
+await yieldToBrowser();
+}
+} finally {
+thumb.running = false;
+if (job !== thumb.job || state.busy || !state.single) closeThumbDoc();
+}
+}
+function onThumbScroll() { scheduleThumbs(120); }
+function makeThumb(meta, rotation, pageIndex) {
+const box = el("div", "page-thumb");
+const canRender = typeof HCRender !== "undefined" && Number.isInteger(pageIndex) && pageIndex >= 0 && pageIndex < MAX_THUMB_PAGES;
+if (canRender) {
+const canvas = el("canvas", "thumb-canvas");
+canvas.setAttribute("aria-hidden", "true");
+box.appendChild(canvas);
+queueThumb(canvas, pageIndex, rotation);
+return box;
+}
+box.appendChild(sheetNode(meta, rotation));
 return box;
 }
 function pageSub(meta) {
@@ -3136,7 +4186,7 @@ card.type = "button";
 card.setAttribute("data-page", String(n));
 card.setAttribute("aria-pressed", "false");
 card.setAttribute("aria-label", "Page " + n + " of " + s.pageCount + (meta.line ? ": " + meta.line : ""));
-card.appendChild(makeThumb(meta, meta.rot));
+card.appendChild(makeThumb(meta, meta.rot, i));
 card.appendChild(el("span", "page-num", "Page " + n));
 card.appendChild(el("span", "page-sub", pageSub(meta)));
 card.appendChild(el("span", "page-line", meta.line || "(no text found on this page)"));
@@ -3290,7 +4340,7 @@ setStatus("Page " + movedPage + " moved. Order changed in this workspace only un
 card.addEventListener("dragend", function () { state.dragFrom = -1; card.classList.remove("drag-over"); });
 }
 const totalRot = normalizeRotation(meta.rot + entry.rotation);
-card.appendChild(makeThumb(meta, totalRot));
+card.appendChild(makeThumb(meta, totalRot, entry.src));
 const head = el("div", "page-num", "Page " + (entry.src + 1) + (entry.rotation ? " \u00b7 +" + entry.rotation + "\u00b0" : ""));
 card.appendChild(head);
 card.appendChild(el("div", "page-sub", pageSub(meta) + (entry.rotation ? " \u2192 " + totalRot + "\u00b0" : "")));
@@ -3557,6 +4607,8 @@ else loadSingleFile(files[0], files.length > 1);
 });
 els.changeBtn.addEventListener("click", function () { if (!state.busy) els.pdfInput.click(); });
 els.removeBtn.addEventListener("click", function () { removeSingleFile(); });
+window.addEventListener("scroll", onThumbScroll, { passive: true });
+window.addEventListener("resize", onThumbScroll);
 els.mergeBtn.addEventListener("click", function () { mergeAndDownload(); });
 els.clearAllBtn.addEventListener("click", function () {
 if (state.busy) return;

@@ -18,7 +18,7 @@ Audit Receipt:
   Security:  <model>  <date>  <verdict>  rounds n
   QA:        <model>  <date>  <verdict>  Big5 PASS  Fallback n/a
   Fix rounds: n    Final sign-off: <model> <date>
-SHA-256 (dist):   71ee7efb983b167a0a57b87ee6ffc8b5d9e28574a54c33d40ba4520ca280c196
+SHA-256 (dist):   def54cf623e009e70f003f795b2b7009687dec73f04ccfac61d047efa2039882
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Image to Text - Read and Type (No AI) - HelperCove v2 (Private, Offline)</title><meta name="description" content="A typing aid for pictures: read text from an image and type it yourself. Zoom, rotate, crop, grayscale, contrast, invert and threshold an image on one side and type in a text box on the other. No OCR, no AI, no upload, works offline."><style>
@@ -1128,7 +1128,7 @@ setStatus(MSG.DOWNLOADED + name, "success");
 E.chooseBtn.addEventListener("click", function () { E.fileInput.click(); });
 E.sampleBtn.addEventListener("click", makeSampleImage);
 E.fileInput.addEventListener("change", function () {
-if (E.fileInput.files && E.fileInput.files[0]) loadImageFile(E.fileInput.files[0]);
+if (E.fileInput.files && E.fileInput.files[0]) { var picked = E.fileInput.files[0]; E.fileInput.value = ""; loadImageFile(picked); }
 });
 E.dropzone.addEventListener("keydown", function (event) {
 if (event.target !== E.dropzone) return;

@@ -19,7 +19,7 @@ Audit Receipt:
   Security:  <model>  <date>  <verdict>  rounds n
   QA:        <model>  <date>  <verdict>  Big5 PASS  Fallback n/a
   Fix rounds: n    Final sign-off: <model> <date>
-SHA-256 (dist):   941bdfce9689a8ebc2cbff2d6391753e6cd96e84e51c623f2fc2f501864de864
+SHA-256 (dist):   7f2bfa86cd28af432822bb228b35b5d251c1e8c701739f42e99a38b345c4bfd8
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Audio to Text - Type a Transcript (No AI) - HelperCove</title><meta name="description" content="Typing aid with an audio player: play a recording, slow it down, loop a section, jump back and insert timestamps while you type the transcript yourself. This page does not recognise speech or transcribe audio. No AI model, no upload, works offline. For automatic transcription, open the AI version."><style>
@@ -1237,7 +1237,7 @@ E.chooseBtn.focus();
 E.chooseBtn.addEventListener("click", function () { E.fileInput.click(); });
 E.resetBtn.addEventListener("click", resetAll);
 E.fileInput.addEventListener("change", function () {
-if (E.fileInput.files && E.fileInput.files[0]) loadAudioFile(E.fileInput.files[0]);
+if (E.fileInput.files && E.fileInput.files[0]) { var picked = E.fileInput.files[0]; E.fileInput.value = ""; loadAudioFile(picked); }
 });
 E.dropzone.addEventListener("keydown", function (event) {
 if (event.target !== E.dropzone) return;
