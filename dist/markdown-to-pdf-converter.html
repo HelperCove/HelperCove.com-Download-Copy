@@ -1,0 +1,819 @@
+<!--
+================================================================================
+ZONE 1: METADATA & AUDIT RECEIPT (HelperCove v2)
+Tool Name:        Markdown to PDF Converter
+Tool Slug:        markdown-to-pdf-converter
+Version:          2.0.0
+License:          GNU AGPL-3.0 (Public Utility - Zero Ads, Zero Tracking)
+Formula/Source:   own Markdown subset parser (spec markdown-to-pdf-converter.md) and own PDF 1.4 writer; glyph widths from the Adobe core AFM for Helvetica, Helvetica-Bold and Courier
+CSP profile:      P0 (connect-src 'none')
+Model(s):         none
+Audit Receipt:
+  Builder+Annotator: Freebuff Desktop (Step 1 BUILDER / SELF_SMOKE)  2026-12-30  reports/review/markdown-to-pdf-converter-build.md
+  Lead:      pending
+  Security:  pending
+  QA:        pending
+  Fix rounds: 0    Final sign-off: pending
+SHA-256 (dist):   a66cbc78d7e862a529b95ba0eeec09065dc2c502c4edecbd04a04b571d296617
+================================================================================
+-->
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Markdown to PDF Converter — Free, Offline, No Upload</title><meta name="description" content="Turn Markdown into a clean PDF right in your browser. Headings, lists, bold, italic and code blocks; nothing is uploaded."><style>
+/* ===== ZONE 2 START: CSS (system fonts, high contrast) ===== */
+:root{color-scheme:light;--bg:#ffffff;--ink:#111111;--muted:#404040;--line:#111111;--link:#0849b8;--accent:#111111;--on-accent:#ffffff;--focus:#0849b8;--logo-wave:#ffffff;--ok:#0d6330;--err:#a8201a;--warn:#9c3d00;--c-pdf:#a8201a;--on-pdf:#ffffff;--c-img:#0849b8;--on-img:#ffffff;--c-av:#0d6330;--on-av:#ffffff;--c-text:#1f1f1f;--on-text:#ffffff;--c-money:#ffc21a;--on-money:#000000;--c-work:#9c3d00;--on-work:#ffffff;--c-home:#005d66;--on-home:#ffffff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121212;--ink:#ffffff;--muted:#cccccc;--line:#ffffff;--link:#93bbff;--accent:#ffffff;--on-accent:#000000;--focus:#ffc21a;--logo-wave:#000000;--ok:#74dd93;--err:#ff9a92;--warn:#ffc21a;--c-pdf:#ff9a92;--on-pdf:#000000;--c-img:#93bbff;--on-img:#000000;--c-av:#74dd93;--on-av:#000000;--c-text:#e8e8e8;--on-text:#000000;--c-money:#ffc21a;--on-money:#000000;--c-work:#ffa566;--on-work:#000000;--c-home:#63d6e0;--on-home:#000000}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121212;--ink:#ffffff;--muted:#cccccc;--line:#ffffff;--link:#93bbff;--accent:#ffffff;--on-accent:#000000;--focus:#ffc21a;--logo-wave:#000000;--ok:#74dd93;--err:#ff9a92;--warn:#ffc21a;--c-pdf:#ff9a92;--on-pdf:#000000;--c-img:#93bbff;--on-img:#000000;--c-av:#74dd93;--on-av:#000000;--c-text:#e8e8e8;--on-text:#000000;--c-money:#ffc21a;--on-money:#000000;--c-work:#ffa566;--on-work:#000000;--c-home:#63d6e0;--on-home:#000000}
+:root{--body:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--display:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--r:14px;--bw:2px;--max:1120px}
+.hue-pdf{--hue:var(--c-pdf);--on-hue:var(--on-pdf)}
+.hue-img{--hue:var(--c-img);--on-hue:var(--on-img)}
+.hue-av{--hue:var(--c-av);--on-hue:var(--on-av)}
+.hue-text{--hue:var(--c-text);--on-hue:var(--on-text)}
+.hue-money{--hue:var(--c-money);--on-hue:var(--on-money)}
+.hue-work{--hue:var(--c-work);--on-hue:var(--on-work)}
+.hue-home{--hue:var(--c-home);--on-hue:var(--on-home)}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 var(--body);overflow-wrap:break-word}
+a{color:var(--link);text-underline-offset:.18em}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0 0 .5em;text-wrap:balance}
+h1{font-weight:900;letter-spacing:-.02em}
+h2{font-weight:800}
+button,input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:var(--bw) solid var(--line);border-radius:var(--r);min-height:44px}
+input,select,textarea{padding:.45rem .7rem;width:100%}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+input[type=range]{padding:0;border:0;accent-color:var(--accent)}
+input[type=checkbox],input[type=radio]{width:auto;min-height:0}
+button,.pill{cursor:pointer;padding:.5rem 1rem;font-weight:700;border-radius:28px}
+button:disabled{cursor:not-allowed;border-style:dashed;background:var(--bg);color:var(--muted);border-color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;border:var(--bw) solid var(--line);color:var(--ink);text-decoration:none}
+.btn-main{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.actions .btn-main{background:var(--hue);color:var(--on-hue);border-color:var(--hue);min-height:56px;font-size:1.1rem;flex:1 1 220px}
+.hue-money .actions .btn-main{border-color:var(--line)}
+.actions .btn-main:disabled{background:var(--bg);color:var(--muted);border-color:var(--muted)}
+button:hover,.pill:hover,summary:hover{text-decoration:underline;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.skip{position:absolute;left:8px;top:-90px;background:var(--bg);color:var(--ink);border:3px solid var(--ink);padding:.6rem 1rem;z-index:9;font-weight:700}
+.skip:focus{top:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding-inline:16px}
+.head{border-bottom:2px solid var(--line)}
+.head .wrap{display:flex;align-items:center;gap:.5rem .9rem;flex-wrap:wrap;padding-block:12px}
+.brand{display:flex;align-items:center;gap:.55rem;font:800 1.3rem/1 var(--display);color:inherit;text-decoration:none;margin-right:auto}
+.head nav a{color:inherit;font-weight:600}
+@media(max-width:420px){.head .wrap{gap:8px}.brand{font-size:1.1rem;gap:.35rem}.brand svg{width:26px;height:26px}.head button{padding-inline:.6rem}.head nav a{font-size:.92rem}}
+.band{background:var(--hue);color:var(--on-hue);padding-block:24px;margin-bottom:24px}
+.band h1{margin:0 0 .2em;font-size:clamp(2rem,7vw,3rem)}
+.band p{margin:0;font-size:1.1rem}
+.band a{color:inherit;font-weight:700}
+.band :focus-visible{outline-color:var(--on-hue)}
+.controls{border:3px solid var(--line);border-radius:var(--r);padding:16px}
+.stage{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.stage.two{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}}
+.fields{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.fields>*{min-width:0}
+.fields .full{grid-column:1/-1}
+label,.lab{display:block;font-weight:700;margin-bottom:.25rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-width:56px;padding-inline:.6rem}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.note{color:var(--muted);font-size:.92rem}
+.status.ok{color:var(--ok)}
+.status.err{color:var(--err);font-weight:700}
+.warn{color:var(--warn);font-weight:700}
+.keep{border:3px solid var(--line);border-radius:var(--r);padding:16px;margin-top:28px;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+.keep p{margin:0}
+.keep h2{margin:0;font-size:1.2rem}
+.get{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.inspect{font-size:.85rem}
+.prose{max-width:68ch;margin-top:32px}
+.prose table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;vertical-align:top;padding:.5rem .6rem .5rem 0;border-bottom:1px solid var(--line)}
+details{border:var(--bw) solid var(--line);border-radius:var(--r);margin-bottom:10px}
+summary{cursor:pointer;padding:.75rem .9rem;font-weight:700;min-height:44px}
+details>p{margin:0;padding:0 .9rem .9rem;max-width:68ch}
+.foot{margin-top:40px;padding-block:24px 32px;border-top:var(--bw) solid var(--line)}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+/* Page-specific CSS (shared variables only) */
+.status{margin-top:.75rem;min-height:1.4em}
+.signoff{font-weight:600;margin:0 0 12px;max-width:72ch}
+.band .trust{font-size:1rem;font-weight:600;margin:0 0 .5rem}
+.trust-line,.type-trust,.drop-trust,.boundary,.fun-fact,.support-note,.signoff{font-size:.95rem;margin:0 0 12px}
+.save-row{margin:0 0 14px}
+.fun-fact{margin-top:18px}
+.support-note{border-top:2px solid var(--line);padding-top:14px;margin-top:24px;max-width:68ch}
+.controls h2{font-size:1.15rem;margin:0 0 .6rem}
+textarea#tool-input{min-height:210px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.95rem;line-height:1.45;resize:vertical}
+.drop-hint{margin:.4rem 0 0}
+.fields{margin-top:12px}
+.warn-line{color:var(--warn);font-weight:700;min-height:1.2em;margin:.4rem 0 0}
+.stats{font-weight:600;margin:.6rem 0 0}
+.preview-card{min-width:0}
+#preview{border:2px solid var(--line);border-radius:8px;padding:16px 18px;background:var(--bg);color:var(--ink);min-height:220px;max-height:560px;overflow:auto}
+#preview h1{font-size:1.45rem;margin:.15em 0 .4em}
+#preview h2{font-size:1.2rem;margin:.55em 0 .3em}
+#preview h3{font-size:1.05rem;margin:.5em 0 .25em}
+#preview p{margin:.35em 0}
+#preview ul,#preview ol{margin:.35em 0;padding-left:1.6em}
+#preview pre{border:1px solid var(--line);border-radius:6px;padding:8px 10px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.88rem;margin:.5em 0}
+#preview blockquote{border-left:4px solid var(--line);margin:.5em 0;padding:.1em 0 .1em .8em;color:var(--muted)}
+#preview hr{border:0;border-top:2px solid var(--line);margin:.8em 0}
+#preview code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em}
+#preview strong{font-weight:800}
+#preview .preview-empty{color:var(--muted);margin:0}
+.prose h2{font-size:1.25rem;margin-top:1.6rem}
+.prose ol,.prose ul{padding-left:1.4rem}
+.prose li{margin-bottom:.35rem}
+/* ===== ZONE 2 END ===== */
+</style></head><body class="tool hue-text"><a class="skip" href="#main">Skip to content</a><header class="head"><div class="wrap"><a class="brand" href="index.html" data-home><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" rx="7" fill="currentColor"/><path d="M7 21c3-8 7-8 9-2s6 6 9-3" fill="none" stroke="var(--logo-wave)" stroke-width="3" stroke-linecap="round"/></svg><span>HelperCove</span></a><nav aria-label="Site" data-web-only><a href="index.html">All tools</a></nav><button type="button" id="themeBtn" aria-label="Switch to dark theme"><span id="themeLabel">Dark</span></button></div></header><main id="main" tabindex="-1"><div class="band"><div class="wrap"><p><a href="index.html#text" data-category>File &amp; Text</a></p><h1>Markdown to PDF Converter</h1><p class="trust">Runs right in your browser—your files and browsing stay private, with zero tracking.</p><p>Turn Markdown into a clean PDF right in your browser. Headings, lists, bold, italic and code blocks; nothing is uploaded.</p></div></div><div class="wrap"><p class="save-row" data-web-only><a class="pill" href="markdown-to-pdf-converter.html" download="helpercove-markdown-to-pdf-converter.html">Save offline copy</a></p><p class="note type-trust">Type freely—everything stays on your screen and is never tracked or saved.</p><section class="stage two" aria-label="Tool workspace"><div class="controls"><h2>Markdown</h2><label for="tool-input">Markdown text</label><textarea id="tool-input" rows="12" spellcheck="false" placeholder="Type or paste Markdown here..."># Meeting notes
+- Draft the plan
+- Send the **report** to the team</textarea><p class="note drop-hint">Or drop a .md, .markdown or .txt file on this page.</p><div class="fields"><div><label for="page-size">Page size</label><select id="page-size"><option value="letter" selected>Letter (8.5 × 11 in)</option><option value="a4">A4 (210 × 297 mm)</option></select></div><div><label for="file-input">Open a file</label><input id="file-input" type="file" accept=".md,.markdown,.txt,text/markdown,text/plain"></div></div><div class="actions"><button id="run-btn" type="button" class="btn-main">Convert</button><button id="download-btn" type="button" disabled>Download PDF</button><button id="clear-btn" type="button">Clear</button><button id="copy-btn" type="button">Copy summary</button></div><div id="status-msg" class="status" role="status" aria-live="polite"></div><div id="warn-msg" class="warn-line" role="status" aria-live="polite"></div><p id="stats" class="stats" aria-live="polite"></p></div><div class="controls preview-card"><h2>Preview</h2><div id="preview" aria-label="PDF preview"></div></div></section><div class="keep" data-web-only><div><h2>Keep a copy</h2><p>One file. Works without internet.</p><p class="note">Running v2.0.0 — check helpercove.com for updates.</p></div><div class="get"><a class="pill" href="markdown-to-pdf-converter.html" download="helpercove-markdown-to-pdf-converter.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>Download this tool</a><a class="inspect" href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/src/markdown-to-pdf-converter.html" rel="noopener noreferrer">Inspect Annotated Source</a></div></div><section class="prose" aria-label="About this tool"><h2>How to use</h2><ol><li>Type or paste Markdown, or drop a .md, .markdown or .txt file on the page.</li><li>Check the preview. Pick Letter or A4 for the page size.</li><li>Click Download PDF to save <code>markdown.pdf</code> on your device.</li></ol><h2>What converts</h2><p>Headings from # to ###, paragraphs, bold, italic, inline code, unordered and ordered lists, blockquotes, fenced code blocks and horizontal rules. A link shows as its text with the URL in parentheses. Tables, images, raw HTML, nested lists and reference links stay as plain text.</p><h2>Limits and privacy</h2><p>Up to 200,000 characters and 400 pages. Margins are fixed at 54 pt (0.75 in) and body text is 11 pt. Everything runs in your browser: no upload, no account, no storage. The text stays on your device.</p><h2>Frequently asked questions</h2><details><summary>Is my Markdown uploaded?</summary><p>No. The page parses the text and writes the PDF in your browser; nothing leaves your device.</p></details><details><summary>Which Markdown features work?</summary><p>Headings, paragraphs, bold, italic, inline code, lists, blockquotes, code fences and horizontal rules. Tables, images and raw HTML stay as plain text.</p></details><details><summary>Are links clickable in the PDF?</summary><p>No. A link appears as its text with the URL in parentheses; the PDF has no link annotations.</p></details></section><p class="note fun-fact">Fun fact: Once this page loads, you can even turn off your Wi-Fi—the tool will keep working right on your device.</p><p class="support-note" data-web-only>Glad we could help. HelperCove is free and ad-free—if it saved you some time today, you can <a href="sponsors.html">chip in to help keep the lights on</a>.</p></div></main><footer class="foot"><div class="wrap"><p class="signoff">HelperCove — Private, browser-based tools made to help. Your files and browsing always stay yours.</p><p><a href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/audit/markdown-to-pdf-converter/AUDIT.md" rel="noopener noreferrer">View Audit Ledger</a></p><details><summary>► Verify privacy</summary><p>Press F12 &rarr; Network &rarr; run the tool &rarr; confirm 0 requests. The browser itself blocks any network call (connect-src 'none'). You can disconnect Wi-Fi and it still works.</p></details><details><summary>► Support HelperCove (optional, no ads)</summary><p>Free public utility software. Support is optional: GitHub Sponsors or Ko-fi. No popups, no account walls.</p></details></div></footer><script>
+"use strict";
+var MAX_CHARS = 200000;
+var MAX_PAGES = 400;
+var MARGIN_PT = 54;
+var PAGE_SIZES = { letter: { w: 612, h: 792 }, a4: { w: 595.28, h: 841.89 } };
+var BODY_SIZE = 11, BODY_LH = 14;
+var H1_SIZE = 20, H1_LH = 26, H1_BEFORE = 10, H1_AFTER = 8;
+var H2_SIZE = 16, H2_LH = 21, H2_BEFORE = 8, H2_AFTER = 6;
+var H3_SIZE = 13, H3_LH = 18, H3_BEFORE = 6, H3_AFTER = 4;
+var CODE_SIZE = 9.5, CODE_LH = 12, CODE_INDENT = 4;
+var LIST_INDENT = 18, LIST_MARKER_GAP = 6;
+var QUOTE_INDENT = 18, QUOTE_RULE_W = 1.5, QUOTE_RULE_OFFSET = 6, QUOTE_TEXT_PAD = 8;
+var HR_WIDTH = 0.75, HR_BEFORE = 8, HR_AFTER = 8;
+var BLOCK_GAP = 6;
+var FONT_HELVETICA = "F1", FONT_BOLD = "F2", FONT_COURIER = "F3";
+var PDF_FILE = "markdown.pdf";
+var FILE_EXTS = [".md", ".markdown", ".txt"];
+var MAX_FILE_BYTES = MAX_CHARS * 4;
+var MSG = {
+done: "Done — converted on your device.",
+doneFile: "Done — converted {name} on your device.",
+empty: "Nothing to convert",
+tooLong: "Input is too long. The limit is 200,000 characters.",
+unsupported: "Note: tables and images are not supported — they stay as plain text.",
+truncated: "PDF truncated at 400 pages.",
+copied: "Summary copied.",
+copyFail: "Copy is not supported here — select the summary text and copy it yourself.",
+saved: "Saved markdown.pdf to your device.",
+readFail: "Could not read that file.",
+badType: "Use a .md, .markdown or .txt file.",
+statsLabel: "Words {words} · Blocks {blocks} · Pages {pages} · PDF {bytes} bytes",
+summaryLine: "Markdown to PDF: {blocks} blocks, {pages} pages, {words} words, PDF {bytes} bytes.",
+previewEmpty: "Preview appears here as you type."
+};
+function fillMsg(tpl, vals) {
+return String(tpl).replace(/\{(\w+)\}/g, function (m, k) {
+return Object.prototype.hasOwnProperty.call(vals, k) ? String(vals[k]) : m;
+});
+}
+var WIDTH_HELVETICA = [278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584];
+var WIDTH_HELVETICA_BOLD = [278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584];
+var COURIER_WIDTH = 600;
+var WIDTH_EXTRA_HELVETICA = { 128: 556, 133: 1000, 145: 222, 146: 222, 147: 333, 148: 333, 149: 350, 150: 556, 151: 1000, 163: 556, 169: 737, 176: 400 };
+var WIDTH_EXTRA_BOLD = { 128: 556, 133: 1000, 145: 278, 146: 278, 147: 500, 148: 500, 149: 350, 150: 556, 151: 1000, 163: 556, 169: 737, 176: 400 };
+var WINANSI_EXTRA = { "\u20AC": 128, "\u2026": 133, "\u2018": 145, "\u2019": 146, "\u201C": 147, "\u201D": 148, "\u2022": 149, "\u2013": 150, "\u2014": 151, "\u00A3": 163, "\u00A9": 169, "\u00B0": 176 };
+function winAnsiCode(ch) {
+var cp = ch.codePointAt(0);
+if (cp >= 32 && cp <= 126) return cp;
+if (Object.prototype.hasOwnProperty.call(WINANSI_EXTRA, ch)) return WINANSI_EXTRA[ch];
+return 63;
+}
+function glyphWidth(ch, font) {
+if (font === FONT_COURIER) return COURIER_WIDTH;
+var code = winAnsiCode(ch);
+if (code > 126) return font === FONT_BOLD ? WIDTH_EXTRA_BOLD[code] : WIDTH_EXTRA_HELVETICA[code];
+if (font === FONT_BOLD) return WIDTH_HELVETICA_BOLD[code - 32];
+return WIDTH_HELVETICA[code - 32];
+}
+function measureText(text, font, size) {
+var total = 0, ch;
+for (ch of String(text)) total += glyphWidth(ch, font);
+return total * size / 1000;
+}
+function pdfEscape(text) {
+var out = "(", ch, code, oct;
+for (ch of String(text)) {
+code = winAnsiCode(ch);
+if (code === 40 || code === 41 || code === 92) out += "\\" + String.fromCharCode(code);
+else if (code >= 32 && code <= 126) out += String.fromCharCode(code);
+else { oct = code.toString(8); while (oct.length < 3) oct = "0" + oct; out += "\\" + oct; }
+}
+return out + ")";
+}
+function fixSurrogates(s) {
+var out = "", i, c, n;
+for (i = 0; i < s.length; i++) {
+c = s.charCodeAt(i);
+if (c >= 0xD800 && c <= 0xDBFF) {
+n = i + 1 < s.length ? s.charCodeAt(i + 1) : 0;
+if (n >= 0xDC00 && n <= 0xDFFF) { out += s.charAt(i) + s.charAt(i + 1); i++; }
+else out += "\uFFFD";
+} else if (c >= 0xDC00 && c <= 0xDFFF) out += "\uFFFD";
+else out += s.charAt(i);
+}
+return out;
+}
+function normalizeInput(raw) {
+var s = String(raw == null ? "" : raw);
+s = s.replace(/\r\n?/g, "\n").replace(/\t/g, "    ");
+return fixSurrogates(s);
+}
+function makeRun(text, bold, italic, code) {
+return { text: String(text), bold: !!bold, italic: !!italic, code: !!code, br: false };
+}
+function pushMerged(out, run) {
+if (!run.text) return;
+var last = out.length ? out[out.length - 1] : null;
+if (last && !last.br && last.bold === run.bold && last.italic === run.italic && last.code === run.code) last.text += run.text;
+else out.push(run);
+}
+function appendRuns(out, runs) {
+var k;
+for (k = 0; k < runs.length; k++) pushMerged(out, runs[k]);
+}
+function scanInline(s, bold, italic) {
+var out = [], buf = "", i = 0, ch, j, m, closeAt = -2, stopAt = -2, stopRe = /[\s)]/g;
+function flush() { if (buf) { pushMerged(out, makeRun(buf, bold, italic, false)); buf = ""; } }
+while (i < s.length) {
+ch = s.charAt(i);
+if (ch === "`") {
+j = s.indexOf("`", i + 1);
+if (j > i) { flush(); pushMerged(out, makeRun(s.slice(i + 1, j), false, false, true)); i = j + 1; continue; }
+} else if (ch === "*") {
+if (s.charAt(i + 1) === "*") {
+j = s.indexOf("**", i + 2);
+if (j > i + 1) { flush(); appendRuns(out, scanInline(s.slice(i + 2, j), true, italic)); i = j + 2; continue; }
+} else {
+j = s.indexOf("*", i + 1);
+if (j > i) { flush(); appendRuns(out, scanInline(s.slice(i + 1, j), bold, true)); i = j + 1; continue; }
+}
+} else if (ch === "[") {
+if (closeAt !== -1 && closeAt <= i) closeAt = s.indexOf("]", i + 1);
+if (closeAt > i + 1 && s.charAt(closeAt + 1) === "(" && s.charAt(i - 1) !== "!") {
+if (stopAt !== -1 && stopAt < closeAt + 2) { stopRe.lastIndex = closeAt + 2; m = stopRe.exec(s); stopAt = m ? m.index : -1; }
+if (stopAt > closeAt + 2 && s.charAt(stopAt) === ")") {
+flush();
+appendRuns(out, scanInline(s.slice(i + 1, closeAt), bold, italic));
+pushMerged(out, makeRun(" (" + s.slice(closeAt + 2, stopAt) + ")", false, false, false));
+i = stopAt + 1;
+continue;
+}
+}
+}
+buf += ch;
+i++;
+}
+flush();
+return out;
+}
+function parseInline(text) {
+return scanInline(String(text == null ? "" : text), false, false);
+}
+function parseMarkdown(text) {
+var lines = text.split("\n"), blocks = [], i = 0, line, m, f, code, parts, hard, items, q, it;
+while (i < lines.length) {
+line = lines[i];
+if (line.trim() === "") { i++; continue; }
+m = /^\s{0,3}(`{3,}|~{3,})/.exec(line);
+if (m) {
+f = m[1].charAt(0);
+code = [];
+i++;
+while (i < lines.length) {
+if (/^\s{0,3}(`{3,}|~{3,})\s*$/.test(lines[i]) && lines[i].replace(/\s/g, "").charAt(0) === f) { i++; break; }
+code.push(lines[i]);
+i++;
+}
+blocks.push({ type: "pre", text: code.join("\n") });
+continue;
+}
+if (/^\s{0,3}---\s*$/.test(line)) { blocks.push({ type: "hr" }); i++; continue; }
+m = /^(#{1,3})\s+(.*)$/.exec(line);
+if (m) { blocks.push({ type: "h" + m[1].length, runs: parseInline(m[2].trim()) }); i++; continue; }
+if (/^\s{0,3}>/.test(line)) {
+parts = [];
+while (i < lines.length && /^\s{0,3}>/.test(lines[i])) {
+q = lines[i].replace(/^\s{0,3}>\s?/, "");
+hard = /  +$/.test(q);
+q = q.trim();
+if (q !== "") parts.push({ text: q, hard: hard });
+i++;
+}
+if (parts.length) blocks.push({ type: "blockquote", runs: paragraphRuns(parts) });
+continue;
+}
+if (/^\s{0,3}[-*]\s+/.test(line)) {
+items = [];
+while (i < lines.length) {
+if (items.length && /^\s*(?:[-*]|\d+\.)\s+/.test(lines[i]) && /^\s*/.exec(lines[i])[0].length > /^\s*/.exec(line)[0].length) {
+items[items.length - 1].runs.push({ text: "", bold: false, italic: false, code: false, br: true });
+pushMerged(items[items.length - 1].runs, makeRun(lines[i].replace(/\s+$/, ""), false, false, false));
+i++;
+continue;
+}
+m = /^\s{0,3}[-*]\s+(.*)$/.exec(lines[i]);
+if (!m) break;
+items.push({ marker: "\u2022", runs: parseInline(m[1].trim()) });
+i++;
+}
+blocks.push({ type: "ul", items: items });
+continue;
+}
+if (/^\s{0,3}\d+\.\s+/.test(line)) {
+items = [];
+while (i < lines.length) {
+if (items.length && /^\s*(?:[-*]|\d+\.)\s+/.test(lines[i]) && /^\s*/.exec(lines[i])[0].length > /^\s*/.exec(line)[0].length) {
+items[items.length - 1].runs.push({ text: "", bold: false, italic: false, code: false, br: true });
+pushMerged(items[items.length - 1].runs, makeRun(lines[i].replace(/\s+$/, ""), false, false, false));
+i++;
+continue;
+}
+m = /^\s{0,3}(\d+)\.\s+(.*)$/.exec(lines[i]);
+if (!m) break;
+it = Number(m[1]);
+if (Number.isSafeInteger(it)) items.push({ num: it, marker: it + ".", runs: parseInline(m[2].trim()) });
+else items.push({ num: null, marker: m[1] + ".", runs: parseInline(m[2].trim()) });
+i++;
+}
+blocks.push({ type: "ol", items: items });
+continue;
+}
+parts = [];
+while (i < lines.length && !startsBlock(lines[i])) {
+hard = /  +$/.test(lines[i]);
+parts.push({ text: lines[i].trim(), hard: hard });
+i++;
+}
+if (parts.length) blocks.push({ type: "p", runs: paragraphRuns(parts) });
+}
+return { blocks: blocks };
+}
+function startsBlock(line) {
+return line.trim() === "" || /^\s{0,3}(`{3,}|~{3,})/.test(line) || /^\s{0,3}---\s*$/.test(line) || /^(#{1,3})\s+/.test(line) || /^\s{0,3}[-*]\s+/.test(line) || /^\s{0,3}\d+\.\s+/.test(line) || /^\s{0,3}>/.test(line);
+}
+function paragraphRuns(parts) {
+var runs = [], k;
+for (k = 0; k < parts.length; k++) {
+appendRuns(runs, parseInline(parts[k].text));
+if (k < parts.length - 1) {
+if (parts[k].hard) runs.push({ text: "", bold: false, italic: false, code: false, br: true });
+else pushMerged(runs, makeRun(" ", false, false, false));
+}
+}
+return runs;
+}
+function detectUnsupported(text) {
+var lines = text.split("\n"), i, inFence = null, line, m, k, listIndent = -1;
+for (i = 0; i < lines.length; i++) {
+line = lines[i];
+m = /^\s{0,3}(`{3,}|~{3,})/.exec(line);
+if (m) {
+if (inFence === null) { inFence = m[1].charAt(0); continue; }
+if (m[1].charAt(0) === inFence && /^\s{0,3}(`{3,}|~{3,})\s*$/.test(line)) { inFence = null; continue; }
+}
+if (inFence !== null) continue;
+m = /^(\s*)(?:[-*]|\d+\.)\s+/.exec(line);
+if (m) {
+if (listIndent !== -1 && m[1].length > listIndent) return true;
+listIndent = m[1].length;
+} else if (line.trim() !== "") listIndent = -1;
+k = line.indexOf("][");
+if (/^\s{0,3}\[[^\]]+\]:\s+\S/.test(line) || (k > 0 && line.lastIndexOf("[", k - 1) !== -1)) return true;
+if (/^\s*\|.*\|\s*$/.test(line)) return true;
+if (/!\[[^\]]*\]\([^)]*\)/.test(line)) return true;
+if (/<\/?[A-Za-z][^>]*>/.test(line)) return true;
+}
+return false;
+}
+function tokenFont(tok, isHeading) {
+if (tok.code) return FONT_COURIER;
+if (isHeading || tok.bold) return FONT_BOLD;
+return FONT_HELVETICA;
+}
+function tokenizeRuns(runs) {
+var tokens = [], k, n, run, cur, ch;
+for (k = 0; k < runs.length; k++) {
+run = runs[k];
+if (run.br) { tokens.push({ br: true }); continue; }
+cur = "";
+for (n = 0; n < run.text.length; n++) {
+ch = run.text.charAt(n);
+if (ch === " ") {
+if (cur) { tokens.push({ text: cur, bold: run.bold, italic: run.italic, code: run.code, space: false }); cur = ""; }
+tokens.push({ text: " ", bold: run.bold, italic: run.italic, code: run.code, space: true });
+} else cur += ch;
+}
+if (cur) tokens.push({ text: cur, bold: run.bold, italic: run.italic, code: run.code, space: false });
+}
+return tokens;
+}
+function wrapTokens(tokens, maxWidth, size, isHeading) {
+var lines = [], cur = [], curW = 0, k, tok, w, font;
+function flush() {
+while (cur.length && cur[cur.length - 1].space) cur.pop();
+lines.push(cur);
+cur = [];
+curW = 0;
+}
+for (k = 0; k < tokens.length; k++) {
+tok = tokens[k];
+if (tok.br) { if (cur.length) flush(); else lines.push([]); continue; }
+font = tokenFont(tok, isHeading);
+w = measureText(tok.text, font, size);
+if (tok.space) {
+if (cur.length) { cur.push(tok); curW += w; }
+continue;
+}
+if (cur.length && curW + w > maxWidth) flush();
+cur.push(tok);
+curW += w;
+}
+flush();
+return lines;
+}
+function fmtNum(v) {
+var r = Math.round(v * 100) / 100;
+return String(r === 0 ? 0 : r);
+}
+function layoutNewPage(lay) {
+if (lay.pages.length >= MAX_PAGES) { lay.truncated = true; return false; }
+lay.pages.push([]);
+lay.cursorY = lay.H - MARGIN_PT;
+return true;
+}
+function layoutBaseline(lay, lh, size) {
+var off = (lh - size) / 2 + size * 0.8;
+if (lay.cursorY - off < MARGIN_PT) {
+if (!layoutNewPage(lay)) return null;
+}
+return lay.cursorY - off;
+}
+function layoutDrawLine(lay, tokens, x, baseline, size, isHeading) {
+var k = 0, font, text, page = lay.pages[lay.pages.length - 1];
+while (k < tokens.length) {
+font = tokenFont(tokens[k], isHeading);
+text = "";
+while (k < tokens.length && tokenFont(tokens[k], isHeading) === font) { text += tokens[k].text; k++; }
+page.push("BT /" + font + " " + fmtNum(size) + " Tf 1 0 0 1 " + fmtNum(x) + " " + fmtNum(baseline) + " Tm " + pdfEscape(text) + " Tj ET");
+x += measureText(text, font, size);
+}
+}
+function layoutRuns(lay, runs, x, maxWidth, size, lh, isHeading) {
+var lines = wrapTokens(tokenizeRuns(runs), maxWidth, size, isHeading), k, base;
+for (k = 0; k < lines.length; k++) {
+base = layoutBaseline(lay, lh, size);
+if (base === null) return false;
+layoutDrawLine(lay, lines[k], x, base, size, isHeading);
+lay.cursorY -= lh;
+}
+return true;
+}
+function layoutQuoteRule(lay, pageIndex, top, bottom) {
+if (!(top > bottom)) return;
+lay.pages[pageIndex].push("0.6 G " + fmtNum(QUOTE_RULE_W) + " w " + fmtNum(MARGIN_PT + QUOTE_INDENT - QUOTE_RULE_OFFSET) + " " + fmtNum(top) + " m " + fmtNum(MARGIN_PT + QUOTE_INDENT - QUOTE_RULE_OFFSET) + " " + fmtNum(bottom) + " l S 0 G");
+}
+function layoutBlocks(blocks, page) {
+var lay = { pages: [[]], cursorY: page.h - MARGIN_PT, H: page.h, contentW: page.w - 2 * MARGIN_PT, truncated: false };
+var b, block, ok, k, li, lines, base, xMarker, xText, markW, markerCol, maxW, size, lh, before, after, isH, items, codeLines, pi, qPage, qTop, qBot;
+for (b = 0; b < blocks.length; b++) {
+block = blocks[b];
+if (block.type === "hr") {
+lay.cursorY -= HR_BEFORE;
+if (lay.cursorY - HR_WIDTH < MARGIN_PT) { if (!layoutNewPage(lay)) break; }
+lay.pages[lay.pages.length - 1].push(fmtNum(HR_WIDTH) + " w " + fmtNum(MARGIN_PT) + " " + fmtNum(lay.cursorY) + " m " + fmtNum(MARGIN_PT + lay.contentW) + " " + fmtNum(lay.cursorY) + " l S");
+lay.cursorY -= HR_AFTER;
+} else if (block.type === "pre") {
+codeLines = block.text === "" ? [] : block.text.split("\n");
+ok = true;
+for (k = 0; k < codeLines.length; k++) {
+base = layoutBaseline(lay, CODE_LH, CODE_SIZE);
+if (base === null) { ok = false; break; }
+layoutDrawLine(lay, [{ text: codeLines[k], bold: false, italic: false, code: true, space: false }], MARGIN_PT + CODE_INDENT, base, CODE_SIZE, false);
+lay.cursorY -= CODE_LH;
+}
+if (!ok) break;
+lay.cursorY -= BLOCK_GAP;
+} else if (block.type === "ul" || block.type === "ol") {
+markW = 0;
+items = block.items;
+for (k = 0; k < items.length; k++) markW = Math.max(markW, measureText(items[k].marker, FONT_HELVETICA, BODY_SIZE));
+markerCol = markW + LIST_MARKER_GAP;
+xMarker = MARGIN_PT + LIST_INDENT;
+xText = xMarker + markerCol;
+maxW = lay.contentW - LIST_INDENT - markerCol;
+ok = true;
+for (k = 0; k < items.length && ok; k++) {
+lines = wrapTokens(tokenizeRuns(items[k].runs), maxW, BODY_SIZE, false);
+for (li = 0; li < lines.length; li++) {
+base = layoutBaseline(lay, BODY_LH, BODY_SIZE);
+if (base === null) { ok = false; break; }
+if (li === 0) layoutDrawLine(lay, [{ text: items[k].marker, bold: false, italic: false, code: false, space: false }], xMarker, base, BODY_SIZE, false);
+if (lines[li].length) layoutDrawLine(lay, lines[li], xText, base, BODY_SIZE, false);
+lay.cursorY -= BODY_LH;
+}
+}
+if (!ok) break;
+lay.cursorY -= BLOCK_GAP;
+} else if (block.type === "blockquote") {
+lines = wrapTokens(tokenizeRuns(block.runs), lay.contentW - QUOTE_INDENT - QUOTE_TEXT_PAD, BODY_SIZE, false);
+qPage = -1; qTop = 0; qBot = 0; ok = true;
+for (k = 0; k < lines.length; k++) {
+base = layoutBaseline(lay, BODY_LH, BODY_SIZE);
+if (base === null) { ok = false; break; }
+pi = lay.pages.length - 1;
+if (qPage !== -1 && pi !== qPage) { layoutQuoteRule(lay, qPage, qTop, qBot); qPage = -1; }
+if (qPage === -1) { qPage = pi; qTop = base + BODY_SIZE * 0.8; }
+qBot = base - BODY_SIZE * 0.2;
+layoutDrawLine(lay, lines[k], MARGIN_PT + QUOTE_INDENT + QUOTE_TEXT_PAD, base, BODY_SIZE, false);
+lay.cursorY -= BODY_LH;
+}
+if (qPage !== -1) layoutQuoteRule(lay, qPage, qTop, qBot);
+if (!ok) break;
+lay.cursorY -= BLOCK_GAP;
+} else {
+if (block.type === "h1") { before = H1_BEFORE; after = H1_AFTER; size = H1_SIZE; lh = H1_LH; isH = true; }
+else if (block.type === "h2") { before = H2_BEFORE; after = H2_AFTER; size = H2_SIZE; lh = H2_LH; isH = true; }
+else if (block.type === "h3") { before = H3_BEFORE; after = H3_AFTER; size = H3_SIZE; lh = H3_LH; isH = true; }
+else { before = 0; after = BLOCK_GAP; size = BODY_SIZE; lh = BODY_LH; isH = false; }
+lay.cursorY -= before;
+if (!layoutRuns(lay, block.runs, MARGIN_PT, lay.contentW, size, lh, isH)) break;
+lay.cursorY -= after;
+}
+}
+return { pages: lay.pages, truncated: lay.truncated };
+}
+function buildPdf(pages, pageW, pageH) {
+var chunks = [], offsets = [], count = pages.length, totalObjs = 5 + 2 * count, i, kids = [], byteLen = 0, stream, xrefAt, k, off, text, bytes, j;
+function put(s) { chunks.push(s); byteLen += s.length; }
+function addObj(n, body) { offsets[n] = byteLen; put(n + " 0 obj\n" + body + "\nendobj\n"); }
+put("%PDF-1.4\n");
+addObj(1, "<< /Type /Catalog /Pages 2 0 R >>");
+for (i = 0; i < count; i++) kids.push((6 + 2 * i) + " 0 R");
+addObj(2, "<< /Type /Pages /Kids [" + kids.join(" ") + "] /Count " + count + " /MediaBox [0 0 " + fmtNum(pageW) + " " + fmtNum(pageH) + "] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>");
+addObj(3, "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>");
+addObj(4, "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>");
+addObj(5, "<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>");
+for (i = 0; i < count; i++) {
+stream = pages[i].join("\n");
+addObj(6 + 2 * i, "<< /Type /Page /Parent 2 0 R /Contents " + (7 + 2 * i) + " 0 R >>");
+addObj(7 + 2 * i, "<< /Length " + stream.length + " >>\nstream\n" + stream + "\nendstream");
+}
+xrefAt = byteLen;
+put("xref\n0 " + totalObjs + "\n");
+put("0000000000 65535 f \n");
+for (k = 1; k < totalObjs; k++) {
+off = String(offsets[k]);
+while (off.length < 10) off = "0" + off;
+put(off + " 00000 n \n");
+}
+put("trailer\n<< /Size " + totalObjs + " /Root 1 0 R >>\nstartxref\n" + xrefAt + "\n%%EOF\n");
+text = chunks.join("");
+bytes = new Uint8Array(text.length);
+for (j = 0; j < text.length; j++) bytes[j] = text.charCodeAt(j) & 0xff;
+return bytes;
+}
+function runsText(runs) {
+var s = "", k;
+for (k = 0; k < runs.length; k++) if (!runs[k].br) s += runs[k].text;
+return s;
+}
+function countWords(blocks) {
+var text = "", k, j, block, parts;
+for (k = 0; k < blocks.length; k++) {
+block = blocks[k];
+if (block.type === "hr") continue;
+if (block.type === "pre") text += " " + block.text;
+else if (block.items) { for (j = 0; j < block.items.length; j++) text += " " + runsText(block.items[j].runs); }
+else text += " " + runsText(block.runs);
+}
+parts = text.split(/\s+/);
+var n = 0;
+for (k = 0; k < parts.length; k++) if (parts[k]) n++;
+return n;
+}
+function convertMarkdown(rawText, pageSizeKey) {
+var raw = String(rawText == null ? "" : rawText), text, page, parsed, laid, pdf;
+if (raw.length > MAX_CHARS) return { ok: false, error: MSG.tooLong };
+text = normalizeInput(raw);
+if (text.trim() === "") return { ok: true, empty: true };
+page = PAGE_SIZES[pageSizeKey] || PAGE_SIZES.letter;
+parsed = parseMarkdown(text);
+laid = layoutBlocks(parsed.blocks, page);
+pdf = buildPdf(laid.pages, page.w, page.h);
+return { ok: true, empty: false, blocks: parsed.blocks, pages: laid.pages, truncated: laid.truncated, unsupported: detectUnsupported(text), pdf: pdf,
+stats: { words: countWords(parsed.blocks), blocks: parsed.blocks.length, pages: laid.pages.length, bytes: pdf.length } };
+}
+var uiState = { pdf: null, summary: "" };
+var convertTimer = null;
+function $(id) { return document.getElementById(id); }
+function fmtInt(n) { return new Intl.NumberFormat("en-US").format(isFinite(n) ? n : 0); }
+function setStatus(text, kind) {
+var el = $("status-msg");
+el.textContent = text;
+el.className = "status" + (kind ? " " + kind : "");
+}
+function setWarn(text) { $("warn-msg").textContent = text; }
+function updateDownload() { $("download-btn").disabled = !uiState.pdf; }
+function showZeroStats() {
+$("stats").textContent = fillMsg(MSG.statsLabel, { words: 0, blocks: 0, pages: 0, bytes: 0 });
+}
+function appendDomRuns(host, runs) {
+var k, run, node;
+for (k = 0; k < runs.length; k++) {
+run = runs[k];
+if (run.br) { host.appendChild(document.createElement("br")); continue; }
+if (run.code) { node = document.createElement("code"); node.textContent = run.text; host.appendChild(node); continue; }
+if (run.bold) { node = document.createElement("strong"); node.textContent = run.text; host.appendChild(node); continue; }
+if (run.italic) { node = document.createElement("em"); node.textContent = run.text; host.appendChild(node); continue; }
+host.appendChild(document.createTextNode(run.text));
+}
+}
+function renderPreview(blocks) {
+var host = $("preview"), k, j, block, el, list, li, pre, bq, p, empty;
+while (host.firstChild) host.removeChild(host.firstChild);
+if (!blocks || !blocks.length) {
+empty = document.createElement("p");
+empty.className = "preview-empty";
+empty.textContent = MSG.previewEmpty;
+host.appendChild(empty);
+return;
+}
+for (k = 0; k < blocks.length; k++) {
+block = blocks[k];
+if (block.type === "hr") { host.appendChild(document.createElement("hr")); continue; }
+if (block.type === "pre") { pre = document.createElement("pre"); pre.textContent = block.text; host.appendChild(pre); continue; }
+if (block.items) {
+list = document.createElement(block.type);
+for (j = 0; j < block.items.length; j++) {
+li = document.createElement("li");
+if (block.type === "ol" && block.items[j].num !== null) li.value = block.items[j].num;
+appendDomRuns(li, block.items[j].runs);
+list.appendChild(li);
+}
+host.appendChild(list);
+continue;
+}
+if (block.type === "blockquote") {
+bq = document.createElement("blockquote");
+p = document.createElement("p");
+appendDomRuns(p, block.runs);
+bq.appendChild(p);
+host.appendChild(bq);
+continue;
+}
+el = document.createElement(block.type);
+appendDomRuns(el, block.runs);
+host.appendChild(el);
+}
+}
+function runConvert(showDone, fileName) {
+var res = convertMarkdown($("tool-input").value, $("page-size").value), notes = [];
+if (!res.ok) {
+uiState.pdf = null;
+uiState.summary = "";
+renderPreview(null);
+showZeroStats();
+updateDownload();
+setStatus(res.error, "err");
+setWarn("");
+return;
+}
+if (res.empty) {
+uiState.pdf = null;
+uiState.summary = "";
+renderPreview(null);
+showZeroStats();
+updateDownload();
+setStatus(MSG.empty, "");
+setWarn("");
+return;
+}
+renderPreview(res.blocks);
+$("stats").textContent = fillMsg(MSG.statsLabel, { words: fmtInt(res.stats.words), blocks: res.stats.blocks, pages: res.stats.pages, bytes: fmtInt(res.stats.bytes) });
+uiState.pdf = res.pdf;
+uiState.summary = fillMsg(MSG.summaryLine, { blocks: res.stats.blocks, pages: res.stats.pages, words: fmtInt(res.stats.words), bytes: fmtInt(res.stats.bytes) });
+updateDownload();
+if (res.unsupported) notes.push(MSG.unsupported);
+if (res.truncated) notes.push(MSG.truncated);
+setWarn(notes.join(" "));
+if (showDone) setStatus(fileName ? fillMsg(MSG.doneFile, { name: fileName }) : MSG.done, res.truncated ? "warn" : "ok");
+else setStatus("", "");
+}
+function scheduleConvert() {
+if (convertTimer !== null) window.clearTimeout(convertTimer);
+convertTimer = window.setTimeout(function () { convertTimer = null; runConvert(false, ""); }, 150);
+}
+function handleFile(file) {
+var reader, name, ok;
+if (!file) return;
+name = String(file.name || "").toLowerCase();
+ok = FILE_EXTS.some(function (ext) { return name.length > ext.length && name.slice(-ext.length) === ext; });
+if (!ok) { setStatus(MSG.badType, "err"); return; }
+if (file.size > MAX_FILE_BYTES) { setStatus(MSG.tooLong, "err"); return; }
+try {
+reader = new FileReader();
+reader.onerror = function () { setStatus(MSG.readFail, "err"); };
+reader.onload = function () {
+$("tool-input").value = String(reader.result == null ? "" : reader.result);
+runConvert(true, file.name);
+};
+reader.readAsText(file);
+} catch (err) {
+setStatus(MSG.readFail, "err");
+}
+}
+function onFileChange(event) {
+var input = event && event.target ? event.target : $("file-input");
+if (input.files && input.files[0]) handleFile(input.files[0]);
+}
+function onDrop(event) {
+event.preventDefault();
+if (event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files[0]) handleFile(event.dataTransfer.files[0]);
+}
+function downloadPdf() {
+var blob, url, a;
+if (!uiState.pdf) return;
+blob = new Blob([uiState.pdf], { type: "application/pdf" });
+url = URL.createObjectURL(blob);
+a = document.createElement("a");
+a.href = url;
+a.download = PDF_FILE;
+document.body.appendChild(a);
+a.click();
+document.body.removeChild(a);
+window.setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+setStatus(MSG.saved, "ok");
+}
+function fallbackCopy(text) {
+var ta = document.createElement("textarea"), ok = false;
+ta.value = text;
+ta.setAttribute("readonly", "");
+ta.style.position = "fixed";
+ta.style.left = "-9999px";
+document.body.appendChild(ta);
+ta.select();
+try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+document.body.removeChild(ta);
+return ok;
+}
+function copySummary() {
+function finish(done) {
+var ok = done ? true : fallbackCopy(uiState.summary);
+setStatus(ok ? MSG.copied : MSG.copyFail, ok ? "ok" : "err");
+}
+if (!uiState.summary) { setStatus(MSG.empty, ""); return; }
+if (!navigator.clipboard || !navigator.clipboard.writeText) { finish(false); return; }
+navigator.clipboard.writeText(uiState.summary).then(function () { finish(true); }, function () { finish(false); });
+}
+function resetAll() {
+if (convertTimer !== null) { window.clearTimeout(convertTimer); convertTimer = null; }
+$("tool-input").value = "";
+$("file-input").value = "";
+runConvert(false, "");
+$("tool-input").focus();
+}
+function onRunClick() { runConvert(true, ""); }
+function onInput() { scheduleConvert(); }
+function onSizeChange() { runConvert(false, ""); }
+function onKeyDown(event) { if (event.key === "Escape") resetAll(); }
+function initEvents() {
+$("tool-input").addEventListener("input", onInput);
+$("page-size").addEventListener("change", onSizeChange);
+$("run-btn").addEventListener("click", onRunClick);
+$("download-btn").addEventListener("click", downloadPdf);
+$("clear-btn").addEventListener("click", resetAll);
+$("copy-btn").addEventListener("click", copySummary);
+$("file-input").addEventListener("change", onFileChange);
+document.addEventListener("dragover", function (e) { e.preventDefault(); });
+document.addEventListener("drop", onDrop);
+document.addEventListener("keydown", onKeyDown);
+runConvert(false, "");
+}
+function applyTheme(theme) {
+document.documentElement.dataset.theme = theme;
+document.getElementById("themeBtn").setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
+document.getElementById("themeLabel").textContent = theme === "dark" ? "Light" : "Dark";
+}
+(function initTheme() {
+var choice = null;
+var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+applyTheme(mq && mq.matches ? "dark" : "light");
+if (mq) {
+var followSystem = function (ev) { if (!choice) applyTheme(ev.matches ? "dark" : "light"); };
+if (mq.addEventListener) mq.addEventListener("change", followSystem);
+else if (mq.addListener) mq.addListener(followSystem);
+}
+document.getElementById("themeBtn").addEventListener("click", function () {
+var current = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+choice = current === "dark" ? "light" : "dark";
+applyTheme(choice);
+});
+})();
+(function hideWebOnlyOnFile() {
+if (location.protocol !== "file:") return;
+document.querySelectorAll("[data-web-only]").forEach(function (el) { el.hidden = true; });
+document.querySelectorAll(".brand, a[data-category]").forEach(function (a) { a.removeAttribute("href"); });
+})();
+initEvents();
+</script></body></html>

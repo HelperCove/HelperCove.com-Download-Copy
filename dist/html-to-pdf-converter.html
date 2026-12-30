@@ -1,0 +1,881 @@
+<!--
+================================================================================
+ZONE 1: METADATA & AUDIT RECEIPT (HelperCove v2)
+Tool Name:        HTML to PDF Converter
+Tool Slug:        html-to-pdf-converter
+Version:          2.0.0
+License:          GNU AGPL-3.0 (Public Utility - Zero Ads, Zero Tracking)
+Formula/Source:   Own HTML tokenizer + own minimal PDF 1.4 writer (base-14 Helvetica/Courier width tables from the Adobe AFM)
+CSP profile:      P0 (connect-src 'none')
+Model(s):         none
+Audit Receipt:
+  Builder+Annotator: Freebuff Desktop (Step 1 BUILDER / SELF_SMOKE)  2026-12-30  reports/review/html-to-pdf-converter-build.md
+  Lead:      pending  pending  pending  findings 0 / fixed 0 / accepted 0
+  Security:  pending  pending  rounds 0
+  QA:        pending  pending  pending  Big5 pending  Fallback n/a
+  Fix rounds: 0    Final sign-off: pending
+SHA-256 (dist):   441cd97e8b8e0fcd6f7034829c870940b9b2bcc6131c2fdcfdc31eeea6ad8e24
+================================================================================
+-->
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>HTML to PDF Converter — Free, Offline, No Upload</title><meta name="description" content="Paste or drop simple HTML and download a clean PDF, right in your browser. Text, headings, lists, bold and code; no upload, no signup."><style>
+/* ===== ZONE 2 START: CSS (system fonts, high contrast) ===== */
+:root{color-scheme:light;--bg:#ffffff;--ink:#111111;--muted:#404040;--line:#111111;--link:#0849b8;--accent:#111111;--on-accent:#ffffff;--focus:#0849b8;--logo-wave:#ffffff;--ok:#0d6330;--err:#a8201a;--warn:#9c3d00;--c-pdf:#a8201a;--on-pdf:#ffffff;--c-img:#0849b8;--on-img:#ffffff;--c-av:#0d6330;--on-av:#ffffff;--c-text:#1f1f1f;--on-text:#ffffff;--c-money:#ffc21a;--on-money:#000000;--c-work:#9c3d00;--on-work:#ffffff;--c-home:#005d66;--on-home:#ffffff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121212;--ink:#ffffff;--muted:#cccccc;--line:#ffffff;--link:#93bbff;--accent:#ffffff;--on-accent:#000000;--focus:#ffc21a;--logo-wave:#000000;--ok:#74dd93;--err:#ff9a92;--warn:#ffc21a;--c-pdf:#ff9a92;--on-pdf:#000000;--c-img:#93bbff;--on-img:#000000;--c-av:#74dd93;--on-av:#000000;--c-text:#e8e8e8;--on-text:#000000;--c-money:#ffc21a;--on-money:#000000;--c-work:#ffa566;--on-work:#000000;--c-home:#63d6e0;--on-home:#000000}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121212;--ink:#ffffff;--muted:#cccccc;--line:#ffffff;--link:#93bbff;--accent:#ffffff;--on-accent:#000000;--focus:#ffc21a;--logo-wave:#000000;--ok:#74dd93;--err:#ff9a92;--warn:#ffc21a;--c-pdf:#ff9a92;--on-pdf:#000000;--c-img:#93bbff;--on-img:#000000;--c-av:#74dd93;--on-av:#000000;--c-text:#e8e8e8;--on-text:#000000;--c-money:#ffc21a;--on-money:#000000;--c-work:#ffa566;--on-work:#000000;--c-home:#63d6e0;--on-home:#000000}
+:root{--body:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--display:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--r:14px;--bw:2px;--max:1120px}
+.hue-text{--hue:var(--c-text);--on-hue:var(--on-text)}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 var(--body);overflow-wrap:break-word}
+a{color:var(--link);text-underline-offset:.18em}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0 0 .5em;text-wrap:balance}
+h1{font-weight:900;letter-spacing:-.02em}
+h2{font-weight:800}
+button,input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:var(--bw) solid var(--line);border-radius:var(--r);min-height:44px}
+input,select,textarea{padding:.45rem .7rem;width:100%}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+input[type=range]{padding:0;border:0;accent-color:var(--accent)}
+input[type=checkbox],input[type=radio]{width:auto;min-height:0}
+button,.pill{cursor:pointer;padding:.5rem 1rem;font-weight:700;border-radius:28px}
+button:disabled{cursor:not-allowed;border-style:dashed;background:var(--bg);color:var(--muted);border-color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;border:var(--bw) solid var(--line);color:var(--ink);text-decoration:none}
+.btn-main{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.actions .btn-main{background:var(--hue);color:var(--on-hue);border-color:var(--hue);min-height:56px;font-size:1.1rem;flex:1 1 220px}
+.actions .btn-main:disabled{background:var(--bg);color:var(--muted);border-color:var(--muted)}
+button:hover,.pill:hover,summary:hover{text-decoration:underline;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.skip{position:absolute;left:8px;top:-90px;background:var(--bg);color:var(--ink);border:3px solid var(--ink);padding:.6rem 1rem;z-index:9;font-weight:700}
+.skip:focus{top:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding-inline:16px}
+.head{border-bottom:2px solid var(--line)}
+.head .wrap{display:flex;align-items:center;gap:.5rem .9rem;flex-wrap:wrap;padding-block:12px}
+.brand{display:flex;align-items:center;gap:.55rem;font:800 1.3rem/1 var(--display);color:inherit;text-decoration:none;margin-right:auto}
+.head nav a{color:inherit;font-weight:600}
+@media(max-width:420px){.head .wrap{gap:8px}.brand{font-size:1.1rem;gap:.35rem}.brand svg{width:26px;height:26px}.head button{padding-inline:.6rem}.head nav a{font-size:.92rem}}
+.band{background:var(--hue);color:var(--on-hue);padding-block:24px;margin-bottom:24px}
+.band h1{margin:0 0 .2em;font-size:clamp(2rem,7vw,3rem)}
+.band p{margin:0;font-size:1.1rem}
+.band a{color:inherit;font-weight:700}
+.band :focus-visible{outline-color:var(--on-hue)}
+.controls{border:3px solid var(--line);border-radius:var(--r);padding:16px}
+.stage{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.stage.two{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start}}
+.fields{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.fields>*{min-width:0}
+.fields .full{grid-column:1/-1}
+label,.lab{display:block;font-weight:700;margin-bottom:.25rem}
+.note{color:var(--muted);font-size:.92rem}
+.status.ok{color:var(--ok)}
+.status.err{color:var(--err);font-weight:700}
+.warn{color:var(--warn);font-weight:700}
+.keep{border:3px solid var(--line);border-radius:var(--r);padding:16px;margin-top:28px;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+.keep p{margin:0}
+.keep h2{margin:0;font-size:1.2rem}
+.get{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.inspect{font-size:.85rem}
+.prose{max-width:68ch;margin-top:32px}
+.prose table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;vertical-align:top;padding:.5rem .6rem .5rem 0;border-bottom:1px solid var(--line)}
+details{border:var(--bw) solid var(--line);border-radius:var(--r);margin-bottom:10px}
+summary{cursor:pointer;padding:.75rem .9rem;font-weight:700;min-height:44px}
+details>p{margin:0;padding:0 .9rem .9rem;max-width:68ch}
+.foot{margin-top:40px;padding-block:24px 32px;border-top:var(--bw) solid var(--line)}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+/* Page-specific CSS (shared variables only) */
+.status{margin-top:.75rem;min-height:1.4em}
+.signoff{font-weight:600;margin:0 0 12px;max-width:72ch}
+.band .trust{font-size:1rem;font-weight:600;margin:0 0 .5rem}
+.trust-line,.type-trust,.drop-trust,.boundary,.fun-fact,.support-note,.signoff{font-size:.95rem;margin:0 0 12px}
+.save-row{margin:0 0 14px}
+.fun-fact{margin-top:18px}
+.support-note{border-top:2px solid var(--line);padding-top:14px;margin-top:24px;max-width:68ch}
+.field-row{margin-top:12px}
+.actions.second{margin-top:10px}
+#html-input{font-family:ui-monospace,Consolas,"Courier New",monospace;font-size:.92rem;min-height:180px;resize:vertical}
+.prev-head{font-size:1.15rem;margin:0 0 .5rem}
+.preview-body{min-height:14rem;overflow-wrap:anywhere}
+.preview-body p{margin:0 0 .6rem}
+.preview-body h4,.preview-body h5,.preview-body h6{margin:.7rem 0 .4rem;line-height:1.2}
+.preview-body ul,.preview-body ol{margin:0 0 .6rem;padding-left:1.4rem}
+.preview-body li{margin-bottom:.2rem}
+.preview-body pre{border-left:3px solid var(--line);padding-left:.6rem;margin:0 0 .6rem;white-space:pre-wrap;font-family:ui-monospace,Consolas,"Courier New",monospace;font-size:.9rem}
+.preview-body blockquote{margin:0 0 .6rem;padding-left:.8rem;border-left:3px solid var(--muted)}
+.preview-body hr{border:0;border-top:2px solid var(--line);margin:.8rem 0}
+.preview-body .d1{margin-left:1.1rem}
+.preview-body .d2{margin-left:2.2rem}
+.preview-body .d3{margin-left:3.3rem}
+.preview-body code{font-family:ui-monospace,Consolas,"Courier New",monospace}
+.drop-on{outline:3px dashed var(--focus);outline-offset:4px}
+.warn:empty,.note:empty{display:none}
+/* ===== ZONE 2 END ===== */
+</style></head><body class="tool hue-text"><a class="skip" href="#main">Skip to content</a><header class="head"><div class="wrap"><a class="brand" href="index.html" data-home><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" rx="7" fill="currentColor"/><path d="M7 21c3-8 7-8 9-2s6 6 9-3" fill="none" stroke="var(--logo-wave)" stroke-width="3" stroke-linecap="round"/></svg><span>HelperCove</span></a><nav aria-label="Site" data-web-only><a href="index.html">All tools</a></nav><button type="button" id="themeBtn" aria-label="Switch to dark theme"><span id="themeLabel">Dark</span></button></div></header><main id="main" tabindex="-1"><div class="band"><div class="wrap"><p><a href="index.html#text" data-category>File &amp; Text</a></p><h1>HTML to PDF Converter</h1><p class="trust">Runs right in your browser—your files and browsing stay private, with zero tracking.</p><p>Turn pasted or dropped HTML into a clean PDF. Headings, lists, bold and code; no upload, no signup.</p></div></div><div class="wrap"><p class="save-row" data-web-only><a class="pill" href="html-to-pdf-converter.html" download="helpercove-html-to-pdf-converter.html">Save offline copy</a></p><p class="note type-trust">Type freely—everything stays on your screen and is never tracked or saved.</p><section class="stage two" aria-label="Tool workspace"><div class="controls" id="drop-zone"><label for="html-input">HTML source</label><textarea id="html-input" rows="10" spellcheck="false" placeholder="&lt;h1&gt;Hello&lt;/h1&gt;&lt;p&gt;This is &lt;b&gt;bold&lt;/b&gt; HTML.&lt;/p&gt;">&lt;h1&gt;Hello&lt;/h1&gt;&lt;p&gt;This is &lt;b&gt;bold&lt;/b&gt; HTML.&lt;/p&gt;</textarea><p class="note drop-trust">Paste HTML, or drop an .html, .htm or .txt file here. Up to 200,000 characters.</p><div class="fields field-row"><div><label for="file-input">Open an HTML file</label><input id="file-input" type="file" accept=".html,.htm,.txt,text/html,text/plain"></div><div><label for="page-size">Page size</label><select id="page-size"><option value="letter" selected>Letter (8.5 × 11 in)</option><option value="a4">A4</option></select></div></div><div class="actions"><button id="run-btn" type="button" class="btn-main">Convert</button><button id="download-btn" type="button" disabled>Download PDF</button></div><div class="actions second"><button id="copy-btn" type="button">Copy summary</button><button id="reset-btn" type="button">Clear</button></div><div id="status-msg" class="status" role="status" aria-live="polite"></div><p id="warn-msg" class="warn" aria-live="polite"></p><p id="stats-msg" class="note"></p></div><div class="controls" aria-label="Preview"><h2 class="prev-head">Preview</h2><div id="preview" class="preview-body"></div></div></section><div class="keep" data-web-only><div><h2>Keep a copy</h2><p>One file. Works without internet.</p><p class="note">Running v2.0.0 — check helpercove.com for updates.</p></div><div class="get"><a class="pill" href="html-to-pdf-converter.html" download="helpercove-html-to-pdf-converter.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>Download this tool</a><a class="inspect" href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/src/html-to-pdf-converter.html" rel="noopener noreferrer">Inspect Annotated Source</a></div></div><p class="note fun-fact">Fun fact: Once this page loads, you can even turn off your Wi-Fi—the tool will keep working right on your device.</p><p class="support-note" data-web-only>Glad we could help. HelperCove is free and ad-free—if it saved you some time today, you can <a href="sponsors.html">chip in to help keep the lights on</a>.</p><section class="prose" aria-label="About this tool"><h2>What it does</h2><p>This page reads simple HTML and writes a clean PDF with its own small HTML reader and its own PDF writer. It runs fully in your browser: no upload, no account, no print dialog.</p><h2>How it works</h2><ol><li>Paste HTML into the box, or drop an .html, .htm or .txt file. The default sample shows the basic formatting.</li><li>Check the preview. Headings, paragraphs, lists, quotes, rules, bold, italic and code come through.</li><li>Pick Letter or A4, then press <strong>Download PDF</strong> to save <code>page.pdf</code>.</li></ol><h2>What is kept and what is dropped</h2><ul><li>Kept: headings h1 to h6, paragraphs, line breaks, horizontal rules, bullet and numbered lists, quotes, preformatted blocks, bold, italic, inline code, and links shown as <code>text (url)</code>.</li><li>Removed with their content: scripts, styles, the page head and title, embeds, SVG, iframes and objects.</li><li>Flattened to text: images, video, audio, forms and tables (cells are joined with a space, one paragraph per row).</li><li>Ignored: CSS, classes, inline styles, web fonts and custom page layout.</li></ul><h2>Limits</h2><ul><li>Up to 200,000 characters of HTML and files up to 800,000 bytes.</li><li>Uses the standard PDF fonts Helvetica and Courier; Latin (WinAnsi) characters only, other characters show as <code>?</code>.</li><li>Output stops after 400 pages with a warning.</li><li>Long words are not hyphenated; they run past the text margin.</li></ul><h2>Questions</h2><details><summary>Is my HTML sent anywhere?</summary><p>No. The page reads the HTML and writes the PDF in your browser; nothing leaves your device.</p></details><details><summary>Does it run my page's CSS and JavaScript?</summary><p>No. Scripts and styles are removed, so the output is clean text with headings, lists and simple formatting.</p></details><details><summary>Can I convert images or web fonts?</summary><p>No. Images are skipped and the PDF uses the standard PDF fonts (Helvetica and Courier).</p></details></section></div></main><footer class="foot"><div class="wrap"><p class="signoff">HelperCove — Private, browser-based tools made to help. Your files and browsing always stay yours.</p><p><a href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/audit/html-to-pdf-converter/AUDIT.md" rel="noopener noreferrer">View Audit Ledger</a></p><details><summary>► Verify privacy</summary><p>Press F12 &rarr; Network &rarr; run the tool &rarr; confirm 0 requests. The browser itself blocks any network call (connect-src 'none'). You can disconnect Wi-Fi and it still works.</p></details><details><summary>► Support HelperCove (optional, no ads)</summary><p>Free public utility software. Support is optional: GitHub Sponsors or Ko-fi. No popups, no account walls.</p></details></div></footer><script>
+"use strict";
+var MAX_HTML_CHARS = 200000;
+var MAX_FILE_BYTES = 800000;
+var MAX_PAGES = 400;
+var MAX_NESTING = 200;
+var DEBOUNCE_MS = 150;
+var MARGIN_PT = 54;
+var BODY_PT = 11;
+var PAGE_SIZES = { letter: [612, 792], a4: [595.28, 841.89] };
+var BLOCKQUOTE_INDENT_PT = 18;
+var LIST_INDENT_PT = 18;
+var LIST_MARKER_GAP_PT = 14;
+var PRE_INDENT_PT = 4;
+var HR_THICKNESS_PT = 0.75;
+var HR_SPACE_PT = 8;
+var BLOCKQUOTE_RULE_PT = 1.5;
+var BLOCKQUOTE_RULE_GREY = 0.6;
+var COURIER_WIDTH = 600;
+var NONASCII_WIDTH = { F1: 556, F2: 556, F3: 600 };
+var STYLES = {
+body: { font: "F1", size: 11, lh: 14 },
+h1: { font: "F2", size: 20, lh: 26 },
+h2: { font: "F2", size: 16, lh: 21 },
+h3: { font: "F2", size: 14, lh: 19 },
+h4: { font: "F2", size: 13, lh: 18 },
+h5: { font: "F2", size: 12, lh: 16 },
+h6: { font: "F2", size: 11, lh: 14 },
+pre: { font: "F3", size: 9.5, lh: 12 }
+};
+var HELV_W = [278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584];
+var HELV_BOLD_W = [278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584];
+var WINANSI_SPECIAL = { 8364:128, 8218:130, 402:131, 8222:132, 8230:133, 8224:134, 8225:135, 710:136, 8240:137, 352:138, 8249:139, 338:140, 381:142, 8216:145, 8217:146, 8220:147, 8221:148, 8226:149, 8211:150, 8212:151, 732:152, 8482:153, 353:154, 8250:155, 339:156, 382:158, 376:159 };
+var MSG = {
+empty: "Nothing to convert",
+tooLong: "HTML is too long (200,000 characters max). Nothing was converted.",
+tooLongFile: "File is too large (800,000 bytes max). Nothing was converted.",
+badFile: "Unsupported file type. Use .html, .htm or .txt.",
+fileReadError: "Could not read the file.",
+converted: "Converted in your browser.",
+nothingDownload: "Nothing to download — convert HTML first.",
+downloaded: "Downloaded page.pdf.",
+copied: "Summary copied.",
+copyFail: "Copy is not supported here — select the summary text and copy it.",
+cleared: "Cleared.",
+images: function (n) { return n + (n === 1 ? " image skipped" : " images skipped"); },
+tables: function (n) { return n + (n === 1 ? " table flattened" : " tables flattened"); },
+scripts: function (n) { return n + (n === 1 ? " script removed" : " scripts removed"); },
+cut: "Output cut at " + MAX_PAGES + " pages"
+};
+function decodeEntities(text) {
+return String(text).replace(/&(#[xX][0-9a-fA-F]+|#[0-9]+|[a-zA-Z]+);/g, function (m, body) {
+if (body.charAt(0) === "#") {
+var cp = (body.charAt(1) === "x" || body.charAt(1) === "X") ? parseInt(body.slice(2), 16) : parseInt(body.slice(1), 10);
+if (!isFinite(cp) || cp <= 0 || cp > 1114111 || (cp >= 55296 && cp <= 57343)) return "\uFFFD";
+return String.fromCodePoint(cp);
+}
+var named = { amp: "&", lt: "<", gt: ">", quot: "\"", apos: "'", nbsp: "\u00A0" };
+var k = body.toLowerCase();
+return Object.prototype.hasOwnProperty.call(named, k) ? named[k] : m;
+});
+}
+var SKIP_TREE_TAGS = { noscript: 1, template: 1, svg: 1, iframe: 1, object: 1 };
+var VOID_TAGS = { area: 1, base: 1, br: 1, col: 1, embed: 1, hr: 1, img: 1, input: 1, link: 1, meta: 1, param: 1, source: 1, track: 1, wbr: 1 };
+function skipRawElement(lower, from, name) {
+var at = lower.indexOf("</" + name, from);
+while (at >= 0 && /[^ \t\n\f\r\/>]/.test(lower.charAt(at + 2 + name.length))) at = lower.indexOf("</" + name, at + 1);
+if (at < 0) return lower.length;
+var gt = lower.indexOf(">", at);
+return gt < 0 ? lower.length : gt + 1;
+}
+function skipTreeElement(lower, from, name) {
+var n = lower.length, i = from, depth = 1, lt, m, j, q, ch, end;
+while (i < n) {
+lt = lower.indexOf("<", i);
+if (lt < 0) return n;
+if (lower.substr(lt, 4) === "<!--") { end = lower.indexOf("-->", lt + 4); i = end < 0 ? n : end + 3; continue; }
+m = /^<\s*(\/?)\s*([a-z][a-z0-9:-]*)/.exec(lower.slice(lt, lt + 80));
+if (!m) { i = lt + 1; continue; }
+j = lt + m[0].length; q = "";
+while (j < n) { ch = lower.charAt(j); if (q) { if (ch === q) q = ""; } else if (ch === "\"" || ch === "'") q = ch; else if (ch === ">") break; j++; }
+end = j < n ? j + 1 : n;
+if (!m[1] && (m[2] === "script" || m[2] === "style" || m[2] === "title")) { i = skipRawElement(lower, end, m[2]); continue; }
+if (m[2] === name) {
+if (m[1] === "/") { depth--; if (depth === 0) return end; }
+else if (!/\/\s*$/.test(lower.slice(lt, j))) depth++;
+}
+i = end;
+}
+return n;
+}
+function hasOwnTag(map, name) {
+return Object.prototype.hasOwnProperty.call(map, name);
+}
+function tokenizeHtml(src) {
+var tokens = [], scripts = 0, i = 0, n = src.length, lower = src.replace(/[A-Z]/g, function (c) { return c.toLowerCase(); });
+while (i < n) {
+var lt = src.indexOf("<", i);
+if (lt < 0) { tokens.push({ type: "text", text: decodeEntities(src.slice(i)) }); break; }
+if (lt > i) tokens.push({ type: "text", text: decodeEntities(src.slice(i, lt)) });
+var n1 = src.charAt(lt + 1);
+if (src.substr(lt, 4) === "<!--") { var ce = src.indexOf("-->", lt + 4); i = ce < 0 ? n : ce + 3; continue; }
+if (n1 === "!" || n1 === "?") { var de = src.indexOf(">", lt + 2); i = de < 0 ? n : de + 1; continue; }
+if (n1 === "/") {
+var cm = /^<\/\s*([a-zA-Z][a-zA-Z0-9:-]*)/.exec(src.slice(lt, lt + 80));
+var cg = src.indexOf(">", lt + 2);
+i = cg < 0 ? n : cg + 1;
+if (cm) tokens.push({ type: "close", name: cm[1].toLowerCase() });
+continue;
+}
+var om = /^<([a-zA-Z][a-zA-Z0-9:-]*)/.exec(src.slice(lt, lt + 80));
+if (!om) { tokens.push({ type: "text", text: "<" }); i = lt + 1; continue; }
+var j = lt + om[0].length, q = "", ch;
+while (j < n) { ch = src.charAt(j); if (q) { if (ch === q) q = ""; } else if (ch === "\"" || ch === "'") q = ch; else if (ch === ">") break; j++; }
+if (j >= n) { i = n; break; }
+var raw = src.slice(lt + 1, j), name = om[1].toLowerCase();
+i = j + 1;
+if (name === "script") { scripts++; i = skipRawElement(lower, i, "script"); continue; }
+if (name === "style" || name === "title") { i = skipRawElement(lower, i, name); continue; }
+if (name === "head") {
+var he = lower.indexOf("</head", i);
+if (he < 0) { i = n; } else { var hg = lower.indexOf(">", he); i = hg < 0 ? n : hg + 1; }
+continue;
+}
+var selfClose = /\/\s*$/.test(raw) || hasOwnTag(VOID_TAGS, name);
+if (hasOwnTag(SKIP_TREE_TAGS, name)) { if (!/\/\s*$/.test(raw)) i = skipTreeElement(lower, i, name); continue; }
+var href = "";
+if (name === "a") {
+var hm = /\bhref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/i.exec(raw);
+if (hm) {
+var hv = hm[1] != null ? hm[1] : (hm[2] != null ? hm[2] : hm[3]);
+href = decodeEntities(hv);
+}
+}
+tokens.push({ type: "open", name: name, href: href, selfClose: selfClose });
+}
+return { tokens: tokens, scripts: scripts };
+}
+function parseTree(tokens) {
+var root = { type: "el", tag: "#root", href: "", children: [] };
+var stack = [root], ignored = 0, i, k, t, parent, el, idx;
+for (i = 0; i < tokens.length; i++) {
+t = tokens[i];
+parent = stack[stack.length - 1];
+if (t.type === "text") { if (parent) parent.children.push({ type: "text", text: t.text }); continue; }
+if (t.type === "open") {
+if (t.selfClose) { if (parent) parent.children.push({ type: "el", tag: t.name, href: t.href, children: [] }); continue; }
+if (ignored > 0 || stack.length - 1 >= MAX_NESTING) { ignored++; continue; }
+el = { type: "el", tag: t.name, href: t.href, children: [] };
+parent.children.push(el);
+stack.push(el);
+continue;
+}
+if (ignored > 0) { ignored--; continue; }
+if (stack.length <= 1) continue;
+idx = -1;
+for (k = stack.length - 1; k >= 1; k--) { if (stack[k].tag === t.name) { idx = k; break; } }
+if (idx > 0) stack.length = idx;
+}
+return root;
+}
+var BLOCK_BREAK_TAGS = { p: 1, div: 1, section: 1, article: 1, header: 1, footer: 1, main: 1, nav: 1, aside: 1, figure: 1, figcaption: 1, address: 1, center: 1, form: 1, fieldset: 1, legend: 1, dl: 1, dt: 1, dd: 1, details: 1, summary: 1, caption: 1, hgroup: 1, menu: 1 };
+function plainFont(fmt) { return fmt.code > 0 ? "F3" : (fmt.bold > 0 ? "F2" : "F1"); }
+function bump(fmt, key) {
+var out = { bold: fmt.bold, italic: fmt.italic, code: fmt.code };
+out[key] = out[key] + 1;
+return out;
+}
+function appendSpaced(runs, text, font, it) {
+var t = String(text).replace(/[\s\u00A0]+/g, " ");
+if (!t) return;
+var last = runs.length ? runs[runs.length - 1] : null;
+if (!last || last.br) t = t.replace(/^ /, "");
+else if (/ $/.test(last.text) && t.charAt(0) === " ") t = t.slice(1);
+if (!t) return;
+if (last && !last.br && last.font === font && !!last.it === !!it) last.text += t;
+else runs.push({ text: t, font: font, it: !!it });
+}
+function appendDirect(runs, text, font) {
+if (!text) return;
+var last = runs.length ? runs[runs.length - 1] : null;
+if (last && !last.br && last.font === font && !last.it) last.text += text;
+else runs.push({ text: text, font: font, it: false });
+}
+function cleanRuns(runs) {
+var out = [], i, r, t, last;
+for (i = 0; i < runs.length; i++) {
+r = runs[i];
+if (r.br) { if (out.length && !out[out.length - 1].br) out.push({ br: true }); continue; }
+t = r.text;
+if (!t) continue;
+last = out.length ? out[out.length - 1] : null;
+if (last && !last.br && / $/.test(last.text) && t.charAt(0) === " ") t = t.slice(1);
+if (!t) continue;
+if (last && !last.br && last.font === r.font && !!last.it === !!r.it) last.text += t;
+else out.push({ text: t, font: r.font, it: !!r.it });
+}
+while (out.length) {
+last = out[out.length - 1];
+if (last.br) { out.pop(); continue; }
+last.text = last.text.replace(/ +$/, "");
+if (!last.text) { out.pop(); continue; }
+break;
+}
+while (out.length && out[0].br) out.shift();
+return out;
+}
+function isWebLink(href) {
+return /^(https?:|mailto:)/i.test(String(href || "").trim());
+}
+function blocksFromTree(root) {
+var warnings = { images: 0, tables: 0 };
+var frames = [newFrame(0)];
+var inTable = 0;
+function newFrame(indent) { return { indent: indent, out: [], runs: [], lists: [], item: null }; }
+function fr() { return frames[frames.length - 1]; }
+function flush() {
+var f = fr(), runs = cleanRuns(f.runs), i;
+f.runs = [];
+if (!runs.length) return;
+if (f.item) {
+if (!f.item.runs.length) f.item.runs = runs;
+else { f.item.runs.push({ br: true }); for (i = 0; i < runs.length; i++) f.item.runs.push(runs[i]); }
+} else {
+f.out.push({ type: "p", runs: runs });
+}
+}
+function pushBreak() { if (fr().runs.length && !fr().runs[fr().runs.length - 1].br) fr().runs.push({ br: true }); }
+function collectInline(children, fmt, runs) {
+var i, ch, tag;
+for (i = 0; i < children.length; i++) {
+ch = children[i];
+if (ch.type === "text") { appendSpaced(runs, ch.text, plainFont(fmt), fmt.italic > 0); continue; }
+tag = ch.tag;
+if (tag === "br") { if (runs.length && !runs[runs.length - 1].br) runs.push({ br: true }); continue; }
+if (tag === "img") { warnings.images++; continue; }
+if (tag === "strong" || tag === "b") { collectInline(ch.children, bump(fmt, "bold"), runs); continue; }
+if (tag === "em" || tag === "i") { collectInline(ch.children, bump(fmt, "italic"), runs); continue; }
+if (tag === "code") { collectInline(ch.children, bump(fmt, "code"), runs); continue; }
+if (tag === "a") {
+collectInline(ch.children, fmt, runs);
+if (isWebLink(ch.href)) appendDirect(runs, " (" + ch.href.trim() + ")", "F1");
+continue;
+}
+collectInline(ch.children, fmt, runs);
+}
+}
+function rawText(node) {
+var out = "", i, ch;
+for (i = 0; i < node.children.length; i++) {
+ch = node.children[i];
+if (ch.type === "text") out += ch.text;
+else if (ch.tag === "br") out += "\n";
+else out += rawText(ch);
+}
+return out;
+}
+function walk(node, fmt) {
+var i, ch, tag, f, list, item, prev, sub, runs, j;
+for (i = 0; i < node.children.length; i++) {
+ch = node.children[i];
+if (ch.type === "text") { appendSpaced(fr().runs, ch.text, plainFont(fmt), fmt.italic > 0); continue; }
+tag = ch.tag;
+if (inTable > 0 && !(tag === "table" || tag === "tr" || tag === "td" || tag === "th")) {
+if (tag === "br") { pushBreak(); continue; }
+if (tag === "img") { warnings.images++; continue; }
+if (tag === "strong" || tag === "b") { walk(ch, bump(fmt, "bold")); continue; }
+if (tag === "em" || tag === "i") { walk(ch, bump(fmt, "italic")); continue; }
+if (tag === "code") { walk(ch, bump(fmt, "code")); continue; }
+if (tag === "a") {
+collectInline(ch.children, fmt, fr().runs);
+if (isWebLink(ch.href)) appendDirect(fr().runs, " (" + ch.href.trim() + ")", "F1");
+continue;
+}
+walk(ch, fmt);
+continue;
+}
+if (tag === "table") { warnings.tables++; inTable++; walk(ch, fmt); inTable--; if (inTable === 0) flush(); continue; }
+if (tag === "tr") { flush(); walk(ch, fmt); flush(); continue; }
+if (tag === "td" || tag === "th") { walk(ch, fmt); appendDirect(fr().runs, " ", "F1"); continue; }
+if (tag === "br") { pushBreak(); continue; }
+if (tag === "img") { warnings.images++; continue; }
+if (tag === "hr") { flush(); fr().out.push({ type: "hr" }); continue; }
+if (/^h[1-6]$/.test(tag)) {
+flush();
+runs = [];
+collectInline(ch.children, bump(fmt, "bold"), runs);
+runs = cleanRuns(runs);
+if (runs.length) fr().out.push({ type: "h", level: parseInt(tag.charAt(1), 10), runs: runs });
+continue;
+}
+if (tag === "ul" || tag === "ol") {
+flush();
+f = fr();
+list = { type: tag, depth: f.lists.length, items: [] };
+f.out.push(list);
+f.lists.push(list);
+walk(ch, fmt);
+flush();
+f.lists.pop();
+continue;
+}
+if (tag === "li") {
+flush();
+f = fr();
+if (!f.lists.length) { walk(ch, fmt); continue; }
+list = f.lists[f.lists.length - 1];
+item = { runs: [], depth: list.depth };
+list.items.push(item);
+prev = f.item;
+f.item = item;
+walk(ch, fmt);
+flush();
+f.item = prev;
+continue;
+}
+if (tag === "pre") { flush(); fr().out.push({ type: "pre", text: rawText(ch) }); continue; }
+if (tag === "blockquote") {
+flush();
+sub = newFrame(fr().indent + BLOCKQUOTE_INDENT_PT);
+frames.push(sub);
+walk(ch, fmt);
+flush();
+frames.pop();
+fr().out.push({ type: "blockquote", blocks: sub.out, indent: sub.indent });
+continue;
+}
+if (tag === "strong" || tag === "b") { walk(ch, bump(fmt, "bold")); continue; }
+if (tag === "em" || tag === "i") { walk(ch, bump(fmt, "italic")); continue; }
+if (tag === "code") { walk(ch, bump(fmt, "code")); continue; }
+if (tag === "a") {
+collectInline(ch.children, fmt, fr().runs);
+if (isWebLink(ch.href)) appendDirect(fr().runs, " (" + ch.href.trim() + ")", "F1");
+continue;
+}
+if (hasOwnTag(BLOCK_BREAK_TAGS, tag)) { flush(); walk(ch, fmt); flush(); continue; }
+walk(ch, fmt);
+}
+}
+walk(root, { bold: 0, italic: 0, code: 0 });
+flush();
+return { blocks: frames[0].out, warnings: warnings };
+}
+function parseHtml(src) {
+var tok = tokenizeHtml(src);
+var tree = parseTree(tok.tokens);
+var built = blocksFromTree(tree);
+built.warnings.scripts = tok.scripts;
+return built;
+}
+function cleanUnicode(s) {
+var out = "", i, c, nx, t = String(s);
+for (i = 0; i < t.length; i++) {
+c = t.charCodeAt(i);
+if (c >= 55296 && c <= 56319) {
+nx = t.charCodeAt(i + 1);
+if (nx >= 56320 && nx <= 57343) { out += t.charAt(i) + t.charAt(i + 1); i++; }
+else out += "\uFFFD";
+} else if (c >= 56320 && c <= 57343) out += "\uFFFD";
+else out += t.charAt(i);
+}
+return out;
+}
+function codePointCount(s) {
+var n = 0, i, c, nx;
+for (i = 0; i < s.length; i++) {
+c = s.charCodeAt(i);
+if (c >= 55296 && c <= 56319) { nx = s.charCodeAt(i + 1); if (nx >= 56320 && nx <= 57343) i++; }
+n++;
+}
+return n;
+}
+function countBlocks(list) {
+var n = 0, i, b;
+for (i = 0; i < list.length; i++) {
+b = list[i];
+n++;
+if (b.type === "blockquote") n += countBlocks(b.blocks);
+else if (b.type === "ul" || b.type === "ol") n += b.items.length;
+}
+return n;
+}
+function toWinAnsiBytes(text) {
+var out = [], s = String(text), i, c, nx;
+for (i = 0; i < s.length; i++) {
+c = s.charCodeAt(i);
+if (c >= 55296 && c <= 56319) {
+nx = s.charCodeAt(i + 1);
+if (nx >= 56320 && nx <= 57343) { i++; out.push(63); continue; }
+out.push(63); continue;
+}
+if (c >= 56320 && c <= 57343) { out.push(63); continue; }
+if ((c >= 32 && c <= 126) || (c >= 160 && c <= 255)) { out.push(c); continue; }
+if (Object.prototype.hasOwnProperty.call(WINANSI_SPECIAL, c)) { out.push(WINANSI_SPECIAL[c]); continue; }
+out.push(63);
+}
+return out;
+}
+function pdfString(text) {
+var bytes = toWinAnsiBytes(text), out = "(", i, b;
+for (i = 0; i < bytes.length; i++) {
+b = bytes[i];
+if (b === 40 || b === 41 || b === 92) out += "\\" + String.fromCharCode(b);
+else if (b < 32 || b > 126) out += "\\" + ("000" + b.toString(8)).slice(-3);
+else out += String.fromCharCode(b);
+}
+return out + ")";
+}
+function fnum(v) {
+var r = Math.round(Number(v) * 100) / 100;
+return String(r === 0 ? 0 : r);
+}
+function measureText(text, font, size) {
+var total = 0, i, c, w, s = String(text);
+for (i = 0; i < s.length; i++) {
+c = s.charCodeAt(i);
+if (font === "F3") w = COURIER_WIDTH;
+else if (c >= 32 && c <= 126) w = (font === "F2" ? HELV_BOLD_W : HELV_W)[c - 32];
+else w = NONASCII_WIDTH[font] || 556;
+total += w;
+}
+return total * size / 1000;
+}
+function mergeSegs(segs) {
+var out = [], i, s;
+for (i = 0; i < segs.length; i++) {
+s = segs[i];
+if (!s.text) continue;
+if (out.length && out[out.length - 1].font === s.font) out[out.length - 1].text += s.text;
+else out.push({ text: s.text, font: s.font });
+}
+return out;
+}
+function wrapRuns(runs, width, size) {
+var lines = [], line = [], lineW = 0, hasSpace = false, spaceW = 0, spaceFont = "F1";
+function pushLine() {
+if (line.length) lines.push(mergeSegs(line));
+line = []; lineW = 0; hasSpace = false; spaceW = 0;
+}
+var i, p, run, parts, word, w, add;
+for (i = 0; i < runs.length; i++) {
+run = runs[i];
+if (run.br) { pushLine(); continue; }
+parts = run.text.split(" ");
+for (p = 0; p < parts.length; p++) {
+if (p > 0) { hasSpace = true; spaceFont = run.font; spaceW = measureText(" ", run.font, size); }
+word = parts[p];
+if (!word) continue;
+w = measureText(word, run.font, size);
+if (line.length) {
+add = (hasSpace ? spaceW : 0) + w;
+if (lineW + add <= width + 0.001) {
+if (hasSpace) { line.push({ text: " ", font: spaceFont }); lineW += spaceW; }
+line.push({ text: word, font: run.font });
+lineW += w;
+} else {
+pushLine();
+line.push({ text: word, font: run.font });
+lineW = w;
+}
+} else {
+line.push({ text: word, font: run.font });
+lineW = w;
+}
+hasSpace = false;
+}
+}
+pushLine();
+return lines;
+}
+function layoutPdf(blocks, pageSizeKey) {
+var sz = PAGE_SIZES[pageSizeKey] || PAGE_SIZES.letter;
+var W = sz[0], H = sz[1];
+var contentW = W - 2 * MARGIN_PT;
+var bottom = H - MARGIN_PT;
+var pages = [], cur = null, y = 0, truncated = false;
+function newPage() { cur = { ops: [] }; pages.push(cur); y = MARGIN_PT; }
+function ensure(h) {
+if (y + h <= bottom + 0.01) return true;
+if (pages.length >= MAX_PAGES) { truncated = true; return false; }
+newPage();
+return true;
+}
+function drawText(x, top, font, size, text) {
+var baseline = H - top - size;
+cur.ops.push("BT /" + font + " " + fnum(size) + " Tf 1 0 0 1 " + fnum(x) + " " + fnum(baseline) + " Tm " + pdfString(text) + " Tj ET");
+}
+function drawRuns(runs, x, style, width, marker) {
+var lines = wrapRuns(runs, width, style.size), i, s, seg, cx;
+for (i = 0; i < lines.length; i++) {
+if (!ensure(style.lh)) return;
+if (i === 0 && marker) drawText(marker.x, y, "F1", style.size, marker.text);
+cx = x;
+for (s = 0; s < lines[i].length; s++) {
+seg = lines[i][s];
+drawText(cx, y, seg.font, style.size, seg.text);
+cx += measureText(seg.text, seg.font, style.size);
+}
+y += style.lh;
+}
+}
+function renderBlock(b, indent) {
+if (truncated) return;
+var x = MARGIN_PT + indent, width = contentW - indent, st, stp, lines, i, yStart, pageStart, k, item, d, itemIndent, ix, iw, marker, markerX;
+if (b.type === "p") { drawRuns(b.runs, x, STYLES.body, width, null); return; }
+if (b.type === "h") { st = STYLES["h" + b.level] || STYLES.body; drawRuns(b.runs, x, st, width, null); return; }
+if (b.type === "pre") {
+stp = STYLES.pre;
+lines = String(b.text).split("\n");
+for (i = 0; i < lines.length; i++) {
+if (!ensure(stp.lh)) return;
+drawText(x + PRE_INDENT_PT, y, stp.font, stp.size, lines[i]);
+y += stp.lh;
+}
+return;
+}
+if (b.type === "hr") {
+if (!ensure(HR_SPACE_PT + HR_THICKNESS_PT + HR_SPACE_PT)) return;
+y += HR_SPACE_PT;
+cur.ops.push("q " + fnum(HR_THICKNESS_PT) + " w " + fnum(x) + " " + fnum(H - y - HR_THICKNESS_PT / 2) + " m " + fnum(x + width) + " " + fnum(H - y - HR_THICKNESS_PT / 2) + " l S Q");
+y += HR_THICKNESS_PT + HR_SPACE_PT;
+return;
+}
+if (b.type === "blockquote") {
+yStart = y;
+pageStart = cur;
+renderBlocks(b.blocks, indent + BLOCKQUOTE_INDENT_PT);
+if (cur === pageStart && y > yStart) {
+cur.ops.push("q " + fnum(BLOCKQUOTE_RULE_GREY) + " g " + fnum(x + 4) + " " + fnum(H - y) + " " + fnum(BLOCKQUOTE_RULE_PT) + " " + fnum(y - yStart) + " re f Q");
+}
+return;
+}
+if (b.type === "ul" || b.type === "ol") {
+for (k = 0; k < b.items.length; k++) {
+item = b.items[k];
+d = item.depth || 0;
+itemIndent = indent + LIST_INDENT_PT * (d + 1);
+ix = MARGIN_PT + itemIndent;
+iw = contentW - itemIndent;
+marker = b.type === "ul" ? "\u2022" : (k + 1) + ".";
+markerX = ix - LIST_MARKER_GAP_PT;
+drawRuns(item.runs, ix, STYLES.body, iw, { text: marker, x: markerX });
+}
+return;
+}
+}
+function renderBlocks(list, indent) {
+for (var i = 0; i < list.length; i++) {
+if (truncated) return;
+renderBlock(list[i], indent);
+}
+}
+newPage();
+renderBlocks(blocks, 0);
+return { pages: pages, truncated: truncated };
+}
+function buildPdf(pages, pageSizeKey) {
+var sz = PAGE_SIZES[pageSizeKey] || PAGE_SIZES.letter;
+var W = sz[0], H = sz[1];
+var n = pages.length, firstPageObj = 6, i, p, kids = [], objs = [], pageId, contentId, streamText;
+for (i = 0; i < n; i++) kids.push((firstPageObj + i * 2) + " 0 R");
+objs.push("<< /Type /Catalog /Pages 2 0 R >>");
+objs.push("<< /Type /Pages /Kids [" + kids.join(" ") + "] /Count " + n + " >>");
+objs.push("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>");
+objs.push("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>");
+objs.push("<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>");
+for (p = 0; p < n; p++) {
+pageId = firstPageObj + p * 2;
+contentId = pageId + 1;
+streamText = pages[p].ops.join("\n");
+objs.push("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + fnum(W) + " " + fnum(H) + "] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents " + contentId + " 0 R >>");
+objs.push("<< /Length " + streamText.length + " >>\nstream\n" + streamText + "\nendstream");
+}
+var enc = new TextEncoder();
+var out = "%PDF-1.4\n", offsets = [], o;
+function blen(s) { return enc.encode(s).length; }
+for (o = 0; o < objs.length; o++) {
+offsets.push(blen(out));
+out += (o + 1) + " 0 obj\n" + objs[o] + "\nendobj\n";
+}
+var xref = blen(out), count = objs.length + 1, e;
+out += "xref\n0 " + count + "\n0000000000 65535 f \n";
+for (e = 0; e < offsets.length; e++) out += ("000000000" + offsets[e]).slice(-10) + " 00000 n \n";
+out += "trailer\n<< /Size " + count + " /Root 1 0 R >>\nstartxref\n" + xref + "\n%%EOF\n";
+return { text: out, bytes: enc.encode(out) };
+}
+function convertHtml(src, pageSizeKey) {
+var clean = cleanUnicode(typeof src === "string" ? src : "");
+if (codePointCount(clean) > MAX_HTML_CHARS) return { ok: false, error: MSG.tooLong };
+var text = clean.replace(/\r\n?/g, "\n");
+if (!text.replace(/[\s\u00A0]+/g, "").length) return { ok: false, error: MSG.empty };
+var key = pageSizeKey === "a4" ? "a4" : "letter";
+var parsed = parseHtml(text);
+var lay = layoutPdf(parsed.blocks, key);
+var pdf = buildPdf(lay.pages, key);
+var warnParts = [];
+if (parsed.warnings.images) warnParts.push(MSG.images(parsed.warnings.images));
+if (parsed.warnings.tables) warnParts.push(MSG.tables(parsed.warnings.tables));
+if (parsed.warnings.scripts) warnParts.push(MSG.scripts(parsed.warnings.scripts));
+if (lay.truncated) warnParts.push(MSG.cut);
+return {
+ok: true, blocks: parsed.blocks, pages: lay.pages.length, bytes: pdf.bytes.length,
+pdfBytes: pdf.bytes, pdfText: pdf.text, warnings: warnParts, blockCount: countBlocks(parsed.blocks)
+};
+}
+function makeEl(tag, text) {
+var e = document.createElement(tag);
+if (text != null) e.textContent = text;
+return e;
+}
+function appendRunsToEl(p, runs) {
+var i, r, tag;
+for (i = 0; i < runs.length; i++) {
+r = runs[i];
+if (r.br) { p.appendChild(document.createElement("br")); continue; }
+tag = r.font === "F2" ? "strong" : (r.font === "F3" ? "code" : (r.it ? "em" : "span"));
+p.appendChild(makeEl(tag, r.text));
+}
+}
+function appendBlocksToEl(container, list) {
+var i, b, el, p, tag, k, listEl, li;
+for (i = 0; i < list.length; i++) {
+b = list[i];
+if (b.type === "p") {
+p = makeEl("p"); appendRunsToEl(p, b.runs); container.appendChild(p);
+} else if (b.type === "h") {
+tag = "h" + Math.min(6, b.level + 2);
+el = makeEl(tag); appendRunsToEl(el, b.runs); container.appendChild(el);
+} else if (b.type === "pre") {
+el = makeEl("pre", b.text); container.appendChild(el);
+} else if (b.type === "hr") {
+container.appendChild(document.createElement("hr"));
+} else if (b.type === "blockquote") {
+el = makeEl("blockquote"); appendBlocksToEl(el, b.blocks); container.appendChild(el);
+} else if (b.type === "ul" || b.type === "ol") {
+listEl = makeEl(b.type);
+for (k = 0; k < b.items.length; k++) {
+li = makeEl("li");
+if (b.items[k].depth) li.className = "d" + Math.min(3, b.items[k].depth);
+appendRunsToEl(li, b.items[k].runs);
+listEl.appendChild(li);
+}
+container.appendChild(listEl);
+}
+}
+}
+function renderPreview(container, blocks) {
+while (container.firstChild) container.removeChild(container.firstChild);
+if (blocks && blocks.length) appendBlocksToEl(container, blocks);
+}
+function groupNum(n) {
+if (!isFinite(n)) return "0";
+return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+}
+(function initConverter() {
+var $ = function (id) { return document.getElementById(id); };
+var state = { timer: null, result: null };
+var input = $("html-input"), preview = $("preview"), statusEl = $("status-msg"), warnEl = $("warn-msg"), statsEl = $("stats-msg"), pageSel = $("page-size"), dl = $("download-btn"), dropZone = $("drop-zone");
+function setStatus(msg, kind) {
+statusEl.textContent = msg;
+statusEl.className = "status" + (kind ? " " + kind : "");
+}
+function clearOutput() {
+state.result = null;
+dl.disabled = true;
+renderPreview(preview, []);
+warnEl.textContent = "";
+statsEl.textContent = "";
+}
+function runConvert() {
+var r = convertHtml(input.value, pageSel.value);
+if (!r.ok) { clearOutput(); setStatus(r.error, "err"); return; }
+state.result = r;
+renderPreview(preview, r.blocks);
+warnEl.textContent = r.warnings.length ? r.warnings.join(" · ") : "";
+statsEl.textContent = groupNum(r.blockCount) + " blocks · " + r.pages + (r.pages === 1 ? " page · " : " pages · ") + groupNum(r.bytes) + " PDF bytes";
+dl.disabled = false;
+setStatus(MSG.converted, "ok");
+}
+function scheduleConvert() {
+if (state.timer) clearTimeout(state.timer);
+state.timer = setTimeout(function () { state.timer = null; runConvert(); }, DEBOUNCE_MS);
+}
+function loadFile(file) {
+if (!file) return;
+if (!/\.(html?|txt)$/i.test(file.name || "")) { setStatus(MSG.badFile, "err"); return; }
+if (file.size > MAX_FILE_BYTES) { setStatus(MSG.tooLongFile, "err"); return; }
+file.text().then(function (txt) {
+if (codePointCount(cleanUnicode(txt)) > MAX_HTML_CHARS) { setStatus(MSG.tooLong, "err"); return; }
+input.value = txt;
+runConvert();
+}).catch(function () { setStatus(MSG.fileReadError, "err"); });
+}
+function downloadPdf() {
+var r = state.result;
+if (!r) { setStatus(MSG.nothingDownload, "err"); return; }
+var blob = new Blob([r.pdfBytes], { type: "application/pdf" });
+var url = URL.createObjectURL(blob);
+var a = document.createElement("a");
+a.href = url;
+a.download = "page.pdf";
+document.body.appendChild(a);
+a.click();
+document.body.removeChild(a);
+setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+setStatus(MSG.downloaded, "ok");
+}
+function copySummary() {
+var r = state.result;
+var text = r ? (groupNum(r.blockCount) + " blocks, " + r.pages + (r.pages === 1 ? " page, " : " pages, ") + groupNum(r.bytes) + " PDF bytes" + (r.warnings.length ? " — " + r.warnings.join(", ") : "")) : MSG.nothingDownload;
+statsEl.textContent = text;
+if (!navigator.clipboard || !navigator.clipboard.writeText) { setStatus(MSG.copyFail, "err"); return; }
+navigator.clipboard.writeText(text).then(function () { setStatus(MSG.copied, "ok"); }, function () { setStatus(MSG.copyFail, "err"); });
+}
+function clearAll() {
+if (state.timer) { clearTimeout(state.timer); state.timer = null; }
+input.value = "";
+pageSel.value = "letter";
+clearOutput();
+setStatus(MSG.cleared, "");
+input.focus();
+}
+input.addEventListener("input", scheduleConvert);
+input.addEventListener("keydown", function (e) {
+if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); runConvert(); }
+});
+$("run-btn").addEventListener("click", function () { if (state.timer) { clearTimeout(state.timer); state.timer = null; } runConvert(); });
+dl.addEventListener("click", downloadPdf);
+$("copy-btn").addEventListener("click", copySummary);
+$("reset-btn").addEventListener("click", clearAll);
+pageSel.addEventListener("change", runConvert);
+$("file-input").addEventListener("change", function (e) { var f = e.target.files && e.target.files[0]; loadFile(f); e.target.value = ""; });
+document.addEventListener("keydown", function (e) { if (e.key === "Escape") clearAll(); });
+dropZone.addEventListener("dragover", function (e) { e.preventDefault(); dropZone.classList.add("drop-on"); });
+dropZone.addEventListener("dragleave", function () { dropZone.classList.remove("drop-on"); });
+dropZone.addEventListener("drop", function (e) {
+e.preventDefault();
+dropZone.classList.remove("drop-on");
+if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) loadFile(e.dataTransfer.files[0]);
+});
+runConvert();
+})();
+function applyTheme(theme) {
+document.documentElement.dataset.theme = theme;
+document.getElementById("themeBtn").setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
+document.getElementById("themeLabel").textContent = theme === "dark" ? "Light" : "Dark";
+}
+(function initTheme() {
+var choice = null;
+var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+applyTheme(mq && mq.matches ? "dark" : "light");
+if (mq) {
+var followSystem = function (ev) { if (!choice) applyTheme(ev.matches ? "dark" : "light"); };
+if (mq.addEventListener) mq.addEventListener("change", followSystem);
+else if (mq.addListener) mq.addListener(followSystem);
+}
+document.getElementById("themeBtn").addEventListener("click", function () {
+var current = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+choice = current === "dark" ? "light" : "dark";
+applyTheme(choice);
+});
+})();
+(function hideWebOnlyOnFile() {
+if (location.protocol !== "file:") return;
+document.querySelectorAll("[data-web-only]").forEach(function (el) { el.hidden = true; });
+document.querySelectorAll(".brand, a[data-category]").forEach(function (a) { a.removeAttribute("href"); });
+})();
+</script></body></html>
