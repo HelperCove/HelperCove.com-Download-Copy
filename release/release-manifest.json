@@ -1,0 +1,3187 @@
+{
+  "files": [
+    {
+      "csp_profile": "P0",
+      "path": "1099-quarterly-tax-calculator.html",
+      "role": "hosted-page",
+      "sha256": "33c36809a941371d54cd976b872a8bc9cf7f5fe820c9cb93c9bf7c2c0d9703ec",
+      "size": 62472,
+      "slug": "1099-quarterly-tax-calculator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "401k-calculator.html",
+      "role": "hosted-page",
+      "sha256": "6a782468335303ca7141c9a41d02c6fa9f14d7e012309782560a3fb6ae0f5d47",
+      "size": 61260,
+      "slug": "401k-calculator",
+      "tool_status": "PASSING"
+    },
+    {
+      "path": "404.html",
+      "role": "error-page",
+      "sha256": "1e79b9a0dec11715f480298b5f4aa08f77d6cab6016f40b64ba463bfe28405d6",
+      "size": 5864
+    },
+    {
+      "path": "_headers",
+      "role": "headers",
+      "sha256": "f24d0ba373b982010ff7e6d539b7a806a82e3d7f00b6b2cc2838df96dafcbd0d",
+      "size": 433
+    },
+    {
+      "path": "_redirects",
+      "role": "headers",
+      "sha256": "670c2aa85c42969350342ca4fda6185d354c6596470639c2a241a37e4a7aa537",
+      "size": 6148
+    },
+    {
+      "path": "about.html",
+      "role": "hosted-page",
+      "sha256": "ae372421aa24c9825f81d88846b7b5c35e2696acdcdca74360ac4afa0f12e2af",
+      "size": 13627,
+      "slug": "about"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "acceleration-converter.html",
+      "role": "hosted-page",
+      "sha256": "7607e5197ab35f1dd648173189cef6031ffe3efc6808075ef96ce38a82fc87ef",
+      "size": 46837,
+      "slug": "acceleration-converter",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "age-calculator.html",
+      "role": "hosted-page",
+      "sha256": "27cc0263ad7ff30b1ad8b51ac4ad66240a23145afb812b2986d7c34f1d34feb1",
+      "size": 26509,
+      "slug": "age-calculator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "angle-converter.html",
+      "role": "hosted-page",
+      "sha256": "941783f178fe576bf2913ad3dba942f3ae87d7a36b711b6d2089c70056fd3e43",
+      "size": 39571,
+      "slug": "angle-converter",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "area-calculator.html",
+      "role": "hosted-page",
+      "sha256": "4eb0684ec3f4cc2b119b3440cd06c8cfeae51f5d16d2c42de0a816eb9da9271c",
+      "size": 34100,
+      "slug": "area-calculator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P2",
+      "path": "audio-converter.html",
+      "role": "hosted-page",
+      "sha256": "427cc8d8c61e6ddf2d0eab6b665620d60fe364e0778768f4c0a82b259f369a29",
+      "size": 217832,
+      "slug": "audio-converter",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P2",
+      "path": "audio-cutter.html",
+      "role": "hosted-page",
+      "sha256": "0c7a0c1589ec4220a286aa6ebc432141967598288b3d1c274d988758e26030aa",
+      "size": 236901,
+      "slug": "audio-cutter",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "audio-to-text-no-ai.html",
+      "role": "hosted-page",
+      "sha256": "73dfd1bc324480527b89007111a9d113559404f135d75f2c1250257e895d7159",
+      "size": 73275,
+      "slug": "audio-to-text-no-ai",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P1",
+      "path": "audio-to-text.html",
+      "role": "hosted-page",
+      "sha256": "42ccad4acf0c8a3fae9ee5404078f132e375d49bdeecac1d0cb503437a0ba1d8",
+      "size": 71497,
+      "slug": "audio-to-text",
+      "tool_status": "PASSING"
+    },
+    {
+      "path": "audio-video-tools.html",
+      "role": "hosted-page",
+      "sha256": "690c0dde40ed7d114f911d6e505f427fb56529c220cc41c1934b1b14609b6903",
+      "size": 13346,
+      "slug": "audio-video-tools"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "auto-loan-calculator.html",
+      "role": "hosted-page",
+      "sha256": "0fe1c5842cc7de0e3715305ce37c7f3be3f7d486e1f9482ea4c2bc850acea405",
+      "size": 36391,
+      "slug": "auto-loan-calculator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "barcode-generator.html",
+      "role": "hosted-page",
+      "sha256": "45262746525028c99f65cd479b6c84552bf4fc9627e7d098c916d5276677c21f",
+      "size": 65699,
+      "slug": "barcode-generator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "base64-encoder-decoder.html",
+      "role": "hosted-page",
+      "sha256": "46cb7f5dd0c38e6afa5fbeda82ab9c15166aedb8ff29215265c1d662ed402352",
+      "size": 37099,
+      "slug": "base64-encoder-decoder",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "bmi-calculator.html",
+      "role": "hosted-page",
+      "sha256": "172ad89e0eab74bfdc7518c2c7a0ab733bc8175f63a4d8a6e2eda978327fadfe",
+      "size": 29180,
+      "slug": "bmi-calculator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "board-foot-calculator.html",
+      "role": "hosted-page",
+      "sha256": "b473b02317961b111774a16e2980107b01fe567a95612400828317e691d429d6",
+      "size": 70608,
+      "slug": "board-foot-calculator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "body-fat-calculator.html",
+      "role": "hosted-page",
+      "sha256": "6a8a0bd4f5fd7984a51576e55621aecca87c54a0fde8921388f5eaf97754d679",
+      "size": 39916,
+      "slug": "body-fat-calculator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "brick-calculator.html",
+      "role": "hosted-page",
+      "sha256": "e5f1c644d6e239a68549d880171a2a1f4a559b248f00fd6a3f5aa4473b909632",
+      "size": 32307,
+      "slug": "brick-calculator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "budget-planner.html",
+      "role": "hosted-page",
+      "sha256": "652d727df22a2a05d1825d89e9342a0af90284d8482a14fe5e38b8891117d216",
+      "size": 98807,
+      "slug": "budget-planner",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "calorie-tdee-calculator.html",
+      "role": "hosted-page",
+      "sha256": "2e14a46ff81c3f0faab5f5c9a127cd96eb4e22321ab2187236f7b8d289ad3e2b",
+      "size": 42153,
+      "slug": "calorie-tdee-calculator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "case-converter.html",
+      "role": "hosted-page",
+      "sha256": "49da621e15546b0121cea694eb5c68ae62e0697762a12568f0df19ba3f0d90da",
+      "size": 33572,
+      "slug": "case-converter",
+      "tool_status": "PASSING"
+    },
+    {
+      "path": "code-tools.html",
+      "role": "hosted-page",
+      "sha256": "ab328df5734cf82f5c9e4dcb08a408e23f157ad6d8c7a05c1ca7a63e9ca5f9fe",
+      "size": 13337,
+      "slug": "code-tools"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "collage-maker.html",
+      "role": "hosted-page",
+      "sha256": "36999596cbf01e19d18af5925391d7cc4e4cd95b7a413fefa64e4d703b5f089d",
+      "size": 47360,
+      "slug": "collage-maker",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "color-picker.html",
+      "role": "hosted-page",
+      "sha256": "82f1666f3608a0e05d9eba1897454cf648254d5a01c9b6c50021ea451d9f527d",
+      "size": 60539,
+      "slug": "color-picker",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "compound-interest-calculator.html",
+      "role": "hosted-page",
+      "sha256": "501bbd9c4e40c58c21fd906c5374178a26ded9694655502f9419d5b067bf43ea",
+      "size": 30181,
+      "slug": "compound-interest-calculator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P2",
+      "path": "compress-image.html",
+      "role": "hosted-page",
+      "sha256": "4eba43e3423dee627ff48d6b46421690395795fad2652a6ccc450ef54ec547e7",
+      "size": 125206,
+      "slug": "compress-image",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "compress-pdf.html",
+      "role": "hosted-page",
+      "sha256": "6d7ae4ff9f2ce744ad2bf2df0ccb7728d47faae8cdda7b271981755785ff27bd",
+      "size": 299755,
+      "slug": "compress-pdf",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "concrete-slab-calculator.html",
+      "role": "hosted-page",
+      "sha256": "b89b9239ab05fdecd558f91ff14691b5e5d8d54d111ec65cac42b122282f8d10",
+      "size": 45640,
+      "slug": "concrete-slab-calculator",
+      "tool_status": "PASSING"
+    },
+    {
+      "path": "contact.html",
+      "role": "hosted-page",
+      "sha256": "e449ca3084cd5e6c1b90007d4b90c24b2cc7236e7dc4228c5488248029524672",
+      "size": 10606,
+      "slug": "contact"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "countdown-timer.html",
+      "role": "hosted-page",
+      "sha256": "233132b001e5d22497070188e069b1c8904ddede6aa7715ae969c0efbdada988",
+      "size": 54798,
+      "slug": "countdown-timer",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "cron-dst-schedule-previewer.html",
+      "role": "hosted-page",
+      "sha256": "ec772c70368426f6391391707317fd563dc2dee4119e56fdf897e86818533880",
+      "size": 44309,
+      "slug": "cron-dst-schedule-previewer",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "csv-to-markdown-table-converter.html",
+      "role": "hosted-page",
+      "sha256": "4b01481f48e2859576e8bc5d4da1ca9ffc310e69afe860679c03b790462928bf",
+      "size": 37419,
+      "slug": "csv-to-markdown-table-converter",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "date-calculator.html",
+      "role": "hosted-page",
+      "sha256": "9091730e19fd21b2370c1b01acf446ccef7b19d91458fe2a2c39e944cc4a5957",
+      "size": 42919,
+      "slug": "date-calculator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "debt-payoff-calculator.html",
+      "role": "hosted-page",
+      "sha256": "56034fe5c7eb4334c8efa4d1bdb4c3786fd24ab2939f9bb02052190820553ccb",
+      "size": 60271,
+      "slug": "debt-payoff-calculator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "diagram-maker.html",
+      "role": "hosted-page",
+      "sha256": "ea2563f3440974ea10747ac1671a475712c8c6afba5115b21e99ce24ce1f92ae",
+      "size": 68559,
+      "slug": "diagram-maker",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dice-roller.html",
+      "role": "hosted-page",
+      "sha256": "e2eefeff3ad43d956f767f14fbd4b837e77a75147eb05f29bd4c0b44173f6507",
+      "size": 32290,
+      "slug": "dice-roller",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/1099-quarterly-tax-calculator.html",
+      "role": "download",
+      "sha256": "68317788009ceb75474ce919afff75ebb28268d15f8110ae3ae1287e6fb1ab3e",
+      "size": 61697,
+      "slug": "1099-quarterly-tax-calculator",
+      "stamp_sha256_dist": "bf1971525cb1510e6bcf64899782c76088e7f1da1de11c3370b39878d55986cd",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/401k-calculator.html",
+      "role": "download",
+      "sha256": "45ca4b2d8206ebc74763070e6820ad6a0863996c3d3cd4ed147144c2d3340991",
+      "size": 60485,
+      "slug": "401k-calculator",
+      "stamp_sha256_dist": "8dbb2caef106f2432223b3fae88293ff6b497a8863f155fdfec5acca96ac6490",
+      "tool_status": "PASSING"
+    },
+    {
+      "path": "dist/about.html",
+      "role": "download",
+      "sha256": "4979e7ba11809eeadc6058c1d34773202bd2e556e30f93fc0a42dc210970dbb9",
+      "size": 12864,
+      "slug": "about"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/acceleration-converter.html",
+      "role": "download",
+      "sha256": "e71dc3c5dea047c9841dd11e2cd27defc7229ae03f48beb98d26063d38134219",
+      "size": 46062,
+      "slug": "acceleration-converter",
+      "stamp_sha256_dist": "38a24a1c06e9f1ca03794ffa63bd549eaefe55131aa9fd05aab880edaec7073e",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/age-calculator.html",
+      "role": "download",
+      "sha256": "f07b5063f4e8ec1d6134730eb3f645feb7e9eb230796c6d4746807c927dff54f",
+      "size": 25734,
+      "slug": "age-calculator",
+      "stamp_sha256_dist": "afaf1c5cadd1a8bd7196705f8afb46f281f70e1190651147ff27fff7bb265a9f",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/angle-converter.html",
+      "role": "download",
+      "sha256": "34e2cc1436b66735eb290df6eec3f9a58b24a379c103d0fa8f216da61056d6d3",
+      "size": 38796,
+      "slug": "angle-converter",
+      "stamp_sha256_dist": "2bdd5544ef0eb22c25739eadb844e0b8027f1c3f4c39c9712b55ec3089c3cb14",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/area-calculator.html",
+      "role": "download",
+      "sha256": "bf65145e08afb2b78eef7bdd68a23df72898af1aa7fa291878bb2b79ad8a7f70",
+      "size": 33325,
+      "slug": "area-calculator",
+      "stamp_sha256_dist": "e688e2d3de2c37d829753c29375b86e938bc8138ee6d419ce73493f63a605e59",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P2",
+      "path": "dist/audio-converter.html",
+      "role": "download",
+      "sha256": "851b1f5097ce49db01485ca3fb7062ac18bed4c4dc7c2f86834ac1273124f644",
+      "size": 217069,
+      "slug": "audio-converter",
+      "stamp_sha256_dist": "c54e32c410cef936bf68ab38654d5d4d6681dff9ced2c0daa61f77bdc1a06ee1",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P2",
+      "path": "dist/audio-cutter.html",
+      "role": "download",
+      "sha256": "4f21807efd4880c66acc290842422934d59cb04a9d8f537ddc8552579caaff3d",
+      "size": 236137,
+      "slug": "audio-cutter",
+      "stamp_sha256_dist": "366167c9783f8c90db7f9fc9134d21d78969b084e829bf149718ac6323482217",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/audio-to-text-no-ai.html",
+      "role": "download",
+      "sha256": "50911eb3aa100f6a1f14af98f06eb79c64fb96c3a050173ec219404d8e503141",
+      "size": 72500,
+      "slug": "audio-to-text-no-ai",
+      "stamp_sha256_dist": "7f2bfa86cd28af432822bb228b35b5d251c1e8c701739f42e99a38b345c4bfd8",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P1",
+      "path": "dist/audio-to-text.html",
+      "role": "download",
+      "sha256": "285ee5f2730e41310f54d1d73706ef9869f5025bd1876c0907377fec17106494",
+      "size": 70746,
+      "slug": "audio-to-text",
+      "stamp_sha256_dist": "19f0f5f5d31ae53887834ba824883a3d3e192b1de03ff8ae271f016e9924f8f9",
+      "tool_status": "PASSING"
+    },
+    {
+      "path": "dist/audio-video-tools.html",
+      "role": "download",
+      "sha256": "a70a89a28e9ec692782056e953afd6f7de205fd6c90346e8561312c9e9bb4d4a",
+      "size": 12583,
+      "slug": "audio-video-tools"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/auto-loan-calculator.html",
+      "role": "download",
+      "sha256": "7f62cee59fcabdc7e4261e4e611164cb278fea0a7eee3de7bd4b3fad1ca3d818",
+      "size": 35616,
+      "slug": "auto-loan-calculator",
+      "stamp_sha256_dist": "cc190b73e5791b0059bd5390add421cb86d9e9363a93333185321d7b36d2c141",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/barcode-generator.html",
+      "role": "download",
+      "sha256": "21b01b3a698197e1d9b7d9ebe3948bba0b6d1b020a9b6901acc911f654bc4569",
+      "size": 64924,
+      "slug": "barcode-generator",
+      "stamp_sha256_dist": "ce778ecb1c0c2858e4dc2a038e6a68755f0d697521ad498ea2baa2519993044d",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/base64-encoder-decoder.html",
+      "role": "download",
+      "sha256": "0af3b7587643d26d9d8fce6185d4a8f09eb4289af05995fdd591b48b25eb2bb2",
+      "size": 36324,
+      "slug": "base64-encoder-decoder",
+      "stamp_sha256_dist": "0b51f4f352798d68e3acdbc47174d54e09eceb67bddee6dfd3e92cb000943c15",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/bmi-calculator.html",
+      "role": "download",
+      "sha256": "093c0439e3da8f1bb8795f6a84d1f1a1e1251a467440678350f0a96215dbfbf0",
+      "size": 28405,
+      "slug": "bmi-calculator",
+      "stamp_sha256_dist": "4e419b909e4f6807c88505ae4798613e2c561428eef7989cc7b696a5ee178e34",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/board-foot-calculator.html",
+      "role": "download",
+      "sha256": "85a35db7083c7c77027fe6623fc1b060a7347dbfc14961a26801f8d8755f0206",
+      "size": 69833,
+      "slug": "board-foot-calculator",
+      "stamp_sha256_dist": "d58d36da76168848febb81fce5b6506f62b9300380466d83d0bc8a669fd7b43d",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/body-fat-calculator.html",
+      "role": "download",
+      "sha256": "e8bc8c11f5fb5cf7287a9074aa2158ba6ed2332ac9db1ff8e0bde9451d5bf0c2",
+      "size": 39141,
+      "slug": "body-fat-calculator",
+      "stamp_sha256_dist": "8bce74f4b7062fb3de391130b8c410e5fa4226d28dc484e84595dbefe55e09f9",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/brick-calculator.html",
+      "role": "download",
+      "sha256": "7fcbb5da2754c58bc4fa6b39c753de37acbbd837618fb480d3c5c44dca02d0ea",
+      "size": 31532,
+      "slug": "brick-calculator",
+      "stamp_sha256_dist": "4086798583d298e107e0d0bd1862ad372dd48574ed75b7211ec6c3f5d1ce9fb0",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/budget-planner.html",
+      "role": "download",
+      "sha256": "5ec85b9e5e03e43a1c4dc9fdc24b5de6470a947482de777e29366b5907f66f41",
+      "size": 98032,
+      "slug": "budget-planner",
+      "stamp_sha256_dist": "4bf92101d556538f14ae5a6c167fd8e5bdbd97e7eb64b2d3bc73a655c07ce363",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/calorie-tdee-calculator.html",
+      "role": "download",
+      "sha256": "a31168c86496dff2feb3c3fae6b60e505834b6dd51fe1fcca7f370e0c06c08fb",
+      "size": 41378,
+      "slug": "calorie-tdee-calculator",
+      "stamp_sha256_dist": "76410b88b42dbc88612e5a0c9622ff384058f6bf5d890a5bf4f8dc33fea4b3f2",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/case-converter.html",
+      "role": "download",
+      "sha256": "87c19063de4c7cf62b4b94a4b2d65f4a5b2b435d3046d6365883b9e984f16a3d",
+      "size": 32797,
+      "slug": "case-converter",
+      "stamp_sha256_dist": "474889484382fed6bcb7079f6305314f2c019ad3546615a986f4e75514b1fdd5",
+      "tool_status": "PASSING"
+    },
+    {
+      "path": "dist/code-tools.html",
+      "role": "download",
+      "sha256": "9f589f0f628e5bfda066b052769a2179ec7846452aaa55e311b05c10ac2568c3",
+      "size": 12574,
+      "slug": "code-tools"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/collage-maker.html",
+      "role": "download",
+      "sha256": "93bcbe3b67e314839f5fe6b3433cdd1855968ad38f386d1a96c5f6a18ca2d9a9",
+      "size": 46585,
+      "slug": "collage-maker",
+      "stamp_sha256_dist": "f6220a3087a09c08f76aac6659132acc3db1d7019c7a00edb062a3623e4b4cbb",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/color-picker.html",
+      "role": "download",
+      "sha256": "af6dfa829ae8ea2f34772b27fb3c945d99df3ecaf75654d60c1ba49a74d5dfea",
+      "size": 59764,
+      "slug": "color-picker",
+      "stamp_sha256_dist": "0ccd10daecea35ae03f857a591ef2cf3283a142c5c1fab66bad18f3d3a62d3e7",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/compound-interest-calculator.html",
+      "role": "download",
+      "sha256": "eee4b77c69bfa219e9930c440fab62d91339779181ec29b59da472ee67c14f06",
+      "size": 29406,
+      "slug": "compound-interest-calculator",
+      "stamp_sha256_dist": "a83c75b19e36eacfc794272079a04595df88a8ffff151976d12d8c65c3987ee2",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P2",
+      "path": "dist/compress-image.html",
+      "role": "download",
+      "sha256": "6ee4300cf99bed0c2156dbcc6497e1bbdd66acf6a0d143416fc30f01e2501db7",
+      "size": 124442,
+      "slug": "compress-image",
+      "stamp_sha256_dist": "b0b1c7c16d3e1f982050d57d98e1ed98f893b16cbbb29c0ae4de53ece7d4c974",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/compress-pdf.html",
+      "role": "download",
+      "sha256": "2ecd07ec0e1a6c0909b64919af7598826c4f60a257533f3a222e67a86a0778d9",
+      "size": 298992,
+      "slug": "compress-pdf",
+      "stamp_sha256_dist": "25deb3b145b8a1b60a1bd1d4d0944bbef0e040e7ee110dc57d76bbd38896ea97",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/concrete-slab-calculator.html",
+      "role": "download",
+      "sha256": "9e4ba6364a3b7e3ccb839b9c2748c70b223315e3bf0aac04d3a307cedb1fb142",
+      "size": 44865,
+      "slug": "concrete-slab-calculator",
+      "stamp_sha256_dist": "31cad08c164883a5611654742983a59dbc4ce34de7471ffe60ccea8861ecf65b",
+      "tool_status": "PASSING"
+    },
+    {
+      "path": "dist/contact.html",
+      "role": "download",
+      "sha256": "b11076ff78dca386ffff753e9b6bcd2c12c7dd44643a44e09cc7c751a9fc981d",
+      "size": 9843,
+      "slug": "contact"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/countdown-timer.html",
+      "role": "download",
+      "sha256": "22dc7b5af17d74638402b89399601b9e5937c1a69edc5b01cdc8c4ae8f93467c",
+      "size": 54023,
+      "slug": "countdown-timer",
+      "stamp_sha256_dist": "1ebdd28c1abf324c978f443e412d87a1b6a69f57a4955689585b9e54b12d5130",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/cron-dst-schedule-previewer.html",
+      "role": "download",
+      "sha256": "6adab1808c55fa91a1128b922338f8cce9bdd489bf06438bfbc84dbe036b26ba",
+      "size": 43534,
+      "slug": "cron-dst-schedule-previewer",
+      "stamp_sha256_dist": "dd8a22a11b3079486f2165fa733afb8d397887d85f4c3c5e91adeb945d7396de",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/csv-to-markdown-table-converter.html",
+      "role": "download",
+      "sha256": "8c7ffca9aca13e9fd020ad8d4e44d7e5fed9461ea0ef84b7caeb49722139483f",
+      "size": 36644,
+      "slug": "csv-to-markdown-table-converter",
+      "stamp_sha256_dist": "8bfe6695c6df200e5729b65679fd17096ff280254df536bde321ab30f902f1eb",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/date-calculator.html",
+      "role": "download",
+      "sha256": "ded2638a7913f66886b3d746de97bd0c9526a59eea6bdea6ae044c2b6e01d799",
+      "size": 42144,
+      "slug": "date-calculator",
+      "stamp_sha256_dist": "773906df944a573f6dcff441f1cec0a57654eff2f0f4f56c4745a2a3a4565f1c",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/debt-payoff-calculator.html",
+      "role": "download",
+      "sha256": "94e055a4fbac3cfce6e878b7d5479885a2d49ae8b16b256c1d180d71e19f3989",
+      "size": 59496,
+      "slug": "debt-payoff-calculator",
+      "stamp_sha256_dist": "c58a18d38d645bb51cf88170ba27a11c26898b115c4df9ad7c950769b78bdfb6",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/diagram-maker.html",
+      "role": "download",
+      "sha256": "11ff69026c9790ab176d85213311884c2843c61f2620c921197eba57ea073fa1",
+      "size": 67784,
+      "slug": "diagram-maker",
+      "stamp_sha256_dist": "d12d8921500ab19bc60eb905ca3255874f07e682fdf4bcc656c887ce5a2a28e4",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/dice-roller.html",
+      "role": "download",
+      "sha256": "5e91d43a83413e9c097aad27d8741c7245add59d872b841f25f1e099eaf4c0fe",
+      "size": 31515,
+      "slug": "dice-roller",
+      "stamp_sha256_dist": "bd12711dd9c306c91aab9f332cdb2de57d0f8a6e32b55f5fea6a5719da215b99",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/due-date-calculator.html",
+      "role": "download",
+      "sha256": "628a818a58392bc2a5427e9238c833962649d173eb880acd71957d3781e5abd9",
+      "size": 34497,
+      "slug": "due-date-calculator",
+      "stamp_sha256_dist": "8529e98da91814f31005e69419b55a5da0a7d24d1b310518459eb0444adca025",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/duplicate-line-remover.html",
+      "role": "download",
+      "sha256": "b0c6eb0d72832f7b856f34f4f91e7e986c3ea37dd629e5095ea2c0b5f466938d",
+      "size": 34694,
+      "slug": "duplicate-line-remover",
+      "stamp_sha256_dist": "2f9f9cb9cfbc4c8941ea9644965904a83d6cd046173ed292eb294b7ee6479b51",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/electricity-cost-calculator.html",
+      "role": "download",
+      "sha256": "288ef1a53ff52ace537b8abd96c502f83fb3a7b0f59148a5023de57d976393d9",
+      "size": 32474,
+      "slug": "electricity-cost-calculator",
+      "stamp_sha256_dist": "510e6ca96ed6e7d2b4c973b3ed0f10178238dc36e88960dea0568f4c4a7874f9",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/email-signature-generator.html",
+      "role": "download",
+      "sha256": "d8062dca961117c809dbbe20c002f24ac61dd8016fe2198a4c63c0615b69335d",
+      "size": 53710,
+      "slug": "email-signature-generator",
+      "stamp_sha256_dist": "5188098536e535ad6422b3197c450bca44b25e4a665e1525952f3c1636ebe84b",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/energy-converter.html",
+      "role": "download",
+      "sha256": "9e60faa01dc62c692bf6dd04772b1cb059b0c3a9d8a802be2ce6acdfd15c15c3",
+      "size": 32997,
+      "slug": "energy-converter",
+      "stamp_sha256_dist": "26522b62b3ae2a1892d1b25f957c1ce29321710afc79b7bc87cca9c3a4bf093b",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/excel-to-pdf.html",
+      "role": "download",
+      "sha256": "498bf796331fe2f94adecb1e08ee018a2e5a00507384abc82d9b8ee0d01140ca",
+      "size": 1556656,
+      "slug": "excel-to-pdf",
+      "stamp_sha256_dist": "25afdb6f5ecb0a321d8e00fd2d2cbcf46a51912061b88a20f0b7f83781e1f893",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/factor-calculator.html",
+      "role": "download",
+      "sha256": "4430726d6eafa88938f20f91912d5babd186c121399c98460df0efc5579bdeab",
+      "size": 30290,
+      "slug": "factor-calculator",
+      "stamp_sha256_dist": "939581aefef4d82f6dcc883282fe6f080a93fa576d879d4818ff059a2b24b3d2",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/favicon-generator.html",
+      "role": "download",
+      "sha256": "4d5be77b2ec80b6abf3e9a49bb991a1734206957ab7ee1301c5a39eae83511e8",
+      "size": 50948,
+      "slug": "favicon-generator",
+      "stamp_sha256_dist": "03adbca9f9e024e8a6387ac3db5368e9a38ef2211a04a91ffd202ac744afd6ce",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/fence-calculator.html",
+      "role": "download",
+      "sha256": "7b2db645b6ebbff65447b9858ec2e8c59354094d56e8f9a42a90c39da5f97383",
+      "size": 32349,
+      "slug": "fence-calculator",
+      "stamp_sha256_dist": "57c76604ccc194122e0f51495f050d5e579d7b97dc0939a1412e5505c5155102",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/flashcard-maker.html",
+      "role": "download",
+      "sha256": "db07c2fee4b651b819a05e6573726177eb7f26af73862f36e53ea76a51a52373",
+      "size": 78122,
+      "slug": "flashcard-maker",
+      "stamp_sha256_dist": "5948c63a439cf799cf1224c822dc351b9b4ddae6a764f842c139e7ec3b250c3b",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/flooring-calculator.html",
+      "role": "download",
+      "sha256": "48e07ef658fb4bad740d08e80eb2e6ae22d28f11175369d11dd6ccaf8ea66379",
+      "size": 33000,
+      "slug": "flooring-calculator",
+      "stamp_sha256_dist": "b51b3c1f28825a4f343a0c0cc31bb84e7e066dba0a9c54fb1e96a8fccaa9cbc8",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/flow-rate-converter.html",
+      "role": "download",
+      "sha256": "e5718d3260f0b30a7c8d2f170c652a6bf6b41db84bf5b7c3bdaff3d1e73eea7f",
+      "size": 41062,
+      "slug": "flow-rate-converter",
+      "stamp_sha256_dist": "7c3ddbe6fe27ea1697000202b0e4433896c39230498e12b60bedc5dd5d85db23",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/force-converter.html",
+      "role": "download",
+      "sha256": "89357972251ec296b7cc280bc45d5b26185ff68aa57237116cd784487b7084df",
+      "size": 39582,
+      "slug": "force-converter",
+      "stamp_sha256_dist": "0224a55d8b07957e2870bd28137ca754465ee1d594a9a3d9cd9e2413a75e0e66",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/fraction-calculator.html",
+      "role": "download",
+      "sha256": "d639d5415618582db2274c55912cb04eae016de8a72efa82592e843985022908",
+      "size": 33165,
+      "slug": "fraction-calculator",
+      "stamp_sha256_dist": "3c17970d0060ada5319a798f6ec441aac4680fedcf9813db6ff02a621e4e0b41",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/frequency-converter.html",
+      "role": "download",
+      "sha256": "6d6e7e76bb455cf439096cda76bf6ae01883d55221222e9147fed0b2e69e6805",
+      "size": 41985,
+      "slug": "frequency-converter",
+      "stamp_sha256_dist": "e2e87a00400ce2a01f2e8429838a1f819547b5ccb7ae33af9e8e05c2e3392c6d",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/gcf-calculator.html",
+      "role": "download",
+      "sha256": "436ffd43247e29712a413b6a22716453595e4fddac5850f7f3ccadb62b379968",
+      "size": 29569,
+      "slug": "gcf-calculator",
+      "stamp_sha256_dist": "3fe544f24fc813c04840c1ac1a83dbef1488eabbb8530a13fec90cc28df57c4d",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/gif-maker.html",
+      "role": "download",
+      "sha256": "e6497ccb37b4fb87a7a07785635e71f6b46d793c7f28bb5a186c63a70c459523",
+      "size": 63416,
+      "slug": "gif-maker",
+      "stamp_sha256_dist": "33a96ba81f01ec47f60960a380cf93b139a51b6b3f63eb19216611226ec14f57",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/gpa-calculator.html",
+      "role": "download",
+      "sha256": "6557085fc654089ad1ccc632570ffe7f4774630cb3116a084a0d625c8d9f6f6e",
+      "size": 70771,
+      "slug": "gpa-calculator",
+      "stamp_sha256_dist": "745b160bd0aee7bb31efea9e31d3950d9c01d909fe8cfb544ab1dd347363e4f5",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/grammar-checker.html",
+      "role": "download",
+      "sha256": "6951ac667b54c458b03a3c7cca5c8bc4174e1a1d3681b05d0ce014ece0f17de0",
+      "size": 1446139,
+      "slug": "grammar-checker",
+      "stamp_sha256_dist": "5a8c8fadc2d3b2f07a66a54da2fd63f0df9903b32f48b6e859b4705b66b66b37",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/graphing-calculator.html",
+      "role": "download",
+      "sha256": "8a2e32930e097162da4f2a45c2638b9504df0e00f06f427755657012df291b3a",
+      "size": 83991,
+      "slug": "graphing-calculator",
+      "stamp_sha256_dist": "98d95cf3498dbde445f50ce67f4523c178250c0b6560808cca92b535d9c48f1a",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/heic-to-jpg.html",
+      "role": "download",
+      "sha256": "213bdaad82166b49a1c239264840ce6d6ff8f30ecc35bb3c92d4e343c62deabf",
+      "size": 1407133,
+      "slug": "heic-to-jpg",
+      "stamp_sha256_dist": "b03001efc1952551b2e8443d765559f77d233ca07669d410d5c79bdecc29033b",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/heloc-calculator.html",
+      "role": "download",
+      "sha256": "813cadafd51b9d31a9a9ec0ebf8f2746afbfd739178b36d94fde3f0261437361",
+      "size": 56295,
+      "slug": "heloc-calculator",
+      "stamp_sha256_dist": "936c1855de4d4c1f18d4b5c37684b8348df30f9f38dda6dcbbbc77d2e12863d7",
+      "tool_status": "PASSING"
+    },
+    {
+      "path": "dist/home-health-tools.html",
+      "role": "download",
+      "sha256": "d993c9ab91f65ca901a0d7807561e11c812a255b933ac1d2ffc0353a52260873",
+      "size": 13800,
+      "slug": "home-health-tools"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/html-tag-entity-stripper.html",
+      "role": "download",
+      "sha256": "05a21e49d406af870728fa5ba13e67e12b35db02a136409010a35d8612d36159",
+      "size": 31351,
+      "slug": "html-tag-entity-stripper",
+      "stamp_sha256_dist": "e6153c8c359b06662aac071af3050f0b8c60c4f6e6ac461c760ca2657f4490cd",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/html-to-pdf-converter.html",
+      "role": "download",
+      "sha256": "d53adbb6e4d82a76cdcec02cdf09e5fa213a49f406a642552f2a8c21063ca316",
+      "size": 47419,
+      "slug": "html-to-pdf-converter",
+      "stamp_sha256_dist": "92f3cfd55f7b74b20052c6c90f27870f9822e22e9921b8a3ed5a7673ad882440",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/hvac-btu-room-load-estimator.html",
+      "role": "download",
+      "sha256": "b7dc8c10a5ea3e049f7706d7f0110e554a9f7b8f7e49d83d2d2048b4a4d2107e",
+      "size": 33859,
+      "slug": "hvac-btu-room-load-estimator",
+      "stamp_sha256_dist": "9879d60ed6c1f623011f76404f27fc1d0833550c284dbbab5ccd2a7b42fb53fc",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/ideal-weight-calculator.html",
+      "role": "download",
+      "sha256": "b6661fabfa60f92d633edd4ad7f6cbee4d278af1bbee1929a8c76a58d3ec44e4",
+      "size": 30328,
+      "slug": "ideal-weight-calculator",
+      "stamp_sha256_dist": "e6f8eff9b0af734b4edbdfdb46e3907b97d9f93833e03fe0eb1079389340043e",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/image-format-converter.html",
+      "role": "download",
+      "sha256": "e02f90f49991bfe4490253e1e0445c59b95843b73e10e2ccc446462826f0ee46",
+      "size": 105586,
+      "slug": "image-format-converter",
+      "stamp_sha256_dist": "a0a7c227d4a4aa2bee608c6cf11538e2cc4ec3377aa634fc4ad81d53714606b9",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/image-to-text-no-ai.html",
+      "role": "download",
+      "sha256": "04ea85002d2677000167cbaf4db7270204f0ebb5183ad6528a9bfcbd3325565d",
+      "size": 70082,
+      "slug": "image-to-text-no-ai",
+      "stamp_sha256_dist": "def54cf623e009e70f003f795b2b7009687dec73f04ccfac61d047efa2039882",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P1",
+      "path": "dist/image-to-text.html",
+      "role": "download",
+      "sha256": "35fae60c72286a4a1df391e104ae8030f61e375e0f9a23ba77c52018b615f08e",
+      "size": 242827,
+      "slug": "image-to-text",
+      "stamp_sha256_dist": "d42434c882d75a3d5eeead97c44b4f99d82b008c4b016dd8edfcd932f738137a",
+      "tool_status": "PASSING"
+    },
+    {
+      "path": "dist/image-tools.html",
+      "role": "download",
+      "sha256": "e683719ca424ed5e730b5c8a34978aedf97bb3ec5a9c3483bc9a8d0a8d0ce834",
+      "size": 13290,
+      "slug": "image-tools"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/image-upscaler.html",
+      "role": "download",
+      "sha256": "6d97763c82ebd8d297c18cb28cbdb07405bcf6bf7909ef6b9a0199129d397298",
+      "size": 42514,
+      "slug": "image-upscaler",
+      "stamp_sha256_dist": "df4c53d6cc416a11544a9cf2b4d0957c489688a83e5dd90679dad24dd7fa6ce1",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/images-to-pdf.html",
+      "role": "download",
+      "sha256": "37c9d5e1edb783307b4fee4f2af79be5494ccd9d71db41f9b595b8b79804e787",
+      "size": 124194,
+      "slug": "images-to-pdf",
+      "stamp_sha256_dist": "57d96ef50a37b926671e945b9290c32a26228c4690c36b9663d0d558dea863c5",
+      "tool_status": "PASSING"
+    },
+    {
+      "path": "dist/index.html",
+      "role": "download",
+      "sha256": "1bb7e50d7b151f4f299468fcf3c8f250d92b32ff63e8abf37de442dea5269b6e",
+      "size": 38586,
+      "slug": "index"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/investment-calculator.html",
+      "role": "download",
+      "sha256": "0e0458cc89d7f1d62d391c56afffbdca06803ba2a1c932a9f4552d377bf121b3",
+      "size": 40187,
+      "slug": "investment-calculator",
+      "stamp_sha256_dist": "771bdb646c9bc697c1e41a57f3315fc4b6713b4fe8013481350c0e88a521acf5",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/invoice-receipt-generator.html",
+      "role": "download",
+      "sha256": "0a2e7b8fa512ba14cedb95d0d4e6b64bfca1ecf1334fc674fee7b2bb0cc0fafe",
+      "size": 67927,
+      "slug": "invoice-receipt-generator",
+      "stamp_sha256_dist": "fd736a15a1703b100a3dca89ee04a0650161467999c9bf7c23ca3a435f50efb3",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/json-formatter-validator.html",
+      "role": "download",
+      "sha256": "bbe05e69b29f38b0c141b46347cd4f69981e5b59d40e44745de7250e6358a4a5",
+      "size": 37557,
+      "slug": "json-formatter-validator",
+      "stamp_sha256_dist": "65f9f8f398c87e05cd6453826f5242a89849d098e18677c8a7133e052bd3c45f",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/kinetic-typography-studio.html",
+      "role": "download",
+      "sha256": "578c861ef2dd871ff5ebe9e8f405d2ad9673f6d5c543b35cadee322b7cd507b0",
+      "size": 32871,
+      "slug": "kinetic-typography-studio",
+      "stamp_sha256_dist": "291b9ce2a01f24f658a473864b74becdb17e842c07fbeacc61a507d78a9ffed8",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/layered-image-editor.html",
+      "role": "download",
+      "sha256": "fccf176704f0e84ca39ea805b6f655dc36e5e1a8bff48b6809cbe96197c1d2fd",
+      "size": 179017,
+      "slug": "layered-image-editor",
+      "stamp_sha256_dist": "455946ec489b9f3a99bbdb19044e1b1abf7b99955048f7cf1f936ad503f5be10",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/lcm-calculator.html",
+      "role": "download",
+      "sha256": "0a21cccf6a72d3bc4832d75cbca226217dcbbb2ef3fb10510043b2ad1b2e20b2",
+      "size": 32967,
+      "slug": "lcm-calculator",
+      "stamp_sha256_dist": "4c471bb919cbb25646a0993c6c6edd1948e291e6ba5f2ee307ecd2cf69b8b69c",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/length-converter.html",
+      "role": "download",
+      "sha256": "0540306f91a39764fdab3b80f5bcffc986bc7c48479ce67069d97e01719c7b1d",
+      "size": 36801,
+      "slug": "length-converter",
+      "stamp_sha256_dist": "1c727e4282eccfe4cb55eb8838493d4dc4fc3073e25d71aa596a3b63e2371d78",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/line-break-fixer.html",
+      "role": "download",
+      "sha256": "9843d2479e4ec8004c11535e637a15bc0183a0c936eefd4060af2556ba67b69d",
+      "size": 31040,
+      "slug": "line-break-fixer",
+      "stamp_sha256_dist": "0eb17c4143aba68a525e19018d4931873a507a7982935944991412f2868174ce",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/logo-maker.html",
+      "role": "download",
+      "sha256": "d9879c85fee7184bb1216857c256fc758389e56bf6f2c0a2af04e0a196d5993b",
+      "size": 75695,
+      "slug": "logo-maker",
+      "stamp_sha256_dist": "4b1bcc7984357e087f9d1ed4888de77343df358187741b6bddfbc23692b43991",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/markdown-to-pdf-converter.html",
+      "role": "download",
+      "sha256": "8d78e00c8f35d5cfa4a612f223eda46f94c21650e583f0b0313cd4b2e2ed2bdc",
+      "size": 45583,
+      "slug": "markdown-to-pdf-converter",
+      "stamp_sha256_dist": "82ce424cfed282089a56cc58dd2da40dcfcfbeb9342abb57ee3ff07f9ce4cc1f",
+      "tool_status": "PASSING"
+    },
+    {
+      "path": "dist/math-time-tools.html",
+      "role": "download",
+      "sha256": "84b25929fa4e1b321e1718ca2ccccaf9ff9aa37e3a38299f4a6804327ba128f4",
+      "size": 13577,
+      "slug": "math-time-tools"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/merge-pdf.html",
+      "role": "download",
+      "sha256": "37dabc2822f0b984b5de67cc123c89b2d32d3a928e0e2e2b7a639fdb815e6e37",
+      "size": 244336,
+      "slug": "merge-pdf",
+      "stamp_sha256_dist": "64c2d00c7ce45176b1811cdff659ae8dcf75610b8e9901e63f916c99891f7705",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/mind-map-maker.html",
+      "role": "download",
+      "sha256": "0c632e9d894355fd18a28cc6053da2eda192868e8cdc87e841e55240366840a6",
+      "size": 76919,
+      "slug": "mind-map-maker",
+      "stamp_sha256_dist": "10de263d473b5f4f7bc3960a641e413271ab97115d0f108446d39af276fe7e64",
+      "tool_status": "PASSING"
+    },
+    {
+      "path": "dist/models/tesseract-eng-fast-v1/LICENSE-tessdata-fast.txt",
+      "role": "model",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "size": 11358
+    },
+    {
+      "path": "dist/models/tesseract-eng-fast-v1/LICENSE-tesseract-core.txt",
+      "role": "model",
+      "sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08",
+      "size": 11358
+    },
+    {
+      "path": "dist/models/tesseract-eng-fast-v1/LICENSE.txt",
+      "role": "model",
+      "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+      "size": 11357
+    },
+    {
+      "path": "dist/models/tesseract-eng-fast-v1/deu.traineddata",
+      "role": "model",
+      "sha256": "19d219bbb6672c869d20a9636c6816a81eb9a71796cb93ebe0cb1530e2cdb22d",
+      "size": 1525436
+    },
+    {
+      "path": "dist/models/tesseract-eng-fast-v1/eng.traineddata",
+      "role": "model",
+      "sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+      "size": 4113088
+    },
+    {
+      "path": "dist/models/tesseract-eng-fast-v1/fra.traineddata",
+      "role": "model",
+      "sha256": "ced037562e8c80c13122dece28dd477d399af80911a28791a66a63ac1e3445ca",
+      "size": 1130365
+    },
+    {
+      "path": "dist/models/tesseract-eng-fast-v1/ita.traineddata",
+      "role": "model",
+      "sha256": "b8f89e1e785118dac4d51ae042c029a64edb5c3ee42ef73027a6d412748d8827",
+      "size": 2701314
+    },
+    {
+      "path": "dist/models/tesseract-eng-fast-v1/por.traineddata",
+      "role": "model",
+      "sha256": "c4932b937207a9514b7514d518b931a99938c02a28a5a5a553f8599ed58b7deb",
+      "size": 1982756
+    },
+    {
+      "path": "dist/models/tesseract-eng-fast-v1/spa.traineddata",
+      "role": "model",
+      "sha256": "6f2e04d02774a18f01bed44b1111f2cd7f3ba7ac9dc4373cd3f898a40ea6b464",
+      "size": 2294433
+    },
+    {
+      "path": "dist/models/tesseract-eng-fast-v1/tesseract-core-simd-lstm.wasm.js",
+      "role": "model",
+      "sha256": "9d7c43fb206dc9f48475228b46bf35f888fa9e6259da2e67d5a75c77049f2dc7",
+      "size": 3954569
+    },
+    {
+      "path": "dist/models/tesseract-eng-fast-v1/worker.min.js",
+      "role": "model",
+      "sha256": "38645599043239c0eb6db08a6504a92dcdc292200535f3e9339cd77c4443b842",
+      "size": 111162
+    },
+    {
+      "path": "dist/models/whisper-tiny-en-q8-v1/LICENSE-onnxruntime.txt",
+      "role": "model",
+      "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+      "size": 1073
+    },
+    {
+      "path": "dist/models/whisper-tiny-en-q8-v1/LICENSE-transformers.txt",
+      "role": "model",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "size": 11358
+    },
+    {
+      "path": "dist/models/whisper-tiny-en-q8-v1/LICENSE.txt",
+      "role": "model",
+      "sha256": "b5d65a59060e68c4ff940e1eddfa6f94b2d68fdf58ed7f4dd57721c997e35e9d",
+      "size": 1063
+    },
+    {
+      "path": "dist/models/whisper-tiny-en-q8-v1/config.json",
+      "role": "model",
+      "sha256": "37a1073be00d19118c06557896c7c148598f4d8277edc0f5bc07c9f5554839f1",
+      "size": 2202
+    },
+    {
+      "path": "dist/models/whisper-tiny-en-q8-v1/generation_config.json",
+      "role": "model",
+      "sha256": "132c95ba9db45f4498f2eab3fea7c1d6a174005010f8f6b7d20cfd5e9795996b",
+      "size": 1590
+    },
+    {
+      "path": "dist/models/whisper-tiny-en-q8-v1/onnx/encoder_model_quantized.onnx",
+      "role": "model",
+      "sha256": "8cc3c6f8563d1b3fbd2c5af9f64c2bed8b020bc593c402d1ef53b9f08fbf1b90",
+      "size": 10124913
+    },
+    {
+      "path": "dist/models/whisper-tiny-en-q8-v1/ort-wasm-simd.wasm",
+      "role": "model",
+      "sha256": "9bd07bababc65f53d061f457233eeae501be7ceb8a2adb9eef52d87fe776d865",
+      "size": 10014674
+    },
+    {
+      "path": "dist/models/whisper-tiny-en-q8-v1/ort-wasm.wasm",
+      "role": "model",
+      "sha256": "bbdcb6b3c7d294577d806077630460be4e13ca35a345acb5e81188e9649fa74a",
+      "size": 9223228
+    },
+    {
+      "path": "dist/models/whisper-tiny-en-q8-v1/preprocessor_config.json",
+      "role": "model",
+      "sha256": "a6a76d28c93edb273669eb9e0b0636a2bddbb1272c3261e47b7ca6dfdbac1b8d",
+      "size": 339
+    },
+    {
+      "path": "dist/models/whisper-tiny-en-q8-v1/tokenizer.json",
+      "role": "model",
+      "sha256": "c6ee8f089220a5b1188f6426456772572671c6141ae007eecb83c6a8349f5deb",
+      "size": 2128494
+    },
+    {
+      "path": "dist/models/whisper-tiny-en-q8-v1/tokenizer_config.json",
+      "role": "model",
+      "sha256": "e082c1ad251541bf277967a703252cddd4bb37a71a43737e03d050c22ec08238",
+      "size": 835
+    },
+    {
+      "path": "dist/models/whisper-tiny-en-q8-v1/transformers.min.js",
+      "role": "model",
+      "sha256": "bcf7cf304e51f470ed59409622b9d6ffbad80dfcf5baf6a40c919e4b9c4ff812",
+      "size": 897938
+    },
+    {
+      "path": "dist/money-tools.html",
+      "role": "download",
+      "sha256": "c889dc75d8871be6e47e966648820b688a25b941f49fa77ac7e49beb0c9588bd",
+      "size": 13218,
+      "slug": "money-tools"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/mortgage-calculator.html",
+      "role": "download",
+      "sha256": "e1a668c25ca152de4b29062ac0a96dd750107a7da60046259cf411b2feecc507",
+      "size": 34656,
+      "slug": "mortgage-calculator",
+      "stamp_sha256_dist": "52fb1975c4f3e25f9c8e30d5b7df3e775dd78dfec4b151fb941073301b4eb232",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/mortgage-refinance-calculator.html",
+      "role": "download",
+      "sha256": "19ce6decc8cdd76232c700cc04bfc1c0cb2cc700abd42eac359e895168fba04e",
+      "size": 62704,
+      "slug": "mortgage-refinance-calculator",
+      "stamp_sha256_dist": "8f0710c01d29a520da50a757c6ada9b8bc2d4497f2dbea4bd5b42ee6c94eed6d",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P2",
+      "path": "dist/movie-maker.html",
+      "role": "download",
+      "sha256": "cc5bdc01b29e2dfc3e8a17ffdc978c9f2bb7130b8702bb3d52cca8e326bc9631",
+      "size": 860964,
+      "slug": "movie-maker",
+      "stamp_sha256_dist": "d5f7f6db49a66758b20f59dd603248a5d06e3cc248134776a95ba1067fefc7c4",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P2",
+      "path": "dist/mp4-to-mp3.html",
+      "role": "download",
+      "sha256": "439114e0dd28251f24d358a2bad4487ae8ff0422a5d8a5507592cd25b2d1a50f",
+      "size": 223541,
+      "slug": "mp4-to-mp3",
+      "stamp_sha256_dist": "9b73efbed04208493b67b72550b1adce198d512b99157575bf24566af4fe69f0",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/number-base-converter.html",
+      "role": "download",
+      "sha256": "afcfe8d858fe3601462f2df82765e010241256f3143612fa01060767cea4059f",
+      "size": 31899,
+      "slug": "number-base-converter",
+      "stamp_sha256_dist": "504df902a97730f933222f3dce94013b7abef6609af237b98ebcef25e0e01021",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/ovulation-calculator.html",
+      "role": "download",
+      "sha256": "23733d89fa5eac89240178e81f6ff7d8436f604371dadf0819eee67648cb48bb",
+      "size": 33849,
+      "slug": "ovulation-calculator",
+      "stamp_sha256_dist": "34a003c46f6bcbb6d5e65e4d6ca96452843028a6f7ec966317b8403280428eea",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/paint-calculator.html",
+      "role": "download",
+      "sha256": "1288be861ebe6825356d88eebc671e7903bd3c932ec5e2eccee176a8bb48386e",
+      "size": 37599,
+      "slug": "paint-calculator",
+      "stamp_sha256_dist": "6dae4b95dfa4d8d680c99348887f9e849e8d56b25cc0b2edf49cf3350175d126",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/password-generator.html",
+      "role": "download",
+      "sha256": "1cc17ae319762ee04b66ced77f5b94d5c391b2582d5fc0ed23230e350cacf562",
+      "size": 51408,
+      "slug": "password-generator",
+      "stamp_sha256_dist": "4b73bc3c7d44457e23d8384ab396e2cffa73142b6ccf3953151858fc2c32e8a4",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/paver-calculator.html",
+      "role": "download",
+      "sha256": "5d67514bc65f7be3420cde040cb06020965fcd18812beb9f0ea9944adf41cc81",
+      "size": 31268,
+      "slug": "paver-calculator",
+      "stamp_sha256_dist": "58b95495db9a08c8a65bb37729f74c7f3eeede84adfb60559de4c4ff459b579a",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/pdf-editor.html",
+      "role": "download",
+      "sha256": "90b1eeee29d466689e93e1eaf5f998f499ebff90577e302efca38b615bd6c9b3",
+      "size": 273591,
+      "slug": "pdf-editor",
+      "stamp_sha256_dist": "3a28643b673da87b5e825a397f5d4290fd81a13f1ebf5c73bafd08a0c04c1d2a",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P2",
+      "path": "dist/pdf-image-extractor.html",
+      "role": "download",
+      "sha256": "53e6b136fdea37ec02306133bae353ea3ee95c9ac43784e74c3aacdc9779428f",
+      "size": 1793881,
+      "slug": "pdf-image-extractor",
+      "stamp_sha256_dist": "b70897dd5250c684e9de3a56b4921d05b2713e07d9d2e546b01ca20c730bb243",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/pdf-metadata-cleaner.html",
+      "role": "download",
+      "sha256": "f461cef499bbd78c5c82dd4f8bdabcc70898f1612d0bdc385f376c8bfdf6ba56",
+      "size": 79452,
+      "slug": "pdf-metadata-cleaner",
+      "stamp_sha256_dist": "364e778214e3712e847fc5c4c575d293c576b966c1fbeab9e16494458d797d71",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P2",
+      "path": "dist/pdf-to-excel.html",
+      "role": "download",
+      "sha256": "cd33fbae39e4dd6f4a34b2dded8476523f2cdbe926cbdee6e820d5c4c61a532e",
+      "size": 2759280,
+      "slug": "pdf-to-excel",
+      "stamp_sha256_dist": "2ad50696fc92db24c906e05392d0c41310152a8ed7efc3d50391f12d4fb953d3",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P2",
+      "path": "dist/pdf-to-jpg.html",
+      "role": "download",
+      "sha256": "b479a47d76576fb326ecdfd073e2505854497fb6730a5f416241a929fda9f7e1",
+      "size": 1455479,
+      "slug": "pdf-to-jpg",
+      "stamp_sha256_dist": "1c0cae6057bbfdbd1ff53f68c35777d54782f2862795867c57882e4cacf0b513",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/pdf-to-word.html",
+      "role": "download",
+      "sha256": "1a22f23ce74aa718e41ee3a7e42b90229d26e71ac5afd1f169f08ced55cd0973",
+      "size": 139757,
+      "slug": "pdf-to-word",
+      "stamp_sha256_dist": "103c85cb57bcaffed8bfb623f2968dd3bf436a56f528a8ac4c8544bed212ed86",
+      "tool_status": "PASSING"
+    },
+    {
+      "path": "dist/pdf-tools.html",
+      "role": "download",
+      "sha256": "6a883fd655707e65c7c2acbe1d82f5d4003a7e18b92f86fcde75db9262cda7ff",
+      "size": 13346,
+      "slug": "pdf-tools"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/percentage-calculator.html",
+      "role": "download",
+      "sha256": "21bbb58dcb6be6f66b80873d9ed036f5e0c61567acc739c3b23c59555c79f6d5",
+      "size": 48600,
+      "slug": "percentage-calculator",
+      "stamp_sha256_dist": "291f88649992dcab47b9e4a7314b18d4f209e4ea5fe617d49f4b98c509b68968",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/powerpoint-to-pdf.html",
+      "role": "download",
+      "sha256": "af445e2112693278bad2d9bfc6e4ba79516d36ed4039081111e479c98b03f70c",
+      "size": 650535,
+      "slug": "powerpoint-to-pdf",
+      "stamp_sha256_dist": "8747b4ffa152b4ba11614d078f0d57421f5301bc458a73ea5121f60e38b8f4e0",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/prime-number-calculator.html",
+      "role": "download",
+      "sha256": "e90c625eaa10e18de7fa4a676720b563b57d74f1d74b92bf505ee134e6524e43",
+      "size": 28559,
+      "slug": "prime-number-calculator",
+      "stamp_sha256_dist": "cd3cba55922a005343bf415fdc1489309e9bbaf8f5d7e8953080db316121f249",
+      "tool_status": "PASSING"
+    },
+    {
+      "path": "dist/privacy.html",
+      "role": "download",
+      "sha256": "fd2dd86f15a69ed1bd87311789ef8a3f91dfd9088396ceefb886af526bd54e3e",
+      "size": 11206,
+      "slug": "privacy"
+    },
+    {
+      "csp_profile": "P2",
+      "path": "dist/protect-pdf.html",
+      "role": "download",
+      "sha256": "521c7dc08f1d89396ff430c721fddbf65e326543df4e637715a4dbeab34b91e5",
+      "size": 3103307,
+      "slug": "protect-pdf",
+      "stamp_sha256_dist": "c5a61330947f39cbd6d3d41bb91796b0e84037d0a25661dc1090c1c54222150e",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/puzzle-maker.html",
+      "role": "download",
+      "sha256": "4939fbc74b99238bd8bb8faf990183e0e66f94dd7b81a2dc78e0c2009711b722",
+      "size": 57527,
+      "slug": "puzzle-maker",
+      "stamp_sha256_dist": "65486cca6205d7ab2d5a528c4ede19f55c45de3ff9d61305945edc1e0c2ec5b9",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/qr-code-generator.html",
+      "role": "download",
+      "sha256": "799892808bf21dfb6b70340db3802f1b585760e04e80638d7d43c9f5e32cdc17",
+      "size": 70664,
+      "slug": "qr-code-generator",
+      "stamp_sha256_dist": "a75d0777464c8983a6cfa7002a20c2438d06366ad0c357afe84276869805e908",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/random-picker.html",
+      "role": "download",
+      "sha256": "de0cc8b3a465ecea12f15d8f637ec72f7dbae68cb16a067b342f03e61878fdce",
+      "size": 53737,
+      "slug": "random-picker",
+      "stamp_sha256_dist": "96007f4c30d48c4b63124c862705acbd2521e49478d26fc6b06edd163b7adaad",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/ratio-calculator.html",
+      "role": "download",
+      "sha256": "1d38425563469dd79009d4be4f4457ca2fcd11b10d865c626926751fb0a5e35f",
+      "size": 41641,
+      "slug": "ratio-calculator",
+      "stamp_sha256_dist": "7bcdf64afeb1e30057cc001f08913b4e198d2826eac35063c5515e2903f30f57",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P2",
+      "path": "dist/regex-tester.html",
+      "role": "download",
+      "sha256": "8373d1a7a8ab67798b9a4c8d34fb00c3a87bb5852ebf5ab51bec4479a39ce573",
+      "size": 61475,
+      "slug": "regex-tester",
+      "stamp_sha256_dist": "e05cc02dad63750dc09be55198a76942e617dfd4769d96da44cd71acde37cd11",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/remove-background.html",
+      "role": "download",
+      "sha256": "639c1b2f94959ca34057df2de509eca356e3024648fe4f6c940d43728ce14770",
+      "size": 99282,
+      "slug": "remove-background",
+      "stamp_sha256_dist": "0728cc00649f623c13d1108102776bf7994bcc1b9450f9c8a16dbb0c68ceba48",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/rent-vs-buy-calculator.html",
+      "role": "download",
+      "sha256": "add94b4b59685d9e75b843fc4cbb64e36fde9d44c4061c9907170dfb2d5f84cc",
+      "size": 64720,
+      "slug": "rent-vs-buy-calculator",
+      "stamp_sha256_dist": "ee12ebaa746081d0b8c1db73d7f5052e89e4d1b201527bf41de0c04ca263e671",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/resize-image.html",
+      "role": "download",
+      "sha256": "5e98275318bf4db9384f4ea78c98466ac6b5e126b2de3ceb9dcaa8a79c7421d7",
+      "size": 83360,
+      "slug": "resize-image",
+      "stamp_sha256_dist": "da9f83099f54286b5be683409784cc86fc73a7379e9193d527ec45dbd04e2a18",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/resume-builder.html",
+      "role": "download",
+      "sha256": "880f7cc5a3f6ccdb3b5ca68e5045fadcb873cb73939900bc4326a513fee42f88",
+      "size": 1152643,
+      "slug": "resume-builder",
+      "stamp_sha256_dist": "6f5ba8a03d6e135b6eaeb1aa6c9d23f652ac20d263e1b78ac680d45fd6f8a746",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/retirement-calculator.html",
+      "role": "download",
+      "sha256": "6de9521dd0633369122f85b5c5bbf68b2691d3b113dc9da9c5c79fc2c4dafb3b",
+      "size": 40988,
+      "slug": "retirement-calculator",
+      "stamp_sha256_dist": "b7f12de4bf11dcf89e467eaae5d5652da3f8f22856f34170cb91150ed720bed2",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/roth-ira-calculator.html",
+      "role": "download",
+      "sha256": "7b700e96c1dbd4d9ecf8b013ccbcdfef7d5f82c93ab83e17e69da8b7a1c2b20d",
+      "size": 51546,
+      "slug": "roth-ira-calculator",
+      "stamp_sha256_dist": "f0c9b0db5229d0d5cba57a35fa47756fa55567f3b6dfe0ce7e6afd2be29d8e56",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/salary-calculator.html",
+      "role": "download",
+      "sha256": "c07600836b4a17af647e137e434131e48a76fb2162422eefc75ce70a8aea02b3",
+      "size": 61287,
+      "slug": "salary-calculator",
+      "stamp_sha256_dist": "f684d8083fe1c845ce56f0a3bbe1adc31e760d909e96b9938c5963a7d80f5111",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/sales-tax-calculator.html",
+      "role": "download",
+      "sha256": "a35b013924866d04d5b21b6d70c89c72b66897b16d7827a22409d23b112899d6",
+      "size": 26067,
+      "slug": "sales-tax-calculator",
+      "stamp_sha256_dist": "aefa9e65e3b80546e96da19bced554bf2c5683c91b51ffb7b2ed97486444c044",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P2",
+      "path": "dist/screen-recorder.html",
+      "role": "download",
+      "sha256": "3adb94fef3a3d78088fd5ac6af46a0e7e1972583c382f6e8c637d75b3b09224c",
+      "size": 72387,
+      "slug": "screen-recorder",
+      "stamp_sha256_dist": "cc488e1f0a61f59d54dcb39a51eb3e705ba8bd72954595cec83ab97f089ba405",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P2",
+      "path": "dist/sign-pdf.html",
+      "role": "download",
+      "sha256": "e1fd189b6b1e2d2edb9b314b53d0d6078fcb684199fe54c4aa1f8280bf49c302",
+      "size": 2367635,
+      "slug": "sign-pdf",
+      "stamp_sha256_dist": "8631bfdf6963d52cf3e4ca5d0293922dde78f6477547d771e44baeffaf1b947b",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/signature-generator.html",
+      "role": "download",
+      "sha256": "3e28c09b5b80629307385fcedb9cd50facff63faacd7c4fc53de0dfc6b733301",
+      "size": 47200,
+      "slug": "signature-generator",
+      "stamp_sha256_dist": "6ca9b4b3fd14a08d311ae215d3080205d0528f3419e483b20fc9dcd91608392e",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/sleep-calculator.html",
+      "role": "download",
+      "sha256": "1de2f34a9bd91644204ffb661fda8698fed17f97372d846407db7c7d98786a2d",
+      "size": 29171,
+      "slug": "sleep-calculator",
+      "stamp_sha256_dist": "3a7694fffbc8c83bb49448219a47b344a3c46ce08b0e50b540d5ef5bd32b2b8c",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/smart-quotes-dashes-normalizer.html",
+      "role": "download",
+      "sha256": "9e9071ecba7f101a40145e7a2098a008a4a296a8eb1709212baa017250d31a1c",
+      "size": 27562,
+      "slug": "smart-quotes-dashes-normalizer",
+      "stamp_sha256_dist": "7e7fb5dc330fc9fc9e307c3dab95d308e73ef145e47be5ac057085b79d3a4708",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/sod-calculator.html",
+      "role": "download",
+      "sha256": "816fab74f381e01d3959708ba2227a228d3aa646b303df11ef5e60ead31025c6",
+      "size": 32990,
+      "slug": "sod-calculator",
+      "stamp_sha256_dist": "c4a9172a8099ee87e150d9a23bac66b131a2e741e39716716af39bf8f9ec1d8e",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/solar-array-payback-estimator.html",
+      "role": "download",
+      "sha256": "b358d029fbfdd967d6f45b308fcaa99b3d5ddbca9c56c3bec887fbab89a8f78e",
+      "size": 36192,
+      "slug": "solar-array-payback-estimator",
+      "stamp_sha256_dist": "d8f34f55f950c8f42dbbc08193b0da35632685dd455db7c7bdf48469311ae62e",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P2",
+      "path": "dist/split-pdf.html",
+      "role": "download",
+      "sha256": "0a4146ba1ef4d6349c9bee90c8d6d338f2aae0ee6ad781493c6911ca296b3e6b",
+      "size": 747642,
+      "slug": "split-pdf",
+      "stamp_sha256_dist": "a03e72d894fdd17d0cc07f96c8f7be649326e18013fd49317c7cdec2837728e5",
+      "tool_status": "PASSING"
+    },
+    {
+      "path": "dist/sponsors.html",
+      "role": "download",
+      "sha256": "aa419515e27e3f06fc0c2f70251e25cef505bbab711e1a9bdbb2c2e3475e1799",
+      "size": 10458,
+      "slug": "sponsors"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/square-footage-calculator.html",
+      "role": "download",
+      "sha256": "7d9bc3128368b82b42d78c7722caedfaa01904a31e6e11f21fce5040cd4ce136",
+      "size": 38400,
+      "slug": "square-footage-calculator",
+      "stamp_sha256_dist": "97d2a722860f9d5955deb580c0870fad7212f69f8bef8f014933c3098290be39",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/stair-calculator.html",
+      "role": "download",
+      "sha256": "502fabf0f61086e7d9ebfb48fc6cdb570c9540a20c531aef04d01ebafc3f7f14",
+      "size": 32626,
+      "slug": "stair-calculator",
+      "stamp_sha256_dist": "e88438df97a32d46dcb4f7a04f1b62d891ad54da6d39173cb462a8d1612db7cc",
+      "tool_status": "PASSING"
+    },
+    {
+      "path": "dist/status.html",
+      "role": "download",
+      "sha256": "94daa3732ce2c1839054b3cbb80df7b2ca150fb90c45ec52c8a7516acb225aa1",
+      "size": 133691,
+      "slug": "status"
+    },
+    {
+      "path": "dist/study-tools.html",
+      "role": "download",
+      "sha256": "ef69b2b623e4e629d4223b874e3d37c57778faebd0147e7f1836bb42012da5f6",
+      "size": 11770,
+      "slug": "study-tools"
+    },
+    {
+      "path": "dist/terms.html",
+      "role": "download",
+      "sha256": "b9b7c5c77b13c55cd1db5f1f73853c7469dea6340b126fd493c53c7b143eff0a",
+      "size": 13874,
+      "slug": "terms"
+    },
+    {
+      "csp_profile": "P2",
+      "path": "dist/text-to-speech.html",
+      "role": "download",
+      "sha256": "391d8b1a9ac84336c578906af22e5c5f26533ac1a646b0c5fe42412755137891",
+      "size": 39018,
+      "slug": "text-to-speech",
+      "stamp_sha256_dist": "02a09dedf44830761b07a82ab134f55eb2d7eea53e6f271aaf5647fb3b9564b4",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/thumbnail-maker.html",
+      "role": "download",
+      "sha256": "58418297220e14772c577c6921440f460a4d3127af74fe64ec801e3141ed27b6",
+      "size": 91690,
+      "slug": "thumbnail-maker",
+      "stamp_sha256_dist": "6903f072a51ffbfa132d915db6a0c605e7bfa25c187a2a87ace22314ba3b3b96",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/tip-calculator.html",
+      "role": "download",
+      "sha256": "6da9ad7e73b4af3b3367c067ddb21ffde95b94fab4984b70e9d6cb52ebc9b9f9",
+      "size": 22193,
+      "slug": "tip-calculator",
+      "stamp_sha256_dist": "dde6e4d6e3e282714d04e7a22c802fbd82a1d57ce27100689c616aab573bb989",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/topsoil-calculator.html",
+      "role": "download",
+      "sha256": "9b2decb75cc1d608f6de6c7b60bdaf6c614810854b0e2ad22fc4b304b05fe759",
+      "size": 35758,
+      "slug": "topsoil-calculator",
+      "stamp_sha256_dist": "7aed3c77caa96c838c811ff6040cb0cf9f0a814da5a5c708ed8d9ab3c33c2c0c",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P2",
+      "path": "dist/trim-video.html",
+      "role": "download",
+      "sha256": "6544124b20932e4454d7f9bbbedafe8d660db706d5b44badfe86a2bedb3a3ea5",
+      "size": 841293,
+      "slug": "trim-video",
+      "stamp_sha256_dist": "0817b10f296e5b0e407e3e386e63bbd79f80c17066285159355fc0f378bad5e4",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/typing-test.html",
+      "role": "download",
+      "sha256": "0c4c90c77afca4e48f3e50b7357af0037773372fc0ab2672e07adebc48d1be43",
+      "size": 40683,
+      "slug": "typing-test",
+      "stamp_sha256_dist": "61f849e34b1346a646f6ede3dac76c7b5094c764f333e325e5ba6d86008bb481",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/unix-timestamp-converter.html",
+      "role": "download",
+      "sha256": "6dcd1d7aabd58fbeb422de7a2e79ef9de65ff12e43508f15cc7be64af27de18e",
+      "size": 44015,
+      "slug": "unix-timestamp-converter",
+      "stamp_sha256_dist": "861a633cf1fa1e39480d853fd64868cb64484e45e3fd29304ec8161d15253f87",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/url-encoder-decoder.html",
+      "role": "download",
+      "sha256": "b74e21acaf170470a56f2c7209af5b7a0e13108a9c73a53d5fac6a2cb82c4f2f",
+      "size": 28948,
+      "slug": "url-encoder-decoder",
+      "stamp_sha256_dist": "2c86f10800633b097fc356399fbb4b3d4e26e069aae25f2a4d29a7c0eb83976b",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/uuid-generator.html",
+      "role": "download",
+      "sha256": "60b67fffe091a3413126447d751ab62fb2a57fba2bd345f6703dd40b07fd804b",
+      "size": 29644,
+      "slug": "uuid-generator",
+      "stamp_sha256_dist": "543ba450a0ba766e0b06d24202e2bdb9ff9199223adc3e79b74b3dd9234902a9",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P2",
+      "path": "dist/video-compressor.html",
+      "role": "download",
+      "sha256": "5a09856ec0b394b2df47e567438093d559c525eb3bb65e6998e7bed4f1123da2",
+      "size": 846151,
+      "slug": "video-compressor",
+      "stamp_sha256_dist": "4546e38149a772d7cb57645340481a586df35b9355f2ef861fcb00c605312f26",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P2",
+      "path": "dist/video-converter.html",
+      "role": "download",
+      "sha256": "29bb2a792386b5688a185954baf033b521f77ea77f80e9ea52e0077252b47f14",
+      "size": 821433,
+      "slug": "video-converter",
+      "stamp_sha256_dist": "17dc0e5219a02f6da8972902dffe5935eac8b81718b029b80b80f4bdd22c9d5c",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P2",
+      "path": "dist/video-to-gif.html",
+      "role": "download",
+      "sha256": "1cb9e0c2a118188664a58ca83580f68e7a8a5312bf62753aeb99b79c4561d043",
+      "size": 63372,
+      "slug": "video-to-gif",
+      "stamp_sha256_dist": "96151d82238b337f59ea0ef253ad87556bc88d9b1b7052f33a35e867c90bfe05",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/volume-calculator.html",
+      "role": "download",
+      "sha256": "01835ebe678f6305173d9d6bb1948706fd191e54ec87d943d59bedd77f7ccfe8",
+      "size": 34215,
+      "slug": "volume-calculator",
+      "stamp_sha256_dist": "e763b6c3e6417f13816d7f499282f2ea51c1811f958c92dddd590c40285958b7",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/wallpaper-calculator.html",
+      "role": "download",
+      "sha256": "5516446f43eae990dbb0f9f871d56dbcf33119233ee48b8521015584a447cdd5",
+      "size": 28833,
+      "slug": "wallpaper-calculator",
+      "stamp_sha256_dist": "21da830bece7d1834d5071551f3ae906729ca0e068bd646a69afaace8c5b466a",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/water-intake-calculator.html",
+      "role": "download",
+      "sha256": "945ef97ea110f029a2473ab9c91413427f27a7cf7c1df0458e5a2039008340da",
+      "size": 34915,
+      "slug": "water-intake-calculator",
+      "stamp_sha256_dist": "b2fff671634650ed03331b706cccc99cda868e35b994f0fa92026db4ffb27600",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/word-counter.html",
+      "role": "download",
+      "sha256": "c35df6671231d89f97451943515b8d0f26c0407ca0eaedf92daa34259fa1d9fc",
+      "size": 32595,
+      "slug": "word-counter",
+      "stamp_sha256_dist": "a83e9f2b9791b203431352fbcac4a4272a293814a30d8fcea0be646ef7ddfaec",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/word-to-pdf.html",
+      "role": "download",
+      "sha256": "7bd914cae01d530fead9b622be0f046dec7285dcd74bd77f9926f843bb37a2b7",
+      "size": 440925,
+      "slug": "word-to-pdf",
+      "stamp_sha256_dist": "1afbfac452d3f6b0d51e60354a5796adeb341c76888168c4d87a9e23e6a33e32",
+      "tool_status": "PASSING"
+    },
+    {
+      "path": "dist/writing-tools.html",
+      "role": "download",
+      "sha256": "c55bb28060b3c5a36ff0efad78226300f4f4fc5b781f987b225ae76c11b81f91",
+      "size": 12257,
+      "slug": "writing-tools"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/xml-formatter-validator.html",
+      "role": "download",
+      "sha256": "737081e142860a74b45521d4d45fd207299309deee25d6634d19ff11c6ebf0fd",
+      "size": 46882,
+      "slug": "xml-formatter-validator",
+      "stamp_sha256_dist": "ab3e988c177c5c7536ca4177f93aa7508a93b1f255f5219aea4d0fc6fb0a941d",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/yaml-json-toml-converter.html",
+      "role": "download",
+      "sha256": "2cda0201f418be3513320b5510559beb471ab403882f2944d16829edd7e54307",
+      "size": 52953,
+      "slug": "yaml-json-toml-converter",
+      "stamp_sha256_dist": "e6f81f4ff6096116cb5eb567f31939220efdda97aa954e85be0ec9459bf0e8e7",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/zip-unzip.html",
+      "role": "download",
+      "sha256": "92a9f51b4ce20ffcb955c5f23a51e39f62443f819621e8b49e2a7c49e7f08643",
+      "size": 105794,
+      "slug": "zip-unzip",
+      "stamp_sha256_dist": "67c545ebfb3c5ce74752f0500d96f9c8290159f03cd6c8478b70a8986501682f",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "due-date-calculator.html",
+      "role": "hosted-page",
+      "sha256": "f3e3cb4f63329ecf322c7e2dd53e3a2747c423840c8118a4af36df5c52e3d624",
+      "size": 35272,
+      "slug": "due-date-calculator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "duplicate-line-remover.html",
+      "role": "hosted-page",
+      "sha256": "8afdef83285f2831965eeb230e24eb57396738b743911c753c8b91e54a07173c",
+      "size": 35469,
+      "slug": "duplicate-line-remover",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "electricity-cost-calculator.html",
+      "role": "hosted-page",
+      "sha256": "fbbf05fa9ce6a3cd74cf4ace1ae87c24fedfb39e9438d672e04c83c4f0f9dd01",
+      "size": 33249,
+      "slug": "electricity-cost-calculator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "email-signature-generator.html",
+      "role": "hosted-page",
+      "sha256": "ec5181be2557298c3aef52122c85833132649e22e2a77bc95633cf6d6e78e815",
+      "size": 54485,
+      "slug": "email-signature-generator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "energy-converter.html",
+      "role": "hosted-page",
+      "sha256": "335c14763cb0d62d7897250bef21f46890822a14a710377806c30cbea325d569",
+      "size": 33772,
+      "slug": "energy-converter",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "excel-to-pdf.html",
+      "role": "hosted-page",
+      "sha256": "bda5fe7f9b594b09e461a44692b647e17a0ba261ca2ff15ad858b959ea66fec1",
+      "size": 1557431,
+      "slug": "excel-to-pdf",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "factor-calculator.html",
+      "role": "hosted-page",
+      "sha256": "f8ceb42a6793f4f567f485fa5dd1238e49153d114762d09aa524a66c4f7233e8",
+      "size": 31065,
+      "slug": "factor-calculator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "favicon-generator.html",
+      "role": "hosted-page",
+      "sha256": "cac283fb4d4f5d89b736d9255bb81337a56460e27d63cbcf10cf4c14ceae17fe",
+      "size": 51723,
+      "slug": "favicon-generator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "fence-calculator.html",
+      "role": "hosted-page",
+      "sha256": "e4e406c62f1fbc0b4bd44e388ed870da139799f8b65ae398feb4dbed196f9015",
+      "size": 33124,
+      "slug": "fence-calculator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "flashcard-maker.html",
+      "role": "hosted-page",
+      "sha256": "d825320f45e82f13016092f3d53b8890b3fd247a77f2a85613020ebb017e32dc",
+      "size": 78897,
+      "slug": "flashcard-maker",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "flooring-calculator.html",
+      "role": "hosted-page",
+      "sha256": "5046ea35ae022e4df1d17881836e543c51a918b1590cb2fdbe79655839356e48",
+      "size": 33775,
+      "slug": "flooring-calculator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "flow-rate-converter.html",
+      "role": "hosted-page",
+      "sha256": "f1aff819d84db3d72ea491b420ebc1e73ab1d338f695e284f90f4450fa6be49d",
+      "size": 41837,
+      "slug": "flow-rate-converter",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "force-converter.html",
+      "role": "hosted-page",
+      "sha256": "cfe32ba4856f4e8b698d424b3e10b41a437bf0d988ad0f53b8d04e51c7f59a6c",
+      "size": 40357,
+      "slug": "force-converter",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "fraction-calculator.html",
+      "role": "hosted-page",
+      "sha256": "1b06c1d53f1b1af794d8cae7907d0d6fcfd2a7ff9c41390273a8cae137b8d16e",
+      "size": 33940,
+      "slug": "fraction-calculator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "frequency-converter.html",
+      "role": "hosted-page",
+      "sha256": "c4f474470bf062ee3e89941ccd66701bd2714092c4b8ac9f57513b531c156b80",
+      "size": 42760,
+      "slug": "frequency-converter",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "gcf-calculator.html",
+      "role": "hosted-page",
+      "sha256": "4737844ef115ee7d1ed74ac7014170b6984d481c1401ef81ea41ed89e8275464",
+      "size": 30344,
+      "slug": "gcf-calculator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "gif-maker.html",
+      "role": "hosted-page",
+      "sha256": "2f950dce9a56413ccaab802eea2e1847324428e653fd69b0870173c57b49a0b5",
+      "size": 64191,
+      "slug": "gif-maker",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "gpa-calculator.html",
+      "role": "hosted-page",
+      "sha256": "8566a89734e2a68a086f159bbe5e0e28a93e909c122cafb95a5a9f793cb9eb5a",
+      "size": 71546,
+      "slug": "gpa-calculator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "grammar-checker.html",
+      "role": "hosted-page",
+      "sha256": "a6687eb7af9ed4e06a4189ed37ffdddc6519e31860e7b16e94170e73766ac397",
+      "size": 1446914,
+      "slug": "grammar-checker",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "graphing-calculator.html",
+      "role": "hosted-page",
+      "sha256": "d3e677adeacdabb3522a2639045d71d8d4b24a84b2f620dd4e728b57de25ca23",
+      "size": 84766,
+      "slug": "graphing-calculator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "heic-to-jpg.html",
+      "role": "hosted-page",
+      "sha256": "2fc35f28f1097e679860c115f9614e9c22d2d3f078f2c9fdcc367086907ec58a",
+      "size": 1407908,
+      "slug": "heic-to-jpg",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "heloc-calculator.html",
+      "role": "hosted-page",
+      "sha256": "f238c24caa41b929b6e78c1516b186d24e55412f7c9cfd4c2fe09e25a96f2d2f",
+      "size": 57070,
+      "slug": "heloc-calculator",
+      "tool_status": "PASSING"
+    },
+    {
+      "path": "home-health-tools.html",
+      "role": "hosted-page",
+      "sha256": "527c18c0eabb5982fceb39d93ef92824382f3904e6ac2c1946828d1478cecd50",
+      "size": 14563,
+      "slug": "home-health-tools"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "html-tag-entity-stripper.html",
+      "role": "hosted-page",
+      "sha256": "f7ec2cd069477ee30bd977f07197c5c4cd404a9659e7dd17e0238621ccdc34e6",
+      "size": 32126,
+      "slug": "html-tag-entity-stripper",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "html-to-pdf-converter.html",
+      "role": "hosted-page",
+      "sha256": "dc5d0ee5aecac46df057d3088b46ac953ac0651ff25a5598059362dca2cc3225",
+      "size": 48194,
+      "slug": "html-to-pdf-converter",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "hvac-btu-room-load-estimator.html",
+      "role": "hosted-page",
+      "sha256": "f4f465d76a3a7c9fcfa5eff1505dd901feb18b68f40edcabf6865a1dd3b1aecb",
+      "size": 34634,
+      "slug": "hvac-btu-room-load-estimator",
+      "tool_status": "PASSING"
+    },
+    {
+      "path": "icon-192.png",
+      "role": "icon",
+      "sha256": "3f4d4680a20c00defce2e164bae019fa48ccd1304aafad3750af784cdf1d80c6",
+      "size": 10910
+    },
+    {
+      "path": "icon-512.png",
+      "role": "icon",
+      "sha256": "a5b453c5ce6a74a766930cc00f71f8dae94aac628ab37ff34baee057388abe73",
+      "size": 63071
+    },
+    {
+      "csp_profile": "P0",
+      "path": "ideal-weight-calculator.html",
+      "role": "hosted-page",
+      "sha256": "c145687c374fc2cbe040981d58f4b5b2a9614c386e933f1af8acb19277c31082",
+      "size": 31103,
+      "slug": "ideal-weight-calculator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "image-format-converter.html",
+      "role": "hosted-page",
+      "sha256": "5b3c4fa36a85c3648b219bb318a280e10f9e6e1cdac27e944d100a97679860c0",
+      "size": 106361,
+      "slug": "image-format-converter",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "image-to-text-no-ai.html",
+      "role": "hosted-page",
+      "sha256": "9d7bbf1b1c6107d49485ffb8629cf61acba5d7d0e303155aa694f004d1f6ebd3",
+      "size": 70857,
+      "slug": "image-to-text-no-ai",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P1",
+      "path": "image-to-text.html",
+      "role": "hosted-page",
+      "sha256": "de1ff48156a8c709d65ab79f977100191d2b67b2ee345148bf7061a2dd271aaf",
+      "size": 243585,
+      "slug": "image-to-text",
+      "tool_status": "PASSING"
+    },
+    {
+      "path": "image-tools.html",
+      "role": "hosted-page",
+      "sha256": "ece22930758b19dcf194fc907dc689d4f52d8a2d7ad824e8874b4336c53dc3ba",
+      "size": 14053,
+      "slug": "image-tools"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "image-upscaler.html",
+      "role": "hosted-page",
+      "sha256": "46fe83c0c5165334637a2751f8d783a856e5a64f1c1fe250caed9608911aa86c",
+      "size": 43289,
+      "slug": "image-upscaler",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "images-to-pdf.html",
+      "role": "hosted-page",
+      "sha256": "30cc6affb676431b9a97e0e788fd91747513b949e80d767c97a850323a25fd39",
+      "size": 124969,
+      "slug": "images-to-pdf",
+      "tool_status": "PASSING"
+    },
+    {
+      "path": "index.html",
+      "role": "hosted-page",
+      "sha256": "c8e6ad94f5397af42b83f89ebbbe30bc223be8605f4086cf1a596828638a34ce",
+      "size": 39349,
+      "slug": "index"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "investment-calculator.html",
+      "role": "hosted-page",
+      "sha256": "e6f19747022c670d48d7888a0b246c674f386da95a7e3d6f7dd09c531f07a390",
+      "size": 40962,
+      "slug": "investment-calculator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "invoice-receipt-generator.html",
+      "role": "hosted-page",
+      "sha256": "988dd4a6c9b96c2277b59a69edc2adb6142f8b7f4b9e64a94c79827f393f6fac",
+      "size": 68702,
+      "slug": "invoice-receipt-generator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "json-formatter-validator.html",
+      "role": "hosted-page",
+      "sha256": "16729e9fb993dde036ff09ff0239b3eaf8b1f7f8ab964a85db78f6c48a7b9ce2",
+      "size": 38332,
+      "slug": "json-formatter-validator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "kinetic-typography-studio.html",
+      "role": "hosted-page",
+      "sha256": "25609c200a3c25eec01ba846ddaee44ab2069688e0fd60335f110748f2d95f84",
+      "size": 33646,
+      "slug": "kinetic-typography-studio",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "layered-image-editor.html",
+      "role": "hosted-page",
+      "sha256": "455b732c86fddaf8e00b2cbcd4230fa190f73b7aecd3639d1a03dedcc1f90b2d",
+      "size": 179792,
+      "slug": "layered-image-editor",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "lcm-calculator.html",
+      "role": "hosted-page",
+      "sha256": "fb045ddc86ec3c1d79236c17360ecaff8e1c2f0f968d16d2108f2c0aa49c5c50",
+      "size": 33742,
+      "slug": "lcm-calculator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "length-converter.html",
+      "role": "hosted-page",
+      "sha256": "aa146292778b1a02c7869cb48d2b5052c066e772ec4754874f4b40af685472d2",
+      "size": 37576,
+      "slug": "length-converter",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "line-break-fixer.html",
+      "role": "hosted-page",
+      "sha256": "6ee4edcce283c853726e2fdc096787f9a8572074228a8d431099a027bdf38446",
+      "size": 31815,
+      "slug": "line-break-fixer",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "logo-maker.html",
+      "role": "hosted-page",
+      "sha256": "5cbdef2f8747e85761799a89e5426a35a43d27244d34fefcf6de8d020f807aa0",
+      "size": 76470,
+      "slug": "logo-maker",
+      "tool_status": "PASSING"
+    },
+    {
+      "path": "manifest.json",
+      "role": "pwa-manifest",
+      "sha256": "9ac9714c50383492d16c2374184af8ab64564388819354764ec1e601b21e5eff",
+      "size": 499
+    },
+    {
+      "csp_profile": "P0",
+      "path": "markdown-to-pdf-converter.html",
+      "role": "hosted-page",
+      "sha256": "1c9411c8360747651786165da2669922df11d920baa929317a8ebe51c9ccdabb",
+      "size": 46358,
+      "slug": "markdown-to-pdf-converter",
+      "tool_status": "PASSING"
+    },
+    {
+      "path": "math-time-tools.html",
+      "role": "hosted-page",
+      "sha256": "e857e6e8100ecbe6fe4b916bf413de06c03419847c0b7a0d504b585750de0711",
+      "size": 14340,
+      "slug": "math-time-tools"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "merge-pdf.html",
+      "role": "hosted-page",
+      "sha256": "0d5ebd15aa701cd7114b6c2ee88be1c272809740c87c97255d36546f222bf427",
+      "size": 245111,
+      "slug": "merge-pdf",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "mind-map-maker.html",
+      "role": "hosted-page",
+      "sha256": "146249e36038c18ffbab85e87c689824a13c39d34060e505901fc00c6e1e4ab3",
+      "size": 77694,
+      "slug": "mind-map-maker",
+      "tool_status": "PASSING"
+    },
+    {
+      "path": "models/tesseract-eng-fast-v1/LICENSE-tessdata-fast.txt",
+      "role": "model",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "size": 11358
+    },
+    {
+      "path": "models/tesseract-eng-fast-v1/LICENSE-tesseract-core.txt",
+      "role": "model",
+      "sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08",
+      "size": 11358
+    },
+    {
+      "path": "models/tesseract-eng-fast-v1/LICENSE.txt",
+      "role": "model",
+      "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+      "size": 11357
+    },
+    {
+      "path": "models/tesseract-eng-fast-v1/deu.traineddata",
+      "role": "model",
+      "sha256": "19d219bbb6672c869d20a9636c6816a81eb9a71796cb93ebe0cb1530e2cdb22d",
+      "size": 1525436
+    },
+    {
+      "path": "models/tesseract-eng-fast-v1/eng.traineddata",
+      "role": "model",
+      "sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+      "size": 4113088
+    },
+    {
+      "path": "models/tesseract-eng-fast-v1/fra.traineddata",
+      "role": "model",
+      "sha256": "ced037562e8c80c13122dece28dd477d399af80911a28791a66a63ac1e3445ca",
+      "size": 1130365
+    },
+    {
+      "path": "models/tesseract-eng-fast-v1/ita.traineddata",
+      "role": "model",
+      "sha256": "b8f89e1e785118dac4d51ae042c029a64edb5c3ee42ef73027a6d412748d8827",
+      "size": 2701314
+    },
+    {
+      "path": "models/tesseract-eng-fast-v1/por.traineddata",
+      "role": "model",
+      "sha256": "c4932b937207a9514b7514d518b931a99938c02a28a5a5a553f8599ed58b7deb",
+      "size": 1982756
+    },
+    {
+      "path": "models/tesseract-eng-fast-v1/spa.traineddata",
+      "role": "model",
+      "sha256": "6f2e04d02774a18f01bed44b1111f2cd7f3ba7ac9dc4373cd3f898a40ea6b464",
+      "size": 2294433
+    },
+    {
+      "path": "models/tesseract-eng-fast-v1/tesseract-core-simd-lstm.wasm.js",
+      "role": "model",
+      "sha256": "9d7c43fb206dc9f48475228b46bf35f888fa9e6259da2e67d5a75c77049f2dc7",
+      "size": 3954569
+    },
+    {
+      "path": "models/tesseract-eng-fast-v1/worker.min.js",
+      "role": "model",
+      "sha256": "38645599043239c0eb6db08a6504a92dcdc292200535f3e9339cd77c4443b842",
+      "size": 111162
+    },
+    {
+      "path": "models/whisper-tiny-en-q8-v1/LICENSE-onnxruntime.txt",
+      "role": "model",
+      "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+      "size": 1073
+    },
+    {
+      "path": "models/whisper-tiny-en-q8-v1/LICENSE-transformers.txt",
+      "role": "model",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "size": 11358
+    },
+    {
+      "path": "models/whisper-tiny-en-q8-v1/LICENSE.txt",
+      "role": "model",
+      "sha256": "b5d65a59060e68c4ff940e1eddfa6f94b2d68fdf58ed7f4dd57721c997e35e9d",
+      "size": 1063
+    },
+    {
+      "path": "models/whisper-tiny-en-q8-v1/config.json",
+      "role": "model",
+      "sha256": "37a1073be00d19118c06557896c7c148598f4d8277edc0f5bc07c9f5554839f1",
+      "size": 2202
+    },
+    {
+      "path": "models/whisper-tiny-en-q8-v1/generation_config.json",
+      "role": "model",
+      "sha256": "132c95ba9db45f4498f2eab3fea7c1d6a174005010f8f6b7d20cfd5e9795996b",
+      "size": 1590
+    },
+    {
+      "path": "models/whisper-tiny-en-q8-v1/onnx/encoder_model_quantized.onnx",
+      "role": "model",
+      "sha256": "8cc3c6f8563d1b3fbd2c5af9f64c2bed8b020bc593c402d1ef53b9f08fbf1b90",
+      "size": 10124913
+    },
+    {
+      "path": "models/whisper-tiny-en-q8-v1/ort-wasm-simd.wasm",
+      "role": "model",
+      "sha256": "9bd07bababc65f53d061f457233eeae501be7ceb8a2adb9eef52d87fe776d865",
+      "size": 10014674
+    },
+    {
+      "path": "models/whisper-tiny-en-q8-v1/ort-wasm.wasm",
+      "role": "model",
+      "sha256": "bbdcb6b3c7d294577d806077630460be4e13ca35a345acb5e81188e9649fa74a",
+      "size": 9223228
+    },
+    {
+      "path": "models/whisper-tiny-en-q8-v1/preprocessor_config.json",
+      "role": "model",
+      "sha256": "a6a76d28c93edb273669eb9e0b0636a2bddbb1272c3261e47b7ca6dfdbac1b8d",
+      "size": 339
+    },
+    {
+      "path": "models/whisper-tiny-en-q8-v1/tokenizer.json",
+      "role": "model",
+      "sha256": "c6ee8f089220a5b1188f6426456772572671c6141ae007eecb83c6a8349f5deb",
+      "size": 2128494
+    },
+    {
+      "path": "models/whisper-tiny-en-q8-v1/tokenizer_config.json",
+      "role": "model",
+      "sha256": "e082c1ad251541bf277967a703252cddd4bb37a71a43737e03d050c22ec08238",
+      "size": 835
+    },
+    {
+      "path": "models/whisper-tiny-en-q8-v1/transformers.min.js",
+      "role": "model",
+      "sha256": "bcf7cf304e51f470ed59409622b9d6ffbad80dfcf5baf6a40c919e4b9c4ff812",
+      "size": 897938
+    },
+    {
+      "path": "money-tools.html",
+      "role": "hosted-page",
+      "sha256": "53e6c528da2d035ea3f439b91c8c4ba7f26d70da110ceddfc28641d51d328587",
+      "size": 13981,
+      "slug": "money-tools"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "mortgage-calculator.html",
+      "role": "hosted-page",
+      "sha256": "c11766f43b555b5ebf04b075f1d537dcfe82b8ebb91c5e53cd01e0e9dbfe6993",
+      "size": 35431,
+      "slug": "mortgage-calculator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "mortgage-refinance-calculator.html",
+      "role": "hosted-page",
+      "sha256": "a654c1ff74dd93a7dd131b717e95093665a85336b733601435809c0c84fd6a4c",
+      "size": 63479,
+      "slug": "mortgage-refinance-calculator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P2",
+      "path": "movie-maker.html",
+      "role": "hosted-page",
+      "sha256": "adc462d7afe0d56b29487399aa57a7a14872ab038c1e5babbb4713125abb40a6",
+      "size": 861728,
+      "slug": "movie-maker",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P2",
+      "path": "mp4-to-mp3.html",
+      "role": "hosted-page",
+      "sha256": "004ac265c8ba12ee8156c3bf469e12c6129f196d04e397c5f1d5c9d280475713",
+      "size": 224305,
+      "slug": "mp4-to-mp3",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "number-base-converter.html",
+      "role": "hosted-page",
+      "sha256": "43db68dd402dc89ab1f9956817976cb92b695328e0bab9eb74dd3a22ea407c92",
+      "size": 32674,
+      "slug": "number-base-converter",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "ovulation-calculator.html",
+      "role": "hosted-page",
+      "sha256": "2e8f4a041849a891e23fc057b4a5a8cd15fee572ccaaed08b4918ad58efa72a9",
+      "size": 34624,
+      "slug": "ovulation-calculator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "paint-calculator.html",
+      "role": "hosted-page",
+      "sha256": "e829b632d5267c1206b13924a38c6a3a3c0e2a5b6c482bef0340fc70b99157a4",
+      "size": 38374,
+      "slug": "paint-calculator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "password-generator.html",
+      "role": "hosted-page",
+      "sha256": "ed94c4d37165e80abbd26f9c0278c2ec26cef0923c4ea7eef0c62d0f6ce2b15d",
+      "size": 52183,
+      "slug": "password-generator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "paver-calculator.html",
+      "role": "hosted-page",
+      "sha256": "47ae46be8ab8ac5db4fbc677070b0931083245095f29e457b8e37e146bdad8a3",
+      "size": 32043,
+      "slug": "paver-calculator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "pdf-editor.html",
+      "role": "hosted-page",
+      "sha256": "f09735748d227c2578049f56baeac90a07caf843a3b383961c503574b37832f2",
+      "size": 274366,
+      "slug": "pdf-editor",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P2",
+      "path": "pdf-image-extractor.html",
+      "role": "hosted-page",
+      "sha256": "260a0a4ca736e6cf9419946a6c2197704f2a4ce161e003df67620c7d27e42195",
+      "size": 1794645,
+      "slug": "pdf-image-extractor",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "pdf-metadata-cleaner.html",
+      "role": "hosted-page",
+      "sha256": "79f71beaacf42421d019704c41850ff6511200d5f92049aec29e541476a6876f",
+      "size": 80227,
+      "slug": "pdf-metadata-cleaner",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P2",
+      "path": "pdf-to-excel.html",
+      "role": "hosted-page",
+      "sha256": "e633a15120d334c8dd38dc08d7c8c44d2597b68cc5e2ed3656af8acac6dc9e51",
+      "size": 2760044,
+      "slug": "pdf-to-excel",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P2",
+      "path": "pdf-to-jpg.html",
+      "role": "hosted-page",
+      "sha256": "a5578b7d00086145452860f2b4745874705e101006bfffef86bc410bed2e3ffd",
+      "size": 1456242,
+      "slug": "pdf-to-jpg",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "pdf-to-word.html",
+      "role": "hosted-page",
+      "sha256": "ce30addc527c0f193f7002b64586ea03530d06ffd40e038b355b9fe58705ee80",
+      "size": 140532,
+      "slug": "pdf-to-word",
+      "tool_status": "PASSING"
+    },
+    {
+      "path": "pdf-tools.html",
+      "role": "hosted-page",
+      "sha256": "073ef609afd188a7b12bbd239aab6bc1b1bf37b77d2acb09735a6beb410329c3",
+      "size": 14109,
+      "slug": "pdf-tools"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "percentage-calculator.html",
+      "role": "hosted-page",
+      "sha256": "9cd54abefda78834aae79ec2cc1acda9c7401b87d1add1e0f4c6f51b8cf31485",
+      "size": 49375,
+      "slug": "percentage-calculator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "powerpoint-to-pdf.html",
+      "role": "hosted-page",
+      "sha256": "553b0735a89a702d7ec58c342b0db9055952ae262ceb51a8c30226aed503ebe1",
+      "size": 651310,
+      "slug": "powerpoint-to-pdf",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "prime-number-calculator.html",
+      "role": "hosted-page",
+      "sha256": "8d9824e1d6c05810e0823f65c551292d1afa44f062254916a9423e21743a9a1f",
+      "size": 29334,
+      "slug": "prime-number-calculator",
+      "tool_status": "PASSING"
+    },
+    {
+      "path": "privacy.html",
+      "role": "hosted-page",
+      "sha256": "f1137ca1106675ead099ea1a179a0f62e6e685acd9cd0cb656ef498a44db4e63",
+      "size": 11969,
+      "slug": "privacy"
+    },
+    {
+      "csp_profile": "P2",
+      "path": "protect-pdf.html",
+      "role": "hosted-page",
+      "sha256": "297847f42e536eef7f08a5363cc5ee6ec9a5e37bb457b5cec6af79dddceae04c",
+      "size": 3104071,
+      "slug": "protect-pdf",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "puzzle-maker.html",
+      "role": "hosted-page",
+      "sha256": "638d72237e837e92688be4780cf9ab3d02f938328e8f90ebde73e153d5098448",
+      "size": 58302,
+      "slug": "puzzle-maker",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "qr-code-generator.html",
+      "role": "hosted-page",
+      "sha256": "fcc83da8aa515a904717bb384ddda1eaaebf83c27f3246200aba1330b8d8ce89",
+      "size": 71439,
+      "slug": "qr-code-generator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "random-picker.html",
+      "role": "hosted-page",
+      "sha256": "6b140a984cdd845d522f4e3ec9e17b425e779aa52a29dc7ab214540a0f94ce58",
+      "size": 54512,
+      "slug": "random-picker",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "ratio-calculator.html",
+      "role": "hosted-page",
+      "sha256": "677174385ad8265b714518823d5b1c2a2c42106b8f20a5594eac80b3a28fdbdd",
+      "size": 42416,
+      "slug": "ratio-calculator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P2",
+      "path": "regex-tester.html",
+      "role": "hosted-page",
+      "sha256": "a9175a139af69420def15e6711be39bfe21d48142805cc26d4d0b6d8ca532be3",
+      "size": 62238,
+      "slug": "regex-tester",
+      "tool_status": "PASSING"
+    },
+    {
+      "path": "release.json",
+      "role": "other",
+      "sha256": "d4a2f01d4417366f5e496eb03bf76a353f4676d939f6a3626aba7599c9ca188d",
+      "size": 130
+    },
+    {
+      "csp_profile": "P0",
+      "path": "remove-background.html",
+      "role": "hosted-page",
+      "sha256": "b870c0949b9d4a553137083614bc07b0cd08cba3285b83f1d222abab7a50dd97",
+      "size": 100057,
+      "slug": "remove-background",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "rent-vs-buy-calculator.html",
+      "role": "hosted-page",
+      "sha256": "e0b628812c0322db4b427b6dd2c8d113febafbdc2276c4d28fde35e08be2b927",
+      "size": 65495,
+      "slug": "rent-vs-buy-calculator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "resize-image.html",
+      "role": "hosted-page",
+      "sha256": "762c9d4cc7c24ad642c5acb84f1ccb5365c9ba3c79d051e577dfe0e321a04309",
+      "size": 84135,
+      "slug": "resize-image",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "resume-builder.html",
+      "role": "hosted-page",
+      "sha256": "d2ee958845d7651b010e8832213f69532c95183e228d16688940e1b396348ef3",
+      "size": 1153418,
+      "slug": "resume-builder",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "retirement-calculator.html",
+      "role": "hosted-page",
+      "sha256": "01d06b1c28e388d435ca0dec5a8e5214fb5ed91c1d19d0994ea07c9103a8ad70",
+      "size": 41763,
+      "slug": "retirement-calculator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "roth-ira-calculator.html",
+      "role": "hosted-page",
+      "sha256": "908284361c4bb5b1de412f3c2b416e9b668e9f4e93caa4257fdefc0f48b2b3f3",
+      "size": 52321,
+      "slug": "roth-ira-calculator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "salary-calculator.html",
+      "role": "hosted-page",
+      "sha256": "6c0b757c335c9998a78f47c28124709f6751cb6563b69d08410dda5b32c7806c",
+      "size": 62062,
+      "slug": "salary-calculator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "sales-tax-calculator.html",
+      "role": "hosted-page",
+      "sha256": "f844a7d4ca41ea074117c67e97a43b9a40eef8832d94412501fa369747c8d5ce",
+      "size": 26842,
+      "slug": "sales-tax-calculator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P2",
+      "path": "screen-recorder.html",
+      "role": "hosted-page",
+      "sha256": "1b34baf61e30121d069d8bb42690fdfbb6fc2789354bd4e2aaf00674f29c744a",
+      "size": 73151,
+      "slug": "screen-recorder",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P2",
+      "path": "sign-pdf.html",
+      "role": "hosted-page",
+      "sha256": "225f27d986bad32856eda1cd68d00b7eef555fea1b8271ac6de0f1dacda552db",
+      "size": 2368399,
+      "slug": "sign-pdf",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "signature-generator.html",
+      "role": "hosted-page",
+      "sha256": "018b741fa0fd15ce0ffe166c4ce6e6e0baea0ce4c63bd975894439fb09ac6a07",
+      "size": 47975,
+      "slug": "signature-generator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "sleep-calculator.html",
+      "role": "hosted-page",
+      "sha256": "74bac249b368c261e13938c432c3cbc21e239bf0acc0d19f8475d59e2d639c40",
+      "size": 29946,
+      "slug": "sleep-calculator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "smart-quotes-dashes-normalizer.html",
+      "role": "hosted-page",
+      "sha256": "125ae411cb84cdb5ca1ed0d6a5089a129dbba41e6e47e898f65e7a83d3192fb9",
+      "size": 28337,
+      "slug": "smart-quotes-dashes-normalizer",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "sod-calculator.html",
+      "role": "hosted-page",
+      "sha256": "f54b3331d79b9149613f192c3d0cd5d4e41e6c6655f8b3b2925bd735e457f91c",
+      "size": 33765,
+      "slug": "sod-calculator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "solar-array-payback-estimator.html",
+      "role": "hosted-page",
+      "sha256": "12bb1b3d1d56ae9e2294b360c6cd02b3b80ef31722f13d00241c4348d271ac70",
+      "size": 36967,
+      "slug": "solar-array-payback-estimator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P2",
+      "path": "split-pdf.html",
+      "role": "hosted-page",
+      "sha256": "045abee64f5c4a6bfadfde763ed5441122a0c24c890541526f4a33cbd2e390fa",
+      "size": 748406,
+      "slug": "split-pdf",
+      "tool_status": "PASSING"
+    },
+    {
+      "path": "sponsors.html",
+      "role": "hosted-page",
+      "sha256": "96a1de9a6f2b852c1f9742fcf0bb1ff11eb125e09e26d21a0e9aa421d105cbe2",
+      "size": 11221,
+      "slug": "sponsors"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "square-footage-calculator.html",
+      "role": "hosted-page",
+      "sha256": "3cd5db45ce2596c6524c8375a5cd90fcc182431a054ff5e26d00a348be6e5251",
+      "size": 39175,
+      "slug": "square-footage-calculator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "stair-calculator.html",
+      "role": "hosted-page",
+      "sha256": "96e1f054be1c5a38017bc5bfcc671871a02db3a8553dd66f1e30eda9e2a29063",
+      "size": 33401,
+      "slug": "stair-calculator",
+      "tool_status": "PASSING"
+    },
+    {
+      "path": "status.html",
+      "role": "hosted-page",
+      "sha256": "487145cf11fec6cbeac70fa9c7f5030e2458344e968ea2a4cf44e6b7b9a875df",
+      "size": 135282,
+      "slug": "status"
+    },
+    {
+      "path": "study-tools.html",
+      "role": "hosted-page",
+      "sha256": "5640267e79072fb7fa670e26bff07da570b1ad5fc2fd7d469f8032fe60d5015f",
+      "size": 12533,
+      "slug": "study-tools"
+    },
+    {
+      "path": "sw.js",
+      "role": "service-worker",
+      "sha256": "ce917cd3b6e940ff106136924a047cf9aae17b729300b110aa8c0c7ae4fe1af7",
+      "size": 3755
+    },
+    {
+      "path": "terms.html",
+      "role": "hosted-page",
+      "sha256": "d8493965828e88911e8ba10c0c97c8b613d7d930ea01af7bbc9dffaf434c4ff7",
+      "size": 14637,
+      "slug": "terms"
+    },
+    {
+      "csp_profile": "P2",
+      "path": "text-to-speech.html",
+      "role": "hosted-page",
+      "sha256": "2be2c803ebade530b7909365c57e00718279335b0a1b7e04b0d8614e3944313e",
+      "size": 39781,
+      "slug": "text-to-speech",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "thumbnail-maker.html",
+      "role": "hosted-page",
+      "sha256": "4671ddc1f35895957620a4abe6e9258184104807d6202ad0d697a93fd27ebdea",
+      "size": 92465,
+      "slug": "thumbnail-maker",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "tip-calculator.html",
+      "role": "hosted-page",
+      "sha256": "e28fc4ef240c0c12d0773d1ba987dff85ae39d2f14a2ce315049f55e75469fad",
+      "size": 22968,
+      "slug": "tip-calculator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "topsoil-calculator.html",
+      "role": "hosted-page",
+      "sha256": "73f6c4f2aab04e71e2a69c33c0214a7f05ce5a11865714f63ae292c438133fb4",
+      "size": 36533,
+      "slug": "topsoil-calculator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P2",
+      "path": "trim-video.html",
+      "role": "hosted-page",
+      "sha256": "643c300de681f85979823508b1c16e2c918b55f51d5336c2fc31f2a096948b06",
+      "size": 842057,
+      "slug": "trim-video",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "typing-test.html",
+      "role": "hosted-page",
+      "sha256": "71f9e4760ce0347b178383cc2c3b33827c095400d69e88aaa7d843eb4c5cfe3c",
+      "size": 41458,
+      "slug": "typing-test",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "unix-timestamp-converter.html",
+      "role": "hosted-page",
+      "sha256": "6d6a5e1d821da7de9ed7cd6bc3b6d6614548894d576aef2d40c921846a89e86f",
+      "size": 44790,
+      "slug": "unix-timestamp-converter",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "url-encoder-decoder.html",
+      "role": "hosted-page",
+      "sha256": "fc3ccdfce8f9946acacfe3d5704cebd372eb827ba3f29c368b425d2bba75be45",
+      "size": 29723,
+      "slug": "url-encoder-decoder",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "uuid-generator.html",
+      "role": "hosted-page",
+      "sha256": "f6bd954531cc6e217023f38a722e8f92a4d8a343c83b245946f2ff0e0dddd43e",
+      "size": 30419,
+      "slug": "uuid-generator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P2",
+      "path": "video-compressor.html",
+      "role": "hosted-page",
+      "sha256": "5d5d7443088aa39339ec741e051786176e3c0d67bba8097c603d4dda75391d70",
+      "size": 846915,
+      "slug": "video-compressor",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P2",
+      "path": "video-converter.html",
+      "role": "hosted-page",
+      "sha256": "feac6d2f140ffe23a406403cbba054dfedd96407ec64898c649b9bc4b6789aeb",
+      "size": 822196,
+      "slug": "video-converter",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P2",
+      "path": "video-to-gif.html",
+      "role": "hosted-page",
+      "sha256": "cdeeaae4e0c278429af7a8d3dd3a7630f9002e393b0c3df82c5bb50f23a49378",
+      "size": 64135,
+      "slug": "video-to-gif",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "volume-calculator.html",
+      "role": "hosted-page",
+      "sha256": "b2b2e64ddb1e7ad76ca4663ef98a1a0d32a4962acd2a0557a30622ae2746de29",
+      "size": 34990,
+      "slug": "volume-calculator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "wallpaper-calculator.html",
+      "role": "hosted-page",
+      "sha256": "1d481e69720cdf62d1ec6de71c97ef298abe96f508879a469a4c5bea922ae58c",
+      "size": 29608,
+      "slug": "wallpaper-calculator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "water-intake-calculator.html",
+      "role": "hosted-page",
+      "sha256": "70079153d0bbe6ec397d29b607efba4464a807069685817c9935e6fed8b54078",
+      "size": 35690,
+      "slug": "water-intake-calculator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "word-counter.html",
+      "role": "hosted-page",
+      "sha256": "3fbb52e9dd837b736b02cb03f952bb15a694fab711b905ad0a958f8cdc983802",
+      "size": 33370,
+      "slug": "word-counter",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "word-to-pdf.html",
+      "role": "hosted-page",
+      "sha256": "472c6040d6b23a7a00b3c83bcb6f21916cfc139bdecab661c7bea9ef87f202e4",
+      "size": 441700,
+      "slug": "word-to-pdf",
+      "tool_status": "PASSING"
+    },
+    {
+      "path": "writing-tools.html",
+      "role": "hosted-page",
+      "sha256": "17c22645241db095a00bf957b33f98362c0db4a244889c85ce8cc9b7fdc32f5d",
+      "size": 13020,
+      "slug": "writing-tools"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "xml-formatter-validator.html",
+      "role": "hosted-page",
+      "sha256": "4289bd15955adf06c3905bc17dc9bf2296a0407ebdcdcd6e54db79032b9ca7e9",
+      "size": 47657,
+      "slug": "xml-formatter-validator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "yaml-json-toml-converter.html",
+      "role": "hosted-page",
+      "sha256": "e3b153a30ca348383b95dd289fb2ef1deb1b9c3f07530d6afa805f7e45367163",
+      "size": 53728,
+      "slug": "yaml-json-toml-converter",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "zip-unzip.html",
+      "role": "hosted-page",
+      "sha256": "865ec92592fb47416fc6d5905f2a4530d48b8844c5d3d56df58e80e3cc75ebe3",
+      "size": 106569,
+      "slug": "zip-unzip",
+      "tool_status": "PASSING"
+    }
+  ],
+  "format": 1,
+  "mode": "production",
+  "not_deployed": [
+    {
+      "path": "dist/models/whisper-tiny-en-q8-v1/onnx/decoder_model_merged_quantized.onnx",
+      "reason": "over 25 MiB: not on Pages, served from R2",
+      "sha256": "dbb2e063b7fbc41d9803b9698f93ecb035c50cbb3fb87b56cb131e4a5eb99059",
+      "size": 30727382
+    }
+  ],
+  "note": "hosted-page sha256 is the hash of the hosted bytes; download sha256 is the hash of the sealed file as published, stamp_sha256_dist is its stamp from tools.json",
+  "release_id": "rel-20261231-1",
+  "tools": 138
+}
