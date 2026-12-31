@@ -17,7 +17,7 @@ Audit Receipt:
   Security:  pending  2026-12-26  pending  rounds 0
   QA:        pending  2026-12-26  pending  Big5 pending  Fallback n/a
   Fix rounds: 0    Final sign-off: pending 2026-12-26
-SHA-256 (dist):   7a6d62a81a713a95587d5edf1fcdca6ced3260cf39a42ec49abd29479af8e1b4
+SHA-256 (dist):   ce778ecb1c0c2858e4dc2a038e6a68755f0d697521ad498ea2baa2519993044d
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Barcode Generator - HelperCove (Private, Offline)</title><style>
@@ -989,7 +989,7 @@ return { ok: true, name: name, files: files.length, size: zip.length };
 });
 }
 function validRows() {
-const res = page.batchState && page.batchState.rows && page.batchState.rows.length ? page.batchState : checkBatch();
+const res = page.batchState || checkBatch();
 if (!res || !res.ok) return [];
 const out = [];
 for (let i = 0; i < res.rows.length; i++) if (res.rows[i].ok) out.push(res.rows[i]);

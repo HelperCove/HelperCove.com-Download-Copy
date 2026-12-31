@@ -14,7 +14,7 @@ Audit Receipt:
   Security:  pending  2026-12-27  pending  rounds 0
   QA:        pending  2026-12-27  pending  Big5 pending  Fallback n/a
   Fix rounds: 0    Final sign-off: pending
-SHA-256 (dist):   718a09ceb61c259c06a7cc86688c6eb432ee05d611e563f2b6fd9cdab2a021ae
+SHA-256 (dist):   5927ca6cb8b8572a24dc3590d89d2bf775651e7a5c352cb33e6f8f85b3455fc0
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>CSV to Markdown Table Converter - HelperCove (Private, Offline)</title><style>
@@ -127,22 +127,22 @@ Grace,Admiral</pre><p>The Markdown output is:</p><pre>| name | role |
 | --- | --- |
 | Ada | Analyst |
 | Grace | Admiral |</pre><p>The HTML output is:</p><pre>&lt;table&gt;
-&lt;thead&gt;
-&lt;tr&gt;
-&lt;th scope="col"&gt;name&lt;/th&gt;
-&lt;th scope="col"&gt;role&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-&lt;tbody&gt;
-&lt;tr&gt;
-&lt;td&gt;Ada&lt;/td&gt;
-&lt;td&gt;Analyst&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;Grace&lt;/td&gt;
-&lt;td&gt;Admiral&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th scope="col"&gt;name&lt;/th&gt;
+      &lt;th scope="col"&gt;role&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Ada&lt;/td&gt;
+      &lt;td&gt;Analyst&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Grace&lt;/td&gt;
+      &lt;td&gt;Admiral&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
 &lt;/table&gt;</pre><h3>Privacy, limits, and honest use</h3><ul><li><strong>Runs locally.</strong> The data, conversion, and copied output stay in this browser tab. Nothing is uploaded, and there is no account, sign-up, or tracking.</li><li><strong>Nothing is saved.</strong> Text is cleared when you close or reload the page. Use the Clear button to empty the data box and reset the output at once.</li><li><strong>Auto-detect can make a guess.</strong> Check the delimiter hint next to the output label. If a file uses an unusual separator, or if free text contains many commas, choose Comma, Tab, or Semicolon yourself.</li><li><strong>Input limit.</strong> The data box accepts up to 1,000,000 characters per conversion. Very large files should be split first.</li><li><strong>Escaping does not clean data.</strong> The converter escapes characters for the chosen format. It does not remove duplicate rows, trim spaces, fix typos, or check field types. Read the output before you publish it.</li><li><strong>The output box shows the exact text.</strong> Copy puts the same characters on your clipboard that you see in the output box, including Markdown pipes and HTML entities.</li></ul></div></div></main><footer class="foot"><div class="wrap"><p class="signoff">HelperCove — Private, browser-based tools made to help. Your files and browsing always stay yours.</p><p><a href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/audit/csv-to-markdown-table-converter/AUDIT.md" rel="noopener noreferrer">View Audit Ledger</a></p><details><summary>► Verify privacy</summary><p>Press F12 &rarr; Network &rarr; run the tool &rarr; confirm 0 requests. The browser itself blocks any network call (connect-src 'none'). You can disconnect Wi-Fi and it still works.</p></details><details><summary>► Support HelperCove (optional, no ads)</summary><p>Free public utility software. Support is optional: GitHub Sponsors or Ko-fi. No popups, no account walls.</p></details></div></footer><script>
 "use strict";
 var MAX_INPUT_CHARS = 1000000;

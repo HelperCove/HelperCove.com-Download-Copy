@@ -21,7 +21,7 @@ Audit Receipt:
   Security:  <model>  <date>  <verdict>  rounds n
   QA:        <model>  <date>  <verdict>  Big5 PASS  Fallback PASS|FAIL
   Fix rounds: n    Final sign-off: <model> <date>
-SHA-256 (dist):   b7ebf3cbb963f1dda41d98bac46fb36c131e22ea4a8bb2cc891623c3acf26499
+SHA-256 (dist):   d42434c882d75a3d5eeead97c44b4f99d82b008c4b016dd8edfcd932f738137a
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'self' https://pub-5d3dfa4a6dfa419cbe8f46b3ed601a97.r2.dev https://pub-8d7449961dbf4dbd95bd5059d01eaf68.r2.dev; worker-src blob:; media-src blob:"><meta name="hc-models" content="tesseract-eng-fast-v1"><meta name="hc-fallback" content="image-to-text-no-ai"><title>Image to Text (Local AI OCR) - HelperCove v2 (Private, Offline)</title><meta name="description" content="Read printed text from PNG, JPG, WebP or BMP pictures and PDF pages in six languages with a small OCR model that runs only on your device. One-time local model download, no upload, no account, works offline."><style>
@@ -153,7 +153,7 @@ progress{width:100%;height:14px;margin-top:.5rem;accent-color:var(--accent)}
 .support-note{border-top:2px solid var(--line);padding-top:14px;margin-top:24px;max-width:68ch}
 .signoff{font-weight:600;margin:0 0 12px;max-width:72ch}
 /* ===== ZONE 2 END ===== */
-</style></head><body class="tool hue-pdf"><a class="skip" href="#main">Skip to content</a><header class="head"><div class="wrap"><a class="brand" href="index.html" data-home><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" rx="7" fill="currentColor"/><path d="M7 21c3-8 7-8 9-2s6 6 9-3" fill="none" stroke="var(--logo-wave)" stroke-width="3" stroke-linecap="round"/></svg><span>HelperCove</span></a><nav aria-label="Site" data-web-only><a href="index.html">All tools</a></nav><button type="button" id="themeBtn" aria-label="Switch to dark theme"><span id="themeLabel">Dark</span></button></div></header><main id="main" tabindex="-1"><div class="band"><div class="wrap"><p><a href="index.html#pdf" data-home>PDF and documents</a></p><h1>Image to Text (Local AI OCR) <small style="font-weight:400">local AI</small></h1><p class="trust">Runs right in your browser—your files and browsing stay private, with zero tracking.</p><p>Local OCR: reads printed text from pictures and PDF pages on your device, in six languages.</p></div></div><div class="wrap"><p class="note boundary">Tip: For very large files, a desktop browser with more memory handles them best.</p><div class="controls" id="model-box" aria-label="OCR model details"><h2>OCR model</h2><p><strong id="model-name">Tesseract OCR - 6 languages (tessdata_fast)</strong> &middot; <span id="model-size">17.0 MB</span> &middot; licence <span id="model-licence">Apache-2.0</span></p><p class="note" id="model-quality"></p><p class="note">Runs only on your device. The 17.0 MB model (engine plus six language packs) is downloaded once from the HelperCove model host and never leaves your browser. Pick a language below before you start.</p><div class="actions"><button type="button" id="model-load-btn">Download model and enable AI</button><button type="button" id="model-cancel-btn" hidden>Cancel</button></div><progress id="model-progress" max="100" value="0" hidden aria-label="Model download progress"></progress><p class="note" id="model-status" aria-live="polite"></p><p class="note">No AI? <a id="fallback-link" href="image-to-text-no-ai.html">Use the no-AI version to read and type yourself</a>.</p></div><section class="stage two" aria-labelledby="toolHeading"><h2 id="toolHeading" class="sr">Local OCR workspace</h2><div class="controls full"><div class="drop" id="dropzone" tabindex="0" role="group" aria-label="Drop images or PDFs here or press Enter to choose files"><p class="note drop-trust">Drop your file here. It stays right on your device and is never uploaded anywhere.</p><strong>Drop images or PDFs here or choose files</strong><span class="drop-hint">PNG, JPG, WebP, BMP or PDF; several files at once. Up to 50 MB per file, 20 files per run and 30 PDF pages per run. Press Ctrl+V to paste a picture. OCR reads at most 12 megapixels; larger pictures are scaled down first. Files stay on this device.</span><div class="drop-actions"><button type="button" id="chooseBtn">Choose images or PDFs</button><button type="button" id="sampleBtn">Try sample image</button></div><input type="file" id="fileInput" class="sr" accept="image/png,image/jpeg,image/webp,image/bmp,application/pdf,.png,.jpg,.jpeg,.webp,.bmp,.pdf" multiple tabindex="-1" aria-hidden="true"><p class="file-meta" id="fileMeta" hidden></p></div><div class="options-row"><div><label for="langSelect">OCR language</label><select id="langSelect"><option value="eng" selected>English</option><option value="spa">Spanish</option><option value="fra">French</option><option value="deu">German</option><option value="por">Portuguese</option><option value="ita">Italian</option></select></div><div><label for="pdfRange">PDF page range (optional)</label><input type="text" id="pdfRange" inputmode="numeric" placeholder="e.g. 1-3,5 (empty = all pages)" autocomplete="off"></div></div><p class="status" id="status-msg" role="status" aria-live="polite">Choose an image or PDF, download the model, then choose Read text from image.</p></div><div class="controls viewer-pane" aria-label="Page or image preview"><div class="canvas-wrap" id="stage"><p class="view-placeholder" id="viewPlaceholder">Your picture appears here. Choose an image or try the sample.</p><canvas id="previewCanvas" class="view-canvas" width="900" height="600" role="img" aria-label="Preview of the chosen picture or PDF page" hidden></canvas></div><p class="meta" id="imageMeta">No image loaded.</p></div><div class="controls text-pane"><div class="actions"><button type="button" class="btn-main" id="run-btn">Read text from image</button><button type="button" id="cancelOcrBtn" hidden>Cancel</button></div><p class="meta" id="confidenceLine">Confidence: -</p><label for="tool-input">Recognised text (you can edit it)</label><textarea id="tool-input" rows="14" spellcheck="true" placeholder="The words read from your picture or PDF page appear here. You can fix mistakes before copying."></textarea><div class="actions"><button type="button" id="copyBtn">Copy text</button><button type="button" id="downloadBtn">Download .txt</button><button type="button" id="downloadAllBtn">Download all pages (.txt)</button><button type="button" id="clearBtn">Clear text</button></div></div></section><section class="controls" id="resultsBox" hidden aria-labelledby="resultsHeading"><h2 id="resultsHeading">Results</h2><p class="meta" id="resultsMeta" aria-live="polite"></p><div class="results-list" id="resultsList"></div></section><p class="privacy-note"><strong>Local only.</strong> Pictures and PDF pages are opened and read inside this tab; PDF text layers are read locally and scanned pages are drawn on a canvas and read with OCR. The page may only request the model files listed in its manifest from the HelperCove model host. Your files and text are never uploaded.</p><div class="keep" data-web-only><div><h2>Keep a copy</h2><p>The AI version needs its model files from the HelperCove model host. You can download the no-AI version.</p><p class="note">Running v2.0.0 — check helpercove.com for updates.</p></div><div class="get"><a class="pill" href="image-to-text-no-ai.html" download="helpercove-image-to-text-no-ai.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>Download the no-AI version</a><a class="inspect" href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/src/image-to-text.html" rel="noopener noreferrer">Inspect Annotated Source</a></div></div><p class="note fun-fact">Fun fact: Once the model is loaded in this tab, you can turn off your Wi-Fi—the tool keeps working right on your device.</p><p class="support-note" data-web-only>Glad we could help. HelperCove is free and ad-free—if it saved you some time today, you can <a href="sponsors.html">chip in to help keep the lights on</a>.</p><section class="prose" aria-label="How to use this tool"><p>Choose one or more PNG, JPG, WebP or BMP pictures or PDF files. A small OCR model reads the printed words and puts them in editable text boxes you can copy or download page by page. Choose from six languages: English, Spanish, French, German, Portuguese or Italian. Nothing is uploaded. Model files come from the HelperCove model host only, after you click the button above. No ads. No tracking. No account. Want to read and type yourself instead? <a href="image-to-text-no-ai.html" data-home>Open the no-AI version</a>. It never loads a model.</p><h2>How to use this tool</h2><ol><li><strong>Pick a language.</strong> Select English (default), Spanish, French, German, Portuguese or Italian in <strong>OCR language</strong>.</li><li><strong>Download the model once.</strong> Select <strong>Download model and enable AI</strong>. The page downloads about 17.0 MB of model files (engine plus six language packs) from the HelperCove model host, checks each file's SHA-256 checksum, and keeps them in this tab. Nothing starts until you click.</li><li><strong>Add pictures or PDFs.</strong> Drag one or more PNG, JPG, WebP or BMP pictures or PDF files into the box, choose files, press Ctrl+V to paste a picture, or try the sample image. Phone photos are turned upright before OCR. For a PDF, type a page range such as <code>1-3,5</code> (empty means all pages).</li><li><strong>Read the text.</strong> Select <strong>Read text from image</strong>. Each picture and each PDF page is read in turn; PDF pages with a text layer are copied straight from that layer, and scanned PDF pages are drawn on a canvas and read with OCR. Select <strong>Cancel</strong> to stop.</li><li><strong>Check and use the text.</strong> Each page or picture has its own result card with its own text box, Copy and Download .txt. Pick a result with <strong>Show</strong> to edit it in the main box, or use <strong>Download all pages (.txt)</strong>. The confidence value is the average confidence of the recognised words.</li></ol><h2>Limits and what this model is bad at</h2><ul><li><strong>Limits:</strong> images up to 50 MB and 64 megapixels are accepted; OCR runs on at most 12 megapixels and 6,000 px per side, so larger pictures are scaled down first. PDFs up to 50 MB each; up to 20 files per run and up to 30 PDF pages per run. Languages: English, Spanish, French, German, Portuguese and Italian.</li><li><strong>PDF pages:</strong> a page with a usable PDF text layer needs no OCR. A scanned or image-only page is drawn with an approximate built-in PDF renderer and then read with OCR; complex layouts, unusual fonts, forms and vector-only pages may lose text or look different from a full PDF app.</li><li><strong>Quality:</strong> good on clean, straight, printed text in the chosen language. Weak on handwriting, receipts, heavy skew, dense tables and mixed languages. Pick the language that matches the document.</li><li><strong>Privacy:</strong> your files and text never leave your device. The page sets <code>connect-src 'self'</code> plus the HelperCove model host in its Content Security Policy, so it can fetch only its own model files listed in its manifest. It makes no other network request. After the model is in the page memory, it works with no connection at all.</li></ul></section></div></main><footer class="foot"><div class="wrap"><p class="signoff">HelperCove — Private, browser-based tools made to help. Your files and browsing always stay yours.</p><p><a href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/audit/image-to-text/AUDIT.md" rel="noopener noreferrer">View Audit Ledger</a></p><details><summary>► Verify privacy</summary><p>Press <strong>F12</strong> &rarr; open the <strong>Network</strong> tab &rarr; select <strong>Download model and enable AI</strong>. The only requests are the model files from the HelperCove model host listed in this page's manifest. Run OCR (on a picture or a PDF) and confirm no new requests are made. You can also disconnect Wi-Fi after the model loads and it still works.</p></details><details><summary>► Support HelperCove (optional, no ads)</summary><p>This tool is free public utility software. If it saved you time, you can support ongoing audits on GitHub Sponsors or Ko-fi. No popups, no account walls.</p></details></div></footer><script>
+</style></head><body class="tool hue-pdf"><a class="skip" href="#main">Skip to content</a><header class="head"><div class="wrap"><a class="brand" href="index.html" data-home><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" rx="7" fill="currentColor"/><path d="M7 21c3-8 7-8 9-2s6 6 9-3" fill="none" stroke="var(--logo-wave)" stroke-width="3" stroke-linecap="round"/></svg><span>HelperCove</span></a><nav aria-label="Site" data-web-only><a href="index.html">All tools</a></nav><button type="button" id="themeBtn" aria-label="Switch to dark theme"><span id="themeLabel">Dark</span></button></div></header><main id="main" tabindex="-1"><div class="band"><div class="wrap"><p><a href="index.html#pdf" data-home>PDF and documents</a></p><h1>Image to Text (Local AI OCR) <small style="font-weight:400">local AI</small></h1><p class="trust">Runs right in your browser—your files and browsing stay private, with zero tracking.</p><p>Local OCR: reads printed text from pictures and PDF pages on your device, in six languages.</p></div></div><div class="wrap"><p class="note boundary">Tip: For very large files, a desktop browser with more memory handles them best.</p><div class="controls" id="model-box" aria-label="OCR model details"><h2>OCR model</h2><p><strong id="model-name">Tesseract OCR - 6 languages (tessdata_fast)</strong> &middot; <span id="model-size">17.0 MB</span> &middot; licence <span id="model-licence">Apache-2.0</span></p><p class="note" id="model-quality"></p><p class="note">Runs only on your device. The 17.0 MB model (engine plus six language packs) is downloaded once from the HelperCove model host and never leaves your browser. Pick a language below before you start.</p><div class="actions"><button type="button" id="model-load-btn">Download model and enable AI</button><button type="button" id="model-cancel-btn" hidden>Cancel</button></div><progress id="model-progress" max="100" value="0" hidden aria-label="Model download progress"></progress><p class="note" id="model-status" aria-live="polite"></p><p class="note">No AI? <a id="fallback-link" href="image-to-text-no-ai.html">Use the no-AI version to read and type yourself</a>.</p></div><section class="stage two" aria-labelledby="toolHeading"><h2 id="toolHeading" class="sr">Local OCR workspace</h2><div class="controls full"><div class="drop" id="dropzone" tabindex="0" role="group" aria-label="Drop images or PDFs here or press Enter to choose files"><p class="note drop-trust">Drop your file here. It stays right on your device and is never uploaded anywhere.</p><strong>Drop images or PDFs here or choose files</strong><span class="drop-hint">PNG, JPG, WebP, BMP or PDF; several files at once. Up to 50 MB per file, 20 files per run and 30 PDF pages per run. Press Ctrl+V to paste a picture. OCR reads at most 12 megapixels; larger pictures are scaled down first. Files stay on this device.</span><div class="drop-actions"><button type="button" id="chooseBtn">Choose images or PDFs</button><button type="button" id="sampleBtn">Try sample image</button></div><input type="file" id="fileInput" class="sr" accept="image/png,image/jpeg,image/webp,image/bmp,application/pdf,.png,.jpg,.jpeg,.webp,.bmp,.pdf" multiple tabindex="-1" aria-hidden="true"><p class="file-meta" id="fileMeta" hidden></p></div><div class="options-row"><div><label for="langSelect">OCR language</label><select id="langSelect"><option value="eng" selected>English</option><option value="spa">Spanish</option><option value="fra">French</option><option value="deu">German</option><option value="por">Portuguese</option><option value="ita">Italian</option></select></div><div><label for="pdfMode">PDF reading mode</label><select id="pdfMode"><option value="auto">Text layer first (warn about images)</option><option value="all">OCR all selected pages</option></select></div><div><label for="pdfRange">PDF page range (optional)</label><input type="text" id="pdfRange" inputmode="numeric" placeholder="e.g. 1-3,5 (empty = all pages)" autocomplete="off"></div></div><p class="status" id="status-msg" role="status" aria-live="polite">Choose an image or PDF, download the model, then choose Read text from image.</p></div><div class="controls viewer-pane" aria-label="Page or image preview"><div class="canvas-wrap" id="stage"><p class="view-placeholder" id="viewPlaceholder">Your picture appears here. Choose an image or try the sample.</p><canvas id="previewCanvas" class="view-canvas" width="900" height="600" role="img" aria-label="Preview of the chosen picture or PDF page" hidden></canvas></div><p class="meta" id="imageMeta">No image loaded.</p></div><div class="controls text-pane"><div class="actions"><button type="button" class="btn-main" id="run-btn">Read text from image</button><button type="button" id="cancelOcrBtn" hidden>Cancel</button></div><p class="meta" id="confidenceLine">Confidence: -</p><label for="tool-input">Recognised text (you can edit it)</label><textarea id="tool-input" rows="14" spellcheck="true" placeholder="The words read from your picture or PDF page appear here. You can fix mistakes before copying."></textarea><div class="actions"><button type="button" id="copyBtn">Copy text</button><button type="button" id="downloadBtn">Download .txt</button><button type="button" id="downloadAllBtn">Download all pages (.txt)</button><button type="button" id="clearBtn">Clear text</button></div></div></section><section class="controls" id="resultsBox" hidden aria-labelledby="resultsHeading"><h2 id="resultsHeading">Results</h2><p class="meta" id="resultsMeta" aria-live="polite"></p><div class="results-list" id="resultsList"></div></section><p class="privacy-note"><strong>Local only.</strong> Pictures and PDF pages are opened and read inside this tab; PDF text layers are read locally and scanned pages are drawn on a canvas and read with OCR. The page may only request the model files listed in its manifest from the HelperCove model host. Your files and text are never uploaded.</p><div class="keep" data-web-only><div><h2>Keep a copy</h2><p>The AI version needs its model files from the HelperCove model host. You can download the no-AI version.</p><p class="note">Running v2.0.0 — check helpercove.com for updates.</p></div><div class="get"><a class="pill" href="image-to-text-no-ai.html" download="helpercove-image-to-text-no-ai.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>Download the no-AI version</a><a class="inspect" href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/src/image-to-text.html" rel="noopener noreferrer">Inspect Annotated Source</a></div></div><p class="note fun-fact">Fun fact: Once the model is loaded in this tab, you can turn off your Wi-Fi—the tool keeps working right on your device.</p><p class="support-note" data-web-only>Glad we could help. HelperCove is free and ad-free—if it saved you some time today, you can <a href="sponsors.html">chip in to help keep the lights on</a>.</p><section class="prose" aria-label="How to use this tool"><p>Choose one or more PNG, JPG, WebP or BMP pictures or PDF files. A small OCR model reads the printed words and puts them in editable text boxes you can copy or download page by page. Choose from six languages: English, Spanish, French, German, Portuguese or Italian. Nothing is uploaded. Model files come from the HelperCove model host only, after you click the button above. No ads. No tracking. No account. Want to read and type yourself instead? <a href="image-to-text-no-ai.html" data-home>Open the no-AI version</a>. It never loads a model.</p><h2>How to use this tool</h2><ol><li><strong>Pick a language.</strong> Select English (default), Spanish, French, German, Portuguese or Italian in <strong>OCR language</strong>.</li><li><strong>Download the model once.</strong> Select <strong>Download model and enable AI</strong>. The page downloads about 17.0 MB of model files (engine plus six language packs) from the HelperCove model host, checks each file's SHA-256 checksum, and keeps them in this tab. Nothing starts until you click.</li><li><strong>Add pictures or PDFs.</strong> Drag one or more PNG, JPG, WebP or BMP pictures or PDF files into the box, choose files, press Ctrl+V to paste a picture, or try the sample image. Phone photos are turned upright before OCR. For a PDF, type a page range such as <code>1-3,5</code> (empty means all pages).</li><li><strong>Read the text.</strong> Select <strong>Read text from image</strong>. Each picture and each PDF page is read in turn; PDF pages with a text layer are copied straight from that layer, and scanned PDF pages are drawn on a canvas and read with OCR. Select <strong>Cancel</strong> to stop.</li><li><strong>Check and use the text.</strong> Each page or picture has its own result card with its own text box, Copy and Download .txt. Pick a result with <strong>Show</strong> to edit it in the main box, or use <strong>Download all pages (.txt)</strong>. The confidence value is the average confidence of the recognised words.</li></ol><h2>Limits and what this model is bad at</h2><ul><li><strong>Limits:</strong> images up to 50 MB and 64 megapixels are accepted; OCR runs on at most 12 megapixels and 6,000 px per side, so larger pictures are scaled down first. PDFs up to 50 MB each; up to 20 files per run and up to 30 PDF pages per run. Languages: English, Spanish, French, German, Portuguese and Italian.</li><li><strong>PDF pages:</strong> Text layer first copies searchable text and warns when image resources or inline images may contain missing text. Choose <strong>OCR all selected pages</strong> to read the rendered page instead. Image detection is conservative and may flag unused resources. The built-in PDF renderer is approximate; per-page warnings identify omitted or approximated content. Always compare OCR with the original, especially complex layouts, unusual fonts, forms and vector-only pages.</li><li><strong>Quality:</strong> good on clean, straight, printed text in the chosen language. Weak on handwriting, receipts, heavy skew, dense tables and mixed languages. Pick the language that matches the document.</li><li><strong>Privacy:</strong> your files and text never leave your device. The page sets <code>connect-src 'self'</code> plus the HelperCove model host in its Content Security Policy, so it can fetch only its own model files listed in its manifest. It makes no other network request. After the model is in the page memory, it works with no connection at all.</li></ul></section></div></main><footer class="foot"><div class="wrap"><p class="signoff">HelperCove — Private, browser-based tools made to help. Your files and browsing always stay yours.</p><p><a href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/audit/image-to-text/AUDIT.md" rel="noopener noreferrer">View Audit Ledger</a></p><details><summary>► Verify privacy</summary><p>Press <strong>F12</strong> &rarr; open the <strong>Network</strong> tab &rarr; select <strong>Download model and enable AI</strong>. The only requests are the model files from the HelperCove model host listed in this page's manifest. Run OCR (on a picture or a PDF) and confirm no new requests are made. You can also disconnect Wi-Fi after the model loads and it still works.</p></details><details><summary>► Support HelperCove (optional, no ads)</summary><p>This tool is free public utility software. If it saved you time, you can support ongoing audits on GitHub Sponsors or Ko-fi. No popups, no account walls.</p></details></div></footer><script>
 "use strict";
 const HCImg = (() => {
 "use strict";
@@ -782,16 +782,16 @@ runQueue: runQueue, zipBlobs: zipBlobs, saveBlob: saveBlob
 };
 })();
 /*!
-* HelperCove v2 shared PDF core (namespace HCPdf) - MIT, same project.
-* Reader: a clean copy of the PDF reader written for src/pdf-to-word.html (v2, dev1):
-*   lexer, object parser, xref tables + xref streams, object streams, scan fallback,
-*   filters (Flate via DecompressionStream, ASCIIHex, ASCII85, RunLength, predictors),
-*   page tree, fonts/encodings/CMap, text extraction, limits and cooperative Cancel.
-* Writer (new here): serialise PDF objects and write a fresh PDF (fresh xref, optional
-*   Flate-compressed object streams), plus copyPages() to renumber pages into a destination.
-* Zero network, zero storage, zero globals beyond HCPdf. Included by merge-pdf.html,
-* compress-pdf.html and (later) the PDF editor with:  /*@include _shared/pdf-core.js* /
-*/
+ * HelperCove v2 shared PDF core (namespace HCPdf) - MIT, same project.
+ * Reader: a clean copy of the PDF reader written for src/pdf-to-word.html (v2, dev1):
+ *   lexer, object parser, xref tables + xref streams, object streams, scan fallback,
+ *   filters (Flate via DecompressionStream, ASCIIHex, ASCII85, RunLength, predictors),
+ *   page tree, fonts/encodings/CMap, text extraction, limits and cooperative Cancel.
+ * Writer (new here): serialise PDF objects and write a fresh PDF (fresh xref, optional
+ *   Flate-compressed object streams), plus copyPages() to renumber pages into a destination.
+ * Zero network, zero storage, zero globals beyond HCPdf. Included by merge-pdf.html,
+ * compress-pdf.html and (later) the PDF editor with:  /*@include _shared/pdf-core.js* /
+ */
 const HCPdf = (function () {
 "use strict";
 function bytesToLatin1(u8) {
@@ -3092,30 +3092,30 @@ MSG_OUTPUT_BUDGET: MSG_OUTPUT_BUDGET
 };
 })();
 /*!
-* HelperCove v2 shared approximate PDF page renderer (namespace HCRender) - MIT, same project.
-* Replaces the pdf.js canvas preview without bundling a library, worker or WASM.
-* Works with HCPdf (src/_shared/pdf-core.js): it reuses the reader's decoded page content,
-* stream decoders, fonts, work budget, 64 MB per-stream / 256 MB per-document caps and Cancel
-* hooks, and draws an APPROXIMATE page preview on a 2D canvas. It is not a print engine.
-*
-* What is drawn: paths (q/Q/cm, w, dash, rgb/gray/cmyk, m/l/c/v/y/h/re, f/F/f-star/S/s/B/B-star/b/b-star,
-* W/W-star/n), text (BT/ET, Tf, Tc, Tw, Tz, TL, Ts, Tr, Tm, Td/TD, T-star, Tj/TJ, quotes), Form XObjects
-* (depth <= 16) and Image XObjects: DCT JPEG via createImageBitmap, 8-bit DeviceRGB /
-* DeviceGray raw pixels via ImageData. Not drawn (intentionally skipped, never thrown):
-* shading, patterns, Type3 fonts, exotic colour spaces, soft masks and inline images.
-*
-* Preview canvas limits: at most 4096 px per side and 16,777,216 pixels in total; a request is
-* scaled down to fit. Images over 100 MP are skipped. DCT JPEG dimensions are read from the
-* JPEG frame header (never trusted from the PDF dictionary alone); native RGBA plus the scaled
-* target bitmap are reserved against a 128 MB per-page budget before decoding, and the bitmap
-* cache has one 16 MB byte ceiling. Form XObjects keep an active-reference set per render, so a
-* repeated active Form or the depth-16 cap adds a "deep-form" notice instead of silently
-* skipping. Every content token and text glyph is charged to the document budget, and long
-* work pauses about every 50 ms so the page can repaint and notice Cancel. Unbalances or
-* damaged operators stop that page's pass only.
-* Zero network, zero storage, no globals beyond HCRender. Include with:
-*   /*@include _shared/pdf-render.js* /
-*/
+ * HelperCove v2 shared approximate PDF page renderer (namespace HCRender) - MIT, same project.
+ * Replaces the pdf.js canvas preview without bundling a library, worker or WASM.
+ * Works with HCPdf (src/_shared/pdf-core.js): it reuses the reader's decoded page content,
+ * stream decoders, fonts, work budget, 64 MB per-stream / 256 MB per-document caps and Cancel
+ * hooks, and draws an APPROXIMATE page preview on a 2D canvas. It is not a print engine.
+ *
+ * What is drawn: paths (q/Q/cm, w, dash, rgb/gray/cmyk, m/l/c/v/y/h/re, f/F/f-star/S/s/B/B-star/b/b-star,
+ * W/W-star/n), text (BT/ET, Tf, Tc, Tw, Tz, TL, Ts, Tr, Tm, Td/TD, T-star, Tj/TJ, quotes), Form XObjects
+ * (depth <= 16) and Image XObjects: DCT JPEG via createImageBitmap, 8-bit DeviceRGB /
+ * DeviceGray raw pixels via ImageData. Not drawn (intentionally skipped, never thrown):
+ * shading, patterns, Type3 fonts, exotic colour spaces, soft masks and inline images.
+ *
+ * Preview canvas limits: at most 4096 px per side and 16,777,216 pixels in total; a request is
+ * scaled down to fit. Images over 100 MP are skipped. DCT JPEG dimensions are read from the
+ * JPEG frame header (never trusted from the PDF dictionary alone); native RGBA plus the scaled
+ * target bitmap are reserved against a 128 MB per-page budget before decoding, and the bitmap
+ * cache has one 16 MB byte ceiling. Form XObjects keep an active-reference set per render, so a
+ * repeated active Form or the depth-16 cap adds a "deep-form" notice instead of silently
+ * skipping. Every content token and text glyph is charged to the document budget, and long
+ * work pauses about every 50 ms so the page can repaint and notice Cancel. Unbalances or
+ * damaged operators stop that page's pass only.
+ * Zero network, zero storage, no globals beyond HCRender. Include with:
+ *   /*@include _shared/pdf-render.js* /
+ */
 const HCRender = (function () {
 "use strict";
 const LABEL = "Approximate preview";
@@ -3293,6 +3293,7 @@ out += String.fromCharCode(v & 255);
 else if (c === 41) { depth--; if (depth > 0) out += ")"; }
 else out += String.fromCharCode(c & 255);
 }
+if (this.strict && depth) throw HCPdf.pdfError("parse", "Unterminated content string.");
 this.pos = p;
 return out;
 }
@@ -3306,8 +3307,10 @@ if (p - start > MAX_TOKEN) throw HCPdf.pdfError("budget", HCPdf.MSG_TOKEN_BUDGET
 if ((p & 4095) === 0) this._tick(1);
 const c = s.charCodeAt(p++);
 if (c === 62) break;
+if (this.strict && c !== 62 && !WS[c] && !/[0-9a-fA-F]/.test(String.fromCharCode(c))) throw HCPdf.pdfError("parse", "Invalid hex string.");
 if ((c >= 48 && c <= 57) || (c >= 65 && c <= 70) || (c >= 97 && c <= 102)) hex += s.charAt(p - 1);
 }
+if (this.strict && s.charCodeAt(p - 1) !== 62) throw HCPdf.pdfError("parse", "Unterminated hex string.");
 this.pos = p;
 if ((hex.length & 1) !== 0) hex += "0";
 let out = "";
@@ -3352,9 +3355,11 @@ this.skipWS();
 if (this.pos >= n) break;
 if (s.charCodeAt(this.pos) === 93) { this.pos++; break; }
 const item = this.readValue(level + 1);
+if (this.strict && item.op) throw HCPdf.pdfError("parse", "Invalid array operand.");
 if (item.op) { if (!item.v) { this.pos++; continue; } break; }
 arr.push(item.v);
 }
+if (this.strict && s.charCodeAt(this.pos - 1) !== 93) throw HCPdf.pdfError("parse", "Unterminated array.");
 return { op: false, v: arr };
 }
 const word = this.readWord();
@@ -3364,6 +3369,7 @@ if (word === "false") return { op: false, v: false };
 if (word === "null") return { op: false, v: null };
 if (/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(word)) {
 const num = parseFloat(word);
+if (this.strict && !Number.isFinite(num)) throw HCPdf.pdfError("parse", "Non-finite content number.");
 return { op: false, v: Number.isFinite(num) ? num : 0 };
 }
 return { op: true, v: word };
@@ -3469,7 +3475,7 @@ ctx.save();
 setTransform(ctx, m);
 ctx.globalAlpha = unit(gs.fillAlpha);
 ctx.transform(1, 0, 0, -1, 0, 1);
-try { ctx.drawImage(image, 0, 0, 1, 1); } catch (e) {   }
+ctx.drawImage(image, 0, 0, 1, 1);
 ctx.restore();
 }
 function jpegFrameSize(bytes) {
@@ -3702,12 +3708,12 @@ ctx.lineWidth = isNum(gs.lineWidth) && gs.lineWidth > 0 ? gs.lineWidth : 1;
 if (doFill && !gs.fillSkip) {
 ctx.globalAlpha = unit(gs.fillAlpha);
 ctx.fillStyle = cssColor(gs.fillRGB, 1);
-try { ctx.fillText(clean, 0, 0); } catch (e) {   }
+ctx.fillText(clean, 0, 0);
 }
 if (doStroke && !gs.strokeSkip) {
 ctx.globalAlpha = unit(gs.strokeAlpha);
 ctx.strokeStyle = cssColor(gs.strokeRGB, 1);
-try { ctx.strokeText(clean, 0, 0); } catch (e) {   }
+ctx.strokeText(clean, 0, 0);
 }
 } finally { ctx.restore(); }
 }
@@ -3978,6 +3984,7 @@ if (state.path) state.path = path;
 }
 async function renderPage(doc, pageInfo, canvas, opts) {
 opts = opts || {};
+if (opts.rasterExport) await assertRasterExportSupported(doc, [pageInfo]);
 if (!doc || !pageInfo || typeof doc.readContents !== "function") throw HCPdf.pdfError("parse", "No loaded PDF page to preview.");
 if (!canvas || typeof canvas.getContext !== "function") throw HCPdf.pdfError("parse", "No preview canvas was provided.");
 const ctx = canvas.getContext("2d");
@@ -4022,10 +4029,155 @@ notices.add("damaged-content");
 }
 closeImageCache(state);
 return {
-ok: true, label: LABEL, approximated: true, box: box, rotation: rotation,
+ok: true, label: LABEL, approximated: true, rasterSupported: !!opts.rasterExport && !notices.size, box: box, rotation: rotation,
 displayWidth: disp.width, displayHeight: disp.height, scale: s,
 width: pxW, height: pxH, notices: Array.from(notices)
 };
+}
+async function assertRasterExportSupported(doc, pages) {
+const fail = function (page, feature) {
+throw HCPdf.pdfError("unsupported", "Raster export stopped: Page " + page + ": " + feature +
+". Use Keep text selectable or Max reduction instead. No raster PDF was created.");
+};
+const name = function (v) { return v instanceof HCPdf.PdfName ? v.v : ""; };
+const budget = doc.budget || HCPdf.makeBudget({});
+const counts = {q:0,Q:0,cm:6,w:1,J:1,j:1,M:1,d:2,rg:3,RG:3,g:1,G:1,
+m:2,l:2,c:6,v:4,y:4,h:0,re:4,f:0,F:0,"f*":0,S:0,s:0,B:0,"B*":0,b:0,"b*":0,n:0,
+BT:0,ET:0,Tf:2,Tc:1,Tw:1,Tz:1,TL:1,Ts:1,Tr:1,Td:2,TD:2,Tm:6,"T*":0,Tj:1,TJ:1,"'":1,'"':3,Do:1};
+for (let pi = 0; pi < pages.length; pi++) {
+const pageNo = pi + 1, active = new Set();
+const check = function (ok, feature) { if (!ok) fail(pageNo, feature); };
+const dictionary = async function (raw) {
+const d = await doc.resolve(raw);
+check(d && typeof d === "object" && !Array.isArray(d) && !(d instanceof HCPdf.PdfStream), "unreadable resource dictionary");
+return d;
+};
+const scan = async function (content, res, depth, initialFont) {
+check(depth <= MAX_FORM_DEPTH, "Form XObject depth limit");
+if (res.ColorSpace !== undefined) {
+const spaces = await dictionary(res.ColorSpace);
+check(["DefaultRGB","DefaultGray","DefaultCMYK"].every(k => spaces[k] === undefined), "default colour space overrides");
+}
+const reader = new ContentReader(content, budget, 0), stack = [];
+reader.strict = true;
+let args = [], tokens = 0, inText = false, font = initialFont || null, path = false, closed = false;
+while (reader.pos < content.length) {
+reader.skipWS(); if (reader.pos >= content.length) break;
+check(++tokens <= 2000000, "content token limit");
+budget.tick(1); if (budget.due()) await budget.pause();
+const tok = reader.readValue();
+if (!tok.op) { args.push(tok.v); check(args.length <= 4096, "operand limit"); continue; }
+const op = tok.v, a = args; args = [];
+const labels = {BI:"inline images",sh:"shading",gs:"transparency or graphics states",cs:"special colour spaces or patterns",CS:"special colour spaces or patterns",scn:"patterns",SCN:"patterns",k:"CMYK colour conversion",K:"CMYK colour conversion",W:"clipping paths", "W*":"clipping paths"};
+check(Object.prototype.hasOwnProperty.call(counts, op), labels[op] || "unknown or unsupported operator " + op);
+check(a.length === counts[op], "damaged operands for " + op);
+if (!["Tf","Tj","TJ","'",'"',"Do","d"].includes(op)) check(a.every(isNum), "non-numeric operands for " + op);
+if (["q","Q"].includes(op)) check(!path, "graphics state inside an unfinished path");
+if (op === "q") { check(stack.length < MAX_GS_DEPTH, "graphics state depth limit"); stack.push(font); }
+if (op === "Q") { check(stack.length > 0, "unbalanced graphics state"); font = stack.pop(); }
+if (op === "w") check(a[0] > 0 && a[0] <= 10000, "hairline or excessive stroke width");
+if (op === "M") check(a[0] > 0 && a[0] <= 100, "miter limit");
+if (op === "J" || op === "j") check([0,1,2].includes(a[0]), "invalid line style");
+if (op === "d") check(Array.isArray(a[0]) && a[0].length <= 64 && a[0].every(v => isNum(v) && v >= 0) && a[1] === 0 && (!a[0].length || a[0].some(v => v > 0)), "dash limits or unsupported dash phase");
+if (op === "Tz") check(a[0] > 0 && a[0] <= 100000, "text scale limit");
+if (op === "Tr") check(a[0] === 0 || a[0] === 3, "text stroke or clipping rendering mode");
+if (["l","c","v","y","h"].includes(op)) check(path, "path segment without a current path");
+if (op === "v") check(!closed, "curve after a closed subpath");
+if (["m","l","c","v","y","h","re"].includes(op)) { path = true; closed = op === "h"; }
+if (["f","F","f*","S","s","B","B*","b","b*","n"].includes(op)) path = false;
+if (op === "cm" || op === "Do") check(!path, "transform or XObject inside an unfinished path");
+if (op === "BT") { check(!inText, "nested text object"); inText = true; }
+if (op === "ET") { check(inText, "unbalanced text object"); inText = false; }
+if (op === "Tf") {
+const fonts = await dictionary(res.Font), fd = await dictionary(fonts[name(a[0])]);
+const base = name(await doc.resolve(fd.BaseFont));
+check(name(await doc.resolve(fd.Subtype)) === "Type1" && /^(Helvetica(-Bold|-Oblique|-BoldOblique)?|Courier(-Bold|-Oblique|-BoldOblique)?|Times-(Roman|Bold|Italic|BoldItalic))$/.test(base), "unsupported fonts (Type3, composite or custom font outlines)");
+check(fd.ToUnicode === undefined && fd.FontDescriptor === undefined, "custom font outlines or Unicode mapping");
+const enc = name(await doc.resolve(fd.Encoding));
+check(!fd.Encoding || ["WinAnsiEncoding","StandardEncoding","MacRomanEncoding"].includes(enc), "unsupported font encoding");
+check(isNum(a[1]) && a[1] > 0 && a[1] <= 100000, "font size limit");
+font = await doc.getFont(fonts, name(a[0]));
+}
+if (["Tj","TJ","'",'"'].includes(op)) {
+check(inText && font, "text without supported font");
+const values = op === "TJ" ? a[0] : [a[a.length - 1]];
+check(Array.isArray(values), "invalid text array");
+if (op === '"') check(isNum(a[0]) && isNum(a[1]), "invalid text spacing");
+for (const value of values) {
+if (op === "TJ" && isNum(value)) continue;
+check(typeof value === "string", "invalid text string");
+for (let j = 0; j < value.length; j++) {
+budget.tick(1); if (budget.due()) await budget.pause();
+const code = value.charCodeAt(j), ch = font.enc && font.enc[code];
+check(code >= 32 && code <= 126 && ch === value[j] && isNum(font.widthOf(code)) && font.widthOf(code) > 0, "fonts without supported glyphs or explicit widths/metrics");
+}
+}
+}
+if (op === "Do") {
+const xobjects = await dictionary(res.XObject), xo = await doc.resolve(xobjects[name(a[0])]);
+check(xo instanceof HCPdf.PdfStream, "missing or unsupported XObject");
+const d = xo.dict, sub = name(await doc.resolve(d.Subtype));
+if (sub === "Form") {
+check(!active.has(xo) && depth < MAX_FORM_DEPTH, "Form XObject cycle or depth limit");
+check(d.Group === undefined && d.OC === undefined && d.Ref === undefined, "Form XObject transparency groups or optional content");
+const bb = await doc.resolve(d.BBox), matrix = await doc.resolve(d.Matrix);
+check(Array.isArray(bb) && bb.length === 4 && bb.every(isNum) && bb[2] > bb[0] && bb[3] > bb[1], "invalid Form XObject bounds");
+check(matrix === undefined || (Array.isArray(matrix) && matrix.length === 6 && matrix.every(isNum)), "invalid Form XObject matrix");
+active.add(xo);
+await scan(HCPdf.bytesToLatin1(await doc.decodeStream(xo)), d.Resources === undefined ? res : await dictionary(d.Resources), depth + 1, font);
+active.delete(xo);
+} else {
+check(sub === "Image", "unsupported XObject subtype");
+check(["Mask","SMask","ImageMask","Decode","DecodeParms","DP","OC","Alternates","SMaskInData"].every(k => d[k] === undefined), "unsupported image masks, decode transforms or parameters");
+const w = await doc.resolve(d.Width), h = await doc.resolve(d.Height), cs = name(await doc.resolve(d.ColorSpace));
+check(Number.isInteger(w) && Number.isInteger(h) && w > 0 && h > 0 && w*h <= MAX_IMAGE_PIXELS, "image size limit");
+check(["DeviceRGB","DeviceGray"].includes(cs) && await doc.resolve(d.BitsPerComponent) === 8, "unsupported image colour spaces or bit depth");
+let filters = await doc.resolve(d.Filter); filters = filters === undefined ? [] : Array.isArray(filters) ? filters : [filters];
+const filter = filters.length ? name(await doc.resolve(filters[0])) : "";
+check(filters.length <= 1, "unsupported image encoding chain");
+if (/^(DCTDecode|DCT)$/.test(filter)) {
+const frame = jpegFrameSize(xo.raw);
+check(frame && frame.width === w && frame.height === h, "JPEG dimensions or decode limit");
+let pos = 2, components = 0;
+while (pos + 3 < xo.raw.length) {
+while (xo.raw[pos] === 255) pos++;
+const marker = xo.raw[pos++], len = (xo.raw[pos] << 8) | xo.raw[pos+1];
+if (marker >= 0xc0 && marker <= 0xcf && ![0xc4,0xc8,0xcc].includes(marker)) { components = xo.raw[pos+7]; break; }
+if (len < 2) break; pos += len;
+}
+check(components === (cs === "DeviceRGB" ? 3 : 1) && w*h*4 + 32*1024*1024 <= MAX_IMAGE_DECODE_BYTES, "JPEG colour components or decode budget");
+check(typeof createImageBitmap === "function", "JPEG browser decoder unavailable");
+const bitmap = await createImageBitmap(new Blob([xo.raw], {type:"image/jpeg"})); bitmap.close();
+} else {
+check(!filter || /^(FlateDecode|Fl|ASCIIHexDecode|AHx|ASCII85Decode|A85|RunLengthDecode|RL)$/.test(filter), "unsupported image encoding");
+check(w <= 16384 && h <= 16384 && w*h <= MAX_RAW_PREVIEW_PIXELS, "raw image size/decode limit");
+const data = await doc.decodeStream(xo);
+check(data.length === w*h*(cs === "DeviceRGB" ? 3 : 1), "damaged image sample data");
+}
+}
+}
+}
+check(!args.length && !stack.length && !inText && !path, "unfinished or damaged page content");
+};
+try {
+const d = pages[pi].dict || {}, inherited = pages[pi].inherited || {};
+check(d.Group === undefined, "transparency groups");
+const annots = await doc.resolve(d.Annots);
+check(annots === undefined || (Array.isArray(annots) && !annots.length), "annotations and their appearances");
+check(d.UserUnit === undefined && d.OC === undefined && d.PresSteps === undefined, "custom page units or optional content");
+const rotation = await doc.resolve(d.Rotate === undefined ? inherited.Rotate : d.Rotate);
+check(rotation === undefined || (isNum(rotation) && rotation % 90 === 0 && (d.Rotate !== undefined || rotation === 0)), "unsupported page rotation");
+check(d.CropBox !== undefined || inherited.CropBox === undefined, "inherited crop box unsupported by renderer");
+const box = await doc.resolve(d.CropBox === undefined ? (d.MediaBox === undefined ? inherited.MediaBox : d.MediaBox) : d.CropBox);
+check(Array.isArray(box) && box.length === 4 && box.every(isNum) && box[2] > box[0] && box[3] > box[1] && box[2]-box[0] <= 1e6 && box[3]-box[1] <= 1e6, "invalid page bounds");
+const raw = d.Resources === undefined ? inherited.Resources : d.Resources;
+await scan(await doc.readContents(d.Contents), raw === undefined ? {} : await dictionary(raw), 0, null);
+} catch (e) {
+if (e.code === "budget") throw HCPdf.pdfError("budget", "Raster export stopped: Page " + pageNo + ": decode or work limit exceeded. " + e.message + " No raster PDF was created.");
+if (HCPdf.isHardStop(e) || (e.message && e.message.startsWith("Raster export stopped:"))) throw e;
+fail(pageNo, "unreadable content, resources or image decode");
+}
+}
 }
 async function renderPageNumber(doc, pageNumber, canvas, opts) {
 const pages = await doc.getPages();
@@ -4037,7 +4189,8 @@ return {
 LABEL: LABEL, MAX_SIDE: MAX_SIDE, MAX_PIXELS: MAX_PIXELS, MAX_IMAGE_PIXELS: MAX_IMAGE_PIXELS, MAX_FORM_DEPTH: MAX_FORM_DEPTH,
 normRotation: normRotation, fitScale: fitScale, displaySize: displaySize,
 getPageBox: getPageBox, getPageRotation: getPageRotation,
-renderPage: renderPage, renderPageNumber: renderPageNumber
+renderPage: renderPage, renderPageNumber: renderPageNumber,
+assertRasterExportSupported: assertRasterExportSupported
 };
 })();
 var MODEL_ID = "tesseract-eng-fast-v1";
@@ -4235,6 +4388,35 @@ out.push(lineText.replace(/\s+/g, " ").trim());
 }
 return out.join("\n").replace(/\n{3,}/g, "\n\n").trim();
 }
+async function pdfImageWarning(doc, page) {
+var seen = new Set(), count = 0;
+async function scan(content, raw, depth) {
+if (depth > 16 || ++count > 5000) throw new Error("resource limit");
+if (/(^|\s)BI(?=\s|$)/.test(content)) return true;
+var resources = await doc.resolve(raw);
+var objects = resources && await doc.resolve(resources.XObject);
+for (var key of Object.keys(objects || {})) {
+if (++count > 5000) throw new Error("resource limit");
+var xo = await doc.resolve(objects[key]);
+if (!xo || !xo.dict) continue;
+var subtype = await doc.resolve(xo.dict.Subtype);
+if (subtype && subtype.v === "Image") return true;
+if (subtype && subtype.v === "Form" && !seen.has(xo)) {
+seen.add(xo);
+if (await scan(HCPdf.bytesToLatin1(await doc.decodeStream(xo)), xo.dict.Resources === undefined ? resources : xo.dict.Resources, depth + 1)) return true;
+}
+}
+return false;
+}
+try {
+var inherited = page.inherited || {};
+var images = await scan(await doc.readContents(page.dict.Contents), page.dict.Resources === undefined ? inherited.Resources : page.dict.Resources, 0);
+return images ? "Partial page: this text layer excludes image content, which may contain scanned text. Choose OCR all selected pages to read images too." : "";
+} catch (error) {
+if (HCPdf.isHardStop(error)) throw error;
+return "Partial page: image coverage could not be checked. Choose OCR all selected pages and review the original.";
+}
+}
 function friendlyPdfError(error) {
 var code = error && error.code;
 if (code === "encrypted") return MSG.PDF_ENCRYPTED;
@@ -4380,6 +4562,7 @@ fileInput: document.getElementById("fileInput"),
 fileMeta: document.getElementById("fileMeta"),
 langSelect: document.getElementById("langSelect"),
 pdfRange: document.getElementById("pdfRange"),
+pdfMode: document.getElementById("pdfMode"),
 viewPlaceholder: document.getElementById("viewPlaceholder"),
 previewCanvas: document.getElementById("previewCanvas"),
 imageMeta: document.getElementById("imageMeta"),
@@ -4440,6 +4623,7 @@ E.runBtn.disabled = state.ocrBusy || state.loading || state.modelLoading;
 E.cancelOcrBtn.hidden = !state.ocrBusy;
 E.langSelect.disabled = state.ocrBusy || state.modelLoading;
 E.pdfRange.disabled = state.ocrBusy;
+E.pdfMode.disabled = state.ocrBusy;
 E.chooseBtn.disabled = state.ocrBusy || state.loading;
 E.sampleBtn.disabled = state.ocrBusy || state.loading;
 }
@@ -4717,7 +4901,7 @@ title.className = "result-title";
 title.textContent = typeof r.label === "string" && r.label ? r.label : "Result " + (idx + 1);
 var badge = document.createElement("span");
 badge.className = "result-badge";
-badge.textContent = (r.method || "OCR") + (String(r.text || "").trim() ? "" : " \u00b7 no text found");
+badge.textContent = (r.method || "OCR") + (String(r.text || "").trim() ? "" : " \u00b7 no text found") + (r.warning ? " - " + r.warning : "");
 head.appendChild(title);
 head.appendChild(badge);
 var ta = document.createElement("textarea");
@@ -4820,6 +5004,7 @@ var text = "";
 var method = "PDF text layer";
 var conf = null;
 var haveLayer = false;
+var warning = "";
 try {
 var ext = await doc.extractPage(pages[pageNo - 1], pageNo);
 if (job.token !== state.ocrSeq) return;
@@ -4828,17 +5013,20 @@ if (text.replace(/\s+/g, "").length >= TEXT_LAYER_MIN_CHARS) haveLayer = true;
 } catch (error) {
 if (error && (error.code === "cancelled" || error.code === "budget" || error.code === "unsupported")) throw error;
 }
-if (!haveLayer) {
+if (haveLayer && E.pdfMode.value !== "all") warning = await pdfImageWarning(doc, pages[pageNo - 1]);
+if (!haveLayer || E.pdfMode.value === "all") {
 method = "OCR";
-setStatus("No text layer on " + item.name + " page " + pageNo + ". Rendering the page and reading it with OCR...", "");
+setStatus("Rendering " + item.name + " page " + pageNo + " and reading it with OCR...", "");
 var canvas = document.createElement("canvas");
-await HCRender.renderPage(doc, pages[pageNo - 1], canvas, {
+var rendered = await HCRender.renderPage(doc, pages[pageNo - 1], canvas, {
 scale: PDF_RENDER_SCALE,
 background: "#ffffff",
 isCancelled: function () { return job.token !== state.ocrSeq; },
 maxSide: PDF_RENDER_MAX_SIDE,
 maxPixels: PDF_RENDER_MAX_PIXELS
 });
+warning = "Review against the original: OCR uses an approximate PDF preview and can miss text.";
+if (rendered.notices && rendered.notices.length) warning = "Partial page: PDF preview omitted or approximated content (" + rendered.notices.join(", ") + "). OCR may miss text; review the original.";
 if (job.token !== state.ocrSeq) return;
 drawPreviewSource(canvas, canvas.width, canvas.height);
 var prepared = await prepareOcrSource(canvas, canvas.width, canvas.height);
@@ -4850,7 +5038,7 @@ if (job.token !== state.ocrSeq) return;
 text = outputText(res);
 conf = res && res.confidence;
 }
-addResult({ sourceName: item.name, label: item.name + " - page " + pageNo, kind: "pdf", pageNo: pageNo, method: method, text: text, confidence: conf });
+addResult({ sourceName: item.name, label: item.name + " - page " + pageNo, kind: "pdf", pageNo: pageNo, method: method, text: text, confidence: conf, warning: warning });
 if (doc.budget && typeof doc.budget.due === "function" && doc.budget.due()) await doc.budget.pause();
 }
 }
@@ -4896,8 +5084,10 @@ for (var q = 0; q < state.results.length; q++) if (String(state.results[q].text 
 if (!anyText) {
 setStatus(MSG.EMPTY_RESULT, "warn");
 } else {
+var warnings = state.results.filter(function (r) { return !!r.warning; }).length;
 var tail = job.errors.length ? " Skipped: " + job.errors.join(" ") : "";
-setStatus(MSG.DONE + elapsed + " ms (" + state.results.length + (state.results.length === 1 ? " result" : " results") + ")." + tail, job.errors.length ? "warn" : "success");
+if (warnings) tail += " Review " + warnings + " page warning(s) below; some content may be missing.";
+setStatus(MSG.DONE + elapsed + " ms (" + state.results.length + (state.results.length === 1 ? " result" : " results") + ")." + tail, job.errors.length || warnings ? "warn" : "success");
 }
 } catch (error) {
 if (job.token !== state.ocrSeq) return;

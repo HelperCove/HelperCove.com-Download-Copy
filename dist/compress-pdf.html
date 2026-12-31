@@ -25,26 +25,26 @@ Audit Receipt:
   Security:  <model>  <date>  <verdict>  rounds n
   QA:        <model>  <date>  <verdict>  Big5 PASS  Fallback n/a
   Fix rounds: n    Final sign-off: <model> <date>
-SHA-256 (dist):   8e8ae6395021f7ae5dfb02ab43eb1efbe0b613895c2eb68cba5e07d7ffc4819d
+SHA-256 (dist):   25deb3b145b8a1b60a1bd1d4d0944bbef0e040e7ee110dc57d76bbd38896ea97
 /* ===== ZONE 1 END ===== */
 ================================================================================
 -->
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Compress PDF to a Target Size (50 KB, 100 KB, 200 KB, 500 KB, 1 MB) — HelperCove v2 (Private, Offline)</title><meta name="description" content="Shrink a PDF under a target size such as 200 KB, 500 KB or 1 MB in your browser. Embedded photos are recompressed, text stays selectable, or rasterise the pages for a much smaller file. The file never leaves your device."><script type="application/ld+json">
-{
-"@context": "https://schema.org",
-"@type": "FAQPage",
-"mainEntity": [
-{ "@type": "Question", "name": "How does this tool hit an exact KB limit for a PDF?", "acceptedAnswer": { "@type": "Answer", "text": "It converts your target to bytes using 1 KB = 1,024 bytes, then re-encodes the PDF's embedded photos as JPEG. It runs a bounded binary search over JPEG quality at each of a fixed list of resolution passes and stops at the first result at or under the limit. The exact byte count is shown so you can check it against the portal rule. JPG, PNG, and WebP image files use the same presets: they are redrawn at a smaller size if needed and re-encoded as JPG or WebP, and the original is offered if it is smaller." } },
-{ "@type": "Question", "name": "What is the difference between Keep text selectable and Max reduction?", "acceptedAnswer": { "@type": "Answer", "text": "Both modes keep text, fonts, vectors and page layout untouched. Keep text selectable starts with larger image resolutions and higher JPEG quality. Max reduction starts at lower resolutions and lower quality to reach smaller targets. If neither reaches the target after its fixed passes, the smallest result is shown so you can still download it." } },
-{ "@type": "Question", "name": "What does Rasterise pages (max reduction) do?", "acceptedAnswer": { "@type": "Answer", "text": "Raster mode draws each page with a built-in approximate renderer and saves the pages as JPEG pictures in a new PDF. That reaches much smaller sizes on text-heavy PDFs, up to 20 pages at a time. Text stops being selectable or searchable, links, form fields and bookmarks are not kept, and the original metadata is not copied. The page preview shows the result before you download." } },
-{ "@type": "Question", "name": "Why can't my PDF reach a very small target?", "acceptedAnswer": { "@type": "Answer", "text": "In the default modes only the embedded photos are recompressed. Text, fonts and vector graphics are never turned into images, so a PDF whose size comes mainly from text, embedded fonts or unsupported images has a floor. Images with transparency masks, stencil masks, CMYK or other unusual colour spaces, or unsupported compression are left as they are and listed in the report. Three-channel ICC RGB photos are handled like ordinary RGB photos. If you do not need selectable text, choose Rasterise pages: it turns the pages into pictures and can reach much smaller sizes, up to 20 pages at a time." } },
-{ "@type": "Question", "name": "Are my files uploaded to a server?", "acceptedAnswer": { "@type": "Answer", "text": "No. The PDF is read and rewritten inside this page. Nothing is sent anywhere, and the page's security policy blocks every network connection." } },
-{ "@type": "Question", "name": "Which PDFs work best, and what is skipped?", "acceptedAnswer": { "@type": "Answer", "text": "PDFs with JPEG photos or plain RGB/grayscale Flate images get the most savings. Photos already stored as JPEG are decoded, resized and re-encoded. Images with a soft mask, a stencil mask, a custom Decode array, CMYK or other unusual colour spaces, bit depths other than 8, or unknown filters are skipped and counted in the report. The original picture is kept whenever the new JPEG is not smaller. Mask streams are never rewritten as photos." } },
-{ "@type": "Question", "name": "What DPI and JPEG quality keep scans readable?", "acceptedAnswer": { "@type": "Answer", "text": "For IDs, receipts and portal forms, about 150 to 200 DPI is often enough to read the main text, while small print may need 200 to 300 DPI. The tool estimates an image's resolution as if it spans a US Letter page, so check the report and the output before uploading an important file. If the result looks soft, raise the target slightly." } },
-{ "@type": "Question", "name": "Is this tool free to use?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. It is free with no monthly fee, no account, no ads in the workspace and no upload. Everything runs in your browser." } }
-]
-}
-</script><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Compress PDF to a Target Size (50 KB, 100 KB, 200 KB, 500 KB, 1 MB) — HelperCove v2 (Private, Offline)</title><meta name="description" content="Shrink a PDF under a target size such as 200 KB, 500 KB or 1 MB in your browser. Embedded photos are recompressed and text stays selectable. Raster export works for simple PDFs and stops for content the renderer cannot keep. The file never leaves your device."><script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "How does this tool hit an exact KB limit for a PDF?", "acceptedAnswer": { "@type": "Answer", "text": "It converts your target to bytes using 1 KB = 1,024 bytes, then re-encodes the PDF's embedded photos as JPEG. It runs a bounded binary search over JPEG quality at each of a fixed list of resolution passes and stops at the first result at or under the limit. The exact byte count is shown so you can check it against the portal rule. JPG, PNG, and WebP image files use the same presets: they are redrawn at a smaller size if needed and re-encoded as JPG or WebP, and the original is offered if it is smaller." } },
+      { "@type": "Question", "name": "What is the difference between Keep text selectable and Max reduction?", "acceptedAnswer": { "@type": "Answer", "text": "Both modes keep text, fonts, vectors and page layout untouched. Keep text selectable starts with larger image resolutions and higher JPEG quality. Max reduction starts at lower resolutions and lower quality to reach smaller targets. If neither reaches the target after its fixed passes, the smallest result is shown so you can still download it." } },
+      { "@type": "Question", "name": "What does Rasterise pages (max reduction) do?", "acceptedAnswer": { "@type": "Answer", "text": "Raster export turns simple PDFs into page pictures. It stops with a named warning for content the renderer cannot keep, such as shading, patterns, unsupported fonts or images, transparency and annotations. Text becomes images. Use Keep text selectable or Max reduction for unsupported PDFs." } },
+      { "@type": "Question", "name": "Why can't my PDF reach a very small target?", "acceptedAnswer": { "@type": "Answer", "text": "In the default modes only the embedded photos are recompressed. Text, fonts and vector graphics are never turned into images, so a PDF whose size comes mainly from text, embedded fonts or unsupported images has a floor. Images with transparency masks, stencil masks, CMYK or other unusual colour spaces, or unsupported compression are left as they are and listed in the report. Three-channel ICC RGB photos are handled like ordinary RGB photos. If you do not need selectable text, choose Rasterise pages: it turns the pages into pictures and can reach much smaller sizes, up to 20 pages at a time." } },
+      { "@type": "Question", "name": "Are my files uploaded to a server?", "acceptedAnswer": { "@type": "Answer", "text": "No. The PDF is read and rewritten inside this page. Nothing is sent anywhere, and the page's security policy blocks every network connection." } },
+      { "@type": "Question", "name": "Which PDFs work best, and what is skipped?", "acceptedAnswer": { "@type": "Answer", "text": "PDFs with JPEG photos or plain RGB/grayscale Flate images get the most savings. Photos already stored as JPEG are decoded, resized and re-encoded. Images with a soft mask, a stencil mask, a custom Decode array, CMYK or other unusual colour spaces, bit depths other than 8, or unknown filters are skipped and counted in the report. The original picture is kept whenever the new JPEG is not smaller. Mask streams are never rewritten as photos." } },
+      { "@type": "Question", "name": "What DPI and JPEG quality keep scans readable?", "acceptedAnswer": { "@type": "Answer", "text": "For IDs, receipts and portal forms, about 150 to 200 DPI is often enough to read the main text, while small print may need 200 to 300 DPI. The tool estimates an image's resolution as if it spans a US Letter page, so check the report and the output before uploading an important file. If the result looks soft, raise the target slightly." } },
+      { "@type": "Question", "name": "Is this tool free to use?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. It is free with no monthly fee, no account, no ads in the workspace and no upload. Everything runs in your browser." } }
+    ]
+  }
+  </script><style>
 /* ===== ZONE 2 START: CSS ===== */
 /* Signs shared CSS (design B), identical on every v2 page. Source: todo/signs-1.md. */
 :root{color-scheme:light;--bg:#ffffff;--ink:#111111;--muted:#404040;--line:#111111;--link:#0849b8;--accent:#111111;--on-accent:#ffffff;--focus:#0849b8;--logo-wave:#ffffff;--ok:#0d6330;--err:#a8201a;--warn:#9c3d00;--c-pdf:#a8201a;--on-pdf:#ffffff;--c-img:#0849b8;--on-img:#ffffff;--c-av:#0d6330;--on-av:#ffffff;--c-text:#1f1f1f;--on-text:#ffffff;--c-money:#ffc21a;--on-money:#000000;--c-work:#9c3d00;--on-work:#ffffff;--c-home:#005d66;--on-home:#ffffff}
@@ -204,19 +204,19 @@ details>p{margin:0;padding:0 .9rem .9rem;max-width:68ch}
 .preview-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .preview-nav span{font-size:.88rem;color:var(--muted);font-variant-numeric:tabular-nums}
 /* ===== ZONE 2 END ===== */
-</style></head><body class="tool hue-pdf"><a class="skip" href="#main">Skip to content</a><header class="head"><div class="wrap"><a class="brand" href="index.html"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" rx="7" fill="currentColor"></rect><path d="M7 21c3-8 7-8 9-2s6 6 9-3" fill="none" stroke="var(--logo-wave)" stroke-width="3" stroke-linecap="round"></path></svg><span>HelperCove</span></a><nav aria-label="Site" data-web-only><a href="index.html">All tools</a></nav><button type="button" id="themeBtn" aria-label="Switch to dark theme"><span id="themeLabel">Dark</span></button></div></header><main id="main" tabindex="-1"><div class="band"><div class="wrap"><p><a href="index.html#pdf">PDF and documents</a></p><h1>Compress PDF to a Target Size</h1><p class="trust">Runs right in your browser—your files and browsing stay private, with zero tracking.</p><p>Shrink a PDF, JPG, PNG, or WebP under a limit such as 200 KB, 500 KB or 1 MB. Embedded photos are recompressed and PDF text stays selectable. Everything runs on your device. Default modes keep text, fonts and vector drawings as text; a separate raster mode can turn pages into pictures when you need a much smaller file and do not need selectable text.</p></div></div><div class="wrap"><p class="save-row" data-web-only><a class="pill" href="compress-pdf.html" download="helpercove-compress-pdf.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>Save offline copy</a></p><p class="note boundary">Tip: For very large files, a desktop browser with more memory handles them best.</p><section class="controls" id="toolCard" aria-labelledby="toolHeading"><h2 id="toolHeading" class="sr">Compress PDF workspace</h2><div class="drop-zone" id="dropZone"><p class="note drop-trust">Drop your file here. It stays right on your device and is never uploaded anywhere.</p><label class="file-label" for="pdfInput">Drop a PDF or image here, or choose a file</label><input type="file" class="file-input" id="pdfInput" accept="application/pdf,.pdf,image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"><p class="drop-hint" id="dropHint">PDF, JPG, PNG, or WebP, up to 200 MB. Files never leave your device.</p></div><div class="loaded-bar" id="singleBar" hidden><span class="loaded-name" id="singleName"></span><button type="button" class="btn-small" id="changeBtn">Change file</button><button type="button" class="btn-small" id="removeBtn">Remove</button></div><div class="target-block"><span class="field-label" id="presetLabel">Target size</span><div class="chips" id="presetRow" role="group" aria-labelledby="presetLabel"><button type="button" class="preset" data-kb="50" aria-pressed="false">50 KB</button><button type="button" class="preset" data-kb="100" aria-pressed="false">100 KB</button><button type="button" class="preset" data-kb="200" aria-pressed="true">200 KB</button><button type="button" class="preset" data-kb="500" aria-pressed="false">500 KB</button><button type="button" class="preset" data-kb="1024" aria-pressed="false">1 MB</button><button type="button" class="preset" data-kb="custom" aria-pressed="false">Custom</button></div><div class="target-row"><label class="sr" for="targetValue">Custom target size</label><input type="text" id="targetValue" value="200" inputmode="decimal" autocomplete="off" aria-describedby="targetNote"><label class="sr" for="targetUnit">Unit</label><select id="targetUnit"><option value="KB" selected>KB</option><option value="MB">MB</option></select></div><p class="empty-hint" id="targetNote">Uses 1 KB = 1,024 bytes and 1 MB = 1,024 KB. Pick a preset or type your own target.</p></div><div class="options-row compact" id="pdfModeRow"><label class="field-label" for="pdfMode">PDF mode</label><select id="pdfMode"><option value="smart" selected>Keep text selectable (default)</option><option value="strong">Max reduction (smaller images, lower quality)</option><option value="raster">Rasterise pages (max reduction, text becomes images)</option></select></div><p class="notice warn-box raster-warn" id="rasterWarn" hidden>Raster mode turns every page into a JPEG picture. Text stops being selectable or searchable, and links, form fields and bookmarks are not kept. Use it only when a small file matters more than selectable text.</p><div class="options-row compact" id="imageFormatRow" hidden><label class="field-label" for="imageFormat">Image output</label><select id="imageFormat"><option value="image/jpeg" selected>JPG (fills transparent pixels with white)</option><option value="image/webp">WebP (keeps transparency)</option></select></div><div class="actions"><button type="button" class="btn-main" id="compressBtn" disabled>Compress PDF</button><button type="button" id="resetBtn">Reset</button></div><div class="status-line" id="status" role="status" aria-live="polite">Choose a PDF or an image, pick a target size, then press Compress. Nothing is uploaded.</div><div class="progress-row" id="progressRow" hidden><progress id="progress" max="100" value="0" aria-label="Compression progress"></progress><span id="progressText">0%</span><button type="button" class="btn-small" id="cancelBtn">Cancel</button></div><div class="notice error-box" id="errorBox" role="alert" hidden></div><div class="notice warn-box" id="warnBox" hidden></div><section class="preview-box" id="previewBox" hidden aria-labelledby="previewHeading"><h3 id="previewHeading">Page preview</h3><canvas id="previewCanvas" aria-label="PDF page preview"></canvas><div class="preview-nav"><button type="button" class="btn-small" id="previewPrev">Previous</button><span id="previewLabel" role="status" aria-live="polite"></span><button type="button" class="btn-small" id="previewNext">Next</button></div><p class="empty-hint" id="previewNote">Approximate preview of the original page. Raster mode replaces pages with pictures like this one.</p></section><section class="result-card" id="resultCard" hidden aria-labelledby="resultHeading"><h3 id="resultHeading">Result</h3><div class="size-row"><div class="size-box"><span class="size-label">Original</span><span class="size-value" id="origSize">—</span></div><span class="size-arrow" aria-hidden="true">&rarr;</span><div class="size-box"><span class="size-label">Final</span><span class="size-value" id="finalSize">—</span></div><span class="limit-badge" id="limitBadge"><span id="limitText">—</span></span></div><p class="exact-bytes" id="exactBytes"></p><div class="notice warn-box" id="overAlert" hidden></div><p class="method-note" id="methodNote"></p><p class="saved-line" id="savedLine"></p><p class="empty-hint" id="securityNote">Note: compression does not clean security. Any PDF actions and links are preserved, or kept unchanged when the original is offered.</p><div class="actions"><button type="button" class="btn-main" id="downloadBtn" disabled><span id="downloadLabel">Download</span></button></div><p class="empty-hint" id="downloadStatus" role="status" aria-live="polite"></p><div id="reportWrap" hidden><h4 class="report-head">Per-image report</h4><p class="empty-hint" id="imageCountLine"></p><div class="table-scroll"><table class="report-table"><caption class="sr">Every embedded image found in the PDF and what the compressor did with it</caption><thead><tr><th scope="col">Image</th><th scope="col">Page(s)</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Status</th></tr></thead><tbody id="reportBody"></tbody></table></div><p class="empty-hint" id="skippedText" hidden></p></div></section><p class="privacy-note"><strong>Local only.</strong> The PDF reader, the JPEG re-encoder, and the PDF writer all live in this page. No file, image, or target leaves your device.</p></section><div class="keep" data-web-only><div><h2>Keep a copy</h2><p>One file. Works without internet.</p></div><div class="get"><a class="pill" href="compress-pdf.html" download="helpercove-compress-pdf.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>Download this tool</a><a class="inspect" href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/src/compress-pdf.html" rel="noopener noreferrer">Inspect Annotated Source</a></div></div><p class="note fun-fact">Fun fact: Once this page loads, you can even turn off your Wi-Fi—the tool will keep working right on your device.</p><p class="support-note" data-web-only>Glad we could help. HelperCove is free and ad-free—if it saved you some time today, you can <a href="sponsors.html">chip in to help keep the lights on</a>.</p><section class="prose" aria-label="Compress PDF guide"><h2>How to compress a PDF under an exact KB limit</h2><p>Portals often reject a file for being a few kilobytes too large. This tool converges on a target size in your browser, shows the exact byte count, and keeps your file on your device.</p><ol class="steps"><li><strong>Drop a PDF or image.</strong> Choose a PDF, JPG, PNG, or WebP up to 200 MB, or drag one onto the box. Images can be saved as JPG or WebP.</li><li><strong>Pick a target.</strong> Use 50 KB, 100 KB, 200 KB, 500 KB, or 1 MB, or enter a custom value in KB or MB. The tool uses 1 KB = 1,024 bytes.</li><li><strong>Choose a mode.</strong> Keep text selectable for the best quality; Max reduction starts with smaller images if you need a lower size. Rasterise pages draws each page as a JPEG picture for the smallest size (text stops being selectable; up to 20 pages).</li><li><strong>Check the preview, compare and download.</strong> The page preview shows the original page (or the rasterised page pictures after a raster run). Then read the before and after sizes, the exact byte count against the limit, and the per-image report, and download.</li></ol><h2>How the exact-size search works</h2><p>The tool reads the PDF, finds its embedded images, and rewrites the file with a compact cross-reference stream and compressed object streams. Each JPEG photo is decoded with the browser's built-in image decoder, redrawn at a smaller size for the current resolution pass, and re-encoded as JPEG at a test quality. Plain RGB or 8-bit grayscale images stored with Flate compression or no compression are converted to JPEG the same way. For each resolution pass the tool tests the top quality first, then runs a bounded binary search over JPEG quality (at most 8 steps) to find the highest quality that still fits the target. If even the lowest quality does not fit, it moves to the next, lower resolution pass, up to five passes.</p><p>Every loop has a fixed limit. If the target is impossible within those limits, the tool stops and shows the smallest size it reached, so it never loops forever. You can still inspect and download that smallest result, or raise the limit and try again. The output is never allowed to be larger than your original file: if recompression cannot beat the original, the original is offered unchanged and the method note says &ldquo;Original unchanged. Metadata retained&rdquo;.</p><p>For a JPG, PNG, or WebP image file, the same target presets drive a bounded search: the image is redrawn at a scale of up to 100% (shrinking by 0.8 per pass, never below a 300 px short side), encoded as JPG or WebP, and searched from quality 0.92 down to 0.10 in at most 8 steps per pass, with at most 5 passes. JPG fills transparent pixels with white; WebP keeps transparency.</p><h2>What is kept and what is skipped</h2><ul><li><strong>Kept:</strong> all text, fonts, vector graphics, links, page order, page sizes and rotations, form fields. Text stays selectable and sharp.</li><li><strong>Recompressed:</strong> JPEG photos (RGB, including 3-channel ICC-based RGB profiles) and plain 8-bit RGB or grayscale images stored raw or with Flate (1-channel ICC gray profiles included). Soft-mask and mask streams are never touched. An image is replaced only when the new JPEG is smaller than what was there, and the JPEG frame size is checked against the PDF dictionary before decoding.</li><li><strong>Skipped and counted:</strong> images with a soft mask (/SMask) or stencil/colour-key mask, stencil image masks, mask streams, CMYK or other unusual colour spaces, bit depths other than 8, custom Decode arrays, unexpected filter chains, or images whose JPEG frame does not match the PDF dictionary. Skipped images stay exactly as they were.</li><li><strong>Raster mode (optional):</strong> in Keep text selectable and Max reduction, pages are never rasterised, so a PDF made only of text and fonts has very little to recompress there. Rasterise pages draws each page with a built-in approximate renderer (up to 20 pages) and writes the pages as JPEG pictures in a new PDF, which can reach much smaller sizes. In raster mode text is no longer selectable or searchable; links, form fields and bookmarks are not kept; the original metadata and XMP are not copied; and shading, patterns and rare fonts may be skipped by the renderer.</li><li><strong>Not done:</strong> compression keeps any PDF actions and links in the default modes and does no security cleaning. When the file is rebuilt, document-level metadata (/Info and XMP) is removed; metadata stored on individual objects is left alone. When the original is offered, nothing is changed and metadata is retained.</li><li>Resolution passes aim for an image's long side at the chosen DPI as if it filled a US Letter page (11 inches). For photos placed smaller on the page, the real printed resolution is higher than the target shown.</li></ul><h2>DPI vs. JPEG quality for readable documents</h2><p>Resolution and quality do different jobs. DPI describes how many pixels represent an inch when an image is placed on a page. JPEG quality describes how much fine detail the encoder keeps at that resolution. Lowering quality reduces file size without changing dimensions; lowering resolution shrinks the pixel grid, which can blur small print. For IDs, receipts, and portal forms, 150 to 200 DPI is often enough to read the main text, while very small print may need 200 to 300 DPI. After compressing, open the downloaded PDF in your PDF reader and zoom in on names, dates, ID numbers, and stamps before you upload it. If the result looks soft, raise the target slightly or try the other mode.</p><h2>Quick target guide</h2><div class="table-scroll"><table class="report-table"><caption class="sr">Typical target sizes and when to use them</caption><thead><tr><th scope="col">Target</th><th scope="col">Typical use</th><th scope="col">Tip</th></tr></thead><tbody><tr><td>Under 50 KB</td><td>Small avatars, or a single short form</td><td>Check fine print closely; photos may look soft.</td></tr><tr><td>Under 100 KB</td><td>ID photos, one-page forms, small certificates</td><td>Good for mostly-text pages with one photo.</td></tr><tr><td>Under 200 KB</td><td>Resumes, cover letters, ID scans, most portal uploads</td><td>The default balance between size and clarity.</td></tr><tr><td>Under 500 KB</td><td>Multi-page text PDFs or detailed one-page scans</td><td>Start with Keep text selectable.</td></tr><tr><td>Under 1 MB</td><td>Longer documents or photos where detail matters</td><td>Use when a lower limit makes small print unreadable.</td></tr></tbody></table></div><h2>Privacy and browser support</h2><p>This page has no backend. The reader, the image recompressor and the writer run inside the page, and the file never leaves your browser. It needs a modern browser with CompressionStream, DecompressionStream, createImageBitmap and canvas support (recent Chrome, Edge, Firefox or Safari). Files larger than 200 MB are rejected before they are read, and one compression job is limited to 256 MB of decoded streams. Very large photos or PDFs with dozens of large images can be slower because everything uses your device's memory and processor; images are decoded one at a time and released straight away.</p><h2>Sources</h2><ul><li>MDN: <a href="https://developer.mozilla.org/en-US/docs/Web/API/CompressionStream" target="_blank" rel="noopener noreferrer">CompressionStream</a> and <a href="https://developer.mozilla.org/en-US/docs/Web/API/DecompressionStream" target="_blank" rel="noopener noreferrer">DecompressionStream</a></li><li>MDN: <a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/createImageBitmap" target="_blank" rel="noopener noreferrer">createImageBitmap()</a></li><li>MDN: <a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob" target="_blank" rel="noopener noreferrer">HTMLCanvasElement.toBlob()</a></li><li>PDF 1.7 specification (ISO 32000-1): cross-reference streams, object streams, image XObjects</li></ul></section><section class="prose" aria-labelledby="faqHeading"><h2 id="faqHeading">Frequently asked questions</h2><details class="faq"><summary>How does this tool hit an exact KB limit for a PDF?</summary><p>It converts your target to bytes using 1 KB = 1,024 bytes, then re-encodes the PDF's embedded photos as JPEG. It runs a bounded binary search over JPEG quality at each of a fixed list of resolution passes and stops at the first result at or under the limit. The exact byte count is shown so you can check it against the portal rule. JPG, PNG, and WebP image files use the same presets: they are redrawn at a smaller size if needed and re-encoded as JPG or WebP, and the original is offered if it is smaller.</p></details><details class="faq"><summary>What is the difference between Keep text selectable and Max reduction?</summary><p>Both modes keep text, fonts, vectors and page layout untouched. Keep text selectable starts with larger image resolutions and higher JPEG quality. Max reduction starts at lower resolutions and lower quality to reach smaller targets. If neither reaches the target after its fixed passes, the smallest result is shown so you can still download it.</p></details><details class="faq"><summary>What does Rasterise pages (max reduction) do?</summary><p>Raster mode draws every page with a built-in approximate renderer and saves the pages as JPEG pictures in a new PDF. It can reach much smaller sizes on text-heavy PDFs, up to 20 pages at a time. Text stops being selectable or searchable. Links, form fields and bookmarks are not kept, and the original metadata is not copied. The page preview shows the rasterised page pictures before you download, so you can check that the pages are readable.</p></details><details class="faq"><summary>What does the page preview show?</summary><p>The preview draws the current page with the page's built-in approximate renderer. It draws paths, text, JPEG photos and plain RGB or grayscale images, but skips shading, patterns, Type 3 fonts and some rare colour spaces. After a raster run, the preview shows the page pictures that will be saved. The preview is a check aid, not a print engine; open the downloaded file in your PDF reader before you send it.</p></details><details class="faq"><summary>Why can't my PDF reach a very small target?</summary><p>In the default modes only the embedded photos are recompressed. Text, fonts and vector graphics are never turned into images, so a PDF whose size comes mainly from text, embedded fonts or unsupported images has a floor. Images with transparency masks, stencil masks, CMYK or other unusual colour spaces, or unsupported compression are left as they are and listed in the report. Three-channel ICC RGB photos are handled like ordinary RGB photos. If you do not need selectable text, choose Rasterise pages: it turns the pages into pictures and can reach much smaller sizes, up to 20 pages at a time.</p></details><details class="faq"><summary>Are my files uploaded to a server?</summary><p>No. The PDF is read and rewritten inside this page. Nothing is sent anywhere, and the page's security policy blocks every network connection.</p></details><details class="faq"><summary>Which PDFs work best, and what is skipped?</summary><p>PDFs with JPEG photos or plain RGB/grayscale Flate images get the most savings. Photos already stored as JPEG are decoded, resized and re-encoded. Images with a soft mask, a stencil mask, a custom Decode array, CMYK or other unusual colour spaces, bit depths other than 8, or unknown filters are skipped and counted in the report. The original picture is kept whenever the new JPEG is not smaller. Mask streams are never rewritten as photos.</p></details><details class="faq"><summary>What DPI and JPEG quality keep scans readable?</summary><p>For IDs, receipts and portal forms, about 150 to 200 DPI is often enough to read the main text, while small print may need 200 to 300 DPI. The tool estimates an image's resolution as if it spans a US Letter page, so check the report and the output before uploading an important file. If the result looks soft, raise the target slightly.</p></details><details class="faq"><summary>Is this tool free to use?</summary><p>Yes. It is free with no monthly fee, no account, no ads in the workspace and no upload. Everything runs in your browser.</p></details></section><section class="prose" aria-labelledby="relatedHeading"><h2 id="relatedHeading">Disclaimer</h2><p>For general information only. Not professional advice. Verify important files before you rely on them.</p></section></div></main><footer class="foot"><div class="wrap"><p class="signoff">HelperCove — Private, browser-based tools made to help. Your files and browsing always stay yours.</p><p data-web-only><a href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/audit/compress-pdf/AUDIT.md" rel="noopener noreferrer">View Audit Ledger</a></p><details><summary>► Verify privacy</summary><p>Press <strong>F12</strong> &rarr; open the <strong>Network</strong> tab &rarr; run this tool &rarr; confirm <strong>0 requests</strong> are made. This file enforces <code>connect-src 'none'</code> in its Content Security Policy, so the browser itself blocks any external network call. You can also disconnect Wi-Fi and run this file offline.</p></details><details><summary>► Support HelperCove (optional, no ads)</summary><p>This tool is free public utility software. If it saved you time, you can support ongoing audits on GitHub Sponsors or Ko-fi. No popups, no account walls, no ads.</p></details></div></footer><script>
+</style></head><body class="tool hue-pdf"><a class="skip" href="#main">Skip to content</a><header class="head"><div class="wrap"><a class="brand" href="index.html"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" rx="7" fill="currentColor"></rect><path d="M7 21c3-8 7-8 9-2s6 6 9-3" fill="none" stroke="var(--logo-wave)" stroke-width="3" stroke-linecap="round"></path></svg><span>HelperCove</span></a><nav aria-label="Site" data-web-only><a href="index.html">All tools</a></nav><button type="button" id="themeBtn" aria-label="Switch to dark theme"><span id="themeLabel">Dark</span></button></div></header><main id="main" tabindex="-1"><div class="band"><div class="wrap"><p><a href="index.html#pdf">PDF and documents</a></p><h1>Compress PDF to a Target Size</h1><p class="trust">Runs right in your browser—your files and browsing stay private, with zero tracking.</p><p>Shrink a PDF, JPG, PNG, or WebP under a limit such as 200 KB, 500 KB or 1 MB. Embedded photos are recompressed and PDF text stays selectable. Everything runs on your device. Keep text selectable and Max reduction preserve page content while recompressing supported images. Raster export works for simple PDFs and stops with a named warning for content the renderer cannot keep.</p></div></div><div class="wrap"><p class="save-row" data-web-only><a class="pill" href="compress-pdf.html" download="helpercove-compress-pdf.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>Save offline copy</a></p><p class="note boundary">Tip: For very large files, a desktop browser with more memory handles them best.</p><section class="controls" id="toolCard" aria-labelledby="toolHeading"><h2 id="toolHeading" class="sr">Compress PDF workspace</h2><div class="drop-zone" id="dropZone"><p class="note drop-trust">Drop your file here. It stays right on your device and is never uploaded anywhere.</p><label class="file-label" for="pdfInput">Drop a PDF or image here, or choose a file</label><input type="file" class="file-input" id="pdfInput" accept="application/pdf,.pdf,image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"><p class="drop-hint" id="dropHint">PDF, JPG, PNG, or WebP, up to 200 MB. Files never leave your device.</p></div><div class="loaded-bar" id="singleBar" hidden><span class="loaded-name" id="singleName"></span><button type="button" class="btn-small" id="changeBtn">Change file</button><button type="button" class="btn-small" id="removeBtn">Remove</button></div><div class="target-block"><span class="field-label" id="presetLabel">Target size</span><div class="chips" id="presetRow" role="group" aria-labelledby="presetLabel"><button type="button" class="preset" data-kb="50" aria-pressed="false">50 KB</button><button type="button" class="preset" data-kb="100" aria-pressed="false">100 KB</button><button type="button" class="preset" data-kb="200" aria-pressed="true">200 KB</button><button type="button" class="preset" data-kb="500" aria-pressed="false">500 KB</button><button type="button" class="preset" data-kb="1024" aria-pressed="false">1 MB</button><button type="button" class="preset" data-kb="custom" aria-pressed="false">Custom</button></div><div class="target-row"><label class="sr" for="targetValue">Custom target size</label><input type="text" id="targetValue" value="200" inputmode="decimal" autocomplete="off" aria-describedby="targetNote"><label class="sr" for="targetUnit">Unit</label><select id="targetUnit"><option value="KB" selected>KB</option><option value="MB">MB</option></select></div><p class="empty-hint" id="targetNote">Uses 1 KB = 1,024 bytes and 1 MB = 1,024 KB. Pick a preset or type your own target.</p></div><div class="options-row compact" id="pdfModeRow"><label class="field-label" for="pdfMode">PDF mode</label><select id="pdfMode"><option value="smart" selected>Keep text selectable (default)</option><option value="strong">Max reduction (smaller images, lower quality)</option><option value="raster">Rasterise pages (max reduction, text becomes images)</option></select></div><p class="notice warn-box raster-warn" id="rasterWarn" hidden>Raster export works for simple PDFs. Text becomes images. If a page contains content the renderer cannot keep, export stops with a page-specific warning and no raster PDF is created. Use Keep text selectable or Max reduction for unsupported PDFs.</p><div class="options-row compact" id="imageFormatRow" hidden><label class="field-label" for="imageFormat">Image output</label><select id="imageFormat"><option value="image/jpeg" selected>JPG (fills transparent pixels with white)</option><option value="image/webp">WebP (keeps transparency)</option></select></div><div class="actions"><button type="button" class="btn-main" id="compressBtn" disabled>Compress PDF</button><button type="button" id="resetBtn">Reset</button></div><div class="status-line" id="status" role="status" aria-live="polite">Choose a PDF or an image, pick a target size, then press Compress. Nothing is uploaded.</div><div class="progress-row" id="progressRow" hidden><progress id="progress" max="100" value="0" aria-label="Compression progress"></progress><span id="progressText">0%</span><button type="button" class="btn-small" id="cancelBtn">Cancel</button></div><div class="notice error-box" id="errorBox" role="alert" hidden></div><div class="notice warn-box" id="warnBox" hidden></div><section class="preview-box" id="previewBox" hidden aria-labelledby="previewHeading"><h3 id="previewHeading">Page preview</h3><canvas id="previewCanvas" aria-label="PDF page preview"></canvas><div class="preview-nav"><button type="button" class="btn-small" id="previewPrev">Previous</button><span id="previewLabel" role="status" aria-live="polite"></span><button type="button" class="btn-small" id="previewNext">Next</button></div><p class="empty-hint" id="previewNote">Approximate preview of the original page. This preview can omit unsupported content. Raster export separately checks every page before drawing.</p></section><section class="result-card" id="resultCard" hidden aria-labelledby="resultHeading"><h3 id="resultHeading">Result</h3><div class="size-row"><div class="size-box"><span class="size-label">Original</span><span class="size-value" id="origSize">—</span></div><span class="size-arrow" aria-hidden="true">&rarr;</span><div class="size-box"><span class="size-label">Final</span><span class="size-value" id="finalSize">—</span></div><span class="limit-badge" id="limitBadge"><span id="limitText">—</span></span></div><p class="exact-bytes" id="exactBytes"></p><div class="notice warn-box" id="overAlert" hidden></div><p class="method-note" id="methodNote"></p><p class="saved-line" id="savedLine"></p><p class="empty-hint" id="securityNote">Note: compression does not clean security. Any PDF actions and links are preserved, or kept unchanged when the original is offered.</p><div class="actions"><button type="button" class="btn-main" id="downloadBtn" disabled><span id="downloadLabel">Download</span></button></div><p class="empty-hint" id="downloadStatus" role="status" aria-live="polite"></p><div id="reportWrap" hidden><h4 class="report-head">Per-image report</h4><p class="empty-hint" id="imageCountLine"></p><div class="table-scroll"><table class="report-table"><caption class="sr">Every embedded image found in the PDF and what the compressor did with it</caption><thead><tr><th scope="col">Image</th><th scope="col">Page(s)</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Status</th></tr></thead><tbody id="reportBody"></tbody></table></div><p class="empty-hint" id="skippedText" hidden></p></div></section><p class="privacy-note"><strong>Local only.</strong> The PDF reader, the JPEG re-encoder, and the PDF writer all live in this page. No file, image, or target leaves your device.</p></section><div class="keep" data-web-only><div><h2>Keep a copy</h2><p>One file. Works without internet.</p></div><div class="get"><a class="pill" href="compress-pdf.html" download="helpercove-compress-pdf.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>Download this tool</a><a class="inspect" href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/src/compress-pdf.html" rel="noopener noreferrer">Inspect Annotated Source</a></div></div><p class="note fun-fact">Fun fact: Once this page loads, you can even turn off your Wi-Fi—the tool will keep working right on your device.</p><p class="support-note" data-web-only>Glad we could help. HelperCove is free and ad-free—if it saved you some time today, you can <a href="sponsors.html">chip in to help keep the lights on</a>.</p><section class="prose" aria-label="Compress PDF guide"><h2>How to compress a PDF under an exact KB limit</h2><p>Portals often reject a file for being a few kilobytes too large. This tool converges on a target size in your browser, shows the exact byte count, and keeps your file on your device.</p><ol class="steps"><li><strong>Drop a PDF or image.</strong> Choose a PDF, JPG, PNG, or WebP up to 200 MB, or drag one onto the box. Images can be saved as JPG or WebP.</li><li><strong>Pick a target.</strong> Use 50 KB, 100 KB, 200 KB, 500 KB, or 1 MB, or enter a custom value in KB or MB. The tool uses 1 KB = 1,024 bytes.</li><li><strong>Choose a mode.</strong> Keep text selectable for the best quality; Max reduction starts with smaller images if you need a lower size. Rasterise pages turns supported simple PDFs into pictures; unsupported content stops export with a named warning.</li><li><strong>Check the preview, compare and download.</strong> The page preview is approximate; check the PDF in a full PDF reader. Then read the before and after sizes, the exact byte count against the limit, and the per-image report, and download.</li></ol><h2>How the exact-size search works</h2><p>The tool reads the PDF, finds its embedded images, and rewrites the file with a compact cross-reference stream and compressed object streams. Each JPEG photo is decoded with the browser's built-in image decoder, redrawn at a smaller size for the current resolution pass, and re-encoded as JPEG at a test quality. Plain RGB or 8-bit grayscale images stored with Flate compression or no compression are converted to JPEG the same way. For each resolution pass the tool tests the top quality first, then runs a bounded binary search over JPEG quality (at most 8 steps) to find the highest quality that still fits the target. If even the lowest quality does not fit, it moves to the next, lower resolution pass, up to five passes.</p><p>Every loop has a fixed limit. If the target is impossible within those limits, the tool stops and shows the smallest size it reached, so it never loops forever. You can still inspect and download that smallest result, or raise the limit and try again. The output is never allowed to be larger than your original file: if recompression cannot beat the original, the original is offered unchanged and the method note says &ldquo;Original unchanged. Metadata retained&rdquo;.</p><p>For a JPG, PNG, or WebP image file, the same target presets drive a bounded search: the image is redrawn at a scale of up to 100% (shrinking by 0.8 per pass, never below a 300 px short side), encoded as JPG or WebP, and searched from quality 0.92 down to 0.10 in at most 8 steps per pass, with at most 5 passes. JPG fills transparent pixels with white; WebP keeps transparency.</p><h2>What is kept and what is skipped</h2><ul><li><strong>Kept:</strong> all text, fonts, vector graphics, links, page order, page sizes and rotations, form fields. Text stays selectable and sharp.</li><li><strong>Recompressed:</strong> JPEG photos (RGB, including 3-channel ICC-based RGB profiles) and plain 8-bit RGB or grayscale images stored raw or with Flate (1-channel ICC gray profiles included). Soft-mask and mask streams are never touched. An image is replaced only when the new JPEG is smaller than what was there, and the JPEG frame size is checked against the PDF dictionary before decoding.</li><li><strong>Skipped and counted:</strong> images with a soft mask (/SMask) or stencil/colour-key mask, stencil image masks, mask streams, CMYK or other unusual colour spaces, bit depths other than 8, custom Decode arrays, unexpected filter chains, or images whose JPEG frame does not match the PDF dictionary. Skipped images stay exactly as they were.</li><li><strong>Raster mode:</strong> works for simple PDFs with supported text, paths and RGB or grayscale images. Shading, patterns, inline images, unsupported fonts or images, transparency groups, annotations and exceeded limits stop export. Forms are checked recursively. Text becomes images; use Keep text selectable or Max reduction for unsupported PDFs.</li><li><strong>Not done:</strong> compression keeps any PDF actions and links in the default modes and does no security cleaning. When the file is rebuilt, document-level metadata (/Info and XMP) is removed; metadata stored on individual objects is left alone. When the original is offered, nothing is changed and metadata is retained.</li><li>Resolution passes aim for an image's long side at the chosen DPI as if it filled a US Letter page (11 inches). For photos placed smaller on the page, the real printed resolution is higher than the target shown.</li></ul><h2>DPI vs. JPEG quality for readable documents</h2><p>Resolution and quality do different jobs. DPI describes how many pixels represent an inch when an image is placed on a page. JPEG quality describes how much fine detail the encoder keeps at that resolution. Lowering quality reduces file size without changing dimensions; lowering resolution shrinks the pixel grid, which can blur small print. For IDs, receipts, and portal forms, 150 to 200 DPI is often enough to read the main text, while very small print may need 200 to 300 DPI. After compressing, open the downloaded PDF in your PDF reader and zoom in on names, dates, ID numbers, and stamps before you upload it. If the result looks soft, raise the target slightly or try the other mode.</p><h2>Quick target guide</h2><div class="table-scroll"><table class="report-table"><caption class="sr">Typical target sizes and when to use them</caption><thead><tr><th scope="col">Target</th><th scope="col">Typical use</th><th scope="col">Tip</th></tr></thead><tbody><tr><td>Under 50 KB</td><td>Small avatars, or a single short form</td><td>Check fine print closely; photos may look soft.</td></tr><tr><td>Under 100 KB</td><td>ID photos, one-page forms, small certificates</td><td>Good for mostly-text pages with one photo.</td></tr><tr><td>Under 200 KB</td><td>Resumes, cover letters, ID scans, most portal uploads</td><td>The default balance between size and clarity.</td></tr><tr><td>Under 500 KB</td><td>Multi-page text PDFs or detailed one-page scans</td><td>Start with Keep text selectable.</td></tr><tr><td>Under 1 MB</td><td>Longer documents or photos where detail matters</td><td>Use when a lower limit makes small print unreadable.</td></tr></tbody></table></div><h2>Privacy and browser support</h2><p>This page has no backend. The reader, the image recompressor and the writer run inside the page, and the file never leaves your browser. It needs a modern browser with CompressionStream, DecompressionStream, createImageBitmap and canvas support (recent Chrome, Edge, Firefox or Safari). Files larger than 200 MB are rejected before they are read, and one compression job is limited to 256 MB of decoded streams. Very large photos or PDFs with dozens of large images can be slower because everything uses your device's memory and processor; images are decoded one at a time and released straight away.</p><h2>Sources</h2><ul><li>MDN: <a href="https://developer.mozilla.org/en-US/docs/Web/API/CompressionStream" target="_blank" rel="noopener noreferrer">CompressionStream</a> and <a href="https://developer.mozilla.org/en-US/docs/Web/API/DecompressionStream" target="_blank" rel="noopener noreferrer">DecompressionStream</a></li><li>MDN: <a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/createImageBitmap" target="_blank" rel="noopener noreferrer">createImageBitmap()</a></li><li>MDN: <a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob" target="_blank" rel="noopener noreferrer">HTMLCanvasElement.toBlob()</a></li><li>PDF 1.7 specification (ISO 32000-1): cross-reference streams, object streams, image XObjects</li></ul></section><section class="prose" aria-labelledby="faqHeading"><h2 id="faqHeading">Frequently asked questions</h2><details class="faq"><summary>How does this tool hit an exact KB limit for a PDF?</summary><p>It converts your target to bytes using 1 KB = 1,024 bytes, then re-encodes the PDF's embedded photos as JPEG. It runs a bounded binary search over JPEG quality at each of a fixed list of resolution passes and stops at the first result at or under the limit. The exact byte count is shown so you can check it against the portal rule. JPG, PNG, and WebP image files use the same presets: they are redrawn at a smaller size if needed and re-encoded as JPG or WebP, and the original is offered if it is smaller.</p></details><details class="faq"><summary>What is the difference between Keep text selectable and Max reduction?</summary><p>Both modes keep text, fonts, vectors and page layout untouched. Keep text selectable starts with larger image resolutions and higher JPEG quality. Max reduction starts at lower resolutions and lower quality to reach smaller targets. If neither reaches the target after its fixed passes, the smallest result is shown so you can still download it.</p></details><details class="faq"><summary>What does Rasterise pages (max reduction) do?</summary><p>Raster export turns supported simple PDFs into page pictures, so text is no longer selectable. Every page is checked, including nested Forms. Content the renderer cannot keep stops export with a named warning and no raster PDF is created. Use Keep text selectable or Max reduction for unsupported PDFs.</p></details><details class="faq"><summary>What does the page preview show?</summary><p>The preview draws the current page with the page's built-in approximate renderer. It draws paths, text, JPEG photos and plain RGB or grayscale images, but skips shading, patterns, Type 3 fonts and some rare colour spaces. Raster export works only for the supported subset after a separate content check; preview success alone does not prove export support. The preview is a check aid, not a print engine; open the downloaded file in your PDF reader before you send it.</p></details><details class="faq"><summary>Why can't my PDF reach a very small target?</summary><p>In the default modes only the embedded photos are recompressed. Text, fonts and vector graphics are never turned into images, so a PDF whose size comes mainly from text, embedded fonts or unsupported images has a floor. Images with transparency masks, stencil masks, CMYK or other unusual colour spaces, or unsupported compression are left as they are and listed in the report. Three-channel ICC RGB photos are handled like ordinary RGB photos. If you do not need selectable text, choose Rasterise pages: it turns the pages into pictures and can reach much smaller sizes, up to 20 pages at a time.</p></details><details class="faq"><summary>Are my files uploaded to a server?</summary><p>No. The PDF is read and rewritten inside this page. Nothing is sent anywhere, and the page's security policy blocks every network connection.</p></details><details class="faq"><summary>Which PDFs work best, and what is skipped?</summary><p>PDFs with JPEG photos or plain RGB/grayscale Flate images get the most savings. Photos already stored as JPEG are decoded, resized and re-encoded. Images with a soft mask, a stencil mask, a custom Decode array, CMYK or other unusual colour spaces, bit depths other than 8, or unknown filters are skipped and counted in the report. The original picture is kept whenever the new JPEG is not smaller. Mask streams are never rewritten as photos.</p></details><details class="faq"><summary>What DPI and JPEG quality keep scans readable?</summary><p>For IDs, receipts and portal forms, about 150 to 200 DPI is often enough to read the main text, while small print may need 200 to 300 DPI. The tool estimates an image's resolution as if it spans a US Letter page, so check the report and the output before uploading an important file. If the result looks soft, raise the target slightly.</p></details><details class="faq"><summary>Is this tool free to use?</summary><p>Yes. It is free with no monthly fee, no account, no ads in the workspace and no upload. Everything runs in your browser.</p></details></section><section class="prose" aria-labelledby="relatedHeading"><h2 id="relatedHeading">Disclaimer</h2><p>For general information only. Not professional advice. Verify important files before you rely on them.</p></section></div></main><footer class="foot"><div class="wrap"><p class="signoff">HelperCove — Private, browser-based tools made to help. Your files and browsing always stay yours.</p><p data-web-only><a href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/audit/compress-pdf/AUDIT.md" rel="noopener noreferrer">View Audit Ledger</a></p><details><summary>► Verify privacy</summary><p>Press <strong>F12</strong> &rarr; open the <strong>Network</strong> tab &rarr; run this tool &rarr; confirm <strong>0 requests</strong> are made. This file enforces <code>connect-src 'none'</code> in its Content Security Policy, so the browser itself blocks any external network call. You can also disconnect Wi-Fi and run this file offline.</p></details><details><summary>► Support HelperCove (optional, no ads)</summary><p>This tool is free public utility software. If it saved you time, you can support ongoing audits on GitHub Sponsors or Ko-fi. No popups, no account walls, no ads.</p></details></div></footer><script>
 "use strict";
 /*!
-* HelperCove v2 shared PDF core (namespace HCPdf) - MIT, same project.
-* Reader: a clean copy of the PDF reader written for src/pdf-to-word.html (v2, dev1):
-*   lexer, object parser, xref tables + xref streams, object streams, scan fallback,
-*   filters (Flate via DecompressionStream, ASCIIHex, ASCII85, RunLength, predictors),
-*   page tree, fonts/encodings/CMap, text extraction, limits and cooperative Cancel.
-* Writer (new here): serialise PDF objects and write a fresh PDF (fresh xref, optional
-*   Flate-compressed object streams), plus copyPages() to renumber pages into a destination.
-* Zero network, zero storage, zero globals beyond HCPdf. Included by merge-pdf.html,
-* compress-pdf.html and (later) the PDF editor with:  /*@include _shared/pdf-core.js* /
-*/
+ * HelperCove v2 shared PDF core (namespace HCPdf) - MIT, same project.
+ * Reader: a clean copy of the PDF reader written for src/pdf-to-word.html (v2, dev1):
+ *   lexer, object parser, xref tables + xref streams, object streams, scan fallback,
+ *   filters (Flate via DecompressionStream, ASCIIHex, ASCII85, RunLength, predictors),
+ *   page tree, fonts/encodings/CMap, text extraction, limits and cooperative Cancel.
+ * Writer (new here): serialise PDF objects and write a fresh PDF (fresh xref, optional
+ *   Flate-compressed object streams), plus copyPages() to renumber pages into a destination.
+ * Zero network, zero storage, zero globals beyond HCPdf. Included by merge-pdf.html,
+ * compress-pdf.html and (later) the PDF editor with:  /*@include _shared/pdf-core.js* /
+ */
 const HCPdf = (function () {
 "use strict";
 function bytesToLatin1(u8) {
@@ -2517,30 +2517,30 @@ MSG_OUTPUT_BUDGET: MSG_OUTPUT_BUDGET
 };
 })();
 /*!
-* HelperCove v2 shared approximate PDF page renderer (namespace HCRender) - MIT, same project.
-* Replaces the pdf.js canvas preview without bundling a library, worker or WASM.
-* Works with HCPdf (src/_shared/pdf-core.js): it reuses the reader's decoded page content,
-* stream decoders, fonts, work budget, 64 MB per-stream / 256 MB per-document caps and Cancel
-* hooks, and draws an APPROXIMATE page preview on a 2D canvas. It is not a print engine.
-*
-* What is drawn: paths (q/Q/cm, w, dash, rgb/gray/cmyk, m/l/c/v/y/h/re, f/F/f-star/S/s/B/B-star/b/b-star,
-* W/W-star/n), text (BT/ET, Tf, Tc, Tw, Tz, TL, Ts, Tr, Tm, Td/TD, T-star, Tj/TJ, quotes), Form XObjects
-* (depth <= 16) and Image XObjects: DCT JPEG via createImageBitmap, 8-bit DeviceRGB /
-* DeviceGray raw pixels via ImageData. Not drawn (intentionally skipped, never thrown):
-* shading, patterns, Type3 fonts, exotic colour spaces, soft masks and inline images.
-*
-* Preview canvas limits: at most 4096 px per side and 16,777,216 pixels in total; a request is
-* scaled down to fit. Images over 100 MP are skipped. DCT JPEG dimensions are read from the
-* JPEG frame header (never trusted from the PDF dictionary alone); native RGBA plus the scaled
-* target bitmap are reserved against a 128 MB per-page budget before decoding, and the bitmap
-* cache has one 16 MB byte ceiling. Form XObjects keep an active-reference set per render, so a
-* repeated active Form or the depth-16 cap adds a "deep-form" notice instead of silently
-* skipping. Every content token and text glyph is charged to the document budget, and long
-* work pauses about every 50 ms so the page can repaint and notice Cancel. Unbalances or
-* damaged operators stop that page's pass only.
-* Zero network, zero storage, no globals beyond HCRender. Include with:
-*   /*@include _shared/pdf-render.js* /
-*/
+ * HelperCove v2 shared approximate PDF page renderer (namespace HCRender) - MIT, same project.
+ * Replaces the pdf.js canvas preview without bundling a library, worker or WASM.
+ * Works with HCPdf (src/_shared/pdf-core.js): it reuses the reader's decoded page content,
+ * stream decoders, fonts, work budget, 64 MB per-stream / 256 MB per-document caps and Cancel
+ * hooks, and draws an APPROXIMATE page preview on a 2D canvas. It is not a print engine.
+ *
+ * What is drawn: paths (q/Q/cm, w, dash, rgb/gray/cmyk, m/l/c/v/y/h/re, f/F/f-star/S/s/B/B-star/b/b-star,
+ * W/W-star/n), text (BT/ET, Tf, Tc, Tw, Tz, TL, Ts, Tr, Tm, Td/TD, T-star, Tj/TJ, quotes), Form XObjects
+ * (depth <= 16) and Image XObjects: DCT JPEG via createImageBitmap, 8-bit DeviceRGB /
+ * DeviceGray raw pixels via ImageData. Not drawn (intentionally skipped, never thrown):
+ * shading, patterns, Type3 fonts, exotic colour spaces, soft masks and inline images.
+ *
+ * Preview canvas limits: at most 4096 px per side and 16,777,216 pixels in total; a request is
+ * scaled down to fit. Images over 100 MP are skipped. DCT JPEG dimensions are read from the
+ * JPEG frame header (never trusted from the PDF dictionary alone); native RGBA plus the scaled
+ * target bitmap are reserved against a 128 MB per-page budget before decoding, and the bitmap
+ * cache has one 16 MB byte ceiling. Form XObjects keep an active-reference set per render, so a
+ * repeated active Form or the depth-16 cap adds a "deep-form" notice instead of silently
+ * skipping. Every content token and text glyph is charged to the document budget, and long
+ * work pauses about every 50 ms so the page can repaint and notice Cancel. Unbalances or
+ * damaged operators stop that page's pass only.
+ * Zero network, zero storage, no globals beyond HCRender. Include with:
+ *   /*@include _shared/pdf-render.js* /
+ */
 const HCRender = (function () {
 "use strict";
 const LABEL = "Approximate preview";
@@ -2718,6 +2718,7 @@ out += String.fromCharCode(v & 255);
 else if (c === 41) { depth--; if (depth > 0) out += ")"; }
 else out += String.fromCharCode(c & 255);
 }
+if (this.strict && depth) throw HCPdf.pdfError("parse", "Unterminated content string.");
 this.pos = p;
 return out;
 }
@@ -2731,8 +2732,10 @@ if (p - start > MAX_TOKEN) throw HCPdf.pdfError("budget", HCPdf.MSG_TOKEN_BUDGET
 if ((p & 4095) === 0) this._tick(1);
 const c = s.charCodeAt(p++);
 if (c === 62) break;
+if (this.strict && c !== 62 && !WS[c] && !/[0-9a-fA-F]/.test(String.fromCharCode(c))) throw HCPdf.pdfError("parse", "Invalid hex string.");
 if ((c >= 48 && c <= 57) || (c >= 65 && c <= 70) || (c >= 97 && c <= 102)) hex += s.charAt(p - 1);
 }
+if (this.strict && s.charCodeAt(p - 1) !== 62) throw HCPdf.pdfError("parse", "Unterminated hex string.");
 this.pos = p;
 if ((hex.length & 1) !== 0) hex += "0";
 let out = "";
@@ -2777,9 +2780,11 @@ this.skipWS();
 if (this.pos >= n) break;
 if (s.charCodeAt(this.pos) === 93) { this.pos++; break; }
 const item = this.readValue(level + 1);
+if (this.strict && item.op) throw HCPdf.pdfError("parse", "Invalid array operand.");
 if (item.op) { if (!item.v) { this.pos++; continue; } break; }
 arr.push(item.v);
 }
+if (this.strict && s.charCodeAt(this.pos - 1) !== 93) throw HCPdf.pdfError("parse", "Unterminated array.");
 return { op: false, v: arr };
 }
 const word = this.readWord();
@@ -2789,6 +2794,7 @@ if (word === "false") return { op: false, v: false };
 if (word === "null") return { op: false, v: null };
 if (/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(word)) {
 const num = parseFloat(word);
+if (this.strict && !Number.isFinite(num)) throw HCPdf.pdfError("parse", "Non-finite content number.");
 return { op: false, v: Number.isFinite(num) ? num : 0 };
 }
 return { op: true, v: word };
@@ -2894,7 +2900,7 @@ ctx.save();
 setTransform(ctx, m);
 ctx.globalAlpha = unit(gs.fillAlpha);
 ctx.transform(1, 0, 0, -1, 0, 1);
-try { ctx.drawImage(image, 0, 0, 1, 1); } catch (e) {   }
+ctx.drawImage(image, 0, 0, 1, 1);
 ctx.restore();
 }
 function jpegFrameSize(bytes) {
@@ -3127,12 +3133,12 @@ ctx.lineWidth = isNum(gs.lineWidth) && gs.lineWidth > 0 ? gs.lineWidth : 1;
 if (doFill && !gs.fillSkip) {
 ctx.globalAlpha = unit(gs.fillAlpha);
 ctx.fillStyle = cssColor(gs.fillRGB, 1);
-try { ctx.fillText(clean, 0, 0); } catch (e) {   }
+ctx.fillText(clean, 0, 0);
 }
 if (doStroke && !gs.strokeSkip) {
 ctx.globalAlpha = unit(gs.strokeAlpha);
 ctx.strokeStyle = cssColor(gs.strokeRGB, 1);
-try { ctx.strokeText(clean, 0, 0); } catch (e) {   }
+ctx.strokeText(clean, 0, 0);
 }
 } finally { ctx.restore(); }
 }
@@ -3403,6 +3409,7 @@ if (state.path) state.path = path;
 }
 async function renderPage(doc, pageInfo, canvas, opts) {
 opts = opts || {};
+if (opts.rasterExport) await assertRasterExportSupported(doc, [pageInfo]);
 if (!doc || !pageInfo || typeof doc.readContents !== "function") throw HCPdf.pdfError("parse", "No loaded PDF page to preview.");
 if (!canvas || typeof canvas.getContext !== "function") throw HCPdf.pdfError("parse", "No preview canvas was provided.");
 const ctx = canvas.getContext("2d");
@@ -3447,10 +3454,155 @@ notices.add("damaged-content");
 }
 closeImageCache(state);
 return {
-ok: true, label: LABEL, approximated: true, box: box, rotation: rotation,
+ok: true, label: LABEL, approximated: true, rasterSupported: !!opts.rasterExport && !notices.size, box: box, rotation: rotation,
 displayWidth: disp.width, displayHeight: disp.height, scale: s,
 width: pxW, height: pxH, notices: Array.from(notices)
 };
+}
+async function assertRasterExportSupported(doc, pages) {
+const fail = function (page, feature) {
+throw HCPdf.pdfError("unsupported", "Raster export stopped: Page " + page + ": " + feature +
+". Use Keep text selectable or Max reduction instead. No raster PDF was created.");
+};
+const name = function (v) { return v instanceof HCPdf.PdfName ? v.v : ""; };
+const budget = doc.budget || HCPdf.makeBudget({});
+const counts = {q:0,Q:0,cm:6,w:1,J:1,j:1,M:1,d:2,rg:3,RG:3,g:1,G:1,
+m:2,l:2,c:6,v:4,y:4,h:0,re:4,f:0,F:0,"f*":0,S:0,s:0,B:0,"B*":0,b:0,"b*":0,n:0,
+BT:0,ET:0,Tf:2,Tc:1,Tw:1,Tz:1,TL:1,Ts:1,Tr:1,Td:2,TD:2,Tm:6,"T*":0,Tj:1,TJ:1,"'":1,'"':3,Do:1};
+for (let pi = 0; pi < pages.length; pi++) {
+const pageNo = pi + 1, active = new Set();
+const check = function (ok, feature) { if (!ok) fail(pageNo, feature); };
+const dictionary = async function (raw) {
+const d = await doc.resolve(raw);
+check(d && typeof d === "object" && !Array.isArray(d) && !(d instanceof HCPdf.PdfStream), "unreadable resource dictionary");
+return d;
+};
+const scan = async function (content, res, depth, initialFont) {
+check(depth <= MAX_FORM_DEPTH, "Form XObject depth limit");
+if (res.ColorSpace !== undefined) {
+const spaces = await dictionary(res.ColorSpace);
+check(["DefaultRGB","DefaultGray","DefaultCMYK"].every(k => spaces[k] === undefined), "default colour space overrides");
+}
+const reader = new ContentReader(content, budget, 0), stack = [];
+reader.strict = true;
+let args = [], tokens = 0, inText = false, font = initialFont || null, path = false, closed = false;
+while (reader.pos < content.length) {
+reader.skipWS(); if (reader.pos >= content.length) break;
+check(++tokens <= 2000000, "content token limit");
+budget.tick(1); if (budget.due()) await budget.pause();
+const tok = reader.readValue();
+if (!tok.op) { args.push(tok.v); check(args.length <= 4096, "operand limit"); continue; }
+const op = tok.v, a = args; args = [];
+const labels = {BI:"inline images",sh:"shading",gs:"transparency or graphics states",cs:"special colour spaces or patterns",CS:"special colour spaces or patterns",scn:"patterns",SCN:"patterns",k:"CMYK colour conversion",K:"CMYK colour conversion",W:"clipping paths", "W*":"clipping paths"};
+check(Object.prototype.hasOwnProperty.call(counts, op), labels[op] || "unknown or unsupported operator " + op);
+check(a.length === counts[op], "damaged operands for " + op);
+if (!["Tf","Tj","TJ","'",'"',"Do","d"].includes(op)) check(a.every(isNum), "non-numeric operands for " + op);
+if (["q","Q"].includes(op)) check(!path, "graphics state inside an unfinished path");
+if (op === "q") { check(stack.length < MAX_GS_DEPTH, "graphics state depth limit"); stack.push(font); }
+if (op === "Q") { check(stack.length > 0, "unbalanced graphics state"); font = stack.pop(); }
+if (op === "w") check(a[0] > 0 && a[0] <= 10000, "hairline or excessive stroke width");
+if (op === "M") check(a[0] > 0 && a[0] <= 100, "miter limit");
+if (op === "J" || op === "j") check([0,1,2].includes(a[0]), "invalid line style");
+if (op === "d") check(Array.isArray(a[0]) && a[0].length <= 64 && a[0].every(v => isNum(v) && v >= 0) && a[1] === 0 && (!a[0].length || a[0].some(v => v > 0)), "dash limits or unsupported dash phase");
+if (op === "Tz") check(a[0] > 0 && a[0] <= 100000, "text scale limit");
+if (op === "Tr") check(a[0] === 0 || a[0] === 3, "text stroke or clipping rendering mode");
+if (["l","c","v","y","h"].includes(op)) check(path, "path segment without a current path");
+if (op === "v") check(!closed, "curve after a closed subpath");
+if (["m","l","c","v","y","h","re"].includes(op)) { path = true; closed = op === "h"; }
+if (["f","F","f*","S","s","B","B*","b","b*","n"].includes(op)) path = false;
+if (op === "cm" || op === "Do") check(!path, "transform or XObject inside an unfinished path");
+if (op === "BT") { check(!inText, "nested text object"); inText = true; }
+if (op === "ET") { check(inText, "unbalanced text object"); inText = false; }
+if (op === "Tf") {
+const fonts = await dictionary(res.Font), fd = await dictionary(fonts[name(a[0])]);
+const base = name(await doc.resolve(fd.BaseFont));
+check(name(await doc.resolve(fd.Subtype)) === "Type1" && /^(Helvetica(-Bold|-Oblique|-BoldOblique)?|Courier(-Bold|-Oblique|-BoldOblique)?|Times-(Roman|Bold|Italic|BoldItalic))$/.test(base), "unsupported fonts (Type3, composite or custom font outlines)");
+check(fd.ToUnicode === undefined && fd.FontDescriptor === undefined, "custom font outlines or Unicode mapping");
+const enc = name(await doc.resolve(fd.Encoding));
+check(!fd.Encoding || ["WinAnsiEncoding","StandardEncoding","MacRomanEncoding"].includes(enc), "unsupported font encoding");
+check(isNum(a[1]) && a[1] > 0 && a[1] <= 100000, "font size limit");
+font = await doc.getFont(fonts, name(a[0]));
+}
+if (["Tj","TJ","'",'"'].includes(op)) {
+check(inText && font, "text without supported font");
+const values = op === "TJ" ? a[0] : [a[a.length - 1]];
+check(Array.isArray(values), "invalid text array");
+if (op === '"') check(isNum(a[0]) && isNum(a[1]), "invalid text spacing");
+for (const value of values) {
+if (op === "TJ" && isNum(value)) continue;
+check(typeof value === "string", "invalid text string");
+for (let j = 0; j < value.length; j++) {
+budget.tick(1); if (budget.due()) await budget.pause();
+const code = value.charCodeAt(j), ch = font.enc && font.enc[code];
+check(code >= 32 && code <= 126 && ch === value[j] && isNum(font.widthOf(code)) && font.widthOf(code) > 0, "fonts without supported glyphs or explicit widths/metrics");
+}
+}
+}
+if (op === "Do") {
+const xobjects = await dictionary(res.XObject), xo = await doc.resolve(xobjects[name(a[0])]);
+check(xo instanceof HCPdf.PdfStream, "missing or unsupported XObject");
+const d = xo.dict, sub = name(await doc.resolve(d.Subtype));
+if (sub === "Form") {
+check(!active.has(xo) && depth < MAX_FORM_DEPTH, "Form XObject cycle or depth limit");
+check(d.Group === undefined && d.OC === undefined && d.Ref === undefined, "Form XObject transparency groups or optional content");
+const bb = await doc.resolve(d.BBox), matrix = await doc.resolve(d.Matrix);
+check(Array.isArray(bb) && bb.length === 4 && bb.every(isNum) && bb[2] > bb[0] && bb[3] > bb[1], "invalid Form XObject bounds");
+check(matrix === undefined || (Array.isArray(matrix) && matrix.length === 6 && matrix.every(isNum)), "invalid Form XObject matrix");
+active.add(xo);
+await scan(HCPdf.bytesToLatin1(await doc.decodeStream(xo)), d.Resources === undefined ? res : await dictionary(d.Resources), depth + 1, font);
+active.delete(xo);
+} else {
+check(sub === "Image", "unsupported XObject subtype");
+check(["Mask","SMask","ImageMask","Decode","DecodeParms","DP","OC","Alternates","SMaskInData"].every(k => d[k] === undefined), "unsupported image masks, decode transforms or parameters");
+const w = await doc.resolve(d.Width), h = await doc.resolve(d.Height), cs = name(await doc.resolve(d.ColorSpace));
+check(Number.isInteger(w) && Number.isInteger(h) && w > 0 && h > 0 && w*h <= MAX_IMAGE_PIXELS, "image size limit");
+check(["DeviceRGB","DeviceGray"].includes(cs) && await doc.resolve(d.BitsPerComponent) === 8, "unsupported image colour spaces or bit depth");
+let filters = await doc.resolve(d.Filter); filters = filters === undefined ? [] : Array.isArray(filters) ? filters : [filters];
+const filter = filters.length ? name(await doc.resolve(filters[0])) : "";
+check(filters.length <= 1, "unsupported image encoding chain");
+if (/^(DCTDecode|DCT)$/.test(filter)) {
+const frame = jpegFrameSize(xo.raw);
+check(frame && frame.width === w && frame.height === h, "JPEG dimensions or decode limit");
+let pos = 2, components = 0;
+while (pos + 3 < xo.raw.length) {
+while (xo.raw[pos] === 255) pos++;
+const marker = xo.raw[pos++], len = (xo.raw[pos] << 8) | xo.raw[pos+1];
+if (marker >= 0xc0 && marker <= 0xcf && ![0xc4,0xc8,0xcc].includes(marker)) { components = xo.raw[pos+7]; break; }
+if (len < 2) break; pos += len;
+}
+check(components === (cs === "DeviceRGB" ? 3 : 1) && w*h*4 + 32*1024*1024 <= MAX_IMAGE_DECODE_BYTES, "JPEG colour components or decode budget");
+check(typeof createImageBitmap === "function", "JPEG browser decoder unavailable");
+const bitmap = await createImageBitmap(new Blob([xo.raw], {type:"image/jpeg"})); bitmap.close();
+} else {
+check(!filter || /^(FlateDecode|Fl|ASCIIHexDecode|AHx|ASCII85Decode|A85|RunLengthDecode|RL)$/.test(filter), "unsupported image encoding");
+check(w <= 16384 && h <= 16384 && w*h <= MAX_RAW_PREVIEW_PIXELS, "raw image size/decode limit");
+const data = await doc.decodeStream(xo);
+check(data.length === w*h*(cs === "DeviceRGB" ? 3 : 1), "damaged image sample data");
+}
+}
+}
+}
+check(!args.length && !stack.length && !inText && !path, "unfinished or damaged page content");
+};
+try {
+const d = pages[pi].dict || {}, inherited = pages[pi].inherited || {};
+check(d.Group === undefined, "transparency groups");
+const annots = await doc.resolve(d.Annots);
+check(annots === undefined || (Array.isArray(annots) && !annots.length), "annotations and their appearances");
+check(d.UserUnit === undefined && d.OC === undefined && d.PresSteps === undefined, "custom page units or optional content");
+const rotation = await doc.resolve(d.Rotate === undefined ? inherited.Rotate : d.Rotate);
+check(rotation === undefined || (isNum(rotation) && rotation % 90 === 0 && (d.Rotate !== undefined || rotation === 0)), "unsupported page rotation");
+check(d.CropBox !== undefined || inherited.CropBox === undefined, "inherited crop box unsupported by renderer");
+const box = await doc.resolve(d.CropBox === undefined ? (d.MediaBox === undefined ? inherited.MediaBox : d.MediaBox) : d.CropBox);
+check(Array.isArray(box) && box.length === 4 && box.every(isNum) && box[2] > box[0] && box[3] > box[1] && box[2]-box[0] <= 1e6 && box[3]-box[1] <= 1e6, "invalid page bounds");
+const raw = d.Resources === undefined ? inherited.Resources : d.Resources;
+await scan(await doc.readContents(d.Contents), raw === undefined ? {} : await dictionary(raw), 0, null);
+} catch (e) {
+if (e.code === "budget") throw HCPdf.pdfError("budget", "Raster export stopped: Page " + pageNo + ": decode or work limit exceeded. " + e.message + " No raster PDF was created.");
+if (HCPdf.isHardStop(e) || (e.message && e.message.startsWith("Raster export stopped:"))) throw e;
+fail(pageNo, "unreadable content, resources or image decode");
+}
+}
 }
 async function renderPageNumber(doc, pageNumber, canvas, opts) {
 const pages = await doc.getPages();
@@ -3462,7 +3614,8 @@ return {
 LABEL: LABEL, MAX_SIDE: MAX_SIDE, MAX_PIXELS: MAX_PIXELS, MAX_IMAGE_PIXELS: MAX_IMAGE_PIXELS, MAX_FORM_DEPTH: MAX_FORM_DEPTH,
 normRotation: normRotation, fitScale: fitScale, displaySize: displaySize,
 getPageBox: getPageBox, getPageRotation: getPageRotation,
-renderPage: renderPage, renderPageNumber: renderPageNumber
+renderPage: renderPage, renderPageNumber: renderPageNumber,
+assertRasterExportSupported: assertRasterExportSupported
 };
 })();
 const HCMake = (() => {
@@ -4094,9 +4247,9 @@ const gids = Array.from(used.keys()).sort((a, b) => a - b);
 const wParts = [];
 for (const gid of gids) wParts.push(gid + " [" + Math.round((t.advances[gid] || 0) * sc) + "]");
 setObj(r.cid, ["<< /Type /Font /Subtype /CIDFontType2 /BaseFont /" + def.base + " /CIDSystemInfo << /Registry (Adobe) /Ordering (Identity) /Supplement 0 >> /FontDescriptor " + r.desc + " 0 R /DW 1000 /W [" + wParts.join(" ") + "] /CIDToGIDMap /Identity >>"]);
-let cmapText = "/CIDInit /ProcSet findresource begin\n12 dict begin\nbegincmap\n/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def\n/CMapName /Adobe-Identity-UCS def\n/CMapType 2 def\n1 begincodespacerange\n<0000><FFFF>\nendcodespacerange\n";
+let cmapText = "/CIDInit /ProcSet findresource begin\n12 dict begin\nbegincmap\n/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def\n/CMapName /Adobe-Identity-UCS def\n/CMapType 2 def\n1 begincodespacerange\n<0000> <FFFF>\nendcodespacerange\n";
 const pairs = [];
-for (const gid of gids) { const cp = used.get(gid); if (cp <= 0xFFFF) pairs.push("<" + gid.toString(16).padStart(4, "0") + "><" + cp.toString(16).padStart(4, "0") + ">"); }
+for (const gid of gids) { const cp = used.get(gid); if (cp <= 0xFFFF) pairs.push("<" + gid.toString(16).padStart(4, "0") + "> <" + cp.toString(16).padStart(4, "0") + ">"); }
 for (let i = 0; i < pairs.length; i += 100) {
 const chunk = pairs.slice(i, i + 100);
 cmapText += chunk.length + " beginbfchar\n" + chunk.join("\n") + "\nendbfchar\n";
@@ -4630,7 +4783,7 @@ const page = Math.max(1, Math.min(state.originalPages, Math.floor(Number(pageNo)
 state.previewMode = "original"; state.previewPage = page;
 els.previewBox.hidden = false;
 els.previewLabel.textContent = "Page " + page + " of " + state.originalPages + " (original)";
-els.previewNote.textContent = "Approximate preview of the original page. Raster mode replaces pages with pictures like this one.";
+els.previewNote.textContent = "Approximate preview of the original page. This preview can omit unsupported content. Raster export separately checks every page before drawing.";
 els.previewPrev.disabled = page <= 1;
 els.previewNext.disabled = page >= state.originalPages;
 try {
@@ -5167,6 +5320,7 @@ updateUI();
 }
 }
 async function rasterizeCandidate(doc, pagesInfo, dpi, quality) {
+await HCRender.assertRasterExportSupported(doc, pagesInfo);
 if (pagesInfo.length > MAX_RASTER_PAGES) throw userError(MSG.rasterTooManyPages);
 const scale = rasterScaleForDpi(dpi);
 const maker = HCMake.createDoc({ title: "Rasterised PDF", creator: "HelperCove compress-pdf", maxBytes: MAX_FILE_BYTES, isCancelled: function () { return state.cancelled; }, tooBigMessage: MSG.outputTooBig });
@@ -5178,11 +5332,12 @@ for (let pi = 0; pi < pagesInfo.length; pi++) {
 if (state.cancelled) throw cancelledError();
 let info = null;
 try {
-info = await HCRender.renderPage(doc, pagesInfo[pi], canvas, { scale: scale, background: "#ffffff", maxSide: RASTER_MAX_SIDE, maxPixels: RASTER_MAX_PIXELS, isCancelled: function () { return state.cancelled; } });
+info = await HCRender.renderPage(doc, pagesInfo[pi], canvas, { scale: scale, background: "#ffffff", rasterExport: true, maxSide: RASTER_MAX_SIDE, maxPixels: RASTER_MAX_PIXELS, isCancelled: function () { return state.cancelled; } });
 } catch (e) {
 if (HCPdf.isHardStop(e)) throw e;
 throw userError(MSG.rasterPageFailed);
 }
+if (!info || !info.ok || !info.rasterSupported || (info.notices && info.notices.length)) throw userError("Raster export stopped: this page could not retain supported content. No raster PDF was created.");
 if (state.cancelled) throw cancelledError();
 const blob = await canvasToBlob(canvas, "image/jpeg", quality);
 if (state.cancelled) throw cancelledError();

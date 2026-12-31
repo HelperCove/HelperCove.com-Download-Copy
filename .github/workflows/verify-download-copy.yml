@@ -1,0 +1,66 @@
+name: Verify Download Copy
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [ main ]
+  push:
+    branches: [ main ]
+    tags: [ 'rel-*' ]
+
+permissions:
+  contents: read
+
+# T28: the Download Copy checks itself. It never edits files. The rules live in the Reference Copy repo; this job checks out that
+# repo (main, or the tag with the same name as the tag being checked) and runs its verifiers against this repo's files:
+#   1. dist/ and manifests/tools.json against the Reference Copy's sources and manifests/models.json (strict --verify)
+#   2. dist/ against the signed release manifest in release/ (when the release folder is present)
+# The release manifest is signed by the owner. Put the public key (64 hex characters) in the repo variable RELEASE_PUBKEY
+# (Settings > Secrets and variables > Actions > Variables). Without it the job still checks every hash but reports "UNSIGNED".
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803  # v6
+        with:
+          path: download-copy
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803  # v6
+        with:
+          repository: HelperCove/HelperCove.com-Reference-Copy
+          ref: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'main' }}
+          path: HelperCove.com-Reference-Copy
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
+        with: { python-version: '3.12' }
+      - name: Strict verify of dist/ and tools.json against the Reference Copy
+        working-directory: HelperCove.com-Reference-Copy
+        run: python -I scripts/build_and_stamp.py --dist-repo ../download-copy --ref-root . --verify
+      - name: Verify dist/ against the release manifest
+        env:
+          RELEASE_PUBKEY: ${{ vars.RELEASE_PUBKEY }}
+        working-directory: HelperCove.com-Reference-Copy
+        run: |
+          M=../download-copy/release/release-manifest.json
+          if [ ! -f "$M" ]; then
+            echo "::warning::no release/release-manifest.json in the Download Copy: release manifest check skipped"
+            exit 0
+          fi
+          if [ -n "$RELEASE_PUBKEY" ]; then
+            python -I scripts/verify_release_manifest.py --dist-repo ../download-copy --manifest "$M" --pubkey "$RELEASE_PUBKEY"
+          else
+            echo "::warning::RELEASE_PUBKEY is not set: checking hashes only, the publisher is NOT proven"
+            python -I scripts/verify_release_manifest.py --dist-repo ../download-copy --manifest "$M" --allow-unsigned
+          fi
+      - name: Release tag matches the release manifest
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          python3 - <<'PY'
+          import json, os, sys
+          tag = os.environ["GITHUB_REF_NAME"]
+          p = "download-copy/release/release-manifest.json"
+          if not os.path.isfile(p):
+              sys.exit("release tag " + tag + " but the repo has no release/release-manifest.json")
+          rid = json.load(open(p, encoding="utf-8"))["release_id"]
+          if rid != tag:
+              sys.exit(f"tag {tag} differs from the release ID {rid} in release/release-manifest.json")
+          print("[OK] tag matches release ID", rid)
+          PY

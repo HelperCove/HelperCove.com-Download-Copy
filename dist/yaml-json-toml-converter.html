@@ -14,7 +14,7 @@ Audit Receipt:
   Security:  pending
   QA:        pending
   Fix rounds: 0    Final sign-off: pending
-SHA-256 (dist):   62b82b2b7300571783d642b836f64a63dc0e6425ec1e44fb743a6093a305b192
+SHA-256 (dist):   c52a6a005842c47527e7064f224506a0211aa76287cfe5f1eb4f978bb320ddf6
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>YAML / JSON / TOML Converter — Free and Offline</title><meta name="description" content="Convert between YAML, JSON and TOML in your browser. Clean errors with line numbers, no upload, no signup, works offline."><style>
@@ -108,7 +108,7 @@ details>p{margin:0;padding:0 .9rem .9rem;max-width:68ch}
 .stats{min-height:1.4em;margin:.65rem 0 0}
 @media(max-width:560px){.fields{grid-template-columns:minmax(0,1fr)}.check-row{padding-top:0}}
 /* ===== ZONE 2 END ===== */
-</style></head><body class="tool hue-text"><a class="skip" href="#main">Skip to content</a><header class="head"><div class="wrap"><a class="brand" href="index.html" data-home><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" rx="7" fill="currentColor"/><path d="M7 21c3-8 7-8 9-2s6 6 9-3" fill="none" stroke="var(--logo-wave)" stroke-width="3" stroke-linecap="round"/></svg><span>HelperCove</span></a><nav aria-label="Site" data-web-only><a href="index.html">All tools</a></nav><button type="button" id="themeBtn" aria-label="Switch to dark theme"><span id="themeLabel">Dark</span></button></div></header><main id="main" tabindex="-1"><div class="band"><div class="wrap"><p><a href="index.html#text" data-category>File &amp; Text</a></p><h1>YAML / JSON / TOML Converter</h1><p class="trust">Runs right in your browser—your files and browsing stay private, with zero tracking.</p><p>Convert between YAML, JSON and TOML in both directions, with clear line-number errors and no upload.</p></div></div><div class="wrap"><p class="save-row" data-web-only><a class="pill" href="yaml-json-toml-converter.html" download="helpercove-yaml-json-toml-converter.html">Save offline copy</a></p><p class="note type-trust">Type freely—everything stays on your screen and is never tracked or saved.</p><section class="stage two" aria-label="Tool workspace"><div class="controls"><div class="fields"><div><label for="src-fmt">Source format</label><select id="src-fmt"><option value="auto" selected>Auto-detect</option><option value="json">JSON</option><option value="yaml">YAML</option><option value="toml">TOML</option></select></div><div><label for="dst-fmt">Target format</label><select id="dst-fmt"><option value="json">JSON</option><option value="yaml" selected>YAML</option><option value="toml">TOML</option></select></div><div><label for="json-indent">JSON indent</label><select id="json-indent"><option value="2" selected>2 spaces</option><option value="4">4 spaces</option><option value="0">0 (compact)</option></select></div><div class="check-row"><input type="checkbox" id="yaml-quote"><label for="yaml-quote">Quote all strings in YAML</label></div><div class="full"><label for="tool-input">Input (JSON, YAML or TOML)</label><textarea id="tool-input" class="code" rows="12" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Paste JSON, YAML or TOML here...">{"name":"Ada","age":36,"skills":["math","code"]}</textarea></div></div><div id="status-msg" class="status" role="status" aria-live="polite"></div><div class="actions"><button id="swap-btn" type="button">Swap formats</button><button id="clear-btn" type="button">Clear</button><button id="sample-btn" type="button">Load sample</button></div></div><div class="controls"><label for="tool-output">Output</label><textarea id="tool-output" class="code" rows="12" readonly spellcheck="false" placeholder="Converted text appears here..."></textarea><p id="stats" class="note stats"></p><div class="actions"><button id="copy-btn" type="button" class="btn-main">Copy</button><button id="dl-btn" type="button">Download</button></div></div></section><div class="keep" data-web-only><div><h2>Keep a copy</h2><p>One file. Works without internet.</p><p class="note">Running v2.0.0 — check helpercove.com for updates.</p></div><div class="get"><a class="pill" href="yaml-json-toml-converter.html" download="helpercove-yaml-json-toml-converter.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>Download this tool</a><a class="inspect" href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/src/yaml-json-toml-converter.html" rel="noopener noreferrer">Inspect Annotated Source</a></div></div><div class="prose"><h2>How it works</h2><p>Paste your text into the input box. The page detects the format, converts it as you type and shows the result on the right. Use Swap to turn the result back into input, then Copy or Download the converted file.</p><p>The YAML parser covers block mappings, block sequences, flow lists and maps, quoted strings, comments and the YAML 1.2 core scalar types. The TOML parser covers keys, dotted keys, tables, arrays of tables, strings, numbers, booleans, arrays and inline tables. Anchors, tags, block scalars and TOML dates are not supported and show one clear error line.</p><p class="note">Limits: input up to 1 MB, nesting up to 64 levels, arrays up to 100,000 items. Numbers use standard browser doubles, the same as JSON.</p><h2>FAQ</h2><h3>Is my data uploaded?</h3><p>No. All parsing and conversion runs in your browser; nothing leaves your device.</p><h3>Which YAML and TOML features are supported?</h3><p>Maps, lists, nested values, comments and the common scalar types. Anchors, tags, block scalars and TOML dates are not supported and show a clear error.</p><h3>Why can TOML not take my JSON?</h3><p>TOML has no null value and needs a table (object) at the top level, so nulls and top-level arrays give an error.</p></div><p class="note fun-fact">Fun fact: Once this page loads, you can even turn off your Wi-Fi—the tool will keep working right on your device.</p><p class="support-note" data-web-only>Glad we could help. HelperCove is free and ad-free—if it saved you some time today, you can <a href="sponsors.html">chip in to help keep the lights on</a>.</p></div></main><footer class="foot"><div class="wrap"><p class="signoff">HelperCove — Private, browser-based tools made to help. Your files and browsing always stay yours.</p><p><a href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/audit/yaml-json-toml-converter/AUDIT.md" rel="noopener noreferrer">View Audit Ledger</a></p><details><summary>► Verify privacy</summary><p>Press F12 &rarr; Network &rarr; run the tool &rarr; confirm 0 requests. The browser itself blocks any network call (connect-src 'none'). You can disconnect Wi-Fi and it still works.</p></details><details><summary>► Support HelperCove (optional, no ads)</summary><p>Free public utility software. Support is optional: GitHub Sponsors or Ko-fi. No popups, no account walls.</p></details></div></footer><script>
+</style></head><body class="tool hue-text"><a class="skip" href="#main">Skip to content</a><header class="head"><div class="wrap"><a class="brand" href="index.html" data-home><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" rx="7" fill="currentColor"/><path d="M7 21c3-8 7-8 9-2s6 6 9-3" fill="none" stroke="var(--logo-wave)" stroke-width="3" stroke-linecap="round"/></svg><span>HelperCove</span></a><nav aria-label="Site" data-web-only><a href="index.html">All tools</a></nav><button type="button" id="themeBtn" aria-label="Switch to dark theme"><span id="themeLabel">Dark</span></button></div></header><main id="main" tabindex="-1"><div class="band"><div class="wrap"><p><a href="index.html#text" data-category>File &amp; Text</a></p><h1>YAML / JSON / TOML Converter</h1><p class="trust">Runs right in your browser—your files and browsing stay private, with zero tracking.</p><p>Convert between YAML, JSON and TOML in both directions, with clear line-number errors and no upload.</p></div></div><div class="wrap"><p class="save-row" data-web-only><a class="pill" href="yaml-json-toml-converter.html" download="helpercove-yaml-json-toml-converter.html">Save offline copy</a></p><p class="note type-trust">Type freely—everything stays on your screen and is never tracked or saved.</p><section class="stage two" aria-label="Tool workspace"><div class="controls"><div class="fields"><div><label for="src-fmt">Source format</label><select id="src-fmt"><option value="auto" selected>Auto-detect</option><option value="json">JSON</option><option value="yaml">YAML</option><option value="toml">TOML</option></select></div><div><label for="dst-fmt">Target format</label><select id="dst-fmt"><option value="json">JSON</option><option value="yaml" selected>YAML</option><option value="toml">TOML</option></select></div><div><label for="json-indent">JSON indent</label><select id="json-indent"><option value="2" selected>2 spaces</option><option value="4">4 spaces</option><option value="0">0 (compact)</option></select></div><div class="check-row"><input type="checkbox" id="yaml-quote"><label for="yaml-quote">Quote all strings in YAML</label></div><div class="full"><label for="tool-input">Input (JSON, YAML or TOML)</label><textarea id="tool-input" class="code" rows="12" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Paste JSON, YAML or TOML here...">{"name":"Ada","age":36,"skills":["math","code"]}</textarea></div></div><div id="status-msg" class="status" role="status" aria-live="polite"></div><div class="actions"><button id="swap-btn" type="button">Swap formats</button><button id="clear-btn" type="button">Clear</button><button id="sample-btn" type="button">Load sample</button></div></div><div class="controls"><label for="tool-output">Output</label><textarea id="tool-output" class="code" rows="12" readonly spellcheck="false" placeholder="Converted text appears here..."></textarea><p id="stats" class="note stats"></p><div class="actions"><button id="copy-btn" type="button" class="btn-main">Copy</button><button id="dl-btn" type="button">Download</button></div></div></section><div class="keep" data-web-only><div><h2>Keep a copy</h2><p>One file. Works without internet.</p><p class="note">Running v2.0.0 — check helpercove.com for updates.</p></div><div class="get"><a class="pill" href="yaml-json-toml-converter.html" download="helpercove-yaml-json-toml-converter.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>Download this tool</a><a class="inspect" href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/src/yaml-json-toml-converter.html" rel="noopener noreferrer">Inspect Annotated Source</a></div></div><div class="prose"><h2>How it works</h2><p>Paste your text into the input box. The page detects the format, converts it as you type and shows the result on the right. Use Swap to turn the result back into input, then Copy or Download the converted file.</p><p>The YAML parser covers block mappings, block sequences, flow lists and maps, quoted strings, comments and the YAML 1.2 core scalar types. The TOML parser covers keys, dotted keys, tables, arrays of tables, strings, numbers, booleans, arrays and inline tables. Anchors, tags, block scalars and TOML dates are not supported and show one clear error line.</p><p class="note">Limits: input up to 1 MB, nesting up to 64 levels, arrays up to 100,000 items. Numbers use standard browser doubles. Integer-valued numbers outside −9007199254740991 to 9007199254740991 are rejected; quote large integers to keep them as strings.</p><h2>FAQ</h2><h3>Is my data uploaded?</h3><p>No. All parsing and conversion runs in your browser; nothing leaves your device.</p><h3>Which YAML and TOML features are supported?</h3><p>Maps, lists, nested values, comments and the common scalar types. Anchors, tags, block scalars and TOML dates are not supported and show a clear error.</p><h3>Why can TOML not take my JSON?</h3><p>TOML has no null value and needs a table (object) at the top level, so nulls and top-level arrays give an error.</p></div><p class="note fun-fact">Fun fact: Once this page loads, you can even turn off your Wi-Fi—the tool will keep working right on your device.</p><p class="support-note" data-web-only>Glad we could help. HelperCove is free and ad-free—if it saved you some time today, you can <a href="sponsors.html">chip in to help keep the lights on</a>.</p></div></main><footer class="foot"><div class="wrap"><p class="signoff">HelperCove — Private, browser-based tools made to help. Your files and browsing always stay yours.</p><p><a href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/audit/yaml-json-toml-converter/AUDIT.md" rel="noopener noreferrer">View Audit Ledger</a></p><details><summary>► Verify privacy</summary><p>Press F12 &rarr; Network &rarr; run the tool &rarr; confirm 0 requests. The browser itself blocks any network call (connect-src 'none'). You can disconnect Wi-Fi and it still works.</p></details><details><summary>► Support HelperCove (optional, no ads)</summary><p>Free public utility software. Support is optional: GitHub Sponsors or Ko-fi. No popups, no account walls.</p></details></div></footer><script>
 "use strict";
 var MAX_INPUT_BYTES = 1048576;
 var MAX_DEPTH = 64;
@@ -126,6 +126,8 @@ tooDeep: "Nesting is deeper than 64 levels.",
 tooManyItems: "An array has more than 100,000 items.",
 tooManyKeys: "A table has more than 100,000 keys.",
 badNumber: "Number is not finite.",
+unsafeInteger: "Integer is outside the safe range (-9007199254740991 to 9007199254740991). Quote it to preserve it as a string.",
+yamlDup: "Duplicate key",
 sameFormat: "Pick two different formats",
 tomlTop: "TOML document must be a table",
 tomlNull: "TOML cannot represent null values",
@@ -197,8 +199,7 @@ if (v === null) return null;
 var t = typeof v;
 if (t === "string" || t === "boolean") return v;
 if (t === "number") {
-if (!isFinite(v)) throw convError(0, MSG.badNumber);
-return v;
+return finiteNumber(v, 0);
 }
 if (depth > MAX_DEPTH) throw convError(0, MSG.tooDeep);
 if (Array.isArray(v)) {
@@ -223,6 +224,13 @@ for (var i = 0; i < end; i++) if (text.charCodeAt(i) === 10) n++;
 return n;
 }
 function parseJson(text) {
+var tokens = /"(?:[^"\\]|\\[\s\S])*"|(-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)/g;
+var token, scanLine = 1, scanPos = 0;
+while ((token = tokens.exec(text)) !== null) {
+if (!token[1]) continue;
+for (; scanPos < token.index; scanPos++) if (text.charCodeAt(scanPos) === 10) scanLine++;
+finiteNumber(Number(token[1]), scanLine);
+}
 try { return JSON.parse(text); }
 catch (e) {
 var raw = String((e && e.message) || "Invalid JSON");
@@ -289,8 +297,7 @@ var nextWs = /^[ \t]*/.exec(nextRaw)[0];
 var nextCut = stripYamlComment(nextRaw).trim();
 if (nextWs.indexOf("\t") >= 0 && nextCut) throw convError(nextLine, MSG.tabIndent);
 i++; guard++;
-if (!nextCut) continue;
-joined += " " + nextCut;
+joined += "\n" + nextCut;
 bal = flowBalance(joined);
 }
 if (bal.depth > 0) throw convError(lineNo, MSG.yamlFlow);
@@ -301,6 +308,7 @@ return out;
 }
 function finiteNumber(v, line) {
 if (!isFinite(v)) throw convError(line, MSG.badNumber);
+if (Number.isInteger(v) && !Number.isSafeInteger(v)) throw convError(line, MSG.unsafeInteger);
 return v;
 }
 function yamlPlainScalar(s, line) {
@@ -341,7 +349,8 @@ i += len;
 i += 2;
 continue;
 }
-out += c;
+if (c === "\n") { if (t.charAt(i - 1) !== "\n") out += " "; }
+else out += c;
 i++;
 }
 throw convError(line, MSG.yamlQuoteEnd);
@@ -355,7 +364,8 @@ if (c === "'") {
 if (t.charAt(i + 1) === "'") { out += "'"; i += 2; continue; }
 return { value: out, next: i + 1 };
 }
-out += c;
+if (c === "\n") { if (t.charAt(i - 1) !== "\n") out += " "; }
+else out += c;
 i++;
 }
 throw convError(line, MSG.yamlQuoteEnd);
@@ -421,6 +431,7 @@ skipFlowWs(st);
 if (st.t.charAt(st.p) === "}") { st.p++; return obj; }
 while (true) {
 skipFlowWs(st);
+var keyPos = st.p;
 var key;
 var kc = st.t.charAt(st.p);
 if (kc === '"') { var kd = readDouble(st.t, st.p, st.line); key = kd.value; st.p = kd.next; }
@@ -435,6 +446,7 @@ yamlCheckKey(key, st.line);
 skipFlowWs(st);
 if (st.t.charAt(st.p) !== ":") throw convError(st.line, MSG.yamlDupColon);
 st.p++;
+if (Object.prototype.hasOwnProperty.call(obj, key)) throw convError(st.line + lineAt(st.t, keyPos) - 1, MSG.yamlDup + " '" + key + "'");
 obj[key] = flowValue(st);
 skipFlowWs(st);
 var e = st.t.charAt(st.p);
@@ -447,7 +459,7 @@ if (c === '"') { var qd2 = readDouble(st.t, st.p, st.line); st.p = qd2.next; ret
 if (c === "'") { var qs2 = readSingle(st.t, st.p, st.line); st.p = qs2.next; return qs2.value; }
 var s0 = st.p;
 while (st.p < st.t.length && ",]}".indexOf(st.t.charAt(st.p)) < 0) st.p++;
-var plain = st.t.slice(s0, st.p).trim();
+var plain = st.t.slice(s0, st.p).trim().replace(/\n+/g, " ");
 if (!plain) throw convError(st.line, MSG.yamlFlow);
 yamlCheckKey(plain, st.line);
 if (plain.indexOf(": ") >= 0) throw convError(st.line, MSG.yamlColon);
@@ -533,6 +545,7 @@ if (ln.indent > indent) throw convError(ln.line, MSG.yamlIndent);
 if (isSeqLine(ln.text)) throw convError(ln.line, MSG.yamlKey);
 var kv = splitYamlKey(ln.text, ln.line);
 if (!kv) throw convError(ln.line, MSG.yamlKey);
+if (Object.prototype.hasOwnProperty.call(obj, kv.key)) throw convError(ln.line, MSG.yamlDup + " '" + kv.key + "'");
 st.idx++;
 var val;
 if (kv.rest === "") {

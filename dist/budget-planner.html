@@ -14,7 +14,7 @@ Audit Receipt:
   Security:  pending
   QA:        pending
   Fix rounds: 0    Final sign-off: pending
-SHA-256 (dist):   ba1d5f0981f340d3de70c591821322b4178e09d8f78338170ffd716a98f5c24c
+SHA-256 (dist):   4bf92101d556538f14ae5a6c167fd8e5bdbd97e7eb64b2d3bc73a655c07ce363
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Budget Planner &amp; Expense Tracker - HelperCove (Private, Offline)</title><style>
@@ -247,7 +247,7 @@ plannedFull: `This plan already holds ${MAX_BACKUP_ROWS} income and category row
 txsFull: `This plan already holds ${MAX_BACKUP_ROWS} transactions. Delete some or export a backup before adding more.`,
 csvReadFail: "Could not read the selected file.",
 importReady: (ok, rej) => `${ok} row${ok === 1 ? "" : "s"} ready to import, ${rej} rejected. Nothing is saved until you click Import.`,
-importWarn: (total) => ` Warning: the planner will hold ${total} transactions, above the ${WARN_TRANSACTIONS.toLocaleString()} recommendation.`,
+importWarn: (total) => ` Warning: the planner will hold ${total} transactions, above the ${WARN_TRANSACTIONS.toLocaleString("en-US")} recommendation.`,
 importShowing: (shown, total) => `Showing the first ${shown} of ${total} rows.`,
 importRejShowing: (shown, total) => `Showing the first ${shown} of ${total} rejected rows.`,
 imported: (n, rej) => `Imported ${n} transaction${n === 1 ? "" : "s"}${rej ? `; ${rej} rejected` : ""}.`,
@@ -938,7 +938,7 @@ groups.get(g).push(c);
 }
 const groupNames = [...groups.keys()].sort((a, b2) => {
 const ia = GROUP_ORDER.indexOf(a); const ib = GROUP_ORDER.indexOf(b2);
-return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.localeCompare(b2);
+return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.localeCompare(b2, "en-US");
 });
 for (const g of groupNames) {
 catList.append(h("div", { class: "group-head", text: g }));
@@ -963,7 +963,7 @@ const b = state.budgets.get(state.month);
 if (b) b.categories.forEach((c) => set.add(c.name));
 state.txs.forEach((t) => set.add(t.category));
 for (const g of CATEGORY_TEMPLATES) g.items.forEach((n) => set.add(n));
-return [...set].sort((a, b2) => a.localeCompare(b2));
+return [...set].sort((a, b2) => a.localeCompare(b2, "en-US"));
 }
 function populateTxCategorySelect() {
 const sel = $("txCategory");
@@ -994,7 +994,7 @@ populateTxCategorySelect();
 const monthTxs = state.txs.filter((t) => t.month === state.month);
 const catSel = $("txFilterCat");
 const prevCat = catSel.value;
-const cats = [...new Set(monthTxs.map((t) => t.category))].sort((a, b2) => a.localeCompare(b2));
+const cats = [...new Set(monthTxs.map((t) => t.category))].sort((a, b2) => a.localeCompare(b2, "en-US"));
 catSel.replaceChildren(h("option", { value: "", text: "All categories" }), ...cats.map((c) => h("option", { value: c, text: c })));
 if (cats.includes(prevCat)) catSel.value = prevCat;
 const rows = filteredTx();
