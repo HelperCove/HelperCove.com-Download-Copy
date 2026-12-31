@@ -14,7 +14,7 @@ Audit Receipt:
   Security:  pending
   QA:        pending
   Fix rounds: 0    Final sign-off: pending
-SHA-256 (dist):   bb45bc15266f40acd7700b26aafcfdb9ed7ffe70ccaf975006e561be5c6436d4
+SHA-256 (dist):   a75d0777464c8983a6cfa7002a20c2438d06366ad0c357afe84276869805e908
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>QR Code Generator - HelperCove (Private, Offline)</title><style>
@@ -2046,8 +2046,9 @@ function onDownloadPngClick() { downloadPng(); }
 function onDownloadSvgClick() { downloadSvg(); }
 function onEscapeKey(e) {
 if (e.key !== "Escape") return;
-const tag = e.target && e.target.tagName ? e.target.tagName : "";
-if (tag === "SELECT") return;
+const t = e.target || document.activeElement;
+const tag = t && t.tagName ? t.tagName : "";
+if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (t && t.isContentEditable)) return;
 clearCurrent();
 }
 els.modeText.addEventListener("click", onModeTextClick);

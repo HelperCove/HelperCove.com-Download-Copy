@@ -14,7 +14,7 @@ Audit Receipt:
   Security:  <model>  <date>  <verdict>  rounds n
   QA:        <model>  <date>  <verdict>  Big5 PASS  Fallback n/a
   Fix rounds: n    Final sign-off: <model> <date>
-SHA-256 (dist):   a2b764bb600a9274fc0ebcc72ea7674f36899cf42d2a10b09bd59423e7443bbb
+SHA-256 (dist):   21da830bece7d1834d5071551f3ae906729ca0e068bd646a69afaace8c5b466a
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Wallpaper Calculator — Rolls, Drops &amp; Pattern Repeat</title><meta name="description" content="Estimate wallpaper drops and rolls from wall width, wall height, roll size and pattern repeat. Feet or metres, with repeat shown. Free and private."><style>
@@ -383,7 +383,13 @@ copyFallback();
 function chooseImperial() { setSystem("imperial", true); }
 function chooseMetric() { setSystem("metric", true); }
 function onKeydown(e) {
-if (e.key === "Escape") { resetAll(); return; }
+if (e.key === "Escape") {
+var escTarget = e.target || document.activeElement;
+var escTag = escTarget && escTarget.tagName ? escTarget.tagName : "";
+if (/^(INPUT|TEXTAREA|SELECT)$/.test(escTag) || (escTarget && escTarget.isContentEditable)) return;
+resetAll();
+return;
+}
 if (e.key === "Enter" && e.target && e.target.tagName === "INPUT") { e.preventDefault(); run(); }
 }
 byId("run-btn").addEventListener("click", run);

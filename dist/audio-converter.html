@@ -15,7 +15,7 @@ Audit Receipt:
   Security:  pending  2026-12-28  pending  rounds 0
   QA:        pending  2026-12-28  pending  Big5 pending  Fallback PENDING
   Fix rounds: 0    Final sign-off: pending
-SHA-256 (dist):   262855ccbc5430748664945aeadbba1baedb298c81375514944475138d033ea5
+SHA-256 (dist):   c54e32c410cef936bf68ab38654d5d4d6681dff9ced2c0daa61f77bdc1a06ee1
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none'; worker-src blob:; media-src blob:;"><title>Audio Converter (MP3, WAV, M4A, FLAC) - HelperCove (Private, Offline)</title><style>
@@ -806,8 +806,9 @@ els.downloadBtn.addEventListener("click", downloadResult);
 function onKeyDown(e) {
 if (e.key !== "Escape") return;
 if (state.busy || state.loading) return;
-const tag = e.target && e.target.tagName ? e.target.tagName : "";
-if (tag === "SELECT") return;
+const t = e.target || document.activeElement;
+const tag = t && t.tagName ? t.tagName : "";
+if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (t && t.isContentEditable)) return;
 resetAll();
 }
 document.addEventListener("keydown", onKeyDown);
