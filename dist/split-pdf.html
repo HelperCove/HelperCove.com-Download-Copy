@@ -14,7 +14,7 @@ Audit Receipt:
   Security:  <model>  <date>  <verdict>  rounds n
   QA:        <model>  <date>  <verdict>  Big5 PASS  Fallback n/a
   Fix rounds: n    Final sign-off: <model> <date>
-SHA-256 (dist):   3b4390820a4d0fbe2fe99537f693df73ca19df7ccb179b687cf84d9740702b3a
+SHA-256 (dist):   a03e72d894fdd17d0cc07f96c8f7be649326e18013fd49317c7cdec2837728e5
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none'; worker-src blob:; media-src blob:"><title>Split PDF - HelperCove (Private, Offline)</title><style>
@@ -4171,6 +4171,9 @@ els.resetBtn.addEventListener("click", resetAll);
 els.resetBtnEmpty.addEventListener("click", resetAll);
 document.addEventListener("keydown", function (event) {
 if (event.key !== "Escape" || state.busy || !state.single) return;
+var escTarget = event.target || document.activeElement;
+var escTag = escTarget && escTarget.tagName ? escTarget.tagName : "";
+if (/^(INPUT|TEXTAREA|SELECT)$/.test(escTag) || (escTarget && escTarget.isContentEditable)) return;
 if (!els.rangeInput.value && !state.selected.length) return;
 setRangeError("");
 applySelection([], true);

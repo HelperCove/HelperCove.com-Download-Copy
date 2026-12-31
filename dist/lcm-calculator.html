@@ -14,7 +14,7 @@ Audit Receipt:
   Security:  pending  2026-12-27  pending  rounds 0
   QA:        pending  2026-12-27  pending  Big5 pending  Fallback n/a
   Fix rounds: 0    Final sign-off: pending
-SHA-256 (dist):   3b727a60a2b467de89c7a34414cd54f6d7c54a9affeb81b6278155e740153815
+SHA-256 (dist):   4c471bb919cbb25646a0993c6c6edd1948e291e6ba5f2ee307ecd2cf69b8b69c
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>LCM Calculator - HelperCove (Private, Offline)</title><style>
@@ -496,7 +496,11 @@ runCompute();
 els.numbersInput.focus();
 }
 function onDocumentKeydown(ev) {
-if (ev.key === "Escape") resetAll();
+if (ev.key !== "Escape") return;
+var escTarget = ev.target || document.activeElement;
+var escTag = escTarget && escTarget.tagName ? escTarget.tagName : "";
+if (/^(INPUT|TEXTAREA|SELECT)$/.test(escTag) || (escTarget && escTarget.isContentEditable)) return;
+resetAll();
 }
 function onPageHide() {
 if (state.debounceTimer !== null) { clearTimeout(state.debounceTimer); state.debounceTimer = null; }

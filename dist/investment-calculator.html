@@ -14,7 +14,7 @@ Audit Receipt:
   Security:  pending  pending  pending  rounds 0
   QA:        pending  pending  pending  Big5 pending  Fallback n/a
   Fix rounds: 0    Final sign-off: pending pending
-SHA-256 (dist):   45b6f1249fa5b1b66cd9f1f8522b5a766a39afbf4c9c5cfb5440153bae163a3d
+SHA-256 (dist):   771bdb646c9bc697c1e41a57f3315fc4b6713b4fe8013481350c0e88a521acf5
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Investment / Savings Growth Calculator - HelperCove (Private, Offline)</title><style>
@@ -632,7 +632,11 @@ if (els.resetBtn) els.resetBtn.addEventListener("click", onResetClick);
 }
 function bindKeyboard() {
 function onKeydown(e) {
-if (e.key === "Escape") resetAll();
+if (e.key !== "Escape") return;
+var escTarget = e.target || document.activeElement;
+var escTag = escTarget && escTarget.tagName ? escTarget.tagName : "";
+if (/^(INPUT|TEXTAREA|SELECT)$/.test(escTag) || (escTarget && escTarget.isContentEditable)) return;
+resetAll();
 }
 document.addEventListener("keydown", onKeydown);
 }

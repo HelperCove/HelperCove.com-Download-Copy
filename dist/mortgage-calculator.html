@@ -14,7 +14,7 @@ Audit Receipt:
   Security:  <model>  <date>  <verdict>  rounds n
   QA:        <model>  <date>  <verdict>  Big5 PASS  Fallback n/a
   Fix rounds: n    Final sign-off: <model> <date>
-SHA-256 (dist):   954c68b408d6f23e0d31b62ad86498a8f712f1d904140c4ee34a0e371b5c04c9
+SHA-256 (dist):   52fb1975c4f3e25f9c8e30d5b7df3e775dd78dfec4b151fb941073301b4eb232
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Mortgage Calculator - HelperCove (Private, Offline)</title><style>
@@ -415,7 +415,7 @@ $("price").focus();
 };
 $("reset-btn").addEventListener("click", reset);
 $("copy-btn").addEventListener("click", copyResults);
-document.addEventListener("keydown", function (e) { if (e.key === "Escape") reset(); });
+document.addEventListener("keydown", function (e) { if (e.key !== "Escape") return; var escTarget = e.target || document.activeElement; var escTag = escTarget && escTarget.tagName ? escTarget.tagName : ""; if (/^(INPUT|TEXTAREA|SELECT)$/.test(escTag) || (escTarget && escTarget.isContentEditable)) return; reset(); });
 update();
 })();
 function applyTheme(theme) {

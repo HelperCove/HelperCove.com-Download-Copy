@@ -14,7 +14,7 @@ Audit Receipt:
   Security:  pending  2026-12-26  pending
   QA:        pending  2026-12-26  pending
   Fix rounds: 0    Final sign-off: pending 2026-12-26
-SHA-256 (dist):   0354dbefcc9d4a1939c932135883b1b808e9f2e46428b253b4ea068cbb0b78a3
+SHA-256 (dist):   8bce74f4b7062fb3de391130b8c410e5fa4226d28dc484e84595dbefe55e09f9
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Body Fat Calculator - HelperCove (Private, Offline)</title><style>
@@ -598,7 +598,11 @@ if (els.resetBtn) els.resetBtn.addEventListener("click", reset);
 }
 function onKeydown(event) {
 if (event.isComposing) return;
-if (event.key === "Escape") reset();
+if (event.key !== "Escape") return;
+var escTarget = event.target || document.activeElement;
+var escTag = escTarget && escTarget.tagName ? escTarget.tagName : "";
+if (/^(INPUT|TEXTAREA|SELECT)$/.test(escTag) || (escTarget && escTarget.isContentEditable)) return;
+reset();
 }
 function bindKeyboard() {
 document.addEventListener("keydown", onKeydown);

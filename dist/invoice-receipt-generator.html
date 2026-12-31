@@ -15,7 +15,7 @@ Audit Receipt:
   Security:  pending  pending
   QA:        pending  pending
   Fix rounds: 0    Final sign-off: pending
-SHA-256 (dist):   6a3487561f8c05e056fed5305ffc833d4af0051fdf4d5fd395c68971ce6ced63
+SHA-256 (dist):   fd736a15a1703b100a3dca89ee04a0650161467999c9bf7c23ca3a435f50efb3
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Invoice &amp; Receipt Generator - HelperCove (Private, Offline)</title><style>
@@ -1094,10 +1094,12 @@ function onResetClick() {
 resetForm();
 }
 function onKeydown(event) {
-if (event.key === "Escape") {
+if (event.key !== "Escape") return;
+var escTarget = event.target || document.activeElement;
+var escTag = escTarget && escTarget.tagName ? escTarget.tagName : "";
+if (/^(INPUT|TEXTAREA|SELECT)$/.test(escTag) || (escTarget && escTarget.isContentEditable)) return;
 event.preventDefault();
 resetForm();
-}
 }
 function onInvoiceNumberInput(event) {
 capField(event.currentTarget);

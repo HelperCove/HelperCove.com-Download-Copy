@@ -14,7 +14,7 @@ Audit Receipt:
   Security:  pending  pending  pending  rounds 0
   QA:        pending  pending  pending  Big5 pending  Fallback n/a
   Fix rounds: 0    Final sign-off: pending pending
-SHA-256 (dist):   60738758b0a837367193b27ffe631c081b4bfaac3a2fd6dc2f32962ba3b4791e
+SHA-256 (dist):   4086798583d298e107e0d0bd1862ad372dd48574ed75b7211ec6c3f5d1ce9fb0
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Brick Calculator — Bricks Needed for a Wall</title><meta name="description" content="Estimate how many bricks a wall needs from its size, brick face size, mortar joint and openings, with a waste allowance and optional cost. Free and private."><style>
@@ -437,7 +437,11 @@ if (e) e.textContent = "";
 t.removeAttribute("aria-invalid");
 }
 function onKeyDown(ev) {
-if (ev && ev.key === "Escape") handleReset();
+if (!ev || ev.key !== "Escape") return;
+var escTarget = ev.target || document.activeElement;
+var escTag = escTarget && escTarget.tagName ? escTarget.tagName : "";
+if (/^(INPUT|TEXTAREA|SELECT)$/.test(escTag) || (escTarget && escTarget.isContentEditable)) return;
+handleReset();
 }
 (function initBrick() {
 el("brick-form").addEventListener("submit", handleCalculate);

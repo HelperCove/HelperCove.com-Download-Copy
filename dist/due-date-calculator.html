@@ -17,7 +17,7 @@ Audit Receipt:
   Security:  pending   pending   pending   rounds 0
   QA:        pending   pending   pending   Big5 pending  Fallback n/a
   Fix rounds: 0    Final sign-off: pending
-SHA-256 (dist):   d124e611a08017ba6f73c34d9c052a5b2299aa2ed6aeccd9afedb758bba195e6
+SHA-256 (dist):   8529e98da91814f31005e69419b55a5da0a7d24d1b310518459eb0444adca025
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Due Date Calculator - HelperCove (Private, Offline)</title><style>
@@ -550,7 +550,7 @@ el.useTodayBtn.addEventListener("click", onUseToday);
 el.copyBtn.addEventListener("click", onCopy);
 el.downloadBtn.addEventListener("click", onDownload);
 el.resetBtn.addEventListener("click", resetForm);
-document.addEventListener("keydown", function (e) { if (e.key === "Escape") resetForm(); });
+document.addEventListener("keydown", function (e) { if (e.key !== "Escape") return; var escTarget = e.target || document.activeElement; var escTag = escTarget && escTarget.tagName ? escTarget.tagName : ""; if (/^(INPUT|TEXTAREA|SELECT)$/.test(escTag) || (escTarget && escTarget.isContentEditable)) return; resetForm(); });
 if (!el.asOfInput.value) el.asOfInput.value = localTodayISO();
 runUpdate();
 })();

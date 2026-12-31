@@ -16,7 +16,7 @@ Audit Receipt:
   Security:  pending
   QA:        pending
   Fix rounds: 0    Final sign-off: pending
-SHA-256 (dist):   4e979f496d803e1bd297164057b34713ed29cc97bf2272948fb76bd9f312dc50
+SHA-256 (dist):   2bdd5544ef0eb22c25739eadb844e0b8027f1c3f4c39c9712b55ec3089c3cb14
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Angle Converter - HelperCove (Private, Offline)</title><meta name="description" content="Convert angles between degrees, radians, gradians, turns, arcminutes, arcseconds, milliradians, and compass points. Free, offline, no upload."><style>
@@ -561,7 +561,11 @@ function onCopyAll() {
 startCopy("all", els.copyAll, lastCopy.all);
 }
 function onKeydown(ev) {
-if (ev.key === "Escape") onReset();
+if (ev.key !== "Escape") return;
+var escTarget = ev.target || document.activeElement;
+var escTag = escTarget && escTarget.tagName ? escTarget.tagName : "";
+if (/^(INPUT|TEXTAREA|SELECT)$/.test(escTag) || (escTarget && escTarget.isContentEditable)) return;
+onReset();
 }
 function init() {
 buildSelect(els.from);

@@ -14,7 +14,7 @@ Audit Receipt:
   Security:  pending
   QA:        pending
   Fix rounds: n/a    Final sign-off: pending
-SHA-256 (dist):   e3e1f784f7149e58a0a774e0c49d7d015d63e60e0322752e01fb2b0958a51210
+SHA-256 (dist):   e688e2d3de2c37d829753c29375b86e938bc8138ee6d419ce73493f63a605e59
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Area Calculator - HelperCove (Private, Offline)</title><style>
@@ -458,7 +458,7 @@ function onUnitChange() { calculate(); }
 function onFieldsInput() { calculate(); }
 function onReset() { applySample(); setStatus(MSG.reset, "ok"); els.shape.focus(); }
 function onCopyClick() { copySummary(); }
-function onKeyDown(e) { if (e.key === "Escape") onReset(); }
+function onKeyDown(e) { if (e.key !== "Escape") return; var escTarget = e.target || document.activeElement; var escTag = escTarget && escTarget.tagName ? escTarget.tagName : ""; if (/^(INPUT|TEXTAREA|SELECT)$/.test(escTag) || (escTarget && escTarget.isContentEditable)) return; onReset(); }
 els.form.addEventListener("submit", onFormSubmit);
 els.shape.addEventListener("change", onShapeChange);
 els.unit.addEventListener("change", onUnitChange);

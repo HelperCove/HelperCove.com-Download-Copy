@@ -14,7 +14,7 @@ Audit Receipt:
   Security:  pending  2026-12-27  pending  rounds 0
   QA:        pending  2026-12-27  pending  Big5 pending  Fallback n/a
   Fix rounds: 0    Final sign-off: pending
-SHA-256 (dist):   5927ca6cb8b8572a24dc3590d89d2bf775651e7a5c352cb33e6f8f85b3455fc0
+SHA-256 (dist):   8bfe6695c6df200e5729b65679fd17096ff280254df536bde321ab30f902f1eb
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>CSV to Markdown Table Converter - HelperCove (Private, Offline)</title><style>
@@ -574,7 +574,11 @@ setStatus(MSG.inputCleared, "");
 els.input.focus();
 }
 function onDocumentKeydown(ev) {
-if (ev.key === "Escape") resetAll();
+if (ev.key !== "Escape") return;
+var escTarget = ev.target || document.activeElement;
+var escTag = escTarget && escTarget.tagName ? escTarget.tagName : "";
+if (/^(INPUT|TEXTAREA|SELECT)$/.test(escTag) || (escTarget && escTarget.isContentEditable)) return;
+resetAll();
 }
 function applyTheme(theme) {
 document.documentElement.dataset.theme = theme;

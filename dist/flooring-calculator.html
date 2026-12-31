@@ -15,7 +15,7 @@ Audit Receipt:
   Security:  pending
   QA:        pending
   Fix rounds: n/a    Final sign-off: pending
-SHA-256 (dist):   a7ebdc85758263dd0a0116a9cadd596a28d05d3bcaff9960c910369504a54b74
+SHA-256 (dist):   b51b3c1f28825a4f343a0c0cc31bb84e7e066dba0a9c54fb1e96a8fccaa9cbc8
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Flooring Calculator — Area, Waste &amp; Boxes Needed</title><meta name="description" content="Find floor area, add a cutting-waste allowance and see how many boxes of flooring to buy. Works in feet or metres. Free and private."><style>
@@ -445,7 +445,7 @@ setStatus(MSG.reset, "ok");
 els.len.focus();
 }
 function onCopyClick() { copySummary(); }
-function onKeyDown(e) { if (e.key === "Escape") onReset(); }
+function onKeyDown(e) { if (e.key !== "Escape") return; var escTarget = e.target || document.activeElement; var escTag = escTarget && escTarget.tagName ? escTarget.tagName : ""; if (/^(INPUT|TEXTAREA|SELECT)$/.test(escTag) || (escTarget && escTarget.isContentEditable)) return; onReset(); }
 els.form.addEventListener("submit", onFormSubmit);
 els.unitFt.addEventListener("click", onUnitClick);
 els.unitM.addEventListener("click", onUnitClick);

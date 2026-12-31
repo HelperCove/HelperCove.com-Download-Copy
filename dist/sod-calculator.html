@@ -14,7 +14,7 @@ Audit Receipt:
   Security:  pending  pending  pending  rounds 0
   QA:        pending  pending  pending  Big5 pending  Fallback n/a
   Fix rounds: 0    Final sign-off: pending pending
-SHA-256 (dist):   4ac65b0639b22a38b7c053bf8116a5a5e8d78592a96417ed6d424d1f5f63a831
+SHA-256 (dist):   c4a9172a8099ee87e150d9a23bac66b131a2e741e39716716af39bf8f9ec1d8e
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><meta name="description" content="Work out lawn area, add a cutting allowance and see how many pieces of sod to buy, with optional cost. Rectangle or circle bed, feet or metres. Free and private."><title>Sod Calculator — Area, Pieces &amp; Cost</title><style>
@@ -422,7 +422,7 @@ $("run-btn").addEventListener("click", onCalculate);
 $("reset-btn").addEventListener("click", onReset);
 $("copy-btn").addEventListener("click", onCopy);
 FIELD_IDS.forEach(function (id) { $(id).addEventListener("keydown", onFieldKeydown); });
-document.addEventListener("keydown", function (e) { if (e.key === "Escape") onReset(); });
+document.addEventListener("keydown", function (e) { if (e.key !== "Escape") return; var escTarget = e.target || document.activeElement; var escTag = escTarget && escTarget.tagName ? escTarget.tagName : ""; if (/^(INPUT|TEXTAREA|SELECT)$/.test(escTag) || (escTarget && escTarget.isContentEditable)) return; onReset(); });
 resetFields();
 }
 function applyTheme(theme) {

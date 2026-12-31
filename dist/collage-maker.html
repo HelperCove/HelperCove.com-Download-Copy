@@ -14,7 +14,7 @@ Audit Receipt:
   Security:  pending  2026-12-26  pending  rounds 0
   QA:        pending  2026-12-26  pending  Big5 pending  Fallback n/a
   Fix rounds: 0    Final sign-off: pending
-SHA-256 (dist):   64f75fd9374190138ae75060d1a83ae24890d8616fa9faadc4031dd84f5d1110
+SHA-256 (dist):   f6220a3087a09c08f76aac6659132acc3db1d7019c7a00edb062a3623e4b4cbb
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Collage Maker - HelperCove (Private, Offline)</title><style>
@@ -931,10 +931,12 @@ el.dropZone.addEventListener("drop", onDrop);
 window.addEventListener("dragover", function (event) { event.preventDefault(); });
 window.addEventListener("drop", function (event) { event.preventDefault(); });
 document.addEventListener("keydown", function (event) {
-if (event.key === "Escape") {
+if (event.key !== "Escape") return;
+var escTarget = event.target || document.activeElement;
+var escTag = escTarget && escTarget.tagName ? escTarget.tagName : "";
+if (/^(INPUT|TEXTAREA|SELECT)$/.test(escTag) || (escTarget && escTarget.isContentEditable)) return;
 clearAll();
 showStatus(MSG.CLEARED, "");
-}
 });
 function applyTheme(theme) {
 document.documentElement.dataset.theme = theme;

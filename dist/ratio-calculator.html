@@ -14,7 +14,7 @@ Audit Receipt:
   Security:  pending
   QA:        pending
   Fix rounds: n/a    Final sign-off: pending
-SHA-256 (dist):   2bc7b5bf7f998ea71c2b9f148441db1780f6a20173e37877a3bbdc440200d8e7
+SHA-256 (dist):   7bcdf64afeb1e30057cc001f08913b4e198d2826eac35063c5515e2903f30f57
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><meta name="description" content="Simplify a ratio, solve A : B = C : D for a missing term, or scale a ratio. Exact offline math, no sign-up, no tracking."><title>Ratio Calculator - HelperCove (Private, Offline)</title><style>
@@ -734,7 +734,11 @@ function handleCopyClick(event) {
 copySummary();
 }
 function handleEscape(event) {
-if (event.key === "Escape") reset();
+if (event.key !== "Escape") return;
+var escTarget = event.target || document.activeElement;
+var escTag = escTarget && escTarget.tagName ? escTarget.tagName : "";
+if (/^(INPUT|TEXTAREA|SELECT)$/.test(escTag) || (escTarget && escTarget.isContentEditable)) return;
+reset();
 }
 function initRatioTool() {
 els.form.addEventListener("submit", handleSubmit);

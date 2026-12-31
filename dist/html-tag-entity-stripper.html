@@ -14,7 +14,7 @@ Audit Receipt:
   Security:  pending
   QA:        pending
   Fix rounds: 0    Final sign-off: pending
-SHA-256 (dist):   3599599201b8e6050915dd0e49e9bd03976f38ec7ff4df5045765689efb02afa
+SHA-256 (dist):   e6153c8c359b06662aac071af3050f0b8c60c4f6e6ac461c760ca2657f4490cd
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>HTML Tag Stripper - HelperCove (Private, Offline)</title><style>
@@ -515,7 +515,11 @@ function onResetClick() {
 resetAll();
 }
 function onDocumentKeydown(ev) {
-if (ev.key === "Escape") resetAll();
+if (ev.key !== "Escape") return;
+var escTarget = ev.target || document.activeElement;
+var escTag = escTarget && escTarget.tagName ? escTarget.tagName : "";
+if (/^(INPUT|TEXTAREA|SELECT)$/.test(escTag) || (escTarget && escTarget.isContentEditable)) return;
+resetAll();
 }
 function applyTheme(theme) {
 document.documentElement.dataset.theme = theme;

@@ -14,7 +14,7 @@ Audit Receipt:
   Security:  pending  2026-12-27  pending  rounds 0
   QA:        pending  2026-12-27  pending  Big5 pending  Fallback n/a
   Fix rounds: 0    Final sign-off: pending 2026-12-27
-SHA-256 (dist):   35a171ee11dc750a52cfd8ede20c8fef63b712a219fd71271845fc6d140f49a9
+SHA-256 (dist):   504df902a97730f933222f3dce94013b7abef6609af237b98ebcef25e0e01021
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Number Base Converter - HelperCove (Private, Offline)</title><style>
@@ -440,7 +440,7 @@ $("copy-all-btn").addEventListener("click", function () {
 if (!lastResult || !lastResult.ok || lastResult.empty) return;
 copyText(summaryText(lastResult), MSG.copyOkAll);
 });
-document.addEventListener("keydown", function (event) { if (event.key === "Escape") $("reset-btn").click(); });
+document.addEventListener("keydown", function (event) { if (event.key !== "Escape") return; var escTarget = event.target || document.activeElement; var escTag = escTarget && escTarget.tagName ? escTarget.tagName : ""; if (/^(INPUT|TEXTAREA|SELECT)$/.test(escTag) || (escTarget && escTarget.isContentEditable)) return; $("reset-btn").click(); });
 function applyTheme(theme) {
 document.documentElement.dataset.theme = theme;
 document.getElementById("themeBtn").setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");

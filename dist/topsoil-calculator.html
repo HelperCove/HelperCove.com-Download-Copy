@@ -14,7 +14,7 @@ Audit Receipt:
   Security:  pending  2026-12-29  pending  rounds 0
   QA:        pending  2026-12-29  pending  Big5 pending  Fallback n/a
   Fix rounds: 0    Final sign-off: pending
-SHA-256 (dist):   200ea7fc4637e0dd186da65762942295318d9617e74450e1cb49c8686c832350
+SHA-256 (dist):   7aed3c77caa96c838c811ff6040cb0cf9f0a814da5a5c708ed8d9ab3c33c2c0c
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Topsoil Calculator — Cubic Yards, Feet & Bags</title><meta name="description" content="Find how much topsoil a bed needs in cubic yards, cubic feet, cubic metres and bags. Rectangle or circle, any depth. Free and private."><style>
@@ -463,6 +463,9 @@ if (event.key === "Enter" && event.target && event.target.tagName === "INPUT" &&
 event.preventDefault();
 calculate();
 } else if (event.key === "Escape") {
+var escTarget = event.target || document.activeElement;
+var escTag = escTarget && escTarget.tagName ? escTarget.tagName : "";
+if (/^(INPUT|TEXTAREA|SELECT)$/.test(escTag) || (escTarget && escTarget.isContentEditable)) return;
 resetForm();
 }
 }

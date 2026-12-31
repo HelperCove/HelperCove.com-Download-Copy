@@ -14,7 +14,7 @@ Audit Receipt:
   Security:  pending
   QA:        pending
   Fix rounds: 0    Final sign-off: pending
-SHA-256 (dist):   afeb7346ff87a4c4addedc80e80556e089ad9e5164b1a1f2812b814d7d8d9792
+SHA-256 (dist):   97d2a722860f9d5955deb580c0870fad7212f69f8bef8f014933c3098290be39
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Square Footage Calculator - HelperCove (Private, Offline)</title><style>
@@ -551,7 +551,7 @@ $("wastePct").addEventListener("input", function () { state.wastePct = $("wasteP
 $("pricePerSqFt").addEventListener("input", function () { state.pricePerSqFt = $("pricePerSqFt").value; update(); });
 $("copyBtn").addEventListener("click", copyResults);
 $("resetBtn").addEventListener("click", resetAll);
-document.addEventListener("keydown", function (e) { if (e.key === "Escape") resetAll(); });
+document.addEventListener("keydown", function (e) { if (e.key !== "Escape") return; var escTarget = e.target || document.activeElement; var escTag = escTarget && escTarget.tagName ? escTarget.tagName : ""; if (/^(INPUT|TEXTAREA|SELECT)$/.test(escTag) || (escTarget && escTarget.isContentEditable)) return; resetAll(); });
 }
 wireEvents();
 renderRows();

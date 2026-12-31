@@ -14,7 +14,7 @@ Audit Receipt:
   Security:  pending
   QA:        pending
   Fix rounds: 0    Final sign-off: pending
-SHA-256 (dist):   1713aea724db97ddb3e8a34f0ba809bddc81883774ffbf28dad5b6391c12ca1e
+SHA-256 (dist):   82ce424cfed282089a56cc58dd2da40dcfcfbeb9342abb57ee3ff07f9ce4cc1f
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Markdown to PDF Converter — Free, Offline, No Upload</title><meta name="description" content="Turn Markdown into a clean PDF right in your browser. Headings, lists, bold, italic and code blocks; nothing is uploaded."><style>
@@ -789,7 +789,7 @@ $("tool-input").focus();
 function onRunClick() { runConvert(true, ""); }
 function onInput() { scheduleConvert(); }
 function onSizeChange() { runConvert(false, ""); }
-function onKeyDown(event) { if (event.key === "Escape") resetAll(); }
+function onKeyDown(event) { if (event.key !== "Escape") return; var escTarget = event.target || document.activeElement; var escTag = escTarget && escTarget.tagName ? escTarget.tagName : ""; if (/^(INPUT|TEXTAREA|SELECT)$/.test(escTag) || (escTarget && escTarget.isContentEditable)) return; resetAll(); }
 function initEvents() {
 $("tool-input").addEventListener("input", onInput);
 $("page-size").addEventListener("change", onSizeChange);

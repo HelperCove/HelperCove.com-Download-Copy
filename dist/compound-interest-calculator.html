@@ -14,7 +14,7 @@ Audit Receipt:
   Security:  <model>  <date>  <verdict>  rounds n
   QA:        <model>  <date>  <verdict>  Big5 PASS  Fallback n/a
   Fix rounds: n    Final sign-off: <model> <date>
-SHA-256 (dist):   6c0473927c78357b95d81cf200118de7a1cea6042994a364f1bbbaef6b1872cb
+SHA-256 (dist):   a83c75b19e36eacfc794272079a04595df88a8ffff151976d12d8c65c3987ee2
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Compound Interest Calculator - HelperCove (Private, Offline)</title><style>
@@ -324,7 +324,7 @@ else fallback();
 FIELD_ORDER.forEach((k) => { $(k).addEventListener("input", recalc); $(k).addEventListener("change", recalc); });
 $("copy-btn").addEventListener("click", copyResults);
 $("reset-btn").addEventListener("click", resetAll);
-document.addEventListener("keydown", (e) => { if (e.key === "Escape" && e.target !== $("fallback-text")) resetAll(); });
+document.addEventListener("keydown", (e) => { if (e.key !== "Escape") return; var escTarget = e.target || document.activeElement; var escTag = escTarget && escTarget.tagName ? escTarget.tagName : ""; if (/^(INPUT|TEXTAREA|SELECT)$/.test(escTag) || (escTarget && escTarget.isContentEditable)) return; resetAll(); });
 $("fallback-text").addEventListener("focus", () => $("fallback-text").select());
 function resetAll() {
 FIELD_ORDER.forEach((k) => { $(k).value = DEFAULTS[k]; });

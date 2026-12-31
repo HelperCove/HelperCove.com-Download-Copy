@@ -14,7 +14,7 @@ Audit Receipt:
   Security: pending
   QA: pending
   Fix rounds: 0    Final sign-off: pending
-SHA-256 (dist):   c9186376636c753863574b476b0c5d580c44e2b54a795c89be1d928603f4bce2
+SHA-256 (dist):   dde6e4d6e3e282714d04e7a22c802fbd82a1d57ce27100689c616aab573bb989
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Tip Calculator - HelperCove (Private, Offline)</title><style>
@@ -194,7 +194,7 @@ element("themeBtn").setAttribute("aria-label", theme === "dark" ? MSG.toLight : 
 function toggleTheme() { manualTheme = true; applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"); }
 function followTheme(event) { if (!manualTheme) applyTheme(event.matches ? "dark" : "light"); }
 function preset(event) { element("tipPct").value = event.currentTarget.dataset.preset; render(); }
-function keyboard(event) { if (event.key === "Escape") reset(); if (event.key === "Enter") render(); }
+function keyboard(event) { if (event.key !== "Escape") return; var escTarget = event.target || document.activeElement; var escTag = escTarget && escTarget.tagName ? escTarget.tagName : ""; if (/^(INPUT|TEXTAREA|SELECT)$/.test(escTag) || (escTarget && escTarget.isContentEditable)) return; reset(); if (event.key === "Enter") render(); }
 for (const key of KEYS) element(key).addEventListener(key === "rounding" ? "change" : "input", render);
 for (const button of document.querySelectorAll("[data-preset]")) button.addEventListener("click", preset);
 element("resetBtn").addEventListener("click", reset);

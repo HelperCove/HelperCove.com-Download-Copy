@@ -14,7 +14,7 @@ Audit Receipt:
   Security:  pending  2026-12-26  pending  rounds 0
   QA:        pending  2026-12-26  pending  Big5 pending  Fallback n/a
   Fix rounds: 0    Final sign-off: pending
-SHA-256 (dist):   52d413f73553781b3c4124681f3c0cff7e309ad29649d59edde2a62e3be6f5c2
+SHA-256 (dist):   291f88649992dcab47b9e4a7314b18d4f209e4ea5fe617d49f4b98c509b68968
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Percentage Calculator - HelperCove (Private, Offline)</title><style>
@@ -625,7 +625,11 @@ else if (button.hasAttribute("data-copy")) copySummary();
 else if (button.hasAttribute("data-download")) downloadSummary();
 }
 function onDocumentKeydown(event) {
-if (event.key === "Escape" && !event.ctrlKey && !event.altKey && !event.metaKey) resetActive();
+if (event.key !== "Escape") return;
+var escTarget = event.target || document.activeElement;
+var escTag = escTarget && escTarget.tagName ? escTarget.tagName : "";
+if (/^(INPUT|TEXTAREA|SELECT)$/.test(escTag) || (escTarget && escTarget.isContentEditable)) return;
+if (!event.ctrlKey && !event.altKey && !event.metaKey) resetActive();
 }
 function restoreDefault(id) {
 const input = $(id);

@@ -14,7 +14,7 @@ Audit Receipt:
   Security:  pending
   QA:        pending
   Fix rounds: 0    Final sign-off: pending
-SHA-256 (dist):   71b7e362432daa6d6f4dd79eb7fe3aae827c41159e827aa85c7bedece7f26d39
+SHA-256 (dist):   26522b62b3ae2a1892d1b25f957c1ce29321710afc79b7bc87cca9c3a4bf093b
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Energy Converter - HelperCove (Private, Offline)</title><style>
@@ -397,7 +397,11 @@ setStatus(MSG.reset, "ok");
 inputEl.focus();
 }
 function onKeydown(ev) {
-if (ev.key === "Escape") onReset();
+if (ev.key !== "Escape") return;
+var escTarget = ev.target || document.activeElement;
+var escTag = escTarget && escTarget.tagName ? escTarget.tagName : "";
+if (/^(INPUT|TEXTAREA|SELECT)$/.test(escTag) || (escTarget && escTarget.isContentEditable)) return;
+onReset();
 }
 function onInputKeydown(ev) {
 if (ev.key === "Enter") {

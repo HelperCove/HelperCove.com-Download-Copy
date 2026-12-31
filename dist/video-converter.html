@@ -14,7 +14,7 @@ Audit Receipt:
   Security:  pending
   QA:        pending
   Fix rounds: 0    Final sign-off: pending
-SHA-256 (dist):   fb2139cdaaf1d832d99c09ec6639f5866c0ac9a65d5c95df3372051de2cbaf72
+SHA-256 (dist):   17dc0e5219a02f6da8972902dffe5935eac8b81718b029b80b80f4bdd22c9d5c
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none'; worker-src blob:; media-src blob:;"><title>Video Converter - HelperCove (Private, Offline)</title><style>
@@ -989,7 +989,7 @@ updatePlan();
 $("run-btn").addEventListener("click", runConvert);
 $("reset-btn").addEventListener("click", resetAll);
 $("cancelBtn").addEventListener("click", () => { if (state.abort) state.abort.abort(); });
-document.addEventListener("keydown", (e) => { if (e.key === "Escape") resetAll(); });
+document.addEventListener("keydown", (e) => { if (e.key !== "Escape") return; var escTarget = e.target || document.activeElement; var escTag = escTarget && escTarget.tagName ? escTarget.tagName : ""; if (/^(INPUT|TEXTAREA|SELECT)$/.test(escTag) || (escTarget && escTarget.isContentEditable)) return; resetAll(); });
 window.addEventListener("pagehide", () => {
 releaseSource();
 if (state.resultUrl) { try { URL.revokeObjectURL(state.resultUrl); } catch (_) {   } }

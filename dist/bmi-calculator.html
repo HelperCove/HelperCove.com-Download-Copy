@@ -14,7 +14,7 @@ Audit Receipt:
   Security:  <model>  <date>  <verdict>  rounds n
   QA:        <model>  <date>  <verdict>  Big5 PASS  Fallback n/a
   Fix rounds: n    Final sign-off: <model> <date>
-SHA-256 (dist):   47ad0304fae4d4b3ef48f067de2df76a5543eb70f35df23075acb3fda7f1ca07
+SHA-256 (dist):   4e419b909e4f6807c88505ae4798613e2c561428eef7989cc7b696a5ee178e34
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>BMI Calculator - HelperCove (Private, Offline)</title><style>
@@ -333,7 +333,7 @@ applyUnits(); render(); say(MSG.cleared, "");
 $("weight").focus();
 };
 $("reset-btn").addEventListener("click", reset);
-document.addEventListener("keydown", function (e) { if (e.key === "Escape") reset(); });
+document.addEventListener("keydown", function (e) { if (e.key !== "Escape") return; var escTarget = e.target || document.activeElement; var escTag = escTarget && escTarget.tagName ? escTarget.tagName : ""; if (/^(INPUT|TEXTAREA|SELECT)$/.test(escTag) || (escTarget && escTarget.isContentEditable)) return; reset(); });
 applyUnits(); render();
 })();
 function applyTheme(theme) {

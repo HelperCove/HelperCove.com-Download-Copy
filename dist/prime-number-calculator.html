@@ -14,7 +14,7 @@ Audit Receipt:
   Security:  <model>  <date>  <verdict>  rounds n
   QA:        <model>  <date>  <verdict>  Big5 PASS  Fallback n/a
   Fix rounds: n    Final sign-off: <model> <date>
-SHA-256 (dist):   19aedccbf99c23e09c2fc872c14154c09dbc43416b85f6149fcacfa796325ee3
+SHA-256 (dist):   cd3cba55922a005343bf415fdc1489309e9bbaf8f5d7e8953080db316121f249
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Prime Number Calculator - HelperCove (Private, Offline)</title><style>
@@ -403,7 +403,11 @@ if (!btn) return;
 applyChip(btn.getAttribute("data-value"));
 }
 function onKeyDown(event) {
-if (event.key === "Escape") resetToSample();
+if (event.key !== "Escape") return;
+var escTarget = event.target || document.activeElement;
+var escTag = escTarget && escTarget.tagName ? escTarget.tagName : "";
+if (/^(INPUT|TEXTAREA|SELECT)$/.test(escTag) || (escTarget && escTarget.isContentEditable)) return;
+resetToSample();
 }
 els.runBtn.addEventListener("click", runCheck);
 els.input.addEventListener("input", scheduleCheck);

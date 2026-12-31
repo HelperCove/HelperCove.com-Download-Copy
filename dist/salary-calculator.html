@@ -14,7 +14,7 @@ Audit Receipt:
   Security:  pending  2026-12-26  pending  rounds 0
   QA:        pending  2026-12-26  pending  Big5 pending  Fallback n/a
   Fix rounds: 0    Final sign-off: pending
-SHA-256 (dist):   6c325c1908df045c27e51bb77e44637edebea725ca33cfae71f65f98a57d1752
+SHA-256 (dist):   f684d8083fe1c845ce56f0a3bbe1adc31e760d909e96b9938c5963a7d80f5111
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Salary to Hourly / Take-Home Calculator - HelperCove (Private, Offline)</title><style>
@@ -886,7 +886,7 @@ recompute();
 byId("copyBtn").addEventListener("click", function () { copySummary(); });
 byId("downloadBtn").addEventListener("click", function () { downloadSummary(); });
 byId("resetBtn").addEventListener("click", function () { resetAll(); });
-document.addEventListener("keydown", function (e) { if (e.key === "Escape") resetAll(); });
+document.addEventListener("keydown", function (e) { if (e.key !== "Escape") return; var escTarget = e.target || document.activeElement; var escTag = escTarget && escTarget.tagName ? escTarget.tagName : ""; if (/^(INPUT|TEXTAREA|SELECT)$/.test(escTag) || (escTarget && escTarget.isContentEditable)) return; resetAll(); });
 }
 function applyTheme(theme) {
 document.documentElement.dataset.theme = theme;

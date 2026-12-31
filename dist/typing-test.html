@@ -14,7 +14,7 @@ Audit Receipt:
   Security:  pending
   QA:        pending
   Fix rounds: 0    Final sign-off: pending
-SHA-256 (dist):   cd67cac349f705caf0dff6ac020ff4ff169697d3e5a1755ed1ecf5ccc963cf13
+SHA-256 (dist):   61f849e34b1346a646f6ede3dac76c7b5094c764f333e325e5ba6d86008bb481
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Typing Test - HelperCove (Private, Offline)</title><style>
@@ -564,7 +564,11 @@ if (!state.finished) finishTest();
 }
 }
 function onDocKeydown(event) {
-if (event.key === "Escape") resetTest();
+if (event.key !== "Escape") return;
+var escTarget = event.target || document.activeElement;
+var escTag = escTarget && escTarget.tagName ? escTarget.tagName : "";
+if (/^(INPUT|TEXTAREA|SELECT)$/.test(escTag) || (escTarget && escTarget.isContentEditable)) return;
+resetTest();
 }
 function applyTheme(theme) {
 document.documentElement.dataset.theme = theme;

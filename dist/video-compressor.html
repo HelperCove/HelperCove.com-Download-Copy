@@ -14,7 +14,7 @@ Audit Receipt:
   Security:  pending
   QA:        pending
   Fix rounds: 0    Final sign-off: pending
-SHA-256 (dist):   a2271dbd937cce51c9a4f3f794eac485a0a7d0887e8ba76164711da6793cec35
+SHA-256 (dist):   4546e38149a772d7cb57645340481a586df35b9355f2ef861fcb00c605312f26
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none'; worker-src blob:; media-src blob:"><title>Video Compressor - HelperCove (Private, Offline)</title><style>
@@ -1472,7 +1472,12 @@ if (state.abort) { setStatus(MSG.canceling); state.abort.abort(); }
 document.addEventListener("keydown", function (e) {
 if (e.key !== "Escape") return;
 if (state.exporting) { if (state.abort) { setStatus(MSG.canceling); state.abort.abort(); } }
-else resetAll();
+else {
+var escTarget = e.target || document.activeElement;
+var escTag = escTarget && escTarget.tagName ? escTarget.tagName : "";
+if (/^(INPUT|TEXTAREA|SELECT)$/.test(escTag) || (escTarget && escTarget.isContentEditable)) return;
+resetAll();
+}
 });
 window.addEventListener("beforeunload", function (ev) {
 if (state.source || state.exporting) {

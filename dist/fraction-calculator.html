@@ -14,7 +14,7 @@ Audit Receipt:
   Security:  pending
   QA:        pending
   Fix rounds: 0    Final sign-off: pending
-SHA-256 (dist):   5f9ae099e9978d2fe3f89f090318d4bf3814c5cb80a56161e0ec3c4625ebc19c
+SHA-256 (dist):   3c17970d0060ada5319a798f6ec441aac4680fedcf9813db6ff02a621e4e0b41
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Fraction Calculator - HelperCove (Private, Offline)</title><style>
@@ -516,7 +516,11 @@ event.preventDefault();
 computeAndRender();
 }
 function onKeydown(event) {
-if (event.key === "Escape") applySample();
+if (event.key !== "Escape") return;
+var escTarget = event.target || document.activeElement;
+var escTag = escTarget && escTarget.tagName ? escTarget.tagName : "";
+if (/^(INPUT|TEXTAREA|SELECT)$/.test(escTag) || (escTarget && escTarget.isContentEditable)) return;
+applySample();
 }
 function initEvents() {
 $("fractionForm").addEventListener("submit", onSubmit);

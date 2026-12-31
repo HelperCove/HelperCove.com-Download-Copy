@@ -14,7 +14,7 @@ Audit Receipt:
   Security:  pending  2026-12-27  pending  rounds 0
   QA:        pending  2026-12-27  pending  Big5 pending  Fallback n/a
   Fix rounds: 0    Final sign-off: pending
-SHA-256 (dist):   d67a22f927387de46fc6a72729b8eabef416695ba1251edfa58cdc9bf333d919
+SHA-256 (dist):   861a633cf1fa1e39480d853fd64868cb64484e45e3fd29304ec8161d15253f87
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Unix Timestamp Converter - HelperCove (Private, Offline)</title><style>
@@ -669,7 +669,11 @@ els.tsInput.focus();
 }
 els.resetBtn.addEventListener("click", resetAll);
 function onDocumentKeydown(ev) {
-if (ev.key === "Escape") resetAll();
+if (ev.key !== "Escape") return;
+var escTarget = ev.target || document.activeElement;
+var escTag = escTarget && escTarget.tagName ? escTarget.tagName : "";
+if (/^(INPUT|TEXTAREA|SELECT)$/.test(escTag) || (escTarget && escTarget.isContentEditable)) return;
+resetAll();
 }
 document.addEventListener("keydown", onDocumentKeydown);
 function stopTimers() {

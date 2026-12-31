@@ -14,7 +14,7 @@ Audit Receipt:
   Security:  pending
   QA:        pending
   Fix rounds: 0    Final sign-off: pending
-SHA-256 (dist):   c52a6a005842c47527e7064f224506a0211aa76287cfe5f1eb4f978bb320ddf6
+SHA-256 (dist):   e6f81f4ff6096116cb5eb567f31939220efdda97aa954e85be0ec9459bf0e8e7
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>YAML / JSON / TOML Converter — Free and Offline</title><meta name="description" content="Convert between YAML, JSON and TOML in your browser. Clean errors with line numbers, no upload, no signup, works offline."><style>
@@ -1133,7 +1133,7 @@ el.dl.addEventListener("click", downloadOutput);
 el.swap.addEventListener("click", swap);
 el.clear.addEventListener("click", clearAll);
 el.sample.addEventListener("click", loadSample);
-document.addEventListener("keydown", function (e) { if (e.key === "Escape") clearAll(); });
+document.addEventListener("keydown", function (e) { if (e.key !== "Escape") return; var escTarget = e.target || document.activeElement; var escTag = escTarget && escTarget.tagName ? escTarget.tagName : ""; if (/^(INPUT|TEXTAREA|SELECT)$/.test(escTag) || (escTarget && escTarget.isContentEditable)) return; clearAll(); });
 runNow();
 })();
 function applyTheme(theme) {

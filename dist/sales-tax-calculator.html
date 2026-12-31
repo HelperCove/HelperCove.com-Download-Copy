@@ -14,7 +14,7 @@ Audit Receipt:
   Security:  <model>  <date>  <verdict>  rounds n
   QA:        <model>  <date>  <verdict>  Big5 PASS  Fallback n/a
   Fix rounds: n    Final sign-off: <model> <date>
-SHA-256 (dist):   8c008899a64e322a1c0fddb9995c0c3fabb1cd477139cd4da334746c5c2eed8a
+SHA-256 (dist):   aefa9e65e3b80546e96da19bced554bf2c5683c91b51ffb7b2ed97486444c044
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Sales Tax Calculator - HelperCove (Private, Offline)</title><style>
@@ -324,7 +324,7 @@ $("reset-btn").addEventListener("click", function () {
 $("amount").value = ""; $("rate").value = ""; $("modeAdd").checked = true;
 update(); status(MSG.cleared, ""); $("amount").focus();
 });
-document.addEventListener("keydown", function (e) { if (e.key === "Escape") $("reset-btn").click(); });
+document.addEventListener("keydown", function (e) { if (e.key !== "Escape") return; var escTarget = e.target || document.activeElement; var escTag = escTarget && escTarget.tagName ? escTarget.tagName : ""; if (/^(INPUT|TEXTAREA|SELECT)$/.test(escTag) || (escTarget && escTarget.isContentEditable)) return; $("reset-btn").click(); });
 update();
 })();
 function applyTheme(theme) {

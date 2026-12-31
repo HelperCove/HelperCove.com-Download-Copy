@@ -14,7 +14,7 @@ Audit Receipt:
   Security:  pending  2026-12-26  pending
   QA:        pending  2026-12-26  pending
   Fix rounds: n    Final sign-off: pending
-SHA-256 (dist):   00b531209986dafe9f5857bd7647bb03b5c1c75870e4c4ef773ea4e046953918
+SHA-256 (dist):   2c86f10800633b097fc356399fbb4b3d4e26e069aae25f2a4d29a7c0eb83976b
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><meta name="description" content="Percent-encode or decode URLs, query components and form data in UTF-8. Runs in your browser; nothing is sent to a server."><title>URL Encoder / Decoder - HelperCove (Private, Offline)</title><style>
@@ -349,7 +349,11 @@ update();
 el.input.focus();
 }
 function handleKeydown(ev) {
-if (ev.key === "Escape" && !ev.isComposing) handleClear();
+if (ev.key !== "Escape") return;
+var escTarget = ev.target || document.activeElement;
+var escTag = escTarget && escTarget.tagName ? escTarget.tagName : "";
+if (/^(INPUT|TEXTAREA|SELECT)$/.test(escTag) || (escTarget && escTarget.isContentEditable)) return;
+if (!ev.isComposing) handleClear();
 }
 function init() {
 el.input = document.getElementById("urlInput");

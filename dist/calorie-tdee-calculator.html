@@ -16,7 +16,7 @@ Audit Receipt:
   Security:  pending
   QA:        pending  Big5 pending  Fallback n/a
   Fix rounds: 0    Final sign-off: pending
-SHA-256 (dist):   86f6fdaccb2ff55330313ee4e77d49d35d270c3489d7c3c8dba6e8cc875a80a1
+SHA-256 (dist):   76410b88b42dbc88612e5a0c9622ff384058f6bf5d890a5bf4f8dc33fea4b3f2
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Calorie / TDEE Calculator - HelperCove (Private, Offline)</title><style>
@@ -647,7 +647,11 @@ byId("copy-btn").addEventListener("click", copyResults);
 byId("download-btn").addEventListener("click", downloadResults);
 byId("reset-btn").addEventListener("click", function () { reset(true); });
 document.addEventListener("keydown", function (ev) {
-if (ev.key === "Escape") reset(true);
+if (ev.key !== "Escape") return;
+var escTarget = ev.target || document.activeElement;
+var escTag = escTarget && escTarget.tagName ? escTarget.tagName : "";
+if (/^(INPUT|TEXTAREA|SELECT)$/.test(escTag) || (escTarget && escTarget.isContentEditable)) return;
+reset(true);
 });
 reset(false);
 })();

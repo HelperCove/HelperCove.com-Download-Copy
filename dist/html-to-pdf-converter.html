@@ -14,7 +14,7 @@ Audit Receipt:
   Security:  pending  pending  rounds 0
   QA:        pending  pending  pending  Big5 pending  Fallback n/a
   Fix rounds: 0    Final sign-off: pending
-SHA-256 (dist):   441cd97e8b8e0fcd6f7034829c870940b9b2bcc6131c2fdcfdc31eeea6ad8e24
+SHA-256 (dist):   92f3cfd55f7b74b20052c6c90f27870f9822e22e9921b8a3ed5a7673ad882440
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>HTML to PDF Converter — Free, Offline, No Upload</title><meta name="description" content="Paste or drop simple HTML and download a clean PDF, right in your browser. Text, headings, lists, bold and code; no upload, no signup."><style>
@@ -843,7 +843,7 @@ $("copy-btn").addEventListener("click", copySummary);
 $("reset-btn").addEventListener("click", clearAll);
 pageSel.addEventListener("change", runConvert);
 $("file-input").addEventListener("change", function (e) { var f = e.target.files && e.target.files[0]; loadFile(f); e.target.value = ""; });
-document.addEventListener("keydown", function (e) { if (e.key === "Escape") clearAll(); });
+document.addEventListener("keydown", function (e) { if (e.key !== "Escape") return; var escTarget = e.target || document.activeElement; var escTag = escTarget && escTarget.tagName ? escTarget.tagName : ""; if (/^(INPUT|TEXTAREA|SELECT)$/.test(escTag) || (escTarget && escTarget.isContentEditable)) return; clearAll(); });
 dropZone.addEventListener("dragover", function (e) { e.preventDefault(); dropZone.classList.add("drop-on"); });
 dropZone.addEventListener("dragleave", function () { dropZone.classList.remove("drop-on"); });
 dropZone.addEventListener("drop", function (e) {

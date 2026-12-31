@@ -14,7 +14,7 @@ Audit Receipt:
   Security:  pending  2026-12-27  pending  rounds 0
   QA:        pending  2026-12-27  pending  Big5 pending  Fallback n/a
   Fix rounds: 0    Final sign-off: pending
-SHA-256 (dist):   369aa0b9ac18419765f723617f3c57d11455fdaddea209937b8918855619137b
+SHA-256 (dist):   4b1bcc7984357e087f9d1ed4888de77343df358187741b6bddfbc23692b43991
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Logo Maker - HelperCove (Private, Offline)</title><style>
@@ -845,7 +845,11 @@ el.jsonInput.value = "";
 el.undoBtn.addEventListener("click", undo);
 el.resetBtn.addEventListener("click", reset);
 document.addEventListener("keydown", function (event) {
-if (event.key === "Escape") reset();
+if (event.key !== "Escape") return;
+var escTarget = event.target || document.activeElement;
+var escTag = escTarget && escTarget.tagName ? escTarget.tagName : "";
+if (/^(INPUT|TEXTAREA|SELECT)$/.test(escTag) || (escTarget && escTarget.isContentEditable)) return;
+reset();
 });
 function applyTheme(theme) {
 document.documentElement.dataset.theme = theme;

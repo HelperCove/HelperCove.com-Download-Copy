@@ -14,7 +14,7 @@ Audit Receipt:
   Security:  pending  pending  pending  rounds n
   QA:        pending  pending  pending  Big5 pending  Fallback n/a
   Fix rounds: n    Final sign-off: pending
-SHA-256 (dist):   157822102754dd3547a667057a272516d850a427f3bdf49af97badb4652d79a7
+SHA-256 (dist):   9879d60ed6c1f623011f76404f27fc1d0833550c284dbbab5ccd2a7b42fb53fc
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>BTU Calculator — What Size AC Do I Need?</title><meta name="description" content="Estimate a room's cooling load in BTU per hour, tons and a suggested AC size from its size, sun, insulation, people and cooking heat. Free and private."><style>
@@ -450,7 +450,7 @@ if (update()) setStatus(MSG.calculated, "ok");
 });
 document.getElementById("copy-btn").addEventListener("click", copySummary);
 document.getElementById("reset-btn").addEventListener("click", resetAll);
-document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") resetAll(); });
+document.addEventListener("keydown", function (ev) { if (ev.key !== "Escape") return; var escTarget = ev.target || document.activeElement; var escTag = escTarget && escTarget.tagName ? escTarget.tagName : ""; if (/^(INPUT|TEXTAREA|SELECT)$/.test(escTag) || (escTarget && escTarget.isContentEditable)) return; resetAll(); });
 update();
 setStatus(MSG.ready, "ok");
 })();

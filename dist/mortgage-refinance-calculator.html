@@ -14,7 +14,7 @@ Audit Receipt:
   Security:  pending
   QA:        pending
   Fix rounds: n/a    Final sign-off: pending
-SHA-256 (dist):   c93c1dff82614942505bf52ae61e483f26e161ff1b7cc0818b2604564b9aded9
+SHA-256 (dist):   8f0710c01d29a520da50a757c6ada9b8bc2d4497f2dbea4bd5b42ee6c94eed6d
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Mortgage Refinance Calculator - HelperCove (Private, Offline)</title><style>
@@ -1082,7 +1082,11 @@ setLiveMessage("", "");
 render();
 }
 function handleKeydown(event) {
-if (event.key === "Escape") reset();
+if (event.key !== "Escape") return;
+var escTarget = event.target || document.activeElement;
+var escTag = escTarget && escTarget.tagName ? escTarget.tagName : "";
+if (/^(INPUT|TEXTAREA|SELECT)$/.test(escTag) || (escTarget && escTarget.isContentEditable)) return;
+reset();
 }
 el.form.addEventListener("submit", handleSubmit);
 el.form.addEventListener("input", handleFormInput);

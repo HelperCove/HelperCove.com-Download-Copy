@@ -14,7 +14,7 @@ Audit Receipt:
   Security:  pending
   QA:        pending
   Fix rounds: n/a    Final sign-off: pending
-SHA-256 (dist):   83eb30661182ee38ac939e2167f20ce9cfb87990d615525515e3f1a9f7188769
+SHA-256 (dist):   e6f8eff9b0af734b4edbdfdb46e3907b97d9f93833e03fe0eb1079389340043e
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Ideal Weight Calculator - HelperCove (Private, Offline)</title><style>
@@ -400,7 +400,11 @@ function onResetClick(ev) {
 resetAll();
 }
 function onKeyDown(ev) {
-if (ev.key === "Escape") resetAll();
+if (ev.key !== "Escape") return;
+var escTarget = ev.target || document.activeElement;
+var escTag = escTarget && escTarget.tagName ? escTarget.tagName : "";
+if (/^(INPUT|TEXTAREA|SELECT)$/.test(escTag) || (escTarget && escTarget.isContentEditable)) return;
+resetAll();
 }
 function onCopyClick(ev) {
 if (!state.lastText) return;

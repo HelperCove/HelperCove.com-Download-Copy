@@ -14,7 +14,7 @@ Audit Receipt:
   Security:  pending  2026-12-26  pending  rounds 0
   QA:        pending  2026-12-26  pending  Big5 pending  Fallback n/a
   Fix rounds: 0    Final sign-off: pending
-SHA-256 (dist):   f7350e9488b6b0f2c00c9b395507cbb3d86625efa44ce5e7d75c63ed4a12208d
+SHA-256 (dist):   6dae4b95dfa4d8d680c99348887f9e849e8d56b25cc0b2edf49cf3350175d126
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Paint Calculator - HelperCove (Private, Offline)</title><style>
@@ -502,7 +502,7 @@ function onFieldChange() { update(); }
 function onCopy() { copyResults(); }
 function onDownload() { downloadResults(); }
 function onReset() { reset(); }
-function onKeydown(ev) { if (ev.key === "Escape") reset(); }
+function onKeydown(ev) { if (ev.key !== "Escape") return; var escTarget = ev.target || document.activeElement; var escTag = escTarget && escTarget.tagName ? escTarget.tagName : ""; if (/^(INPUT|TEXTAREA|SELECT)$/.test(escTag) || (escTarget && escTarget.isContentEditable)) return; reset(); }
 function applyTheme(theme) {
 document.documentElement.dataset.theme = theme;
 document.getElementById("themeBtn").setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");

@@ -14,7 +14,7 @@ Audit Receipt:
   Security:  pending  Step 2
   QA:        pending  Step 5
   Fix rounds: n/a    Final sign-off: pending
-SHA-256 (dist):   43c95dc91609bfa4533213f3b1015de2891f33536bf9f2c42ebc461820617055
+SHA-256 (dist):   0965ff45a17f1704de057a97cd41295df188d9dee7e5f3427a0f68981d51ddf2
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Water Intake Calculator - HelperCove (Private, Offline)</title><style>
@@ -400,6 +400,9 @@ if (first && typeof first.focus === "function") first.focus();
 }
 function onKeyDown(evt) {
 if (evt.key !== "Escape" || evt.repeat || evt.ctrlKey || evt.altKey || evt.metaKey) return;
+var escTarget = evt.target || document.activeElement;
+var escTag = escTarget && escTarget.tagName ? escTarget.tagName : "";
+if (/^(INPUT|TEXTAREA|SELECT)$/.test(escTag) || (escTarget && escTarget.isContentEditable)) return;
 onReset();
 }
 function showStageNote(message, isError) {

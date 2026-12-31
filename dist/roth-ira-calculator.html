@@ -14,7 +14,7 @@ Audit Receipt:
   Security:  pending
   QA:        pending
   Fix rounds: 0    Final sign-off: pending
-SHA-256 (dist):   e0b16b48f88c19ef812f2163a04d29f18c5c345c3d62904a26988d03f324200e
+SHA-256 (dist):   925836d9438837904e6e25bf4c080ec6809d936cb93086f080f7804a722ba5be
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Roth vs. Traditional IRA Calculator - HelperCove (Private, Offline)</title><style>
@@ -709,7 +709,11 @@ els.copyBtn.addEventListener("click", handleCopy);
 els.downloadBtn.addEventListener("click", handleDownload);
 els.resetBtn.addEventListener("click", handleReset);
 document.addEventListener("keydown", function (event) {
-if (event.key === "Escape") handleReset();
+if (event.key !== "Escape") return;
+var escTarget = event.target || document.activeElement;
+var escTag = escTarget && escTarget.tagName ? escTarget.tagName : "";
+if (/^(INPUT|TEXTAREA|SELECT)$/.test(escTag) || (escTarget && escTarget.isContentEditable)) return;
+handleReset();
 });
 els.rulesNote.textContent = fill(MSG.rulesNote, { updated: CONFIG.updated });
 render(false);

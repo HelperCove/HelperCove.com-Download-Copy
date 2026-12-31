@@ -14,7 +14,7 @@ Audit Receipt:
   Security:  pending  2026-12-27  pending  rounds 0
   QA:        pending  2026-12-27  pending  Big5 pending  Fallback n/a
   Fix rounds: 0    Final sign-off: pending
-SHA-256 (dist):   3cb77912d128f6a07bb90b9bebac16223741d136256012e643b276f099bf88ee
+SHA-256 (dist):   7c3ddbe6fe27ea1697000202b0e4433896c39230498e12b60bedc5dd5d85db23
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Flow Rate Converter - HelperCove (Private, Offline)</title><style>
@@ -512,7 +512,11 @@ function onCopyAll() {
 copyAction("all");
 }
 function onKeydown(event) {
-if (event.key === "Escape") onReset();
+if (event.key !== "Escape") return;
+var escTarget = event.target || document.activeElement;
+var escTag = escTarget && escTarget.tagName ? escTarget.tagName : "";
+if (/^(INPUT|TEXTAREA|SELECT)$/.test(escTag) || (escTarget && escTarget.isContentEditable)) return;
+onReset();
 }
 els.input.addEventListener("input", onInput);
 els.fromUnit.addEventListener("change", onSelectChange);

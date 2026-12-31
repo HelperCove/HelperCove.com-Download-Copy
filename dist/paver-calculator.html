@@ -15,7 +15,7 @@ Audit Receipt:
   Security:  pending
   QA:        pending
   Fix rounds: 0    Final sign-off: pending
-SHA-256 (dist):   59e6b15244b6853eb7091c01d2367dc662f81a02c06a57f59b57d46415f3f47c
+SHA-256 (dist):   58b95495db9a08c8a65bb37729f74c7f3eeede84adfb60559de4c4ff459b579a
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Paver Calculator — How Many Pavers Do I Need?</title><meta name="description" content="Calculate pavers for a patio from its size, paver dimensions and joint spacing, with waste, bedding-base volume and optional cost. Free and private."><style>
@@ -418,7 +418,7 @@ fallback();
 form.addEventListener("submit", function (ev) { ev.preventDefault(); run(); });
 $("reset-btn").addEventListener("click", resetAll);
 $("copy-btn").addEventListener("click", copySummary);
-document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") resetAll(); });
+document.addEventListener("keydown", function (ev) { if (ev.key !== "Escape") return; var escTarget = ev.target || document.activeElement; var escTag = escTarget && escTarget.tagName ? escTarget.tagName : ""; if (/^(INPUT|TEXTAREA|SELECT)$/.test(escTag) || (escTarget && escTarget.isContentEditable)) return; resetAll(); });
 FIELD_IDS.forEach(function (id) {
 $(id).addEventListener("input", function () { setError(id, ""); });
 });

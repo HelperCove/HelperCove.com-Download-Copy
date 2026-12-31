@@ -14,7 +14,7 @@ Audit Receipt:
   Security:  pending
   QA:        pending
   Fix rounds: 0    Final sign-off: pending
-SHA-256 (dist):   58872696a82cbe4ab241c5876a782d587a627a9ad131c979a6c41451bd72ab84
+SHA-256 (dist):   e763b6c3e6417f13816d7f499282f2ea51c1811f958c92dddd590c40285958b7
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Volume Calculator - HelperCove (Private, Offline)</title><style>
@@ -523,6 +523,9 @@ copySummary();
 function onDocumentKeydown(ev) {
 if (ev.key !== "Escape") return;
 if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
+var escTarget = ev.target || document.activeElement;
+var escTag = escTarget && escTarget.tagName ? escTarget.tagName : "";
+if (/^(INPUT|TEXTAREA|SELECT)$/.test(escTag) || (escTarget && escTarget.isContentEditable)) return;
 resetAll();
 }
 function applyTheme(theme) {

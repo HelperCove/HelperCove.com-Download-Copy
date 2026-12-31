@@ -14,7 +14,7 @@ Audit Receipt:
   Security:  pending  2026-12-26  PENDING  rounds 0
   QA:        pending  2026-12-26  PENDING  Big5 PENDING  Fallback n/a
   Fix rounds: 0    Final sign-off: pending
-SHA-256 (dist):   e231243452f5c6a2612e1af00fa77a567b802be2191c7c5c233cdcb8e8236d50
+SHA-256 (dist):   31cad08c164883a5611654742983a59dbc4ce34de7471ffe60ccea8861ecf65b
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Concrete Slab &amp; Footing Calculator - HelperCove (Private, Offline)</title><style>
@@ -656,7 +656,11 @@ function handleResetClick() {
 reset();
 }
 function handleKeydown(event) {
-if (event.key === "Escape") reset();
+if (event.key !== "Escape") return;
+var escTarget = event.target || document.activeElement;
+var escTag = escTarget && escTarget.tagName ? escTarget.tagName : "";
+if (/^(INPUT|TEXTAREA|SELECT)$/.test(escTag) || (escTarget && escTarget.isContentEditable)) return;
+reset();
 }
 function init() {
 var formIds = ["shape", "length", "width", "thickness", "diameter", "depth", "count", "waste", "bagSize", "bagPrice", "readyMixPrice"];

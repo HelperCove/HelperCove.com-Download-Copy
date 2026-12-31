@@ -14,7 +14,7 @@ Audit Receipt:
   Security:  <model>  <date>  <verdict>  rounds n
   QA:        <model>  <date>  <verdict>  Big5 PASS  Fallback n/a
   Fix rounds: n    Final sign-off: <model> <date>
-SHA-256 (dist):   44e6b41cc125d5602b2ebd7f660ad90b1edc6e05da63350dc5c444ddb88ae489
+SHA-256 (dist):   afaf1c5cadd1a8bd7196705f8afb46f281f70e1190651147ff27fff7bb265a9f
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Age Calculator - HelperCove (Private, Offline)</title><style>
@@ -337,7 +337,7 @@ setStatus(MSG.cleared, "");
 $("dobDate").focus();
 }
 $("reset-btn").addEventListener("click", resetAll);
-document.addEventListener("keydown", function (e) { if (e.key === "Escape") resetAll(); });
+document.addEventListener("keydown", function (e) { if (e.key !== "Escape") return; var escTarget = e.target || document.activeElement; var escTag = escTarget && escTarget.tagName ? escTarget.tagName : ""; if (/^(INPUT|TEXTAREA|SELECT)$/.test(escTag) || (escTarget && escTarget.isContentEditable)) return; resetAll(); });
 $("dobText").maxLength = MAX_DATE_TEXT;
 $("asOfText").maxLength = MAX_DATE_TEXT;
 setToday();

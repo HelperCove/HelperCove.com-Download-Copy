@@ -14,7 +14,7 @@ Audit Receipt:
   Security:  <model>  <date>  <verdict>  rounds n
   QA:        <model>  <date>  <verdict>  Big5 PASS  Fallback n/a
   Fix rounds: n    Final sign-off: <model> <date>
-SHA-256 (dist):   3bbbf8a3c27ad2460553eb3fc8e0523c8e43d4fdd928d6fd6d431ce824006694
+SHA-256 (dist):   8747b4ffa152b4ba11614d078f0d57421f5301bc458a73ea5121f60e38b8f4e0
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>PowerPoint to PDF - HelperCove (Private, Offline)</title><style>
@@ -2139,6 +2139,9 @@ function onOptionChange() { invalidateResultOnOptionChange(); }
 function onKeyDown(e) {
 if (e.key !== "Escape" || e.defaultPrevented) return;
 if (state.busy) { onCancelClick(); return; }
+var escTarget = e.target || document.activeElement;
+var escTag = escTarget && escTarget.tagName ? escTarget.tagName : "";
+if (/^(INPUT|TEXTAREA|SELECT)$/.test(escTag) || (escTarget && escTarget.isContentEditable)) return;
 if (el.editorArea && !el.editorArea.hidden) resetToPicker();
 }
 el.chooseBtn.addEventListener("click", onChooseClick);

@@ -14,7 +14,7 @@ Audit Receipt:
   Security:  <model>  <date>  <verdict>  rounds n
   QA:        <model>  <date>  <verdict>  Big5 PASS  Fallback n/a
   Fix rounds: n    Final sign-off: <model> <date>
-SHA-256 (dist):   67fb6f1175e88d6302babb1a470638a1292a9bef45bd31564f952bfcc379a2ac
+SHA-256 (dist):   c5a61330947f39cbd6d3d41bb91796b0e84037d0a25661dc1090c1c54222150e
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none'; worker-src blob:; media-src blob:"><title>Unlock / Protect PDF - HelperCove (Private, Offline)</title><style>
@@ -1356,7 +1356,7 @@ els.clearProtectBtn.addEventListener("click", resetAll);
 els.clearUnlockBtn.addEventListener("click", resetAll);
 els.againBtn.addEventListener("click", resetAll);
 els.downloadBtn.addEventListener("click", downloadResult);
-document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") resetAll(); });
+document.addEventListener("keydown", function (ev) { if (ev.key !== "Escape") return; var escTarget = ev.target || document.activeElement; var escTag = escTarget && escTarget.tagName ? escTarget.tagName : ""; if (/^(INPUT|TEXTAREA|SELECT)$/.test(escTag) || (escTarget && escTarget.isContentEditable)) return; resetAll(); });
 window.addEventListener("pagehide", function () {
 try { if (engineRef) engineRef.terminate(); } catch (err) {   }
 });

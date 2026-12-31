@@ -14,7 +14,7 @@ Audit Receipt:
   Security:  <model>  <date>  <verdict>  rounds n
   QA:        <model>  <date>  <verdict>  Big5 PASS  Fallback n/a
   Fix rounds: n    Final sign-off: <model> <date>
-SHA-256 (dist):   3a71e271c3260ad90e7719e712ff986b071a4933ef6e546491080d348ccfd3eb
+SHA-256 (dist):   364e778214e3712e847fc5c4c575d293c576b966c1fbeab9e16494458d797d71
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>PDF Metadata Viewer &amp; Remover - HelperCove (Private, Offline)</title><style>
@@ -1636,7 +1636,11 @@ el.resetBtn.addEventListener("click", function () { clearAll(); });
 el.copyBtn.addEventListener("click", function () { copySummary(); });
 el.summaryBtn.addEventListener("click", function () { downloadSummary(); });
 document.addEventListener("keydown", function (event) {
-if (event.key === "Escape") clearAll();
+if (event.key !== "Escape") return;
+var escTarget = event.target || document.activeElement;
+var escTag = escTarget && escTarget.tagName ? escTarget.tagName : "";
+if (/^(INPUT|TEXTAREA|SELECT)$/.test(escTag) || (escTarget && escTarget.isContentEditable)) return;
+clearAll();
 });
 function applyTheme(theme) {
 document.documentElement.dataset.theme = theme;

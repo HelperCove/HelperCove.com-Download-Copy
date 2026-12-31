@@ -14,7 +14,7 @@ Audit Receipt:
   Security:  pending  2026-12-26  pending  rounds n
   QA:        pending  2026-12-26  pending  Big5 pending  Fallback n/a
   Fix rounds: n    Final sign-off: pending
-SHA-256 (dist):   37f49b658e0faee76b852e3bd52d3272db7ad64536958c26ccd2ff8981d0833b
+SHA-256 (dist):   df4c53d6cc416a11544a9cf2b4d0957c489688a83e5dd90679dad24dd7fa6ce1
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Image Upscaler - HelperCove (Private, Offline)</title><style>
@@ -672,7 +672,12 @@ function isPlainEscape(e) {
 return e.key === "Escape" && !e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey;
 }
 function onKeyDown(e) {
-if (isPlainEscape(e)) onResetClick();
+if (isPlainEscape(e)) {
+var escTarget = e.target || document.activeElement;
+var escTag = escTarget && escTarget.tagName ? escTarget.tagName : "";
+if (/^(INPUT|TEXTAREA|SELECT)$/.test(escTag) || (escTarget && escTarget.isContentEditable)) return;
+onResetClick();
+}
 }
 function bindEvents() {
 el.iuFile.addEventListener("change", onFileChange);

@@ -14,7 +14,7 @@ Audit Receipt:
   Security:  pending  2026-12-30  pending  rounds n
   QA:        pending  2026-12-30  pending  Big5 pending  Fallback n/a
   Fix rounds: 0    Final sign-off: pending
-SHA-256 (dist):   dceac42c8626cd4994c5b6275f40ec6038c2b7cec50e1fdbe5fa111e1d434893
+SHA-256 (dist):   e88438df97a32d46dcb4f7a04f1b62d891ad54da6d39173cb462a8d1612db7cc
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Stair Calculator — Rise, Run, Risers &amp; Treads</title><meta name="description" content="Find the risers, exact riser height, treads, total run and angle for a straight stair from the total rise. Includes comfort check and landing. Free and private."><style>
@@ -437,7 +437,7 @@ byId("unit-metric").addEventListener("click", function () { setUnit("metric"); }
 for (var i = 0; i < FIELD_KEYS.length; i++) {
 byId("in-" + FIELD_KEYS[i]).addEventListener("input", function () { recalc(false); });
 }
-document.addEventListener("keydown", function (e) { if (e.key === "Escape") resetAll(); });
+document.addEventListener("keydown", function (e) { if (e.key !== "Escape") return; var escTarget = e.target || document.activeElement; var escTag = escTarget && escTarget.tagName ? escTarget.tagName : ""; if (/^(INPUT|TEXTAREA|SELECT)$/.test(escTag) || (escTarget && escTarget.isContentEditable)) return; resetAll(); });
 loadUnitDefaults(state.unit);
 recalc(false);
 }

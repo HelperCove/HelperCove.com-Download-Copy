@@ -14,7 +14,7 @@ Audit Receipt:
   Security:  <model>  <date>  <verdict>  rounds n
   QA:        <model>  <date>  <verdict>  Big5 PASS  Fallback n/a
   Fix rounds: n    Final sign-off: <model> <date>
-SHA-256 (dist):   d107aceb5f68bcdfcdb1d5f22efcac3a95be9635960b3cda5cc92bae6a0720ee
+SHA-256 (dist):   9b73efbed04208493b67b72550b1adce198d512b99157575bf24566af4fe69f0
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none'; worker-src blob:; media-src blob:"><title>MP4 to MP3 &amp; Audio Extractor - HelperCove (Private, Offline)</title><style>
@@ -928,6 +928,9 @@ function onPageHide() { stopPlayback(); }
 function onEscape(e) {
 if (e.key !== "Escape") return;
 if (state.busy) { onCancelClick(); return; }
+var escTarget = e.target || document.activeElement;
+var escTag = escTarget && escTarget.tagName ? escTarget.tagName : "";
+if (/^(INPUT|TEXTAREA|SELECT)$/.test(escTag) || (escTarget && escTarget.isContentEditable)) return;
 if (state.buffer && !state.loading) resetEdits();
 }
 els.chooseBtn.addEventListener("click", onChooseClick);

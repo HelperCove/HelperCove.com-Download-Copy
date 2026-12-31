@@ -14,7 +14,7 @@ Audit Receipt:
   Security:  pending  2026-12-27  pending  rounds 0
   QA:        pending  2026-12-27  pending  Big5 pending  Fallback n/a
   Fix rounds: 0    Final sign-off: pending
-SHA-256 (dist):   3e2c781868b767b4b8c238fb1ca421f37b4158ab115429b5c4075093cd4ebe54
+SHA-256 (dist):   e2e87a00400ce2a01f2e8429838a1f819547b5ccb7ae33af9e8e05c2e3392c6d
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Frequency Converter - HelperCove (Private, Offline)</title><style>
@@ -624,9 +624,11 @@ function onFieldChange() {
 recalc();
 }
 function onKeydown(event) {
-if (event.key === "Escape") {
+if (event.key !== "Escape") return;
+var escTarget = event.target || document.activeElement;
+var escTag = escTarget && escTarget.tagName ? escTarget.tagName : "";
+if (/^(INPUT|TEXTAREA|SELECT)$/.test(escTag) || (escTarget && escTarget.isContentEditable)) return;
 onResetClick();
-}
 }
 function init() {
 els.input = byId("frequencyInput");
