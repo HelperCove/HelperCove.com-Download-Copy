@@ -1,0 +1,1011 @@
+<!--
+================================================================================
+ZONE 1: METADATA & AUDIT RECEIPT (HelperCove v2)
+Tool Name:        Passport Photo Maker
+Tool Slug:        passport-photo-maker
+Version:          2.0.0
+License:          GNU AGPL-3.0 (Public Utility - Zero Ads, Zero Tracking)
+Formula/Source:   doc-16 V2 list #5 build spec _team/specs/build/passport-photo-maker.md; v1 folder PassportPhotoCropper (size presets sourced 2026-12-31)
+CSP profile:      P0 (connect-src 'none')
+Model(s):         none
+Audit Receipt:    from reports/passport-photo-maker.json (full review). Later re-sign-offs are listed there.
+  Builder+Annotator: Freebuff  2026-12-31  not recorded  reports/review/passport-photo-maker-build.md
+  Lead:              Claude Sonnet  2026-12-31  not recorded  reports/review/passport-photo-maker-lead.md
+  Security:          Codex  2026-12-31  not recorded  reports/review/passport-photo-maker-security.md
+  QA:                Antigravity (Gemini)  2026-12-31  CLEAN  reports/review/passport-photo-maker-qa.md
+  Final sign-off:    not recorded  not recorded  not recorded  not recorded
+  Findings: 5 / fixed 2 / accepted 3    Fix rounds: 1    Big 5: PASS    Fallback: n/a
+SHA-256 (dist):   e3dc1d27fac7597fbc5bb9470fc67d147c4557e169706d8d903ff23fbad2b231
+================================================================================
+-->
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Passport Photo Maker — Crop to Size and Replace Background, Free</title><meta name="description" content="Make a passport or visa photo in your browser: choose a country size, crop, replace the background and download a 4×6 print sheet. Nothing is uploaded."><style>
+/* ===== ZONE 2 START: CSS (system fonts, high contrast) ===== */
+:root{color-scheme:light;--bg:#ffffff;--ink:#111111;--muted:#404040;--line:#111111;--link:#0849b8;--accent:#111111;--on-accent:#ffffff;--focus:#0849b8;--logo-wave:#ffffff;--ok:#0d6330;--err:#a8201a;--warn:#9c3d00;--c-pdf:#a8201a;--on-pdf:#ffffff;--c-img:#0849b8;--on-img:#ffffff;--c-av:#0d6330;--on-av:#ffffff;--c-text:#1f1f1f;--on-text:#ffffff;--c-money:#ffc21a;--on-money:#000000;--c-work:#9c3d00;--on-work:#ffffff;--c-home:#005d66;--on-home:#ffffff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121212;--ink:#ffffff;--muted:#cccccc;--line:#ffffff;--link:#93bbff;--accent:#ffffff;--on-accent:#000000;--focus:#ffc21a;--logo-wave:#000000;--ok:#74dd93;--err:#ff9a92;--warn:#ffc21a;--c-pdf:#ff9a92;--on-pdf:#000000;--c-img:#93bbff;--on-img:#000000;--c-av:#74dd93;--on-av:#000000;--c-text:#e8e8e8;--on-text:#000000;--c-money:#ffc21a;--on-money:#000000;--c-work:#ffa566;--on-work:#000000;--c-home:#63d6e0;--on-home:#000000}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121212;--ink:#ffffff;--muted:#cccccc;--line:#ffffff;--link:#93bbff;--accent:#ffffff;--on-accent:#000000;--focus:#ffc21a;--logo-wave:#000000;--ok:#74dd93;--err:#ff9a92;--warn:#ffc21a;--c-pdf:#ff9a92;--on-pdf:#000000;--c-img:#93bbff;--on-img:#000000;--c-av:#74dd93;--on-av:#000000;--c-text:#e8e8e8;--on-text:#000000;--c-money:#ffc21a;--on-money:#000000;--c-work:#ffa566;--on-work:#000000;--c-home:#63d6e0;--on-home:#000000}
+:root{--body:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--display:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--r:14px;--bw:2px;--max:1120px}
+.hue-pdf{--hue:var(--c-pdf);--on-hue:var(--on-pdf)}
+.hue-img{--hue:var(--c-img);--on-hue:var(--on-img)}
+.hue-av{--hue:var(--c-av);--on-hue:var(--on-av)}
+.hue-text{--hue:var(--c-text);--on-hue:var(--on-text)}
+.hue-money{--hue:var(--c-money);--on-hue:var(--on-money)}
+.hue-work{--hue:var(--c-work);--on-hue:var(--on-work)}
+.hue-home{--hue:var(--c-home);--on-hue:var(--on-home)}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 var(--body);overflow-wrap:break-word}
+a{color:var(--link);text-underline-offset:.18em}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0 0 .5em;text-wrap:balance}
+h1{font-weight:900;letter-spacing:-.02em}
+h2{font-weight:800}
+button,input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:var(--bw) solid var(--line);border-radius:var(--r);min-height:44px}
+input,select,textarea{padding:.45rem .7rem;width:100%}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+input[type=range]{padding:0;border:0;accent-color:var(--accent)}
+input[type=checkbox],input[type=radio]{width:auto;min-height:0}
+button,.pill{cursor:pointer;padding:.5rem 1rem;font-weight:700;border-radius:28px}
+button:disabled{cursor:not-allowed;border-style:dashed;background:var(--bg);color:var(--muted);border-color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;border:var(--bw) solid var(--line);color:var(--ink);text-decoration:none}
+.btn-main{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.actions .btn-main{background:var(--hue);color:var(--on-hue);border-color:var(--hue);min-height:56px;font-size:1.1rem;flex:1 1 220px}
+.hue-money .actions .btn-main{border-color:var(--line)}
+.actions .btn-main:disabled{background:var(--bg);color:var(--muted);border-color:var(--muted)}
+button:hover,.pill:hover,summary:hover{text-decoration:underline;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.skip{position:absolute;left:8px;top:-90px;background:var(--bg);color:var(--ink);border:3px solid var(--ink);padding:.6rem 1rem;z-index:9;font-weight:700}
+.skip:focus{top:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding-inline:16px}
+.head{border-bottom:2px solid var(--line)}
+.head .wrap{display:flex;align-items:center;gap:.5rem .9rem;flex-wrap:wrap;padding-block:12px}
+.brand{display:flex;align-items:center;min-height:44px;gap:.55rem;font:800 1.3rem/1 var(--display);color:inherit;text-decoration:none;margin-right:auto}
+.head nav a{color:inherit;font-weight:600;display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:420px){.head .wrap{gap:8px}.brand{font-size:1.1rem;gap:.35rem}.brand svg{width:26px;height:26px}.head button{padding-inline:.6rem}.head nav a{font-size:.92rem}}
+.band{background:var(--hue);color:var(--on-hue);padding-block:24px;margin-bottom:24px}
+.band h1{margin:0 0 .2em;font-size:clamp(2rem,7vw,3rem)}
+.band p{margin:0;font-size:1.1rem}
+.band a{color:inherit;font-weight:700;display:inline-block;min-height:28px;line-height:28px}
+.band :focus-visible{outline-color:var(--on-hue)}
+.controls{border:3px solid var(--line);border-radius:var(--r);padding:16px}
+.stage{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.stage.two{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}}
+.fields{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.fields>*{min-width:0}
+.fields .full{grid-column:1/-1}
+label,.lab{display:block;font-weight:700;margin-bottom:.25rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-width:56px;padding-inline:.6rem}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.note{color:var(--muted);font-size:.92rem}
+.status.ok{color:var(--ok)}
+.status.err{color:var(--err);font-weight:700}
+.warn{color:var(--warn);font-weight:700}
+.keep{border:3px solid var(--line);border-radius:var(--r);padding:16px;margin-top:28px;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+.keep p{margin:0}
+.keep h2{margin:0;font-size:1.2rem}
+.get{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.inspect{font-size:.85rem}
+.prose{max-width:68ch;margin-top:32px}
+.prose table{width:100%;border-collapse:collapse;font-size:.95rem}
+.prose th,.prose td{text-align:left;vertical-align:top;padding:.5rem .6rem .5rem 0;border-bottom:1px solid var(--line)}
+details{border:var(--bw) solid var(--line);border-radius:var(--r);margin-bottom:10px}
+summary{cursor:pointer;padding:.75rem .9rem;font-weight:700;min-height:44px}
+details>p{margin:0;padding:0 .9rem .9rem;max-width:68ch}
+.foot{margin-top:40px;padding-block:24px 32px;border-top:var(--bw) solid var(--line)}
+.sites{display:flex;flex-wrap:wrap;gap:.2rem .9rem;margin:0 0 14px;padding:0;list-style:none}
+.sites a{display:inline-block;padding:.35rem 0}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+/* Page-specific CSS (shared variables only) */
+.status{margin-top:.75rem;min-height:1.4em}
+.signoff{font-weight:600;margin:0 0 12px;max-width:72ch}
+.band .trust{font-size:1rem;font-weight:600;margin:0 0 .5rem}
+.trust-line,.type-trust,.drop-trust,.boundary,.fun-fact,.support-note,.signoff{font-size:.95rem;margin:0 0 12px}
+.save-row{margin:0 0 14px}
+.fun-fact{margin-top:18px}
+.support-note{border-top:2px solid var(--line);padding-top:14px;margin-top:24px;max-width:68ch}
+.drop{border:3px dashed var(--line);border-radius:var(--r);padding:20px;text-align:center}
+.drop.over{border-style:solid}
+.grid-editor{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);align-items:start}
+@media(min-width:900px){.grid-editor{grid-template-columns:minmax(0,380px) minmax(0,1fr)}}
+.preview-box{border:3px solid var(--line);border-radius:var(--r);padding:10px;background:var(--bg);display:flex;justify-content:center;align-items:center;min-height:240px}
+.preview-box canvas{max-width:100%;height:auto;display:block;border:1px solid var(--line);touch-action:none;cursor:grab}
+.preview-box canvas.brush{cursor:crosshair}
+.preview-box .empty-note{margin:0;padding:24px 8px}
+.sec{margin:0 0 16px;padding:0 0 14px;border-bottom:1px solid var(--line)}
+.sec:last-of-type{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.sec h2{font-size:1.05rem;margin:0 0 .5rem}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row>*{min-width:0}
+.row.grow label{margin:0}
+.mini{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.mini>*{min-width:0}
+.val{font-variant-numeric:tabular-nums;font-weight:700}
+.sizetable{font-size:.9rem}
+.sizetable th,.sizetable td{padding-right:.5rem}
+.swatch{display:inline-block;width:1em;height:1em;border:1px solid var(--line);vertical-align:-.15em;margin-right:.35em}
+.busy{opacity:.65}
+/* ===== ZONE 2 END ===== */
+</style></head><body class="tool hue-text"><a class="skip" href="#main">Skip to content</a><header class="head"><div class="wrap"><a class="brand" href="index.html" data-home><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" rx="7" fill="currentColor"/><path d="M7 21c3-8 7-8 9-2s6 6 9-3" fill="none" stroke="var(--logo-wave)" stroke-width="3" stroke-linecap="round"/></svg><span>HelperCove</span></a><nav aria-label="Site" data-web-only><a href="index.html">All tools</a></nav><button type="button" id="themeBtn" aria-label="Switch to dark theme"><span id="themeLabel">Dark</span></button></div></header><main id="main" tabindex="-1"><div class="band"><div class="wrap"><p><a href="image-tools.html" data-category>Images and design</a></p><h1>Passport Photo Maker</h1><p class="trust">Runs right in your browser—your files and browsing stay private, with zero tracking.</p><p>Crop a portrait to an official photo size, swap the background by hand, and print a 4×6 sheet.</p></div></div><div class="wrap"><p class="save-row" data-web-only><a class="pill" href="passport-photo-maker.html" download="helpercove-passport-photo-maker.html">Save offline copy</a></p><p class="note type-trust">Your photo stays on your device. Nothing is uploaded or saved.</p><section class="stage" aria-label="Tool workspace"><div class="controls"><div id="upload-sec"><h2 style="font-size:1.05rem;margin:0 0 .5rem">1. Choose a photo</h2><div id="drop-zone" class="drop" aria-describedby="drop-hint"><p style="margin:0 0 .5rem"><strong>Drop a photo here</strong> or choose a file.</p><p id="drop-hint" class="note" style="margin:0 0 .75rem">JPG, PNG or WebP. Best results with a plain background and a straight-on head.</p><button type="button" id="pick-btn">Choose Photo</button><input type="file" id="file-input" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" class="sr" tabindex="-1" aria-label="Choose a photo file"></div></div><div id="editor" class="grid-editor" hidden><div class="preview-box" id="preview-box"><p class="empty-note note" id="preview-empty" hidden>Preview appears here.</p><canvas id="preview" width="360" height="360" aria-label="Photo preview with crop frame and guides"></canvas></div><div><div class="sec"><h2>2. Photo size</h2><label for="preset">Size preset</label><select id="preset"></select><p id="preset-source" class="note" style="margin:.4rem 0 .2rem"></p><p class="note" style="margin:0 0 .6rem">Sizes checked 2026-12-31; always confirm with the issuing authority before printing.</p><div id="custom-fields" class="mini" hidden><div><label for="custom-w">Width (px)</label><input id="custom-w" type="text" inputmode="numeric" autocomplete="off" value="600"></div><div><label for="custom-h">Height (px)</label><input id="custom-h" type="text" inputmode="numeric" autocomplete="off" value="600"></div></div><p id="dim-error" class="status err" role="alert" hidden></p><p id="out-info" class="note" style="margin:.4rem 0 0"></p></div><div class="sec"><h2>3. Position and zoom</h2><label for="zoom">Zoom <span id="zoom-val" class="val">1.0×</span></label><input id="zoom" type="range" min="1" max="3" step="0.05" value="1"><div class="row" style="margin-top:10px"><button type="button" id="rot-left">Rotate left</button><button type="button" id="rot-right">Rotate right</button><button type="button" id="flip-h">Flip horizontal</button></div><div class="row" style="margin-top:10px"><input type="checkbox" id="guides" checked><label for="guides" style="margin:0;font-weight:600">Show guides</label></div><p class="note" style="margin:.4rem 0 0">Drag the photo in the preview to move it. The frame is the final crop; guides are preview only.</p></div><div class="sec"><h2>4. Background</h2><label for="bg">Background</label><select id="bg"><option value="keep">Keep Original Background</option><option value="white">Solid White</option><option value="gray">Light Gray</option><option value="custom">Custom Color</option><option value="transparent">Transparent (PNG)</option></select><div id="custom-color-wrap" class="row" style="margin-top:8px" hidden><label for="custom-color" style="margin:0;font-weight:600">Color</label><input id="custom-color" type="color" value="#ffffff" style="width:64px;padding:2px"></div><div class="row" style="margin-top:10px"><button type="button" id="tool-move" aria-pressed="true">Move</button><button type="button" id="tool-erase" aria-pressed="false" aria-describedby="brush-hint">Erase Brush</button><button type="button" id="tool-restore" aria-pressed="false" aria-describedby="brush-hint">Restore Brush</button></div><p id="brush-hint" class="note" style="margin:.4rem 0 .4rem">Choose a background mode to use the brushes.</p><div id="brush-controls" hidden><label for="brush-size">Brush size <span id="brush-val" class="val">24 px</span></label><input id="brush-size" type="range" min="4" max="80" step="1" value="24"><p class="note" style="margin:.3rem 0 0">Erase paints the chosen background over the old one. Restore brings photo pixels back. Undo: Ctrl+Z, Redo: Ctrl+Y.</p></div></div><div class="sec"><h2>5. Download</h2><div class="mini"><div><label for="fmt">Photo format</label><select id="fmt"><option value="jpg">JPG</option><option value="png">PNG</option></select></div><div style="align-self:end"><button type="button" id="dl-photo" class="btn-main" style="width:100%">Download Photo</button></div></div><div class="row" style="margin-top:10px"><button type="button" id="dl-sheet">Download 4×6 Print Sheet</button><button type="button" id="reset-btn">Reset</button></div><p id="lowres" class="warn" role="status" hidden>Source area is smaller than target resolution—photo may look soft when printed.</p><p id="status-msg" class="status" role="status" aria-live="polite"></p></div></div></div><p id="load-status" class="status" role="status" aria-live="polite"></p></div></section><div class="prose"><h2>Photo size table</h2><div id="size-table"></div><p class="note">Each size lists its source and the date it was checked (2026-12-31). Photo rules change; confirm with the issuing authority before you print or submit.</p><h2>How it works</h2><p>Choose a photo, pick a country size, then drag and zoom the photo inside the frame. If you want a new background, pick a colour and paint over the old background with the Erase Brush; use the Restore Brush to bring back hair or edge pixels you removed by mistake. Download the single photo, or a 4×6 in sheet with six copies for printing.</p><p>Everything happens in your browser. There is no account, no upload, no AI model and no network request. The page works offline.</p><h2>Questions</h2><details><summary>Is my photo uploaded?</summary><p>No. Cropping, background fill and export all run in your browser; your photo never leaves your device.</p></details><details><summary>Are the size presets official?</summary><p>Each preset lists its source and the date it was checked (2026-12-31). Photo rules change, so confirm the size with the issuing authority before you print or submit.</p></details><details><summary>How does background removal work without AI?</summary><p>You pick a background colour and paint over the old background with the Erase Brush, then use the Restore Brush to bring back any hair or edge pixels you removed by mistake.</p></details></div><div class="keep" data-web-only><div><h2>Keep a copy</h2><p>One file. Works without internet.</p><p class="note">Running v2.0.0 — check helpercove.com for updates.</p></div><div class="get"><a class="pill" href="passport-photo-maker.html" download="helpercove-passport-photo-maker.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>Download this tool</a><a class="inspect" href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/src/passport-photo-maker.html" rel="noopener noreferrer">Inspect Annotated Source</a></div></div><p class="note fun-fact">Fun fact: Once this page loads, you can even turn off your Wi-Fi—the tool will keep working right on your device.</p><p class="support-note" data-web-only>Glad we could help. HelperCove is free and ad-free—if it saved you some time today, you can <a href="sponsors.html">chip in to help keep the lights on</a>.</p></div></main><footer class="foot"><div class="wrap"><p class="signoff">HelperCove — Private, browser-based tools made to help. Your files and browsing always stay yours.</p><ul class="sites" aria-label="Site pages" data-web-only><li><a href="about.html">About</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="contact.html">Contact</a></li><li><a href="terms.html">Terms</a></li><li><a href="status.html">Status</a></li><li><a href="sponsors.html">Sponsors</a></li></ul><p><a href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/audit/passport-photo-maker/AUDIT.md" rel="noopener noreferrer">View Audit Ledger</a></p><details><summary>Verify privacy</summary><p>Press F12 &rarr; Network &rarr; run the tool &rarr; confirm 0 requests. The browser itself blocks any network call (connect-src 'none'). You can disconnect Wi-Fi and it still works.</p></details><details><summary>Support HelperCove (optional, no ads)</summary><p>Free public utility software. Support is optional: GitHub Sponsors or Ko-fi. No popups, no account walls.</p></details></div></footer><script>
+"use strict";
+const MSG = {
+wrongType: "Choose a JPG, PNG or WebP photo.",
+emptyFile: "That file is empty. Choose a photo.",
+badImage: "Could not read that image. The file may be damaged or not a supported format.",
+wholeNumber: "Use a whole number of pixels (no decimals or letters).",
+sizeRange: "Use a size between 50 and 4000 px.",
+brushNeedsBg: "Choose a background mode to use the brushes.",
+lowres: "Source area is smaller than target resolution—photo may look soft when printed.",
+ready: "Photo loaded. Drag to position it, then download.",
+cleared: "Cleared. Choose a new photo.",
+exported: "Downloaded on your device.",
+exportFail: "Could not make the file. Try a smaller photo.",
+jpgFlatten: "JPG files cannot keep transparency, so the background is filled white."
+};
+const MIN_DIM = 50;
+const MAX_DIM = 4000;
+const MIN_ZOOM = 1.0;
+const MAX_ZOOM = 3.0;
+const MAX_SOURCE_DIM = 2000;
+const BRUSH_MIN = 4;
+const BRUSH_MAX = 80;
+const BRUSH_DEFAULT = 24;
+const UNDO_MAX = 60;
+const JPG_QUALITY = 0.92;
+const SHEET_W = 1200;
+const SHEET_H = 1800;
+const SHEET_COLS = 2;
+const SHEET_ROWS = 3;
+const SHEET_PADDING = 6;
+const SHEET_COPIES = SHEET_COLS * SHEET_ROWS;
+const PREVIEW_MAX = 360;
+const MIN_LOAD_MS = 0;
+const PRESETS = [
+{ id: "us-passport", label: "US Passport / Visa (2×2 in)", w: 600, h: 600, size: "2×2 in (51×51 mm)", source: "U.S. Department of State, travel.state.gov photo requirements" },
+{ id: "eu-visa", label: "EU / Schengen Visa", w: 420, h: 540, size: "35×45 mm", source: "European Commission / Schengen visa photo guidance" },
+{ id: "uk-passport", label: "UK Passport", w: 420, h: 540, size: "35×45 mm", source: "GOV.UK passport photo rules" },
+{ id: "india-visa", label: "India Visa / OCI", w: 600, h: 600, size: "2×2 in (51×51 mm)", source: "Indian visa / OCI application photo guidance" },
+{ id: "square-profile", label: "Square Profile / Avatar", w: 800, h: 800, size: "1:1", source: "Tool preset, not an official size" },
+{ id: "custom", label: "Custom Width × Height (px)", w: 600, h: 600, size: "custom", source: "Your own width and height in pixels" }
+];
+const DEFAULT_PRESET = "us-passport";
+const DEFAULT_CUSTOM = { w: 600, h: 600 };
+const BG_MODES = ["keep", "white", "gray", "custom", "transparent"];
+function isSupportedImageType(mime, name) {
+const m = String(mime || "").toLowerCase();
+if (m === "image/jpeg" || m === "image/png" || m === "image/webp") return true;
+const n = String(name || "").toLowerCase();
+return /\.(jpe?g|png|webp)$/.test(n);
+}
+function normalizeRotation(r) {
+const n = Number(r);
+if (!isFinite(n)) return 0;
+return ((Math.round(n / 90) * 90) % 360 + 360) % 360;
+}
+function orientedSize(w, h, rotation) {
+const r = normalizeRotation(rotation);
+if (r === 90 || r === 270) return { width: h, height: w };
+return { width: w, height: h };
+}
+function sourceToOriented(x, y, w, h, rotation, flip) {
+const r = normalizeRotation(rotation);
+let ox;
+let oy;
+if (r === 90) { ox = h - y; oy = x; }
+else if (r === 180) { ox = w - x; oy = h - y; }
+else if (r === 270) { ox = y; oy = w - x; }
+else { ox = x; oy = y; }
+if (flip) ox = orientedSize(w, h, r).width - ox;
+return { x: ox, y: oy };
+}
+function orientedToSource(X, Y, w, h, rotation, flip) {
+const r = normalizeRotation(rotation);
+let ox = X;
+if (flip) ox = orientedSize(w, h, r).width - ox;
+if (r === 90) return { x: Y, y: h - ox };
+if (r === 180) return { x: w - ox, y: h - Y };
+if (r === 270) return { x: w - Y, y: ox };
+return { x: ox, y: Y };
+}
+function parseDimension(raw) {
+const t = String(raw == null ? "" : raw).trim();
+if (!/^\d+$/.test(t)) return { ok: false, error: MSG.wholeNumber };
+const n = Number(t);
+if (!isFinite(n) || n < MIN_DIM || n > MAX_DIM) return { ok: false, error: MSG.sizeRange };
+return { ok: true, value: n };
+}
+function validateDimensions(rawW, rawH) {
+const a = parseDimension(rawW);
+if (!a.ok) return { ok: false, error: "Width: " + a.error };
+const b = parseDimension(rawH);
+if (!b.ok) return { ok: false, error: "Height: " + b.error };
+return { ok: true, width: a.value, height: b.value };
+}
+function getPreset(id) {
+const p = PRESETS.find(function (x) { return x.id === id; }) || PRESETS.find(function (x) { return x.id === DEFAULT_PRESET; });
+return { id: p.id, label: p.label, w: p.w, h: p.h, size: p.size, source: p.source };
+}
+function computeBaseCrop(w, h, aspect) {
+if (!(w > 0) || !(h > 0) || !(aspect > 0) || !isFinite(aspect)) return { cropW: 0, cropH: 0 };
+if (w / h > aspect) return { cropW: h * aspect, cropH: h };
+return { cropW: w, cropH: w / aspect };
+}
+function clampPan(panX, panY, orientedW, orientedH, cropW, cropH) {
+const maxX = Math.max(0, (orientedW - cropW) / 2);
+const maxY = Math.max(0, (orientedH - cropH) / 2);
+const x = Math.min(maxX, Math.max(-maxX, Number(panX) || 0));
+const y = Math.min(maxY, Math.max(-maxY, Number(panY) || 0));
+return { panX: x, panY: y };
+}
+function computeCropRect(v) {
+const r = normalizeRotation(v && v.rotation);
+const imageW = Number(v && v.imageW) || 0;
+const imageH = Number(v && v.imageH) || 0;
+const aspect = Number(v && v.aspect) || 0;
+const os = orientedSize(imageW, imageH, r);
+const z = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, Number(v && v.zoom) || MIN_ZOOM));
+const base = computeBaseCrop(os.width, os.height, aspect);
+const cropW = base.cropW / z;
+const cropH = base.cropH / z;
+const pan = clampPan(v && v.panX, v && v.panY, os.width, os.height, cropW, cropH);
+const cx = os.width / 2 + pan.panX;
+const cy = os.height / 2 + pan.panY;
+return { orientedW: os.width, orientedH: os.height, cropW: cropW, cropH: cropH, cx: cx, cy: cy, x: cx - cropW / 2, y: cy - cropH / 2, rotation: r };
+}
+function previewPointToSource(u, v, crop, W, H) {
+const cu = Math.min(1, Math.max(0, Number(u) || 0));
+const cv = Math.min(1, Math.max(0, Number(v) || 0));
+const x = Math.min(W, Math.max(0, crop.x + cu * crop.cropW));
+const y = Math.min(H, Math.max(0, crop.y + cv * crop.cropH));
+return { x: x, y: y };
+}
+function dragPan(panX, panY, dxCss, dyCss, previewW, previewH, cropW, cropH, orientedW, orientedH) {
+if (!(previewW > 0) || !(previewH > 0)) return { panX: panX, panY: panY };
+const nextX = panX - (Number(dxCss) || 0) * (cropW / previewW);
+const nextY = panY - (Number(dyCss) || 0) * (cropH / previewH);
+return clampPan(nextX, nextY, orientedW, orientedH, cropW, cropH);
+}
+function brushRadiusSource(brushSizePx, previewWidthPx, crop) {
+if (!(previewWidthPx > 0) || !crop) return 1;
+return Math.max(1, (brushSizePx / 2) * (crop.cropW / previewWidthPx));
+}
+function isLowResolution(crop, targetW, targetH) {
+if (!crop || !(crop.cropW > 0) || !(crop.cropH > 0)) return false;
+return (crop.cropW + 0.5 < targetW) || (crop.cropH + 0.5 < targetH);
+}
+function buildSheetLayout(sheetW, sheetH, sheets, opts) {
+const o = opts || {};
+const cols = Math.max(1, Math.floor(Number(o.cols) || SHEET_COLS));
+const rows = Math.max(1, Math.floor(Number(o.rows) || SHEET_ROWS));
+const padding = Math.max(0, Number(o.padding == null ? SHEET_PADDING : o.padding) || 0);
+const count = Math.max(1, Math.floor(Number(sheets) || 1));
+const cellW = sheetW / cols;
+const cellH = sheetH / rows;
+const photoW = Math.max(0, cellW - padding * 2);
+const photoH = Math.max(0, cellH - padding * 2);
+const photos = [];
+const cutV = [];
+const cutH = [];
+for (let s = 0; s < count; s += 1) {
+const oy = s * sheetH;
+for (let r = 0; r < rows; r += 1) {
+for (let c = 0; c < cols; c += 1) {
+photos.push({ x: c * cellW + padding, y: oy + r * cellH + padding, w: photoW, h: photoH });
+}
+}
+for (let c = 1; c < cols; c += 1) cutV.push(c * cellW);
+for (let r = 1; r < rows; r += 1) cutH.push(oy + r * cellH);
+}
+return { cols: cols, rows: rows, padding: padding, cellW: cellW, cellH: cellH, photoW: photoW, photoH: photoH, photos: photos, cutV: cutV, cutH: cutH, sheets: count };
+}
+function backgroundFillColor(mode, custom) {
+if (mode === "white") return "#ffffff";
+if (mode === "gray") return "#f3f4f6";
+if (mode === "custom") return normalizeHex(custom) || "#ffffff";
+return null;
+}
+function normalizeHex(value) {
+const t = String(value == null ? "" : value).trim();
+if (/^#[0-9a-fA-F]{3}$/.test(t)) {
+return ("#" + t[1] + t[1] + t[2] + t[2] + t[3] + t[3]).toLowerCase();
+}
+if (/^#[0-9a-fA-F]{6}$/.test(t)) return t.toLowerCase();
+return null;
+}
+function sanitizeBaseName(filename) {
+let s = String(filename == null ? "" : filename);
+s = s.replace(/^.*[\\/]/, "");
+const dot = s.lastIndexOf(".");
+if (dot > 0) s = s.slice(0, dot);
+s = s.replace(/[^A-Za-z0-9._-]+/g, "_").replace(/^_+|_+$/g, "");
+return s || "passport-photo";
+}
+function buildPhotoFilename(filename, w, h, ext) {
+const e = String(ext || "").toLowerCase() === "png" ? "png" : "jpg";
+return sanitizeBaseName(filename) + "_" + Math.max(0, Math.floor(w)) + "x" + Math.max(0, Math.floor(h)) + "." + e;
+}
+function buildSheetFilename(filename) {
+return sanitizeBaseName(filename) + "_4x6_print_sheet.jpg";
+}
+const state = {
+fileName: "",
+img: null,
+srcCanvas: null,
+srcW: 0,
+srcH: 0,
+fullW: 0,
+fullH: 0,
+oriented: null,
+mask: null,
+maskBase: null,
+strokes: [],
+redo: [],
+current: null,
+drag: null,
+rotation: 0,
+flip: false,
+zoom: MIN_ZOOM,
+panX: 0,
+panY: 0,
+presetId: DEFAULT_PRESET,
+targetW: 600,
+targetH: 600,
+bgMode: "keep",
+customColor: "#ffffff",
+tool: "move",
+brushSize: BRUSH_DEFAULT,
+fmt: "jpg",
+guides: true,
+busy: false
+};
+const $ = function (id) { return document.getElementById(id); };
+function setStatus(text, kind) {
+const el = $("status-msg");
+el.textContent = text || "";
+el.className = "status " + (kind || "");
+}
+function setLoadStatus(text, kind) {
+const el = $("load-status");
+el.textContent = text || "";
+el.className = "status " + (kind || "");
+}
+function view() {
+const a = state.targetH > 0 ? state.targetW / state.targetH : 1;
+return { imageW: state.srcW, imageH: state.srcH, rotation: state.rotation, zoom: state.zoom, panX: state.panX, panY: state.panY, aspect: a };
+}
+function syncPan(c) {
+state.panX = c.cx - c.orientedW / 2;
+state.panY = c.cy - c.orientedH / 2;
+}
+function updateLowRes() {
+const el = $("lowres");
+if (!state.oriented || !state.srcW) { el.hidden = true; return; }
+const c = computeCropRect(view());
+const factor = state.srcW > 0 ? state.fullW / state.srcW : 1;
+const cropFull = { cropW: c.cropW * factor, cropH: c.cropH * factor };
+el.hidden = !isLowResolution(cropFull, state.targetW, state.targetH);
+}
+function updateOutInfo() {
+const p = getPreset(state.presetId);
+$("out-info").textContent = state.targetW + " × " + state.targetH + " px at 300 DPI" + (p.size && p.size !== "custom" ? " · " + p.size : "") + ". Source: " + p.source + " (checked 2026-12-31).";
+}
+function buildOriented() {
+const os = orientedSize(state.srcW, state.srcH, state.rotation);
+const c = document.createElement("canvas");
+c.width = os.width;
+c.height = os.height;
+const g = c.getContext("2d");
+g.imageSmoothingEnabled = true;
+g.imageSmoothingQuality = "high";
+g.save();
+g.translate(c.width / 2, c.height / 2);
+g.rotate(normalizeRotation(state.rotation) * Math.PI / 180);
+if (state.flip) g.scale(-1, 1);
+g.drawImage(state.srcCanvas, -state.srcW / 2, -state.srcH / 2);
+g.restore();
+state.oriented = c;
+resetMask();
+}
+function resetMask() {
+const m = document.createElement("canvas");
+m.width = state.oriented ? state.oriented.width : 0;
+m.height = state.oriented ? state.oriented.height : 0;
+state.mask = m;
+state.maskBase = null;
+state.strokes = [];
+state.redo = [];
+state.current = null;
+}
+function maskCtx() {
+if (!state.mask) resetMask();
+return state.mask.getContext("2d");
+}
+function drawStrokeOnMask(g, stroke) {
+const pts = stroke.points;
+if (!pts.length) return;
+g.save();
+if (stroke.mode === "erase") {
+g.globalCompositeOperation = "source-over";
+g.strokeStyle = "#ffffff";
+g.fillStyle = "#ffffff";
+} else {
+g.globalCompositeOperation = "destination-out";
+g.strokeStyle = "#000000";
+g.fillStyle = "#000000";
+}
+g.lineWidth = Math.max(1, stroke.radius * 2);
+g.lineCap = "round";
+g.lineJoin = "round";
+if (pts.length === 1) {
+g.beginPath();
+g.arc(pts[0].x, pts[0].y, Math.max(1, stroke.radius), 0, Math.PI * 2);
+g.fill();
+} else {
+g.beginPath();
+g.moveTo(pts[0].x, pts[0].y);
+for (let i = 1; i < pts.length; i += 1) g.lineTo(pts[i].x, pts[i].y);
+g.stroke();
+}
+g.restore();
+}
+function replayMask() {
+const g = maskCtx();
+g.clearRect(0, 0, state.mask.width, state.mask.height);
+if (state.maskBase) g.drawImage(state.maskBase, 0, 0);
+for (let i = 0; i < state.strokes.length; i += 1) drawStrokeOnMask(g, state.strokes[i]);
+if (state.current) drawStrokeOnMask(g, state.current);
+}
+function drawGuides(g, w, h) {
+g.save();
+g.lineWidth = 1;
+g.setLineDash([5, 4]);
+g.strokeStyle = "rgba(255,255,255,0.9)";
+const lines = [[w / 2, 0, w / 2, h], [0, h * 0.42, w, h * 0.42], [0, h * 0.10, w, h * 0.10], [0, h * 0.86, w, h * 0.86]];
+for (let i = 0; i < lines.length; i += 1) {
+g.beginPath();
+g.moveTo(lines[i][0], lines[i][1]);
+g.lineTo(lines[i][2], lines[i][3]);
+g.stroke();
+}
+g.strokeStyle = "rgba(0,0,0,0.65)";
+g.setLineDash([2, 6]);
+for (let i = 0; i < lines.length; i += 1) {
+g.beginPath();
+g.moveTo(lines[i][0], lines[i][1]);
+g.lineTo(lines[i][2], lines[i][3]);
+g.stroke();
+}
+g.restore();
+}
+function renderPreview() {
+const cv = $("preview");
+if (!state.oriented) { cv.width = 0; cv.height = 0; return; }
+const aspect = state.targetW / state.targetH;
+let pw;
+let ph;
+if (aspect >= 1) { pw = PREVIEW_MAX; ph = Math.max(1, Math.round(PREVIEW_MAX / aspect)); }
+else { ph = PREVIEW_MAX; pw = Math.max(1, Math.round(PREVIEW_MAX * aspect)); }
+if (cv.width !== pw || cv.height !== ph) { cv.width = pw; cv.height = ph; }
+const g = cv.getContext("2d");
+g.clearRect(0, 0, pw, ph);
+const crop = computeCropRect(view());
+const bg = backgroundFillColor(state.bgMode, state.customColor);
+if (bg) { g.fillStyle = bg; g.fillRect(0, 0, pw, ph); }
+const layer = document.createElement("canvas");
+layer.width = pw;
+layer.height = ph;
+const lg = layer.getContext("2d");
+lg.imageSmoothingEnabled = true;
+lg.imageSmoothingQuality = "high";
+lg.drawImage(state.oriented, crop.x, crop.y, crop.cropW, crop.cropH, 0, 0, pw, ph);
+if (state.bgMode !== "keep" && state.mask.width > 0) {
+lg.globalCompositeOperation = "destination-out";
+lg.drawImage(state.mask, crop.x, crop.y, crop.cropW, crop.cropH, 0, 0, pw, ph);
+lg.globalCompositeOperation = "source-over";
+}
+g.drawImage(layer, 0, 0);
+if (state.guides) drawGuides(g, pw, ph);
+updateLowRes();
+}
+async function loadFile(file) {
+setStatus("", "");
+if (!file) { setLoadStatus(MSG.wrongType, "err"); return; }
+if (!isSupportedImageType(file.type, file.name)) { setLoadStatus(MSG.wrongType, "err"); return; }
+if (!(file.size > 0)) { setLoadStatus(MSG.emptyFile, "err"); return; }
+const url = URL.createObjectURL(file);
+try {
+const img = await decodeImage(url);
+setupPhoto(img, file.name);
+setLoadStatus("", "");
+setStatus(MSG.ready, "ok");
+} catch (err) {
+setLoadStatus(MSG.badImage, "err");
+} finally {
+URL.revokeObjectURL(url);
+}
+}
+function decodeImage(url) {
+return new Promise(function (resolve, reject) {
+const img = new Image();
+img.onload = function () { if (img.naturalWidth > 0 && img.naturalHeight > 0) resolve(img); else reject(new Error("empty")); };
+img.onerror = function () { reject(new Error("decode")); };
+img.src = url;
+});
+}
+function setupPhoto(img, name) {
+state.fileName = name || "passport-photo";
+state.fullW = img.naturalWidth;
+state.fullH = img.naturalHeight;
+const scale = Math.min(1, MAX_SOURCE_DIM / Math.max(state.fullW, state.fullH));
+state.srcW = Math.max(1, Math.round(state.fullW * scale));
+state.srcH = Math.max(1, Math.round(state.fullH * scale));
+const c = document.createElement("canvas");
+c.width = state.srcW;
+c.height = state.srcH;
+const g = c.getContext("2d");
+g.imageSmoothingEnabled = true;
+g.imageSmoothingQuality = "high";
+g.drawImage(img, 0, 0, state.srcW, state.srcH);
+state.srcCanvas = c;
+state.img = img;
+state.rotation = 0;
+state.flip = false;
+state.zoom = MIN_ZOOM;
+state.panX = 0;
+state.panY = 0;
+state.tool = "move";
+buildOriented();
+$("upload-sec").hidden = true;
+$("editor").hidden = false;
+$("zoom").value = String(MIN_ZOOM);
+$("zoom-val").textContent = "1.0×";
+syncControls();
+updateOutInfo();
+renderPreview();
+}
+function resetAll() {
+state.fileName = "";
+state.img = null;
+state.srcCanvas = null;
+state.oriented = null;
+state.srcW = 0;
+state.srcH = 0;
+state.fullW = 0;
+state.fullH = 0;
+state.strokes = [];
+state.redo = [];
+state.current = null;
+state.drag = null;
+state.rotation = 0;
+state.flip = false;
+state.zoom = MIN_ZOOM;
+state.panX = 0;
+state.panY = 0;
+state.tool = "move";
+if (state.mask) { state.mask.width = 0; state.mask.height = 0; }
+if (state.maskBase) { state.maskBase.width = 0; state.maskBase.height = 0; }
+state.mask = null;
+state.maskBase = null;
+const cv = $("preview");
+cv.width = 0;
+cv.height = 0;
+$("editor").hidden = true;
+$("upload-sec").hidden = false;
+$("file-input").value = "";
+$("lowres").hidden = true;
+setStatus("", "");
+setLoadStatus(MSG.cleared, "");
+}
+function syncControls() {
+const has = !!state.oriented;
+const brushOn = has && state.bgMode !== "keep";
+if (!brushOn) state.tool = "move";
+["rot-left", "rot-right", "flip-h", "dl-photo", "dl-sheet"].forEach(function (id) { $(id).disabled = !has; });
+$("tool-move").disabled = !has;
+$("tool-erase").disabled = !brushOn;
+$("tool-restore").disabled = !brushOn;
+$("tool-move").setAttribute("aria-pressed", state.tool === "move" ? "true" : "false");
+$("tool-erase").setAttribute("aria-pressed", state.tool === "erase" ? "true" : "false");
+$("tool-restore").setAttribute("aria-pressed", state.tool === "restore" ? "true" : "false");
+$("brush-controls").hidden = !brushOn;
+$("brush-hint").textContent = brushOn ? "Erase paints the chosen background over the old one. Restore brings photo pixels back." : MSG.brushNeedsBg;
+$("custom-color-wrap").hidden = state.bgMode !== "custom";
+$("fmt").value = state.fmt;
+const cv = $("preview");
+cv.className = brushOn && state.tool !== "move" ? "brush" : "";
+if (!state.drag) cv.style.cursor = "";
+}
+function buildPresetUi() {
+const sel = $("preset");
+PRESETS.forEach(function (p) {
+const o = document.createElement("option");
+o.value = p.id;
+o.textContent = p.label;
+sel.appendChild(o);
+});
+sel.value = state.presetId;
+const table = document.createElement("table");
+table.className = "sizetable";
+const head = document.createElement("thead");
+const hr = document.createElement("tr");
+["Preset", "Pixels", "Print size", "Source (checked 2026-12-31)"].forEach(function (t) {
+const th = document.createElement("th");
+th.scope = "col";
+th.textContent = t;
+hr.appendChild(th);
+});
+head.appendChild(hr);
+table.appendChild(head);
+const body = document.createElement("tbody");
+PRESETS.forEach(function (p) {
+if (p.id === "custom") return;
+const tr = document.createElement("tr");
+[p.label, p.w + " × " + p.h + " px", p.size, p.source].forEach(function (t) {
+const td = document.createElement("td");
+td.textContent = t;
+tr.appendChild(td);
+});
+body.appendChild(tr);
+});
+table.appendChild(body);
+$("size-table").appendChild(table);
+}
+function renderPhotoCanvas(fmt) {
+const W = state.targetW;
+const H = state.targetH;
+const out = document.createElement("canvas");
+out.width = W;
+out.height = H;
+const g = out.getContext("2d");
+const crop = computeCropRect(view());
+const bg = backgroundFillColor(state.bgMode, state.customColor);
+const layer = document.createElement("canvas");
+layer.width = W;
+layer.height = H;
+const lg = layer.getContext("2d");
+lg.imageSmoothingEnabled = true;
+lg.imageSmoothingQuality = "high";
+lg.save();
+lg.scale(W / crop.cropW, H / crop.cropH);
+lg.translate(-crop.x, -crop.y);
+lg.translate(crop.orientedW / 2, crop.orientedH / 2);
+lg.rotate(crop.rotation * Math.PI / 180);
+if (state.flip) lg.scale(-1, 1);
+lg.drawImage(state.img || state.srcCanvas, -state.srcW / 2, -state.srcH / 2, state.srcW, state.srcH);
+lg.restore();
+if (state.bgMode !== "keep" && state.mask.width > 0) {
+lg.globalCompositeOperation = "destination-out";
+lg.drawImage(state.mask, crop.x, crop.y, crop.cropW, crop.cropH, 0, 0, W, H);
+lg.globalCompositeOperation = "source-over";
+}
+if (fmt === "jpg") { g.fillStyle = bg || "#ffffff"; g.fillRect(0, 0, W, H); }
+else if (bg) { g.fillStyle = bg; g.fillRect(0, 0, W, H); }
+g.drawImage(layer, 0, 0);
+return out;
+}
+function renderSheetCanvas() {
+const sheet = document.createElement("canvas");
+sheet.width = SHEET_W;
+sheet.height = SHEET_H;
+const g = sheet.getContext("2d");
+g.fillStyle = "#ffffff";
+g.fillRect(0, 0, SHEET_W, SHEET_H);
+const photo = renderPhotoCanvas("jpg");
+const lay = buildSheetLayout(SHEET_W, SHEET_H, 1, {});
+for (let i = 0; i < lay.photos.length; i += 1) {
+const cell = lay.photos[i];
+const s = Math.min(cell.w / photo.width, cell.h / photo.height);
+const dw = photo.width * s;
+const dh = photo.height * s;
+g.drawImage(photo, cell.x + (cell.w - dw) / 2, cell.y + (cell.h - dh) / 2, dw, dh);
+}
+g.strokeStyle = "#8a8a8a";
+g.lineWidth = 1;
+for (let i = 0; i < lay.cutV.length; i += 1) {
+g.beginPath();
+g.moveTo(Math.round(lay.cutV[i]) + 0.5, 0);
+g.lineTo(Math.round(lay.cutV[i]) + 0.5, SHEET_H);
+g.stroke();
+}
+for (let i = 0; i < lay.cutH.length; i += 1) {
+g.beginPath();
+g.moveTo(0, Math.round(lay.cutH[i]) + 0.5);
+g.lineTo(SHEET_W, Math.round(lay.cutH[i]) + 0.5);
+g.stroke();
+}
+return sheet;
+}
+function canvasToBlob(canvas, type, quality) {
+return new Promise(function (resolve) {
+try { canvas.toBlob(function (b) { resolve(b || null); }, type, quality); }
+catch (err) { resolve(null); }
+});
+}
+function downloadBlob(blob, name) {
+const url = URL.createObjectURL(blob);
+const a = document.createElement("a");
+a.href = url;
+a.download = name;
+document.body.appendChild(a);
+a.click();
+a.remove();
+setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+}
+async function exportPhoto() {
+if (!state.oriented || state.busy) return;
+state.busy = true;
+try {
+const fmt = state.fmt === "png" ? "png" : "jpg";
+const canvas = renderPhotoCanvas(fmt);
+const blob = await canvasToBlob(canvas, fmt === "png" ? "image/png" : "image/jpeg", fmt === "png" ? undefined : JPG_QUALITY);
+if (!blob) { setStatus(MSG.exportFail, "err"); return; }
+downloadBlob(blob, buildPhotoFilename(state.fileName, state.targetW, state.targetH, fmt));
+setStatus(state.bgMode === "transparent" && fmt === "jpg" ? MSG.jpgFlatten + " " + MSG.exported : MSG.exported, "ok");
+} finally {
+state.busy = false;
+}
+}
+async function exportSheet() {
+if (!state.oriented || state.busy) return;
+state.busy = true;
+try {
+const sheet = renderSheetCanvas();
+const blob = await canvasToBlob(sheet, "image/jpeg", JPG_QUALITY);
+if (!blob) { setStatus(MSG.exportFail, "err"); return; }
+downloadBlob(blob, buildSheetFilename(state.fileName));
+setStatus(MSG.exported, "ok");
+} finally {
+state.busy = false;
+}
+}
+function openPicker() { $("file-input").click(); }
+function bindFileEvents() {
+$("pick-btn").addEventListener("click", openPicker);
+$("file-input").addEventListener("change", function () {
+const f = $("file-input").files && $("file-input").files[0];
+if (f) loadFile(f);
+});
+const dz = $("drop-zone");
+dz.addEventListener("keydown", function (e) {
+if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openPicker(); }
+});
+dz.addEventListener("dragover", function (e) { e.preventDefault(); dz.classList.add("over"); });
+dz.addEventListener("dragleave", function () { dz.classList.remove("over"); });
+dz.addEventListener("drop", function (e) {
+e.preventDefault();
+dz.classList.remove("over");
+const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+if (f) loadFile(f);
+});
+}
+function applyCustomSize() {
+if (state.presetId !== "custom") return;
+const r = validateDimensions($("custom-w").value, $("custom-h").value);
+const err = $("dim-error");
+if (!r.ok) {
+err.textContent = r.error;
+err.hidden = false;
+$("custom-w").setAttribute("aria-invalid", r.error.indexOf("Width") === 0 ? "true" : "false");
+$("custom-h").setAttribute("aria-invalid", r.error.indexOf("Height") === 0 ? "true" : "false");
+return;
+}
+err.hidden = true;
+err.textContent = "";
+$("custom-w").removeAttribute("aria-invalid");
+$("custom-h").removeAttribute("aria-invalid");
+state.targetW = r.width;
+state.targetH = r.height;
+syncPan(computeCropRect(view()));
+updateOutInfo();
+renderPreview();
+}
+function bindEditorEvents() {
+$("preset").addEventListener("change", function () {
+state.presetId = $("preset").value;
+const p = getPreset(state.presetId);
+$("custom-fields").hidden = p.id !== "custom";
+$("dim-error").hidden = true;
+$("preset-source").textContent = "Source: " + p.source + ".";
+if (p.id !== "custom") { state.targetW = p.w; state.targetH = p.h; }
+syncPan(computeCropRect(view()));
+updateOutInfo();
+applyCustomSize();
+renderPreview();
+});
+$("custom-w").addEventListener("input", applyCustomSize);
+$("custom-h").addEventListener("input", applyCustomSize);
+$("zoom").addEventListener("input", function () {
+state.zoom = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, Number($("zoom").value) || MIN_ZOOM));
+$("zoom-val").textContent = state.zoom.toFixed(1) + "×";
+syncPan(computeCropRect(view()));
+renderPreview();
+});
+$("rot-left").addEventListener("click", function () { turnPhoto(-90); });
+$("rot-right").addEventListener("click", function () { turnPhoto(90); });
+$("flip-h").addEventListener("click", function () {
+if (!state.oriented) return;
+state.flip = !state.flip;
+state.panX = 0;
+state.panY = 0;
+buildOriented();
+syncPan(computeCropRect(view()));
+renderPreview();
+setStatus("Photo flipped. Background edits were cleared.", "");
+});
+$("guides").addEventListener("change", function () { state.guides = $("guides").checked; renderPreview(); });
+$("bg").addEventListener("change", function () {
+state.bgMode = $("bg").value;
+state.fmt = state.bgMode === "transparent" ? "png" : "jpg";
+syncControls();
+renderPreview();
+});
+$("custom-color").addEventListener("input", function () {
+state.customColor = normalizeHex($("custom-color").value) || "#ffffff";
+renderPreview();
+});
+}
+function turnPhoto(delta) {
+if (!state.oriented) return;
+state.rotation = normalizeRotation(state.rotation + delta);
+state.panX = 0;
+state.panY = 0;
+buildOriented();
+syncPan(computeCropRect(view()));
+renderPreview();
+setStatus("Photo rotated. Background edits were cleared.", "");
+}
+function bindActionEvents() {
+["move", "erase", "restore"].forEach(function (tool) {
+$("tool-" + tool).addEventListener("click", function () {
+if (state.bgMode === "keep" && tool !== "move") return;
+state.tool = tool;
+syncControls();
+renderPreview();
+});
+});
+$("brush-size").addEventListener("input", function () {
+state.brushSize = Math.min(BRUSH_MAX, Math.max(BRUSH_MIN, Number($("brush-size").value) || BRUSH_DEFAULT));
+$("brush-val").textContent = state.brushSize + " px";
+});
+$("fmt").addEventListener("change", function () { state.fmt = $("fmt").value === "png" ? "png" : "jpg"; });
+$("dl-photo").addEventListener("click", exportPhoto);
+$("dl-sheet").addEventListener("click", exportSheet);
+$("reset-btn").addEventListener("click", resetAll);
+}
+function previewFractions(ev) {
+const r = $("preview").getBoundingClientRect();
+return { u: (ev.clientX - r.left) / r.width, v: (ev.clientY - r.top) / r.height, w: r.width, h: r.height };
+}
+function onPointerDown(ev) {
+if (!state.oriented) return;
+ev.preventDefault();
+const cv = $("preview");
+const f = previewFractions(ev);
+const brushing = state.bgMode !== "keep" && (state.tool === "erase" || state.tool === "restore");
+if (brushing) {
+const crop = computeCropRect(view());
+const radius = brushRadiusSource(state.brushSize, f.w, crop);
+const pt = previewPointToSource(f.u, f.v, crop, state.oriented.width, state.oriented.height);
+state.current = { mode: state.tool, radius: radius, points: [pt] };
+drawStrokeOnMask(maskCtx(), state.current);
+renderPreview();
+} else {
+state.drag = { id: ev.pointerId, x: ev.clientX, y: ev.clientY };
+cv.style.cursor = "grabbing";
+}
+if (cv.setPointerCapture) { try { cv.setPointerCapture(ev.pointerId); } catch (err) {   } }
+}
+function onPointerMove(ev) {
+if (!state.oriented) return;
+const f = previewFractions(ev);
+if (state.current) {
+const crop = computeCropRect(view());
+const pt = previewPointToSource(f.u, f.v, crop, state.oriented.width, state.oriented.height);
+const pts = state.current.points;
+const last = pts[pts.length - 1];
+if (!last || Math.abs(pt.x - last.x) + Math.abs(pt.y - last.y) >= 0.5) {
+pts.push(pt);
+drawStrokeOnMask(maskCtx(), { mode: state.current.mode, radius: state.current.radius, points: [last || pt, pt] });
+renderPreview();
+}
+return;
+}
+if (state.drag && ev.pointerId === state.drag.id) {
+const crop = computeCropRect(view());
+const pan = dragPan(state.panX, state.panY, ev.clientX - state.drag.x, ev.clientY - state.drag.y, f.w, f.h, crop.cropW, crop.cropH, crop.orientedW, crop.orientedH);
+state.panX = pan.panX;
+state.panY = pan.panY;
+state.drag.x = ev.clientX;
+state.drag.y = ev.clientY;
+renderPreview();
+}
+}
+function onPointerUp(ev) {
+if (state.current) {
+state.strokes.push(state.current);
+if (state.strokes.length > UNDO_MAX) {
+if (!state.maskBase) {
+state.maskBase = document.createElement("canvas");
+state.maskBase.width = state.mask.width;
+state.maskBase.height = state.mask.height;
+}
+drawStrokeOnMask(state.maskBase.getContext("2d"), state.strokes.shift());
+}
+state.redo = [];
+state.current = null;
+replayMask();
+renderPreview();
+}
+if (state.drag && ev.pointerId === state.drag.id) {
+state.drag = null;
+syncControls();
+}
+const cv = $("preview");
+if (cv.releasePointerCapture) { try { cv.releasePointerCapture(ev.pointerId); } catch (err) {   } }
+}
+function undoStroke() {
+if (state.current || state.bgMode === "keep" || !state.strokes.length) return;
+state.redo.push(state.strokes.pop());
+replayMask();
+renderPreview();
+setStatus("Undo.", "");
+}
+function redoStroke() {
+if (state.current || state.bgMode === "keep" || !state.redo.length) return;
+state.strokes.push(state.redo.pop());
+replayMask();
+renderPreview();
+setStatus("Redo.", "");
+}
+function onKeyDown(e) {
+if ($("editor").hidden) return;
+const t = e.target || document.activeElement;
+const tag = t && t.tagName ? t.tagName : "";
+if (/^(INPUT|TEXTAREA|SELECT)$/.test(tag) && !(t.id === "zoom" || t.id === "brush-size")) return;
+if (!(e.ctrlKey || e.metaKey)) return;
+const k = String(e.key || "").toLowerCase();
+if (k === "z" && !e.shiftKey) { e.preventDefault(); undoStroke(); }
+else if (k === "y" || (k === "z" && e.shiftKey)) { e.preventDefault(); redoStroke(); }
+}
+function applyTheme(theme) {
+document.documentElement.dataset.theme = theme;
+document.getElementById("themeBtn").setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
+document.getElementById("themeLabel").textContent = theme === "dark" ? "Light" : "Dark";
+}
+(function initTheme() {
+var choice = null;
+var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+applyTheme(mq && mq.matches ? "dark" : "light");
+if (mq) {
+var followSystem = function (ev) { if (!choice) applyTheme(ev.matches ? "dark" : "light"); };
+if (mq.addEventListener) mq.addEventListener("change", followSystem);
+else if (mq.addListener) mq.addListener(followSystem);
+}
+document.getElementById("themeBtn").addEventListener("click", function () {
+var current = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+choice = current === "dark" ? "light" : "dark";
+applyTheme(choice);
+});
+})();
+(function hideWebOnlyOnFile() {
+if (location.protocol !== "file:") return;
+document.querySelectorAll("[data-web-only]").forEach(function (el) { el.hidden = true; });
+document.querySelectorAll(".brand, a[data-category]").forEach(function (a) { a.removeAttribute("href"); });
+})();
+(function init() {
+buildPresetUi();
+$("preset-source").textContent = "Source: " + getPreset(state.presetId).source + ".";
+bindFileEvents();
+bindEditorEvents();
+bindActionEvents();
+const cv = $("preview");
+cv.addEventListener("pointerdown", onPointerDown);
+cv.addEventListener("pointermove", onPointerMove);
+cv.addEventListener("pointerup", onPointerUp);
+cv.addEventListener("pointercancel", onPointerUp);
+document.addEventListener("keydown", onKeyDown);
+syncControls();
+updateOutInfo();
+})();
+</script></body></html>
