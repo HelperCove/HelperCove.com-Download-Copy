@@ -8,16 +8,17 @@ License:          GNU AGPL-3.0 (Public Utility - Zero Ads, Zero Tracking)
 Formula/Source:   ECMA-404 / RFC 8259 JSON grammar; native JSON.parse and JSON.stringify
 CSP profile:      P0 (connect-src 'none')
 Model(s):         none
-Audit Receipt:
-  Builder+Annotator: Claude Sonnet (Step 1 BUILDER / SELF_SMOKE)  2026-12-26  reports/review/json-formatter-validator-build.md
-  Lead:      <model>  <date>  <verdict>  findings n / fixed n / accepted n
-  Security:  <model>  <date>  <verdict>  rounds n
-  QA:        <model>  <date>  <verdict>  Big5 PASS  Fallback n/a
-  Fix rounds: n    Final sign-off: <model> <date>
-SHA-256 (dist):   65f9f8f398c87e05cd6453826f5242a89849d098e18677c8a7133e052bd3c45f
+Audit Receipt:    from reports/json-formatter-validator.json (full review). Later re-sign-offs are listed there.
+  Builder+Annotator: Claude Sonnet  2026-12-26  DRAFT  reports/review/json-formatter-validator-build.md
+  Lead:              Claude Sonnet  2026-12-26  FIXED 1  reports/review/json-formatter-validator-lead.md
+  Security:          Codex  2026-12-26  FAIL 2  reports/review/json-formatter-validator-security.md
+  QA:                Antigravity (Gemini)  2026-12-26  CLEAN  reports/review/json-formatter-validator-qa.md
+  Final sign-off:    Claude Opus  2026-12-26  PASS  audit/json-formatter-validator/AUDIT.md
+  Findings: 4 / fixed 1 / accepted 3    Fix rounds: 3    Big 5: PASS    Fallback: n/a
+SHA-256 (dist):   74be762317169b8c68f37735dab6cdf1fb7a5f3a5036be297ef3d51bf839c965
 ================================================================================
 -->
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>JSON Formatter / Validator - HelperCove (Private, Offline)</title><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>JSON Formatter / Validator - HelperCove (Private, Offline)</title><meta name="description" content="Prettify, minify and validate JSON with clear error locations. Nothing leaves your device."><style>
 /* ===== ZONE 2 START: CSS (system fonts, high contrast) ===== */
 :root{color-scheme:light;--bg:#ffffff;--ink:#111111;--muted:#404040;--line:#111111;--link:#0849b8;--accent:#111111;--on-accent:#ffffff;--focus:#0849b8;--logo-wave:#ffffff;--ok:#0d6330;--err:#a8201a;--warn:#9c3d00;--c-pdf:#a8201a;--on-pdf:#ffffff;--c-img:#0849b8;--on-img:#ffffff;--c-av:#0d6330;--on-av:#ffffff;--c-text:#1f1f1f;--on-text:#ffffff;--c-money:#ffc21a;--on-money:#000000;--c-work:#9c3d00;--on-work:#ffffff;--c-home:#005d66;--on-home:#ffffff}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121212;--ink:#ffffff;--muted:#cccccc;--line:#ffffff;--link:#93bbff;--accent:#ffffff;--on-accent:#000000;--focus:#ffc21a;--logo-wave:#000000;--ok:#74dd93;--err:#ff9a92;--warn:#ffc21a;--c-pdf:#ff9a92;--on-pdf:#000000;--c-img:#93bbff;--on-img:#000000;--c-av:#74dd93;--on-av:#000000;--c-text:#e8e8e8;--on-text:#000000;--c-money:#ffc21a;--on-money:#000000;--c-work:#ffa566;--on-work:#000000;--c-home:#63d6e0;--on-home:#000000}}
@@ -59,13 +60,13 @@ button:hover,.pill:hover,summary:hover{text-decoration:underline;text-underline-
 .wrap{width:100%;max-width:var(--max);margin:0 auto;padding-inline:16px}
 .head{border-bottom:2px solid var(--line)}
 .head .wrap{display:flex;align-items:center;gap:.5rem .9rem;flex-wrap:wrap;padding-block:12px}
-.brand{display:flex;align-items:center;gap:.55rem;font:800 1.3rem/1 var(--display);color:inherit;text-decoration:none;margin-right:auto}
-.head nav a{color:inherit;font-weight:600}
+.brand{display:flex;align-items:center;min-height:44px;gap:.55rem;font:800 1.3rem/1 var(--display);color:inherit;text-decoration:none;margin-right:auto}
+.head nav a{color:inherit;font-weight:600;display:inline-flex;align-items:center;min-height:44px}
 @media(max-width:420px){.head .wrap{gap:8px}.brand{font-size:1.1rem;gap:.35rem}.brand svg{width:26px;height:26px}.head button{padding-inline:.6rem}.head nav a{font-size:.92rem}}
 .band{background:var(--hue);color:var(--on-hue);padding-block:24px;margin-bottom:24px}
 .band h1{margin:0 0 .2em;font-size:clamp(2rem,7vw,3rem)}
 .band p{margin:0;font-size:1.1rem}
-.band a{color:inherit;font-weight:700}
+.band a{color:inherit;font-weight:700;display:inline-block;min-height:28px;line-height:28px}
 .band :focus-visible{outline-color:var(--on-hue)}
 .controls{border:3px solid var(--line);border-radius:var(--r);padding:16px}
 .stage{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
@@ -93,6 +94,8 @@ details{border:var(--bw) solid var(--line);border-radius:var(--r);margin-bottom:
 summary{cursor:pointer;padding:.75rem .9rem;font-weight:700;min-height:44px}
 details>p{margin:0;padding:0 .9rem .9rem;max-width:68ch}
 .foot{margin-top:40px;padding-block:24px 32px;border-top:var(--bw) solid var(--line)}
+.sites{display:flex;flex-wrap:wrap;gap:.2rem .9rem;margin:0 0 14px;padding:0;list-style:none}
+.sites a{display:inline-block;padding:.35rem 0}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 /* Page-specific CSS (shared variables only) */
 .status{margin-top:.75rem;min-height:1.4em}
@@ -116,7 +119,7 @@ details>p{margin:0;padding:0 .9rem .9rem;max-width:68ch}
 .support-note{border-top:2px solid var(--line);padding-top:14px;margin-top:24px;max-width:68ch}
 .signoff{font-weight:600;margin:0 0 12px;max-width:72ch}
 /* ===== ZONE 2 END ===== */
-</style></head><body class="tool hue-text"><a class="skip" href="#main">Skip to content</a><header class="head"><div class="wrap"><a class="brand" href="index.html" data-home><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" rx="7" fill="currentColor"/><path d="M7 21c3-8 7-8 9-2s6 6 9-3" fill="none" stroke="var(--logo-wave)" stroke-width="3" stroke-linecap="round"/></svg><span>HelperCove</span></a><nav aria-label="Site" data-web-only><a href="index.html">All tools</a></nav><button type="button" id="themeBtn" aria-label="Switch to dark theme"><span id="themeLabel">Dark</span></button></div></header><main id="main" tabindex="-1"><div class="band"><div class="wrap"><p><a href="index.html#text" data-category>Writing, code and study</a></p><h1>JSON Formatter / Validator</h1><p class="trust">Runs right in your browser—your files and browsing stay private, with zero tracking.</p><p>Prettify, minify and validate JSON with clear error locations. Nothing leaves your device.</p></div></div><div class="wrap"><p class="save-row" data-web-only><a class="pill" href="json-formatter-validator.html" download="helpercove-json-formatter-validator.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>Save offline copy</a></p><p class="note type-trust">Type freely—everything stays on your screen and is never tracked or saved.</p><section class="stage" aria-label="Tool workspace"><div class="controls"><label for="tool-input">JSON input</label><textarea id="tool-input" rows="8" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="input-note" placeholder='Paste JSON here, for example {"name": "Ada"}'></textarea><p id="input-note" class="note">Standard JSON only (RFC 8259). Comments, trailing commas and single quotes are reported, not repaired.</p><div class="actions" role="group" aria-label="JSON actions"><button id="fmt2-btn" type="button" class="btn-main">Prettify 2 spaces</button><button id="fmt4-btn" type="button">Prettify 4 spaces</button><button id="min-btn" type="button">Minify</button><button id="val-btn" type="button">Validate</button><button id="copy-btn" type="button">Copy output</button><button id="dl-btn" type="button">Download output</button><button id="reset-btn" type="button">Reset</button></div><p id="meta" class="meta">No output yet.</p><div id="status-msg" class="status" role="status" aria-live="polite"></div><div id="errbox" class="errbox" role="alert" hidden><p class="eh" id="err-head"></p><p id="err-detail"></p><p id="err-loc"></p><pre id="err-snip" class="snip" tabindex="0" aria-label="Error location snippet"></pre><p id="err-hint"></p></div><div id="out-label" class="lab" style="margin-top:1rem">Output</div><pre id="tool-output" class="out ph" tabindex="0" role="region" aria-labelledby="out-label"></pre></div></section><div class="keep" data-web-only><div><h2>Keep a copy</h2><p>One file. Works without internet.</p><p class="note">Running v2.0.0 — check helpercove.com for updates.</p></div><div class="get"><a class="pill" href="json-formatter-validator.html" download="helpercove-json-formatter-validator.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>Download this tool</a><a class="inspect" href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/src/json-formatter-validator.html" rel="noopener noreferrer">Inspect Annotated Source</a></div></div><p class="note fun-fact">Fun fact: Once this page loads, you can even turn off your Wi-Fi—the tool will keep working right on your device.</p><p class="support-note" data-web-only>Glad we could help. HelperCove is free and ad-free—if it saved you some time today, you can <a href="sponsors.html">chip in to help keep the lights on</a>.</p><section class="prose" aria-label="About this tool"><h2>How to use it</h2><p>Paste JSON, then choose Prettify (2 or 4 spaces), Minify or Validate. Copy the result or download it as a .json file. If the input is not valid, you get the line, column, a short snippet with a caret and a hint about the usual cause.</p><h2>What counts as valid</h2><p>Standard JSON does not allow trailing commas, comments, single-quoted strings, unquoted keys, smart quotes, NaN, Infinity, undefined, or True/False/None. Keys and strings need double quotes, and true, false and null are lowercase.</p><h2>Limits</h2><p>Input is limited to 5 million characters. Integers beyond 9007199254740991 lose precision because JavaScript parses them as doubles, so check big IDs before saving the output. Duplicate keys keep the last value.</p></section></div></main><footer class="foot"><div class="wrap"><p class="signoff">HelperCove — Private, browser-based tools made to help. Your files and browsing always stay yours.</p><p><a href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/audit/json-formatter-validator/AUDIT.md" rel="noopener noreferrer">View Audit Ledger</a></p><details><summary>► Verify privacy</summary><p>Press F12 &rarr; Network &rarr; run the tool &rarr; confirm 0 requests. The browser itself blocks any network call (connect-src 'none'). You can disconnect Wi-Fi and it still works.</p></details><details><summary>► Support HelperCove (optional, no ads)</summary><p>Free public utility software. Support is optional: GitHub Sponsors or Ko-fi. No popups, no account walls.</p></details></div></footer><script>
+</style></head><body class="tool hue-text"><a class="skip" href="#main">Skip to content</a><header class="head"><div class="wrap"><a class="brand" href="index.html" data-home><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" rx="7" fill="currentColor"/><path d="M7 21c3-8 7-8 9-2s6 6 9-3" fill="none" stroke="var(--logo-wave)" stroke-width="3" stroke-linecap="round"/></svg><span>HelperCove</span></a><nav aria-label="Site" data-web-only><a href="index.html">All tools</a></nav><button type="button" id="themeBtn" aria-label="Switch to dark theme"><span id="themeLabel">Dark</span></button></div></header><main id="main" tabindex="-1"><div class="band"><div class="wrap"><p><a href="code-tools.html" data-category>Code and data</a></p><h1>JSON Formatter / Validator</h1><p class="trust">Runs right in your browser—your files and browsing stay private, with zero tracking.</p><p>Prettify, minify and validate JSON with clear error locations. Nothing leaves your device.</p></div></div><div class="wrap"><p class="save-row" data-web-only><a class="pill" href="json-formatter-validator.html" download="helpercove-json-formatter-validator.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>Save offline copy</a></p><p class="note type-trust">Type freely—everything stays on your screen and is never tracked or saved.</p><section class="stage" aria-label="Tool workspace"><div class="controls"><label for="tool-input">JSON input</label><textarea id="tool-input" rows="8" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="input-note" placeholder='Paste JSON here, for example {"name": "Ada"}'></textarea><p id="input-note" class="note">Standard JSON only (RFC 8259). Comments, trailing commas and single quotes are reported, not repaired.</p><div class="actions" role="group" aria-label="JSON actions"><button id="fmt2-btn" type="button" class="btn-main">Prettify 2 spaces</button><button id="fmt4-btn" type="button">Prettify 4 spaces</button><button id="min-btn" type="button">Minify</button><button id="val-btn" type="button">Validate</button><button id="copy-btn" type="button">Copy output</button><button id="dl-btn" type="button">Download output</button><button id="reset-btn" type="button">Reset</button></div><p id="meta" class="meta">No output yet.</p><div id="status-msg" class="status" role="status" aria-live="polite"></div><div id="errbox" class="errbox" role="alert" hidden><p class="eh" id="err-head"></p><p id="err-detail"></p><p id="err-loc"></p><pre id="err-snip" class="snip" tabindex="0" aria-label="Error location snippet"></pre><p id="err-hint"></p></div><div id="out-label" class="lab" style="margin-top:1rem">Output</div><pre id="tool-output" class="out ph" tabindex="0" role="region" aria-labelledby="out-label"></pre></div></section><div class="keep" data-web-only><div><h2>Keep a copy</h2><p>One file. Works without internet.</p><p class="note">Running v2.0.0 — check helpercove.com for updates.</p></div><div class="get"><a class="pill" href="json-formatter-validator.html" download="helpercove-json-formatter-validator.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>Download this tool</a><a class="inspect" href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/src/json-formatter-validator.html" rel="noopener noreferrer">Inspect Annotated Source</a></div></div><p class="note fun-fact">Fun fact: Once this page loads, you can even turn off your Wi-Fi—the tool will keep working right on your device.</p><p class="support-note" data-web-only>Glad we could help. HelperCove is free and ad-free—if it saved you some time today, you can <a href="sponsors.html">chip in to help keep the lights on</a>.</p><section class="prose" aria-label="About this tool"><h2>How to use it</h2><p>Paste JSON, then choose Prettify (2 or 4 spaces), Minify or Validate. Copy the result or download it as a .json file. If the input is not valid, you get the line, column, a short snippet with a caret and a hint about the usual cause.</p><h2>What counts as valid</h2><p>Standard JSON does not allow trailing commas, comments, single-quoted strings, unquoted keys, smart quotes, NaN, Infinity, undefined, or True/False/None. Keys and strings need double quotes, and true, false and null are lowercase.</p><h2>Limits</h2><p>Input is limited to 5 million characters. Formatting changes only the spacing. Big numbers, decimals and repeated keys stay exactly as you typed them. If a key appears twice in one object, the page tells you, because most programs keep only the last one.</p></section></div></main><footer class="foot"><div class="wrap"><p class="signoff">HelperCove — Private, browser-based tools made to help. Your files and browsing always stay yours.</p><ul class="sites" aria-label="Site pages" data-web-only><li><a href="about.html">About</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="contact.html">Contact</a></li><li><a href="terms.html">Terms</a></li><li><a href="status.html">Status</a></li><li><a href="sponsors.html">Sponsors</a></li></ul><p><a href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/audit/json-formatter-validator/AUDIT.md" rel="noopener noreferrer">View Audit Ledger</a></p><details><summary>Verify privacy</summary><p>Press F12 &rarr; Network &rarr; run the tool &rarr; confirm 0 requests. The browser itself blocks any network call (connect-src 'none'). You can disconnect Wi-Fi and it still works.</p></details><details><summary>Support HelperCove (optional, no ads)</summary><p>Free public utility software. Support is optional: GitHub Sponsors or Ko-fi. No popups, no account walls.</p></details></div></footer><script>
 "use strict";
 const MAX_INPUT_CHARS = 5000000;
 const MAX_SNIPPET_WIDTH = 96;
@@ -132,6 +135,7 @@ const DOWNLOAD_NAME = "helpercove-json-output.json";
 const DOWNLOAD_MIME = "application/json;charset=utf-8";
 const NUM_LOCALE = "en-US";
 const MSG = {
+repeated: "Note: the key \"{key}\" appears more than once in one object.",
 emptyInput: "Input is empty.",
 emptyHint: "Paste a JSON object, array, string, number, true, false, or null.",
 tooLarge: "Input is too large. The limit is {max} characters.",
@@ -459,6 +463,52 @@ else if (ch === ",") size += 1 + depth * indent;
 }
 return { depth: max, size: size + extra, flatSize: text.length + extra };
 }
+function respace(text, indent) {
+const out = [];
+const n = text.length;
+let depth = 0, i = 0;
+const line = function () { if (indent) out.push("\n" + " ".repeat(depth * indent)); };
+while (i < n) {
+const ch = text[i];
+if (ch === " " || ch === "\n" || ch === "\r" || ch === "\t") { i++; continue; }
+if (ch === '"') { const end = skipQuoted(text, i); out.push(text.slice(i, end)); i = end; continue; }
+if (ch === "{" || ch === "[") {
+let j = i + 1;
+while (j < n && " \n\r\t".indexOf(text[j]) !== -1) j++;
+if (text[j] === "}" || text[j] === "]") { out.push(ch + text[j]); i = j + 1; continue; }
+out.push(ch); depth++; line(); i++; continue;
+}
+if (ch === "}" || ch === "]") { depth--; line(); out.push(ch); i++; continue; }
+if (ch === ",") { out.push(ch); line(); i++; continue; }
+if (ch === ":") { out.push(indent ? ": " : ":"); i++; continue; }
+let j = i;
+while (j < n && ",:]}[{\" \n\r\t".indexOf(text[j]) === -1) j++;
+out.push(text.slice(i, j)); i = j;
+}
+return out.join("");
+}
+function repeatedKey(text) {
+const stack = [];
+for (let i = 0; i < text.length; i++) {
+const ch = text[i];
+if (ch === "{") stack.push(new Set());
+else if (ch === "[") stack.push(null);
+else if (ch === "}" || ch === "]") stack.pop();
+else if (ch === '"') {
+const end = skipQuoted(text, i);
+let j = end;
+while (j < text.length && " \n\r\t".indexOf(text[j]) !== -1) j++;
+const keys = stack[stack.length - 1];
+if (keys && text[j] === ":") {
+const key = JSON.parse(text.slice(i, end));
+if (keys.has(key)) return key;
+keys.add(key);
+}
+i = end - 1;
+}
+}
+return "";
+}
 function runJson(text, kind) {
 const p = parseJson(text);
 if (!p.ok) return { ok: false, error: p.error };
@@ -469,18 +519,18 @@ const m = measureStructure(p.cleaned, indent);
 if (m.depth > MAX_NESTING_DEPTH) return fail(fill(MSG.tooDeep, { max: fmtInt(MAX_NESTING_DEPTH) }));
 if (m.size > MAX_OUTPUT_CHARS) return fail(fill(MSG.outTooLarge, { max: fmtInt(MAX_OUTPUT_CHARS) }));
 try {
-const out = JSON.stringify(p.value, null, indent);
-return { ok: true, output: out, indent: indent, counts: describeOutput(out) };
+const out = respace(p.cleaned, indent);
+return { ok: true, output: out, indent: indent, counts: describeOutput(out), repeated: repeatedKey(p.cleaned) };
 } catch (e) { return fail(MSG.stringifyFail); }
 }
 if (kind === "minify") {
 if (measureStructure(p.cleaned, 0).flatSize > MAX_OUTPUT_CHARS) return fail(fill(MSG.outTooLarge, { max: fmtInt(MAX_OUTPUT_CHARS) }));
 try {
-const out = JSON.stringify(p.value);
-return { ok: true, output: out, counts: describeOutput(out) };
+const out = respace(p.cleaned, 0);
+return { ok: true, output: out, counts: describeOutput(out), repeated: repeatedKey(p.cleaned) };
 } catch (e) { return fail(MSG.stringifyFail); }
 }
-return { ok: true, type: valueType(p.value), inputCounts: describeOutput(p.cleaned.trim()) };
+return { ok: true, type: valueType(p.value), inputCounts: describeOutput(p.cleaned.trim()), repeated: repeatedKey(p.cleaned) };
 }
 const state = { outputText: "", outputKind: "", renderedInput: null, hasError: false, stale: false, copyTimer: null, copySeq: 0 };
 const $ = (id) => document.getElementById(id);
@@ -508,6 +558,10 @@ if (state.copyTimer !== null) { clearTimeout(state.copyTimer); state.copyTimer =
 $("copy-btn").textContent = MSG.copyIdle;
 }
 function runAction(kind) {
+const repeatNote = function (res) {
+if (!res.repeated) return "";
+return " " + fill(MSG.repeated, { key: res.repeated.length > 40 ? res.repeated.slice(0, 40) + "\u2026" : res.repeated });
+};
 state.copySeq++; resetCopyBtn();
 const raw = $("tool-input").value;
 const r = runJson(raw, kind);
@@ -527,13 +581,13 @@ if (kind === "validate") {
 state.outputText = ""; state.outputKind = "validate";
 showOut(MSG.phValid, true);
 $("meta").textContent = fill(MSG.metaValidInput, { counts: formatCounts(r.inputCounts), type: r.type });
-status(MSG.statusValid, "ok");
+status(MSG.statusValid + repeatNote(r), "ok");
 return;
 }
 state.outputText = r.output; state.outputKind = kind;
 showOut(r.output, false);
 $("meta").textContent = fill(MSG.metaValid, { counts: formatCounts(r.counts) });
-status(kind === "minify" ? MSG.statusMin : fill(MSG.statusPretty, { n: r.indent }), "ok");
+status((kind === "minify" ? MSG.statusMin : fill(MSG.statusPretty, { n: r.indent })) + repeatNote(r), "ok");
 }
 function outputReady(nothingMsg, validMsg, staleMsg) {
 if (state.stale || (state.renderedInput !== null && $("tool-input").value !== state.renderedInput)) { status(staleMsg, ""); return false; }
