@@ -1,8 +1,8 @@
 # HelperCove.com — Download Copy (clean, stamped)
 
-Clean, stamped downloads of the free [HelperCove](https://helpercove.com) tools. **Use them offline:** each file is one self-contained page with its security policy inside. This repo holds **166 tool pages and 16 site pages** (home, about, privacy, contact, terms, status, sponsors, and 9 category pages such as `pdf-tools` and `image-tools`).
+Clean, stamped downloads of the free [HelperCove](https://helpercove.com) tools. **Use them offline:** each file is one self-contained page with its security policy inside. This repo holds **171 tool pages and 16 site pages** (home, about, privacy, contact, terms, status, sponsors, and 9 category pages such as `pdf-tools` and `image-tools`).
 
-[![Tools](https://img.shields.io/badge/tools-166%20published-brightgreen)](https://helpercove.com/status.html) [![Licence](https://img.shields.io/badge/licence-AGPL--3.0-blue)](LICENSE)
+[![Tools](https://img.shields.io/badge/tools-171%20published-brightgreen)](https://helpercove.com/status.html) [![Licence](https://img.shields.io/badge/licence-AGPL--3.0-blue)](LICENSE)
 
 **Never edit these files by hand.** They are generated from the annotated source in [HelperCove.com-Reference-Copy](https://github.com/HelperCove/HelperCove.com-Reference-Copy). The Reference repo also has the audit ledgers, review reports and screenshots.
 
@@ -16,7 +16,7 @@ Clean, stamped downloads of the free [HelperCove](https://helpercove.com) tools.
 | `LICENSE` | GNU AGPL-3.0 licence. |
 | `TRADEMARKS.md` | Policy for the HelperCove name and logo. |
 
-Security profiles: 118 pages are **P0** (no AI, no network), 18 are **P2** (no AI; WASM or workers allowed, still no network), and 2 are **P1** (small local AI model; each has a no-AI twin). 138 tools show `PASSING` status and 28 are `BUILT-NOT-SIGNED` (not yet signed).
+Security profiles: 118 pages are **P0** (no AI, no network), 18 are **P2** (no AI; WASM or workers allowed, still no network), and 2 are **P1** (small local AI model; each has a no-AI twin). 143 tools show `PASSING` status and 28 are `BUILT-NOT-SIGNED` (not yet signed).
 
 ## Verify a file
 
