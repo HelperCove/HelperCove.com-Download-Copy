@@ -1,0 +1,1419 @@
+<!--
+================================================================================
+ZONE 1: METADATA & AUDIT RECEIPT (HelperCove v2)
+Tool Name:        Citation Generator
+Tool Slug:        citation-generator
+Version:          2.0.0
+License:          GNU AGPL-3.0 (Public Utility - Zero Ads, Zero Tracking)
+Formula/Source:   APA 7, MLA 9, Harvard (Cite Them Right) and Chicago 17 rules per _team/specs/build/citation-generator.md
+CSP profile:      P0 (connect-src 'none')
+Model(s):         none
+Audit Receipt:
+  Builder+Annotator: Freebuff  2026-12-31  built  reports/review/citation-generator-build.md
+  Lead:      not recorded  2026-12-31  not recorded  reports/review/citation-generator-lead.md
+  Security:  not recorded  2026-12-31  not recorded  reports/review/citation-generator-security.md
+  QA:        not recorded  2026-12-31  not recorded  reports/review/citation-generator-qa.md
+  Fix rounds: 0    Final sign-off: not recorded
+SHA-256 (dist):   bb589d21763bf66bc6dda6be02220ff18b128774323d7de2601b0b71901d7492
+================================================================================
+-->
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Citation Generator — APA 7, MLA 9, Harvard and Chicago, Offline</title><meta name="description" content="Make APA 7, MLA 9, Harvard and Chicago references and in-text citations from a manual form. Free, private, no lookup, no signup; nothing leaves your browser."><style>
+/* ===== ZONE 2 START: CSS (system fonts, high contrast) ===== */
+:root{color-scheme:light;--bg:#ffffff;--ink:#111111;--muted:#404040;--line:#111111;--link:#0849b8;--accent:#111111;--on-accent:#ffffff;--focus:#0849b8;--logo-wave:#ffffff;--ok:#0d6330;--err:#a8201a;--warn:#9c3d00;--c-pdf:#a8201a;--on-pdf:#ffffff;--c-img:#0849b8;--on-img:#ffffff;--c-av:#0d6330;--on-av:#ffffff;--c-text:#1f1f1f;--on-text:#ffffff;--c-money:#ffc21a;--on-money:#000000;--c-work:#9c3d00;--on-work:#ffffff;--c-home:#005d66;--on-home:#ffffff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121212;--ink:#ffffff;--muted:#cccccc;--line:#ffffff;--link:#93bbff;--accent:#ffffff;--on-accent:#000000;--focus:#ffc21a;--logo-wave:#000000;--ok:#74dd93;--err:#ff9a92;--warn:#ffc21a;--c-pdf:#ff9a92;--on-pdf:#000000;--c-img:#93bbff;--on-img:#000000;--c-av:#74dd93;--on-av:#000000;--c-text:#e8e8e8;--on-text:#000000;--c-money:#ffc21a;--on-money:#000000;--c-work:#ffa566;--on-work:#000000;--c-home:#63d6e0;--on-home:#000000}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121212;--ink:#ffffff;--muted:#cccccc;--line:#ffffff;--link:#93bbff;--accent:#ffffff;--on-accent:#000000;--focus:#ffc21a;--logo-wave:#000000;--ok:#74dd93;--err:#ff9a92;--warn:#ffc21a;--c-pdf:#ff9a92;--on-pdf:#000000;--c-img:#93bbff;--on-img:#000000;--c-av:#74dd93;--on-av:#000000;--c-text:#e8e8e8;--on-text:#000000;--c-money:#ffc21a;--on-money:#000000;--c-work:#ffa566;--on-work:#000000;--c-home:#63d6e0;--on-home:#000000}
+:root{--body:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--display:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--r:14px;--bw:2px;--max:1120px}
+.hue-pdf{--hue:var(--c-pdf);--on-hue:var(--on-pdf)}
+.hue-img{--hue:var(--c-img);--on-hue:var(--on-img)}
+.hue-av{--hue:var(--c-av);--on-hue:var(--on-av)}
+.hue-text{--hue:var(--c-text);--on-hue:var(--on-text)}
+.hue-money{--hue:var(--c-money);--on-hue:var(--on-money)}
+.hue-work{--hue:var(--c-work);--on-hue:var(--on-work)}
+.hue-home{--hue:var(--c-home);--on-hue:var(--on-home)}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 var(--body);overflow-wrap:break-word}
+a{color:var(--link);text-underline-offset:.18em}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0 0 .5em;text-wrap:balance}
+h1{font-weight:900;letter-spacing:-.02em}
+h2{font-weight:800}
+button,input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:var(--bw) solid var(--line);border-radius:var(--r);min-height:44px}
+input,select,textarea{padding:.45rem .7rem;width:100%}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+input[type=range]{padding:0;border:0;accent-color:var(--accent)}
+input[type=checkbox],input[type=radio]{width:auto;min-height:0}
+button,.pill{cursor:pointer;padding:.5rem 1rem;font-weight:700;border-radius:28px}
+button:disabled{cursor:not-allowed;border-style:dashed;background:var(--bg);color:var(--muted);border-color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;border:var(--bw) solid var(--line);color:var(--ink);text-decoration:none}
+.btn-main{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.actions .btn-main{background:var(--hue);color:var(--on-hue);border-color:var(--hue);min-height:52px;font-size:1.05rem;flex:1 1 200px}
+.hue-money .actions .btn-main{border-color:var(--line)}
+.actions .btn-main:disabled{background:var(--bg);color:var(--muted);border-color:var(--muted)}
+button:hover,.pill:hover,summary:hover{text-decoration:underline;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.skip{position:absolute;left:8px;top:-90px;background:var(--bg);color:var(--ink);border:3px solid var(--ink);padding:.6rem 1rem;z-index:9;font-weight:700}
+.skip:focus{top:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding-inline:16px}
+.head{border-bottom:2px solid var(--line)}
+.head .wrap{display:flex;align-items:center;gap:.5rem .9rem;flex-wrap:wrap;padding-block:12px}
+.brand{display:flex;align-items:center;min-height:44px;gap:.55rem;font:800 1.3rem/1 var(--display);color:inherit;text-decoration:none;margin-right:auto}
+.head nav a{color:inherit;font-weight:600;display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:420px){.head .wrap{gap:8px}.brand{font-size:1.1rem;gap:.35rem}.brand svg{width:26px;height:26px}.head button{padding-inline:.6rem}.head nav a{font-size:.92rem}}
+.band{background:var(--hue);color:var(--on-hue);padding-block:24px;margin-bottom:24px}
+.band h1{margin:0 0 .2em;font-size:clamp(1.9rem,7vw,3rem)}
+.band p{margin:0;font-size:1.1rem}
+.band a{color:inherit;font-weight:700;display:inline-block;min-height:28px;line-height:28px}
+.band :focus-visible{outline-color:var(--on-hue)}
+.controls{border:3px solid var(--line);border-radius:var(--r);padding:16px}
+.stage{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.stage.two{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start}}
+.fields{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.fields>*{min-width:0}
+.fields .full{grid-column:1/-1}
+label,.lab{display:block;font-weight:700;margin-bottom:.25rem}
+.note{color:var(--muted);font-size:.92rem}
+.status.ok{color:var(--ok)}
+.status.err{color:var(--err);font-weight:700}
+.warn{color:var(--warn);font-weight:700}
+.keep{border:3px solid var(--line);border-radius:var(--r);padding:16px;margin-top:28px;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+.keep p{margin:0}
+.keep h2{margin:0;font-size:1.2rem}
+.get{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.inspect{font-size:.85rem}
+.prose{max-width:68ch;margin-top:32px}
+.prose table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;vertical-align:top;padding:.5rem .6rem .5rem 0;border-bottom:1px solid var(--line)}
+details{border:var(--bw) solid var(--line);border-radius:var(--r);margin-bottom:10px}
+summary{cursor:pointer;padding:.75rem .9rem;font-weight:700;min-height:44px}
+details>p{margin:0;padding:0 .9rem .9rem;max-width:68ch}
+.foot{margin-top:40px;padding-block:24px 32px;border-top:var(--bw) solid var(--line)}
+.sites{display:flex;flex-wrap:wrap;gap:.2rem .9rem;margin:0 0 14px;padding:0;list-style:none}
+.sites a{display:inline-block;padding:.35rem 0}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+/* Page-specific CSS (shared variables only) */
+.status{margin-top:.75rem;min-height:1.4em}
+.signoff{font-weight:600;margin:0 0 12px;max-width:72ch}
+.band .trust{font-size:1rem;font-weight:600;margin:0 0 .5rem}
+.type-trust,.support-note,.signoff{font-size:.95rem;margin:0 0 12px}
+.save-row{margin:0 0 14px}
+.fun-fact{margin-top:18px;font-size:.95rem}
+.support-note{border-top:2px solid var(--line);padding-top:14px;margin-top:24px;max-width:68ch}
+.group{border:var(--bw) solid var(--line);border-radius:var(--r);padding:12px;margin:14px 0 0}
+.group legend{font-weight:800;padding:0 .35rem}
+.check{display:flex;align-items:center;gap:.5rem;font-weight:700;min-height:44px;margin:0}
+.cfield{margin:0}
+.contrib-row{border:var(--bw) solid var(--line);border-radius:var(--r);padding:10px;margin:0 0 10px}
+.contrib-row .fields{gap:8px}
+.contrib-row button{margin-top:8px}
+.ref{font-size:1.05rem;line-height:1.6;padding-left:2em;text-indent:-2em;margin:0 0 8px;overflow-wrap:anywhere}
+.ref i{font-style:italic}
+.out-box{border:var(--bw) solid var(--line);border-radius:var(--r);padding:10px 12px;margin:0 0 8px;overflow-wrap:anywhere}
+.warn-list{margin:.25rem 0 0;padding-left:1.2em}
+.warn-list li{color:var(--warn);font-weight:600}
+.results h2{font-size:1.15rem;margin:1.1rem 0 .4rem}
+.results h2:first-child{margin-top:0}
+.saved{border:3px solid var(--line);border-radius:var(--r);padding:16px;margin-top:24px}
+.saved-item{border-top:2px solid var(--line);padding:12px 0 4px}
+.saved-item .actions{margin-top:6px}
+.saved-item button{min-height:44px}
+@media(max-width:560px){.fields{grid-template-columns:minmax(0,1fr)}}
+/* ===== ZONE 2 END ===== */
+</style></head><body class="tool hue-text"><a class="skip" href="#main">Skip to content</a><header class="head"><div class="wrap"><a class="brand" href="index.html" data-home><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" rx="7" fill="currentColor"/><path d="M7 21c3-8 7-8 9-2s6 6 9-3" fill="none" stroke="var(--logo-wave)" stroke-width="3" stroke-linecap="round"/></svg><span>HelperCove</span></a><nav aria-label="Site" data-web-only><a href="index.html">All tools</a></nav><button type="button" id="themeBtn" aria-label="Switch to dark theme"><span id="themeLabel">Dark</span></button></div></header><main id="main" tabindex="-1"><div class="band"><div class="wrap"><p><a href="writing-tools.html" data-category>Writing and text</a></p><h1>Citation Generator</h1><p class="trust">Runs right in your browser—your files and browsing stay private, with zero tracking.</p><p>Build APA 7, MLA 9, Harvard and Chicago references from a manual form: in-text citations, Chicago notes, a saved list, and TXT or HTML export.</p></div></div><div class="wrap"><p class="save-row" data-web-only><a class="pill" href="citation-generator.html" download="helpercove-citation-generator.html">Save offline copy</a></p><p class="note type-trust">Type freely—everything stays on your screen and is never tracked or saved.</p><section class="stage two" aria-label="Tool workspace"><div class="controls"><form id="citeForm" novalidate><div class="fields"><div><label for="styleSel">Style</label><select id="styleSel"><option value="apa">APA 7</option><option value="mla">MLA 9</option><option value="harvard">Harvard (Cite Them Right)</option><option value="chicago-nb">Chicago notes-bibliography</option><option value="chicago-ad">Chicago author-date</option></select></div><div><label for="typeSel">Source type</label><select id="typeSel"><option value="website">Website</option><option value="book">Book</option><option value="journal">Journal article</option><option value="newspaper">Newspaper / magazine article</option><option value="video">YouTube / video</option><option value="report">Report</option></select></div><div class="full"><label class="check" for="keepCase"><input type="checkbox" id="keepCase"> Keep title capitalization as typed</label></div></div><fieldset class="group"><legend>Contributors</legend><p class="note">Add at least one author. Editor and translator rows are extra.</p><div id="contribList"></div><button id="addContribBtn" type="button">Add contributor</button></fieldset><fieldset class="group"><legend>Source details</legend><div class="fields"><div class="full"><label for="fTitle">Title</label><input id="fTitle" type="text" maxlength="500" autocomplete="off"></div><div><label for="fContainer">Website, journal or newspaper</label><input id="fContainer" type="text" maxlength="500" autocomplete="off"></div><div><label for="fEdition">Edition</label><input id="fEdition" type="text" maxlength="500" autocomplete="off"></div><div><label for="fVolume">Volume</label><input id="fVolume" type="text" maxlength="500" autocomplete="off"></div><div><label for="fIssue">Issue</label><input id="fIssue" type="text" maxlength="500" autocomplete="off"></div><div><label for="fPages">Pages</label><input id="fPages" type="text" maxlength="500" autocomplete="off"></div><div><label for="fPublisher">Publisher</label><input id="fPublisher" type="text" maxlength="500" autocomplete="off"></div><div><label for="fPlace">Place</label><input id="fPlace" type="text" maxlength="500" autocomplete="off"></div><div><label for="fYear">Year</label><input id="fYear" type="text" inputmode="numeric" maxlength="500" autocomplete="off"></div><div><label for="fMonth">Month (1-12)</label><input id="fMonth" type="text" inputmode="numeric" maxlength="500" autocomplete="off"></div><div><label for="fDay">Day (1-31)</label><input id="fDay" type="text" inputmode="numeric" maxlength="500" autocomplete="off"></div><div class="full"><label for="fUrl">URL</label><input id="fUrl" type="text" inputmode="url" maxlength="500" autocomplete="off"></div><div class="full"><label for="fDoi">DOI</label><input id="fDoi" type="text" maxlength="500" autocomplete="off"></div><div class="full"><label class="check" for="fNoDate"><input type="checkbox" id="fNoDate"> No date</label></div></div><p class="note">Accessed date (used where your style asks for it; APA shows it when there is no date)</p><div class="fields"><div><label for="fAccYear">Accessed year</label><input id="fAccYear" type="text" inputmode="numeric" maxlength="500" autocomplete="off"></div><div><label for="fAccMonth">Accessed month (1-12)</label><input id="fAccMonth" type="text" inputmode="numeric" maxlength="500" autocomplete="off"></div><div><label for="fAccDay">Accessed day (1-31)</label><input id="fAccDay" type="text" inputmode="numeric" maxlength="500" autocomplete="off"></div></div></fieldset><div class="actions"><button id="addBtn" type="submit" class="btn-main">Add to saved list</button><button id="resetFormBtn" type="button">Reset form</button></div><div id="statusMsg" class="status" role="status" aria-live="polite"></div><p class="note">Check the entry against your style guide before you submit. If you use an AI tool to help write your work, check your school's or publisher's policy on AI citations too.</p></form></div><div class="controls results" aria-label="Results"><h2>Reference preview</h2><p id="preview" class="ref" aria-live="polite"></p><ul id="warnings" class="warn-list" aria-live="polite"></ul><p id="editedNote" class="note" hidden>Showing your edited version. Use Reset from fields to go back to the generated reference.</p><h2>In-text citation</h2><p id="inTextOut" class="out-box"></p><div class="actions"><button id="copyInTextBtn" type="button">Copy in-text</button><button id="copyRefBtn" type="button">Copy reference</button></div><div id="notesBox" hidden><h2>Chicago notes</h2><p class="note">Full first note</p><p id="noteFullOut" class="out-box"></p><p class="note">Shortened later note</p><p id="noteShortOut" class="out-box"></p><button id="copyNoteBtn" type="button">Copy footnote / short note</button></div><h2>Edit final</h2><label for="editFinal">Edited reference (optional, up to 4000 characters)</label><textarea id="editFinal" rows="4" maxlength="4000" placeholder="Type the final wording you want to use..."></textarea><div class="actions"><button id="useEditedBtn" type="button">Use edited version</button><button id="resetEditBtn" type="button">Reset from fields</button></div></div></section><section class="saved" aria-label="Saved list"><h2>Saved list</h2><p class="note">Saved citations live in this tab only. Closing or reloading the page clears them; nothing is stored in your browser.</p><div class="fields"><div><label for="sortSel">Sort saved list</label><select id="sortSel"><option value="entered">As entered</option><option value="alpha">Alphabetical</option></select></div></div><p id="savedCount" class="note"></p><div id="savedList"></div><div class="actions"><button id="exportTxtBtn" type="button">Export TXT</button><button id="exportHtmlBtn" type="button">Export bibliography HTML</button><button id="copyAllBtn" type="button">Copy all</button><button id="clearSavedBtn" type="button">Clear list</button></div></section><div class="prose"><h2>What this tool does</h2><p>Type the details of a source once and get a reference in APA 7, MLA 9, Harvard (Cite Them Right), Chicago notes-bibliography or Chicago author-date. You also get an in-text citation, Chicago notes when you pick notes-bibliography, and a saved list you can export as TXT or HTML. It does not look up a URL, ISBN or DOI: lookup needs a network request, and this page makes none.</p><table><thead><tr><th scope="col">Style</th><th scope="col">In-text form</th><th scope="col">Reference list</th></tr></thead><tbody><tr><td>APA 7</td><td>(Smith, 2020)</td><td>Author, A. A. (Year). Title. Publisher.</td></tr><tr><td>MLA 9</td><td>(Smith)</td><td>Author. Title. Publisher, Year.</td></tr><tr><td>Harvard</td><td>(Smith, 2020)</td><td>Author (Year) Title. Place: Publisher.</td></tr><tr><td>Chicago notes-bibliography</td><td>Footnote note</td><td>Author. Title. Place: Publisher, Year.</td></tr><tr><td>Chicago author-date</td><td>(Smith 2020)</td><td>Author. Year. Title. Place: Publisher.</td></tr></tbody></table><p>Titles follow sentence case in APA and Harvard, and headline case in MLA and Chicago. Tick "Keep title capitalization as typed" to turn that off. The saved list is kept in memory only, so nothing is written to your device.</p><h2>Questions and answers</h2><details><summary>Is this citation generator free?</summary><p>Yes. Every style and source type is free, with no account and no limit on how many citations you make.</p></details><details><summary>Does it look up a URL, ISBN or DOI?</summary><p>No. Lookup would need a network request; you type the details from the source yourself, so your work stays private.</p></details><details><summary>Are the citations always correct?</summary><p>No tool can promise that. The rules follow APA 7, MLA 9, Harvard (Cite Them Right) and Chicago examples, but check each entry against your style guide or your school's requirements before you submit.</p></details></div><div class="keep" data-web-only><div><h2>Keep a copy</h2><p>One file. Works without internet.</p><p class="note">Running v2.0.0 — check helpercove.com for updates.</p></div><div class="get"><a class="pill" href="citation-generator.html" download="helpercove-citation-generator.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>Download this tool</a><a class="inspect" href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/src/citation-generator.html" rel="noopener noreferrer">Inspect Annotated Source</a></div></div><p class="note fun-fact">Fun fact: Once this page loads, you can even turn off your Wi-Fi—the tool will keep working right on your device.</p><p class="support-note" data-web-only>Glad we could help. HelperCove is free and ad-free—if it saved you some time today, you can <a href="sponsors.html">chip in to help keep the lights on</a>.</p></div></main><footer class="foot"><div class="wrap"><p class="signoff">HelperCove — Private, browser-based tools made to help. Your files and browsing always stay yours.</p><ul class="sites" aria-label="Site pages" data-web-only><li><a href="about.html">About</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="contact.html">Contact</a></li><li><a href="terms.html">Terms</a></li><li><a href="status.html">Status</a></li><li><a href="sponsors.html">Sponsors</a></li></ul><p><a href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/audit/citation-generator/AUDIT.md" rel="noopener noreferrer">View Audit Ledger</a></p><details><summary>Verify privacy</summary><p>Press F12 &rarr; Network &rarr; run the tool &rarr; confirm 0 requests. The browser itself blocks any network call (connect-src 'none'). You can disconnect Wi-Fi and it still works.</p></details><details><summary>Support HelperCove (optional, no ads)</summary><p>Free public utility software. Support is optional: GitHub Sponsors or Ko-fi. No popups, no account walls.</p></details></div></footer><noscript><p style="padding:16px">Citation Generator needs JavaScript to run. It works offline; nothing is sent anywhere.</p></noscript><script>
+"use strict";
+const MAX_FIELD = 500;
+const MAX_EDIT = 4000;
+const MAX_SAVED = 200;
+const MAX_CONTRIBUTORS = 50;
+const STYLES = ["apa", "mla", "harvard", "chicago-nb", "chicago-ad"];
+const TYPES = ["website", "book", "journal", "newspaper", "video", "report"];
+const STYLE_NAMES = { apa: "APA 7", mla: "MLA 9", harvard: "Harvard (Cite Them Right)", "chicago-nb": "Chicago notes-bibliography", "chicago-ad": "Chicago author-date" };
+const TYPE_NAMES = { website: "Website", book: "Book", journal: "Journal article", newspaper: "Newspaper / magazine article", video: "YouTube / video", report: "Report" };
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const MONTHS_SHORT = ["Jan.", "Feb.", "Mar.", "Apr.", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."];
+const SMALL_WORDS = ["a", "an", "and", "as", "at", "but", "by", "down", "for", "from", "in", "into", "like", "nor", "of", "off", "on", "onto", "or", "over", "past", "per", "so", "than", "the", "to", "toward", "under", "until", "up", "upon", "via", "with", "within", "without", "yet"];
+const MSG = {
+emptyPreview: "Fill in the form to see your reference.",
+nothingToCopy: "There is nothing to copy yet. Fill in the form first.",
+errorGeneric: "Could not format this entry. Check the fields and try again.",
+savedEmpty: "No saved citations yet.",
+savedCount: "Saved: {n} of {m}",
+savedFull: "The saved list is full (200 citations). Delete one before you add another.",
+exportEmpty: "The saved list is empty. Add a citation first.",
+statusCopied: "Copied to your clipboard.",
+statusCopyFail: "Copy failed. Select the text and copy it yourself.",
+statusEdited: "Showing your edited version. Use Reset from fields to go back.",
+statusEditReset: "Back to the generated reference.",
+editEmpty: "Type your edited reference first.",
+editTooLong: "The edited reference must be 4000 characters or fewer.",
+statusAdded: "Added to the saved list.",
+statusUpdated: "Updated the saved item.",
+statusDeleted: "Removed from the saved list.",
+statusCleared: "Saved list cleared.",
+statusClearedForm: "Form cleared.",
+statusExported: "File saved to your Downloads folder.",
+statusExportedHtml: "Bibliography HTML saved to your Downloads folder.",
+statusCopiedAll: "Copied all saved citations.",
+editing: "Editing a saved item. Press Update saved item to keep your changes.",
+addBtn: "Add to saved list",
+updateBtn: "Update saved item",
+editBtn: "Edit",
+deleteBtn: "Delete",
+tooManyContributors: "The contributor limit is 50 rows.",
+lastAuthor: "Keep at least one Author row. Change its name instead of removing it.",
+warnTitle: "Missing title: add the title of the source.",
+warnYearMissing: "Missing year: add a year, or tick No date.",
+warnYearDigits: "Year must be 4 digits, for example 2020.",
+warnMonth: "Month must be a number from 1 to 12.",
+warnDay: "Day must be a number from 1 to 31.",
+warnUrl: "Missing URL: a website or video needs a URL.",
+warnContainer: "Missing website, journal or newspaper name: this source type needs a container.",
+warnPublisher: "Missing publisher: a book or report needs a publisher."
+};
+function normText(value) {
+if (value === null || value === undefined) return "";
+return String(value).replace(/\s+/g, " ").trim().slice(0, MAX_FIELD);
+}
+function normalizeFields(input) {
+const src = (input && typeof input === "object") ? input : {};
+const list = Array.isArray(src.contributors) ? src.contributors.slice(0, MAX_CONTRIBUTORS) : [];
+const contributors = list.map(function (c) {
+const row = (c && typeof c === "object") ? c : {};
+const role = (row.role === "editor" || row.role === "translator") ? row.role : "author";
+const kind = (row.kind === "organization" || row.kind === "org") ? "organization" : "person";
+return { role: role, kind: kind, first: normText(row.first), middle: normText(row.middle), last: normText(row.last), suffix: normText(row.suffix), org: normText(row.org) };
+});
+return {
+style: STYLES.indexOf(src.style) >= 0 ? src.style : "apa",
+type: TYPES.indexOf(src.type) >= 0 ? src.type : "website",
+keepCase: src.keepCase === true || src.keepCase === "on",
+contributors: contributors,
+authors: contributors.filter(function (c) { return c.role === "author"; }),
+editors: contributors.filter(function (c) { return c.role === "editor"; }),
+translators: contributors.filter(function (c) { return c.role === "translator"; }),
+title: normText(src.title), container: normText(src.container), edition: normText(src.edition),
+volume: normText(src.volume), issue: normText(src.issue), pages: normText(src.pages),
+publisher: normText(src.publisher), place: normText(src.place),
+year: normText(src.year), month: normText(src.month), day: normText(src.day),
+url: normText(src.url), doi: normText(src.doi),
+noDate: src.noDate === true || src.noDate === "on",
+accYear: normText(src.accYear), accMonth: normText(src.accMonth), accDay: normText(src.accDay)
+};
+}
+function monthNumber(value) {
+const t = String(value === null || value === undefined ? "" : value).trim();
+if (!/^\d+$/.test(t)) return 0;
+const n = Number(t);
+return (isFinite(n) && n >= 1 && n <= 12) ? n : 0;
+}
+function dayNumber(value) {
+const t = String(value === null || value === undefined ? "" : value).trim();
+if (!/^\d+$/.test(t)) return 0;
+const n = Number(t);
+return (isFinite(n) && n >= 1 && n <= 31) ? n : 0;
+}
+function yearOk(value) {
+return /^\d{4}$/.test(String(value === null || value === undefined ? "" : value).trim());
+}
+function apaDate(f) {
+if (f.noDate || !f.year) return "(n.d.)";
+const mo = monthNumber(f.month);
+const da = dayNumber(f.day);
+if (mo && da) return "(" + f.year + ", " + MONTHS[mo - 1] + " " + da + ")";
+if (mo) return "(" + f.year + ", " + MONTHS[mo - 1] + ")";
+return "(" + f.year + ")";
+}
+function mlaDate(f) {
+if (f.noDate || !f.year) return "";
+const mo = monthNumber(f.month);
+const da = dayNumber(f.day);
+if (mo && da) return da + " " + MONTHS_SHORT[mo - 1] + " " + f.year;
+if (mo) return MONTHS_SHORT[mo - 1] + " " + f.year;
+return f.year;
+}
+function harvardDate(f) {
+return "(" + ((f.noDate || !f.year) ? "no date" : f.year) + ")";
+}
+function chicagoFullDate(f) {
+if (f.noDate || !f.year) return "n.d.";
+const mo = monthNumber(f.month);
+const da = dayNumber(f.day);
+if (mo && da) return MONTHS[mo - 1] + " " + da + ", " + f.year;
+if (mo) return MONTHS[mo - 1] + " " + f.year;
+return f.year;
+}
+function accLong(f) {
+const y = yearOk(f.accYear) ? f.accYear : "";
+const mo = monthNumber(f.accMonth);
+const da = dayNumber(f.accDay);
+if (y && mo && da) return MONTHS[mo - 1] + " " + da + ", " + y;
+if (y && mo) return MONTHS[mo - 1] + " " + y;
+return y;
+}
+function accHarvard(f) {
+const y = yearOk(f.accYear) ? f.accYear : "";
+const mo = monthNumber(f.accMonth);
+const da = dayNumber(f.accDay);
+if (y && mo && da) return da + " " + MONTHS[mo - 1] + " " + y;
+if (y && mo) return MONTHS[mo - 1] + " " + y;
+return y;
+}
+function accMla(f) {
+const y = yearOk(f.accYear) ? f.accYear : "";
+const mo = monthNumber(f.accMonth);
+const da = dayNumber(f.accDay);
+if (y && mo && da) return da + " " + MONTHS_SHORT[mo - 1] + " " + y;
+if (y && mo) return MONTHS_SHORT[mo - 1] + " " + y;
+return y;
+}
+function harvardDayDate(f) {
+if (f.noDate || !f.year) return "";
+const mo = monthNumber(f.month);
+const da = dayNumber(f.day);
+if (mo && da) return da + " " + MONTHS[mo - 1] + " " + f.year;
+if (mo) return MONTHS[mo - 1] + " " + f.year;
+return f.year;
+}
+function fixSuffix(value) {
+const s = normText(value);
+if (!s) return "";
+if (/^(jr|sr)\.?$/i.test(s)) return s.charAt(0).toUpperCase() + s.slice(1).replace(/\.?$/, ".");
+return s;
+}
+function initialOf(word) {
+const letters = String(word === null || word === undefined ? "" : word).replace(/[^\p{L}]/gu, "");
+return letters ? letters.charAt(0).toUpperCase() + "." : "";
+}
+function initialsList(first, middle) {
+const words = (String(first === null || first === undefined ? "" : first) + " " + String(middle === null || middle === undefined ? "" : middle)).split(/\s+/).filter(Boolean);
+return words.map(initialOf).filter(Boolean).join(" ");
+}
+function harvardInitials(first, middle) {
+return initialsList(first, middle).replace(/\s+/g, "");
+}
+function mlaToken(word) {
+const w = String(word === null || word === undefined ? "" : word).trim();
+if (!w) return "";
+return /^\p{L}$/u.test(w) ? w.toUpperCase() + "." : w;
+}
+function apaName(c) {
+if (c.kind === "organization" && c.org) return c.org;
+let s = c.last;
+const inits = initialsList(c.first, c.middle);
+if (inits) s = s ? s + ", " + inits : inits;
+const suf = fixSuffix(c.suffix);
+if (suf) s = s ? s + ", " + suf : suf;
+return s;
+}
+function mlaNameInverted(c) {
+if (c.kind === "organization" && c.org) return c.org;
+const given = [mlaToken(c.first), mlaToken(c.middle)].filter(Boolean).join(" ");
+let s = c.last;
+if (given) s = s ? s + ", " + given : given;
+const suf = fixSuffix(c.suffix);
+if (suf) s = s ? s + ", " + suf : suf;
+return s;
+}
+function mlaNameNormal(c) {
+if (c.kind === "organization" && c.org) return c.org;
+const given = [mlaToken(c.first), mlaToken(c.middle)].filter(Boolean).join(" ");
+let s = [given, c.last].filter(Boolean).join(" ");
+const suf = fixSuffix(c.suffix);
+if (suf) s = s ? s + " " + suf : suf;
+return s;
+}
+function harvardName(c) {
+if (c.kind === "organization" && c.org) return c.org;
+let s = c.last;
+const ini = harvardInitials(c.first, c.middle);
+if (ini) s = s ? s + ", " + ini : ini;
+const suf = fixSuffix(c.suffix);
+if (suf) s = s ? s + ", " + suf : suf;
+return s;
+}
+function chicagoNameInverted(c) {
+if (c.kind === "organization" && c.org) return c.org;
+const given = [mlaToken(c.first), mlaToken(c.middle)].filter(Boolean).join(" ");
+let s = c.last;
+if (given) s = s ? s + ", " + given : given;
+const suf = fixSuffix(c.suffix);
+if (suf) s = s ? s + ", " + suf : suf;
+return s;
+}
+function chicagoNameNormal(c) {
+if (c.kind === "organization" && c.org) return c.org;
+const base = [mlaToken(c.first), mlaToken(c.middle), c.last].filter(Boolean).join(" ");
+const suf = fixSuffix(c.suffix);
+return suf ? (base ? base + " " + suf : suf) : base;
+}
+function joinChicagoNames(names) {
+const list = names.filter(Boolean);
+if (!list.length) return "";
+if (list.length === 1) return list[0];
+return list.slice(0, -1).join(", ") + ", and " + list[list.length - 1];
+}
+function apaAuthors(list) {
+const names = list.map(apaName).filter(Boolean);
+if (!names.length) return "";
+if (names.length === 1) return names[0];
+if (names.length === 2) return names[0] + ", & " + names[1];
+if (names.length <= 20) return names.slice(0, -1).join(", ") + ", & " + names[names.length - 1];
+return names.slice(0, 19).join(", ") + ", . . . " + names[names.length - 1];
+}
+function mlaAuthors(list) {
+const names = list.map(mlaNameInverted).filter(Boolean);
+if (!names.length) return "";
+const first = names[0];
+const all = list.filter(function (c) { return mlaNameNormal(c); });
+if (all.length === 1) return first;
+if (all.length === 2) return first + ", and " + mlaNameNormal(all[1]);
+return first + ", et al.";
+}
+function harvardAuthors(list) {
+const names = list.map(harvardName).filter(Boolean);
+if (!names.length) return "";
+if (names.length === 1) return names[0];
+if (names.length === 2) return names[0] + " and " + names[1];
+return names[0] + " et al.";
+}
+function chicagoBibAuthors(list) {
+const inv = list.map(chicagoNameInverted).filter(Boolean);
+const norm = list.map(chicagoNameNormal).filter(Boolean);
+if (!norm.length) return "";
+if (norm.length === 1) return inv[0];
+if (norm.length === 2) return inv[0] + ", and " + norm[1];
+if (norm.length <= 10) return inv[0] + ", " + joinChicagoNames(norm.slice(1));
+const head = [inv[0]].concat(norm.slice(1, 7));
+return head.join(", ") + ", et al.";
+}
+function chicagoNoteAuthors(list) {
+const names = list.map(chicagoNameNormal).filter(Boolean);
+if (!names.length) return "";
+if (names.length === 1) return names[0];
+if (names.length <= 3) return names.slice(0, -1).join(", ") + ", and " + names[names.length - 1];
+return names[0] + " et al.";
+}
+function capSmart(word) {
+const w = String(word === null || word === undefined ? "" : word);
+const letters = w.replace(/[^\p{L}]/gu, "");
+if (/[A-Z]/.test(letters.slice(1))) return w;
+return w.replace(/\p{L}/u, function (ch) { return ch.toUpperCase(); });
+}
+function lowerWord(word) {
+return String(word === null || word === undefined ? "" : word).toLowerCase();
+}
+function coreOf(word) {
+return String(word === null || word === undefined ? "" : word).replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "").toLowerCase();
+}
+function headlinePart(part, forceCap) {
+const w = String(part === null || part === undefined ? "" : part);
+const core = coreOf(w);
+if (!core) return w;
+if (forceCap) return capSmart(w);
+if (SMALL_WORDS.indexOf(core) >= 0) return lowerWord(w);
+return capSmart(w);
+}
+function headlineWord(word, isFirst, isLast, afterBreak) {
+const parts = String(word === null || word === undefined ? "" : word).split("-");
+const lastIdx = parts.length - 1;
+return parts.map(function (part, idx) {
+const force = ((isFirst || afterBreak) && idx === 0) || (isLast && idx === lastIdx);
+return headlinePart(part, force);
+}).join("-");
+}
+function titleCase(text) {
+const words = String(text === null || text === undefined ? "" : text).trim().split(/\s+/).filter(Boolean);
+return words.map(function (word, idx) {
+const prev = idx > 0 ? words[idx - 1] : "";
+const afterBreak = /[:.?!]["')\]]?$/.test(prev);
+return headlineWord(word, idx === 0, idx === words.length - 1, afterBreak);
+}).join(" ");
+}
+function sentenceCase(text) {
+const words = String(text === null || text === undefined ? "" : text).trim().split(/\s+/).filter(Boolean);
+return words.map(function (word, idx) {
+const prev = idx > 0 ? words[idx - 1] : "";
+const start = idx === 0 || /[:.?!]["')\]]?$/.test(prev);
+return start ? capSmart(word) : word;
+}).join(" ");
+}
+function autoTitle(style, title, keepCase) {
+const t = String(title === null || title === undefined ? "" : title).trim().replace(/\.+$/, "");
+if (!t) return "";
+if (keepCase) return t;
+return (style === "mla" || style === "chicago-nb" || style === "chicago-ad") ? titleCase(t) : sentenceCase(t);
+}
+function quotedTitle(title) {
+const t = String(title || "");
+return '"' + t + (/[?!]$/.test(t) ? "" : ".") + '"';
+}
+function noteQuotedTitle(title) {
+const t = String(title || "");
+return /[?!]$/.test(t) ? '"' + t + '",' : '"' + t + ',"';
+}
+function ordinalEdition(raw) {
+if (!/^\d+$/.test(raw) || raw.length > 9) return raw;
+const n = Number(raw);
+const mod100 = n % 100;
+const mod10 = n % 10;
+let suf = "th";
+if (mod100 < 11 || mod100 > 13) {
+if (mod10 === 1) suf = "st";
+else if (mod10 === 2) suf = "nd";
+else if (mod10 === 3) suf = "rd";
+}
+return n + suf;
+}
+function editionLabel(style, raw) {
+const src = normText(raw);
+if (!src) return "";
+const word = style === "harvard" ? "edn." : "ed.";
+const e = ordinalEdition(src);
+if (/(?:^|\s)(?:ed|edn|edition)\.?$/i.test(e)) return e.replace(/(?:edn|ed|edition)\.?$/i, word).trim();
+return e + " " + word;
+}
+function pagesEnDash(pages) {
+return String(pages || "").replace(/\s*[-\u2013\u2014]\s*/g, "\u2013");
+}
+function firstPage(pages) {
+const p = String(pages || "").trim();
+if (!p) return "";
+return p.split(/\s*[-\u2013\u2014,]\s*/)[0];
+}
+function doiLink(doi) {
+let d = String(doi === null || doi === undefined ? "" : doi).trim();
+d = d.replace(/^https?:\/\/(?:dx\.)?doi\.org\//i, "").replace(/^doi:\s*/i, "").trim();
+return d ? "https://doi.org/" + d : "";
+}
+function withPeriod(text) {
+const s = String(text === null || text === undefined ? "" : text).trim();
+if (!s) return "";
+return /[.?!]["')\]]?$/.test(s) ? s : s + ".";
+}
+function pushSeg(list, text, italic) {
+const s = String(text === null || text === undefined ? "" : text);
+if (s) list.push({ text: s, italic: !!italic });
+return list;
+}
+function tidySegments(list) {
+const out = [];
+(Array.isArray(list) ? list : []).forEach(function (s) {
+const t = String(s.text || "").replace(/[ \t]+/g, " ");
+if (t) out.push({ text: t, italic: !!s.italic });
+});
+if (out.length) {
+out[0].text = out[0].text.replace(/^ +/, "");
+out[out.length - 1].text = out[out.length - 1].text.replace(/ +$/, "");
+}
+return out.filter(function (s) { return s.text; });
+}
+function apaExtras(f, base) {
+let out = base;
+if (f.editors.length) out = (out ? out + ", " : "") + apaAuthors(f.editors) + (f.editors.length > 1 ? " (Eds.)" : " (Ed.)");
+if (f.translators.length) out = (out ? out + ", " : "") + apaAuthors(f.translators) + " (Trans.)";
+return out;
+}
+function mlaExtras(f, base) {
+let out = base;
+if (f.editors.length) out = (out ? out + ", " : "") + (f.editors.length > 1 ? "eds." : "ed.");
+if (f.translators.length) out = (out ? out + ", " : "") + "trans.";
+return out;
+}
+function harvardExtras(f, base) {
+let out = base;
+if (f.editors.length) {
+const names = f.editors.map(harvardName).filter(Boolean).join(", ");
+if (names) out = (out ? out + ", " : "") + (f.editors.length > 1 ? "eds. " : "ed. ") + names;
+}
+if (f.translators.length) {
+const names = f.translators.map(harvardName).filter(Boolean).join(", ");
+if (names) out = (out ? out + ", " : "") + "trans. " + names;
+}
+return out;
+}
+function chicagoExtras(f, base) {
+let out = base;
+if (f.editors.length) {
+const names = joinChicagoNames(f.editors.map(chicagoNameNormal));
+if (names) out = (out ? out + ", " : "") + (f.editors.length > 1 ? "eds. " : "ed. ") + names;
+}
+if (f.translators.length) {
+const names = joinChicagoNames(f.translators.map(chicagoNameNormal));
+if (names) out = (out ? out + ", " : "") + "trans. " + names;
+}
+return out;
+}
+function apaSegments(f) {
+const out = [];
+const authors = apaExtras(f, apaAuthors(f.authors));
+const title = autoTitle("apa", f.title, f.keepCase);
+const link = doiLink(f.doi) || f.url;
+const acc = accLong(f);
+if (authors) pushSeg(out, withPeriod(authors) + " ");
+pushSeg(out, apaDate(f) + ". ");
+if (f.type === "journal") {
+if (title) {
+pushSeg(out, title);
+pushSeg(out, ". ");
+}
+if (f.container) pushSeg(out, f.container, true);
+if (f.volume) {
+if (f.container) pushSeg(out, ", ");
+pushSeg(out, f.volume, true);
+}
+if (f.issue) pushSeg(out, "(" + f.issue + ")");
+if (f.pages) pushSeg(out, ", " + pagesEnDash(f.pages));
+if (f.container || f.volume || f.issue || f.pages) pushSeg(out, ". ");
+pushSeg(out, link);
+} else if (f.type === "newspaper") {
+if (title) {
+pushSeg(out, title);
+pushSeg(out, ". ");
+}
+if (f.container) {
+pushSeg(out, f.container, true);
+if (f.pages) pushSeg(out, ", " + f.pages);
+pushSeg(out, ". ");
+}
+pushSeg(out, link);
+} else if (f.type === "website" || f.type === "video") {
+if (title) {
+pushSeg(out, title, true);
+pushSeg(out, f.type === "video" ? " [Video]. " : ". ");
+}
+if (f.container) pushSeg(out, f.container + ". ");
+if (acc && f.url) pushSeg(out, "Retrieved " + acc + ", from " + f.url);
+else pushSeg(out, link);
+} else {
+if (title) pushSeg(out, title, true);
+const ed = editionLabel("apa", f.edition);
+if (ed) pushSeg(out, (title ? " " : "") + "(" + ed + ")");
+if (title || ed) pushSeg(out, ". ");
+if (f.publisher) pushSeg(out, f.publisher + ". ");
+pushSeg(out, link);
+}
+return tidySegments(out);
+}
+function mlaSegments(f) {
+const out = [];
+const auth = mlaExtras(f, mlaAuthors(f.authors));
+const title = autoTitle("mla", f.title, f.keepCase);
+const link = doiLink(f.doi) || f.url;
+const acc = accMla(f);
+const date = mlaDate(f);
+if (auth) pushSeg(out, withPeriod(auth) + " ");
+if (f.type === "book" || f.type === "report") {
+pushSeg(out, title, true);
+pushSeg(out, ". ");
+const parts = [];
+const ed = editionLabel("mla", f.edition);
+if (ed) parts.push(ed);
+if (f.publisher) parts.push(f.publisher);
+if (date) parts.push(date);
+if (parts.length) pushSeg(out, parts.join(", ") + ". ");
+if (link) pushSeg(out, withPeriod(link));
+} else {
+pushSeg(out, quotedTitle(title) + " ");
+if (f.container) pushSeg(out, f.container, true);
+const parts = [];
+if (f.type === "journal") {
+if (f.volume) parts.push("vol. " + f.volume);
+if (f.issue) parts.push("no. " + f.issue);
+if (date) parts.push(date);
+if (f.pages) parts.push("pp. " + f.pages);
+} else if (f.type === "newspaper") {
+if (date) parts.push(date);
+if (f.pages) parts.push("pp. " + f.pages);
+} else if (date) {
+parts.push(date);
+}
+if (parts.length) pushSeg(out, (f.container ? ", " : "") + parts.join(", "));
+if (f.type === "website" || f.type === "video") {
+if (link) pushSeg(out, (f.container || parts.length ? ", " : "") + link);
+pushSeg(out, ". ");
+if (acc) pushSeg(out, "Accessed " + acc + ". ");
+} else {
+pushSeg(out, ". ");
+if (link) pushSeg(out, withPeriod(link));
+}
+}
+return tidySegments(out);
+}
+function harvardSegments(f) {
+const out = [];
+const auth = harvardExtras(f, harvardAuthors(f.authors));
+const title = autoTitle("harvard", f.title, f.keepCase);
+const link = doiLink(f.doi) || f.url;
+const acc = accHarvard(f);
+const available = link ? "Available at: " + link + (acc ? " (Accessed: " + acc + ")" : "") + "." : "";
+if (auth) pushSeg(out, auth + " ");
+pushSeg(out, harvardDate(f) + " ");
+if (f.type === "book" || f.type === "report") {
+pushSeg(out, title, true);
+pushSeg(out, ". ");
+const ed = editionLabel("harvard", f.edition);
+if (ed) pushSeg(out, withPeriod(ed) + " ");
+if (f.place && f.publisher) pushSeg(out, f.place + ": " + f.publisher + ". ");
+else if (f.publisher) pushSeg(out, f.publisher + ". ");
+else if (f.place) pushSeg(out, f.place + ". ");
+if (available) pushSeg(out, available);
+} else if (f.type === "journal") {
+pushSeg(out, "'" + title + "', ");
+if (f.container) pushSeg(out, f.container, true);
+const parts = [];
+if (f.volume) parts.push(f.volume + (f.issue ? "(" + f.issue + ")" : ""));
+else if (f.issue) parts.push("(" + f.issue + ")");
+if (f.pages) parts.push("pp. " + pagesEnDash(f.pages));
+if (parts.length) pushSeg(out, (f.container ? ", " : "") + parts.join(", "));
+pushSeg(out, ". ");
+if (available) pushSeg(out, available);
+} else if (f.type === "newspaper") {
+pushSeg(out, "'" + title + "', ");
+if (f.container) pushSeg(out, f.container, true);
+const bits = [];
+const d = harvardDayDate(f);
+if (d) bits.push(d);
+if (f.pages) bits.push("p. " + f.pages);
+if (bits.length) pushSeg(out, (f.container ? ", " : "") + bits.join(", "));
+pushSeg(out, ". ");
+if (available) pushSeg(out, available);
+} else {
+pushSeg(out, title, true);
+pushSeg(out, ". ");
+if (f.container) pushSeg(out, f.container + ". ");
+if (available) pushSeg(out, available);
+}
+return tidySegments(out);
+}
+function chicagoNbSegments(f) {
+const out = [];
+const auth = chicagoExtras(f, chicagoBibAuthors(f.authors));
+const title = autoTitle("chicago-nb", f.title, f.keepCase);
+const link = doiLink(f.doi) || f.url;
+const date = chicagoFullDate(f);
+const acc = accLong(f);
+if (auth) pushSeg(out, withPeriod(auth) + " ");
+if (f.type === "book" || f.type === "report") {
+pushSeg(out, title, true);
+pushSeg(out, ". ");
+const ed = editionLabel("chicago-nb", f.edition);
+if (ed) pushSeg(out, ed + " ");
+if (f.place && f.publisher) pushSeg(out, f.place + ": " + f.publisher + ", ");
+else if (f.publisher) pushSeg(out, f.publisher + ", ");
+else if (f.place) pushSeg(out, f.place + ", ");
+pushSeg(out, date + ". ");
+if (link) pushSeg(out, link + ".");
+} else if (f.type === "journal") {
+pushSeg(out, quotedTitle(title) + " ");
+if (f.container) pushSeg(out, f.container, true);
+if (f.volume) pushSeg(out, " " + f.volume);
+if (f.issue) pushSeg(out, ", no. " + f.issue);
+pushSeg(out, " (" + ((f.noDate || !f.year) ? "n.d." : f.year) + ")");
+if (f.pages) pushSeg(out, ": " + pagesEnDash(f.pages));
+pushSeg(out, ". ");
+if (link) pushSeg(out, link + ".");
+} else if (f.type === "newspaper") {
+pushSeg(out, quotedTitle(title) + " ");
+if (f.container) pushSeg(out, f.container, true);
+pushSeg(out, ", " + date + ". ");
+if (link) pushSeg(out, link + ".");
+} else {
+pushSeg(out, quotedTitle(title) + " ");
+if (f.container) pushSeg(out, f.container, true);
+pushSeg(out, ". " + date + ". ");
+if (link) {
+pushSeg(out, link + ".");
+if (acc) pushSeg(out, " Accessed " + acc + ".");
+}
+}
+return tidySegments(out);
+}
+function chicagoAdSegments(f) {
+const out = [];
+const auth = chicagoExtras(f, chicagoBibAuthors(f.authors));
+const title = autoTitle("chicago-ad", f.title, f.keepCase);
+const link = doiLink(f.doi) || f.url;
+const date = chicagoFullDate(f);
+const acc = accLong(f);
+const yr = (f.noDate || !f.year) ? "n.d." : f.year;
+if (auth) pushSeg(out, withPeriod(auth) + " ");
+pushSeg(out, yr + ". ");
+if (f.type === "book" || f.type === "report") {
+pushSeg(out, title, true);
+pushSeg(out, ". ");
+const ed = editionLabel("chicago-ad", f.edition);
+if (ed) pushSeg(out, ed + ". ");
+if (f.place && f.publisher) pushSeg(out, f.place + ": " + f.publisher + ". ");
+else if (f.publisher) pushSeg(out, f.publisher + ". ");
+else if (f.place) pushSeg(out, f.place + ". ");
+if (link) pushSeg(out, link + ".");
+} else if (f.type === "journal") {
+pushSeg(out, quotedTitle(title) + " ");
+if (f.container) pushSeg(out, f.container, true);
+if (f.volume) pushSeg(out, " " + f.volume);
+if (f.issue) pushSeg(out, ", no. " + f.issue);
+if (f.pages) pushSeg(out, ": " + pagesEnDash(f.pages));
+pushSeg(out, ". ");
+if (link) pushSeg(out, link + ".");
+} else if (f.type === "newspaper") {
+pushSeg(out, quotedTitle(title) + " ");
+if (f.container) pushSeg(out, f.container, true);
+pushSeg(out, ". " + date + ". ");
+if (link) pushSeg(out, link + ".");
+} else {
+pushSeg(out, quotedTitle(title) + " ");
+if (f.container) pushSeg(out, f.container, true);
+pushSeg(out, ". " + date + ". ");
+if (link) {
+pushSeg(out, link + ".");
+if (acc) pushSeg(out, " Accessed " + acc + ".");
+}
+}
+return tidySegments(out);
+}
+function formatReference(style, fields) {
+const f = normalizeFields(fields);
+const st = STYLES.indexOf(style) >= 0 ? style : f.style;
+try {
+if (st === "mla") return mlaSegments(f);
+if (st === "harvard") return harvardSegments(f);
+if (st === "chicago-nb") return chicagoNbSegments(f);
+if (st === "chicago-ad") return chicagoAdSegments(f);
+return apaSegments(f);
+} catch (err) {
+return [];
+}
+}
+function validateFields(input) {
+const f = normalizeFields(input);
+const warns = [];
+if (!f.title) warns.push(MSG.warnTitle);
+if (!f.noDate) {
+if (!f.year) warns.push(MSG.warnYearMissing);
+else if (!yearOk(f.year)) warns.push(MSG.warnYearDigits);
+}
+if (f.month && !monthNumber(f.month)) warns.push(MSG.warnMonth);
+if (f.day && !dayNumber(f.day)) warns.push(MSG.warnDay);
+if ((f.type === "website" || f.type === "video") && !f.url) warns.push(MSG.warnUrl);
+if ((f.type === "journal" || f.type === "newspaper") && !f.container) warns.push(MSG.warnContainer);
+if ((f.type === "book" || f.type === "report") && !f.publisher) warns.push(MSG.warnPublisher);
+return warns;
+}
+function shortLast(c) {
+if (!c) return "";
+if (c.kind === "organization") return c.org || c.last || "";
+return c.last || c.org || "";
+}
+function inTextAuthors(list, andWord) {
+const names = list.map(shortLast).filter(Boolean);
+if (!names.length) return "";
+if (names.length === 1) return names[0];
+if (names.length === 2) return names[0] + " " + andWord + " " + names[1];
+return names[0] + " et al.";
+}
+function inTextCitation(style, fields) {
+const f = normalizeFields(fields);
+const st = STYLES.indexOf(style) >= 0 ? style : f.style;
+if (st === "chicago-nb") return "[note]";
+const year = (f.noDate || !f.year) ? "n.d." : f.year;
+if (st === "mla") {
+const names = f.authors.map(shortLast).filter(Boolean);
+let who = "";
+if (names.length === 1) who = names[0];
+else if (names.length === 2) who = names[0] + " and " + names[1];
+else if (names.length > 2) who = names[0] + " et al.";
+else who = autoTitle("mla", f.title, f.keepCase);
+const page = firstPage(f.pages);
+return "(" + [who, page].filter(Boolean).join(" ") + ")";
+}
+if (st === "harvard") {
+const who = inTextAuthors(f.authors, "and");
+const hyear = (f.noDate || !f.year) ? "no date" : f.year;
+return "(" + [who, hyear].filter(Boolean).join(", ") + ")";
+}
+if (st === "chicago-ad") {
+const who = inTextAuthors(f.authors, "and");
+return "(" + [who, year].filter(Boolean).join(" ") + ")";
+}
+const who = inTextAuthors(f.authors, "&");
+return "(" + [who, year].filter(Boolean).join(", ") + ")";
+}
+function shortTitle(title) {
+const words = String(title || "").trim().split(/\s+/).filter(Boolean);
+if (words.length <= 4) return words.join(" ");
+return words.slice(0, 4).join(" ") + "...";
+}
+function shortNoteAuthor(list) {
+const names = list.map(shortLast).filter(Boolean);
+if (!names.length) return "";
+if (names.length === 1) return names[0];
+if (names.length === 2) return names[0] + " and " + names[1];
+return names[0] + " et al.";
+}
+function chicagoNotes(fields) {
+const f = normalizeFields(fields);
+const title = autoTitle("chicago-nb", f.title, f.keepCase);
+const link = doiLink(f.doi) || f.url;
+const date = chicagoFullDate(f);
+const yr = (f.noDate || !f.year) ? "n.d." : f.year;
+const who = chicagoNoteAuthors(f.authors);
+const base = "1. " + (who ? who + ", " : "");
+let full = base;
+if (f.type === "book" || f.type === "report") {
+const ed = editionLabel("chicago-nb", f.edition);
+const pub = (f.place && f.publisher) ? f.place + ": " + f.publisher : (f.publisher || f.place);
+const inner = [pub, yr].filter(Boolean).join(", ");
+full = base + title + (ed ? ", " + ed : "") + (inner ? " (" + inner + ")" : "") + ".";
+if (link) full += " " + link + ".";
+} else if (f.type === "journal") {
+full = base + noteQuotedTitle(title) + " " + (f.container || "") + (f.volume ? " " + f.volume : "") + (f.issue ? ", no. " + f.issue : "") + " (" + yr + ")" + (f.pages ? ": " + pagesEnDash(f.pages) : "") + ".";
+if (link) full += " " + link + ".";
+} else if (f.type === "newspaper") {
+full = base + noteQuotedTitle(title) + " " + (f.container ? f.container + ", " : "") + date + ".";
+if (link) full += " " + link + ".";
+} else {
+full = base + noteQuotedTitle(title) + " " + (f.container ? f.container + ", " : "") + date + (link ? ", " + link : "") + ".";
+}
+const shortWho = shortNoteAuthor(f.authors);
+const shortT = shortTitle(title);
+const isBook = f.type === "book" || f.type === "report";
+const wrapped = isBook ? shortT : '"' + shortT + ('"');
+const shortEnd = shortT.slice(-1) === "." ? "" : ".";
+const shortNote = "2. " + (shortWho ? shortWho + ", " : "") + wrapped + shortEnd;
+return { full: full.replace(/\s+/g, " ").replace(/\s+\./g, ".").trim(), short: shortNote.replace(/\s+/g, " ").trim() };
+}
+function buildCitation(style, fields) {
+const f = normalizeFields(fields);
+const st = STYLES.indexOf(style) >= 0 ? style : f.style;
+const segments = formatReference(st, f);
+const text = segments.map(function (s) { return s.text; }).join("");
+return {
+style: st,
+fields: f,
+segments: segments,
+text: text,
+inText: inTextCitation(st, f),
+notes: st === "chicago-nb" ? chicagoNotes(f) : null,
+warnings: validateFields(f)
+};
+}
+function foldText(text) {
+return String(text === null || text === undefined ? "" : text).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+}
+function sortKey(item) {
+const f = item && item.fields ? normalizeFields(item.fields) : normalizeFields({});
+const first = f.authors[0];
+const name = first ? (first.kind === "organization" && first.org ? first.org : (first.last || first.org)) : "";
+return foldText(name || f.title) + "|" + foldText(f.year);
+}
+function sortCitations(items, order) {
+const list = Array.isArray(items) ? items.slice() : [];
+if (order !== "alpha") return list;
+return list.map(function (item, idx) { return { item: item, idx: idx, key: sortKey(item) }; })
+.sort(function (a, b) { if (a.key < b.key) return -1; if (a.key > b.key) return 1; return a.idx - b.idx; })
+.map(function (row) { return row.item; });
+}
+function plainOf(item) {
+if (!item) return "";
+if (item.edited) return String(item.edited);
+return formatReference(item.fields.style, item.fields).map(function (s) { return s.text; }).join("");
+}
+function escapeHtml(text) {
+return String(text === null || text === undefined ? "" : text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function segmentsHtml(segments) {
+return (Array.isArray(segments) ? segments : []).map(function (s) {
+return s.italic ? "<i>" + escapeHtml(s.text) + "</i>" : escapeHtml(s.text);
+}).join("");
+}
+function exportTxt(items, order) {
+return sortCitations(items, order).map(plainOf).filter(Boolean).join("\n\n");
+}
+function exportHtml(items, order) {
+const rows = sortCitations(items, order).map(function (item) {
+const inner = item.edited ? escapeHtml(item.edited) : segmentsHtml(formatReference(item.fields.style, item.fields));
+if (!inner) return "";
+return '    <p class="entry">' + inner + "</p>";
+}).filter(Boolean).join("\n");
+return "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>HelperCove citations</title>\n<style>body{font-family:Georgia,serif;line-height:1.6;max-width:44rem;margin:2rem auto;padding:0 1rem}p.entry{padding-left:2em;text-indent:-2em;margin:0 0 1rem}</style>\n</head>\n<body>\n<h1>Citations</h1>\n" + rows + "\n</body>\n</html>\n";
+}
+function pad2(n) {
+return (n < 10 ? "0" : "") + String(n);
+}
+function exportFilename(ext, when) {
+const d = (when && typeof when.getFullYear === "function") ? when : new Date();
+const stamp = d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + "-" + pad2(d.getHours()) + pad2(d.getMinutes());
+return "helpercove-citations-" + stamp + "." + String(ext || "txt").replace(/[^a-z0-9]/gi, "");
+}
+function applyTheme(theme) {
+document.documentElement.dataset.theme = theme;
+document.getElementById("themeBtn").setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
+document.getElementById("themeLabel").textContent = theme === "dark" ? "Light" : "Dark";
+}
+(function initTheme() {
+var choice = null;
+var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+applyTheme(mq && mq.matches ? "dark" : "light");
+if (mq) {
+var followSystem = function (ev) { if (!choice) applyTheme(ev.matches ? "dark" : "light"); };
+if (mq.addEventListener) mq.addEventListener("change", followSystem);
+else if (mq.addListener) mq.addListener(followSystem);
+}
+document.getElementById("themeBtn").addEventListener("click", function () {
+var current = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+choice = current === "dark" ? "light" : "dark";
+applyTheme(choice);
+});
+})();
+(function hideWebOnlyOnFile() {
+if (location.protocol !== "file:") return;
+document.querySelectorAll("[data-web-only]").forEach(function (el) { el.hidden = true; });
+document.querySelectorAll(".brand, a[data-category]").forEach(function (a) { a.removeAttribute("href"); });
+})();
+(function initApp() {
+const state = { saved: [], nextId: 1, editingId: null, sort: "entered", edited: false, last: null };
+const $ = function (id) { return document.getElementById(id); };
+function make(tag, cls, text) {
+const el = document.createElement(tag);
+if (cls) el.className = cls;
+if (text !== undefined && text !== null) el.textContent = text;
+return el;
+}
+function status(message, kind) {
+$("statusMsg").textContent = message;
+$("statusMsg").className = "status " + (kind || "");
+}
+function makeField(text, value) {
+const wrap = make("label", "cfield");
+wrap.appendChild(make("span", "lab", text));
+const input = document.createElement("input");
+input.type = "text";
+input.maxLength = MAX_FIELD;
+input.autocomplete = "off";
+input.value = value || "";
+wrap.appendChild(input);
+return { wrap: wrap, input: input };
+}
+function makeSelect(text, options, value) {
+const wrap = make("label", "cfield");
+wrap.appendChild(make("span", "lab", text));
+const sel = document.createElement("select");
+options.forEach(function (pair) {
+const opt = document.createElement("option");
+opt.value = pair[0];
+opt.textContent = pair[1];
+sel.appendChild(opt);
+});
+sel.value = value;
+wrap.appendChild(sel);
+return { wrap: wrap, input: sel };
+}
+function buildContribRow(data) {
+const c = data || {};
+const isOrg = c.kind === "organization" || c.kind === "org";
+const row = make("div", "contrib-row");
+const grid = make("div", "fields");
+const role = makeSelect("Role", [["author", "Author"], ["editor", "Editor"], ["translator", "Translator"]], c.role || "author");
+const kind = makeSelect("Kind", [["person", "Person"], ["organization", "Organization"]], isOrg ? "organization" : "person");
+const first = makeField("First name", c.first || "");
+const middle = makeField("Middle name", c.middle || "");
+const last = makeField("Last name", c.last || "");
+const suffix = makeField("Suffix", c.suffix || "");
+const org = makeField("Organization name", c.org || "");
+org.wrap.className = "cfield full";
+[role.wrap, kind.wrap, first.wrap, middle.wrap, last.wrap, suffix.wrap, org.wrap].forEach(function (w) { grid.appendChild(w); });
+row.appendChild(grid);
+const rm = make("button", "", "Remove contributor");
+rm.type = "button";
+rm.addEventListener("click", function () {
+const rows = Array.prototype.slice.call($("contribList").querySelectorAll(".contrib-row"));
+const authorRows = rows.filter(function (r) { return r._parts && r._parts.role.value === "author"; });
+if (row._parts && row._parts.role.value === "author" && authorRows.length <= 1) {
+status(MSG.lastAuthor, "err");
+return;
+}
+row.remove();
+inputChanged();
+});
+row.appendChild(rm);
+function syncKind() {
+const on = kind.input.value === "organization";
+[first.wrap, middle.wrap, last.wrap, suffix.wrap].forEach(function (w) { w.hidden = on; });
+org.wrap.hidden = !on;
+}
+kind.input.addEventListener("change", function () { syncKind(); inputChanged(); });
+let lastRole = role.input.value;
+role.input.addEventListener("change", function () {
+if (lastRole === "author" && role.input.value !== "author") {
+const others = Array.prototype.slice.call($("contribList").querySelectorAll(".contrib-row")).filter(function (r) {
+return r !== row && r._parts && r._parts.role.value === "author";
+});
+if (!others.length) {
+role.input.value = "author";
+status(MSG.lastAuthor, "err");
+return;
+}
+}
+lastRole = role.input.value;
+});
+row._parts = { role: role.input, kind: kind.input, first: first.input, middle: middle.input, last: last.input, suffix: suffix.input, org: org.input };
+syncKind();
+return row;
+}
+function readForm() {
+const contributors = [];
+const rows = $("contribList").querySelectorAll(".contrib-row");
+rows.forEach(function (row) {
+const p = row._parts;
+contributors.push({ role: p.role.value, kind: p.kind.value, first: p.first.value, middle: p.middle.value, last: p.last.value, suffix: p.suffix.value, org: p.org.value });
+});
+return normalizeFields({
+style: $("styleSel").value, type: $("typeSel").value, keepCase: $("keepCase").checked,
+contributors: contributors,
+title: $("fTitle").value, container: $("fContainer").value, edition: $("fEdition").value,
+volume: $("fVolume").value, issue: $("fIssue").value, pages: $("fPages").value,
+publisher: $("fPublisher").value, place: $("fPlace").value,
+year: $("fYear").value, month: $("fMonth").value, day: $("fDay").value,
+url: $("fUrl").value, doi: $("fDoi").value, noDate: $("fNoDate").checked,
+accYear: $("fAccYear").value, accMonth: $("fAccMonth").value, accDay: $("fAccDay").value
+});
+}
+function writeForm(fields) {
+const f = normalizeFields(fields);
+$("styleSel").value = f.style;
+$("typeSel").value = f.type;
+$("keepCase").checked = f.keepCase;
+$("fTitle").value = f.title;
+$("fContainer").value = f.container;
+$("fEdition").value = f.edition;
+$("fVolume").value = f.volume;
+$("fIssue").value = f.issue;
+$("fPages").value = f.pages;
+$("fPublisher").value = f.publisher;
+$("fPlace").value = f.place;
+$("fYear").value = f.year;
+$("fMonth").value = f.month;
+$("fDay").value = f.day;
+$("fUrl").value = f.url;
+$("fDoi").value = f.doi;
+$("fNoDate").checked = f.noDate;
+$("fAccYear").value = f.accYear;
+$("fAccMonth").value = f.accMonth;
+$("fAccDay").value = f.accDay;
+const box = $("contribList");
+box.textContent = "";
+const list = f.contributors.length ? f.contributors : [{ role: "author", kind: "person" }];
+list.forEach(function (c) { box.appendChild(buildContribRow(c)); });
+}
+function hasContent(f) {
+const hasName = f.contributors.some(function (c) { return c.first || c.middle || c.last || c.suffix || c.org; });
+return !!(hasName || f.title || f.container || f.edition || f.volume || f.issue || f.pages || f.publisher || f.place || f.year || f.month || f.day || f.url || f.doi);
+}
+function renderSegments(box, segments) {
+box.textContent = "";
+(Array.isArray(segments) ? segments : []).forEach(function (seg) {
+if (seg.italic) {
+const i = document.createElement("i");
+i.textContent = seg.text;
+box.appendChild(i);
+} else {
+box.appendChild(document.createTextNode(seg.text));
+}
+});
+}
+function update() {
+const f = readForm();
+let built;
+try {
+built = buildCitation(f.style, f);
+} catch (err) {
+built = { style: f.style, fields: f, segments: [], text: "", inText: "", notes: null, warnings: [MSG.errorGeneric] };
+}
+state.last = built;
+const any = hasContent(f);
+const preview = $("preview");
+if (state.edited) {
+preview.textContent = $("editFinal").value.trim() || MSG.emptyPreview;
+} else if (!any) {
+preview.textContent = MSG.emptyPreview;
+} else {
+renderSegments(preview, built.segments);
+}
+$("editedNote").hidden = !state.edited;
+const ul = $("warnings");
+ul.textContent = "";
+if (any) built.warnings.forEach(function (w) { ul.appendChild(make("li", "", w)); });
+$("inTextOut").textContent = any ? built.inText : MSG.emptyPreview;
+const nb = f.style === "chicago-nb";
+$("notesBox").hidden = !nb;
+if (nb) {
+$("noteFullOut").textContent = (any && built.notes) ? built.notes.full : MSG.emptyPreview;
+$("noteShortOut").textContent = (any && built.notes) ? built.notes.short : MSG.emptyPreview;
+}
+}
+function inputChanged() {
+update();
+}
+function resetForm() {
+writeForm({ style: "apa", type: "website", contributors: [{ role: "author", kind: "person" }] });
+$("editFinal").value = "";
+state.edited = false;
+state.editingId = null;
+$("addBtn").textContent = MSG.addBtn;
+update();
+status(MSG.statusClearedForm, "");
+$("fTitle").focus();
+}
+function copyPlain(text, okMsg, failMsg) {
+const clip = navigator.clipboard;
+if (clip && clip.writeText) {
+clip.writeText(text).then(function () { status(okMsg, "ok"); }, function () {
+if (legacyCopy(text)) status(okMsg, "ok"); else status(failMsg, "err");
+});
+} else if (legacyCopy(text)) {
+status(okMsg, "ok");
+} else {
+status(failMsg, "err");
+}
+}
+function legacyCopy(text) {
+const ta = document.createElement("textarea");
+ta.value = text;
+ta.setAttribute("readonly", "");
+ta.style.position = "fixed";
+ta.style.top = "-1000px";
+document.body.appendChild(ta);
+ta.select();
+let ok = false;
+try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+document.body.removeChild(ta);
+return ok;
+}
+function copyRichWithFallback(segments, plain) {
+const clip = navigator.clipboard;
+if (clip && clip.write && typeof ClipboardItem === "function") {
+try {
+const html = '<p style="padding-left:2em;text-indent:-2em">' + segmentsHtml(segments) + "</p>";
+const item = new ClipboardItem({
+"text/html": new Blob([html], { type: "text/html" }),
+"text/plain": new Blob([plain], { type: "text/plain" })
+});
+clip.write([item]).then(function () { status(MSG.statusCopied, "ok"); }, function () { copyPlain(plain, MSG.statusCopied, MSG.statusCopyFail); });
+return;
+} catch (err) {
+}
+}
+copyPlain(plain, MSG.statusCopied, MSG.statusCopyFail);
+}
+function downloadFile(name, text, mime, okMsg) {
+const blob = new Blob([text], { type: mime });
+const url = URL.createObjectURL(blob);
+const a = document.createElement("a");
+a.href = url;
+a.download = name;
+document.body.appendChild(a);
+a.click();
+document.body.removeChild(a);
+window.setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+status(okMsg, "ok");
+}
+function cloneFields(f) {
+return JSON.parse(JSON.stringify(f));
+}
+function renderSaved() {
+const box = $("savedList");
+box.textContent = "";
+const items = sortCitations(state.saved, state.sort);
+$("savedCount").textContent = MSG.savedCount.replace("{n}", String(state.saved.length)).replace("{m}", String(MAX_SAVED));
+if (!items.length) {
+box.appendChild(make("p", "note", MSG.savedEmpty));
+return;
+}
+items.forEach(function (item, idx) {
+const row = make("div", "saved-item");
+const p = make("p", "ref");
+if (item.edited) p.textContent = item.edited;
+else renderSegments(p, formatReference(item.fields.style, item.fields));
+row.appendChild(p);
+row.appendChild(make("p", "note", (STYLE_NAMES[item.fields.style] || item.fields.style) + " · " + (TYPE_NAMES[item.fields.type] || item.fields.type)));
+const btns = make("div", "actions");
+const edit = make("button", "", MSG.editBtn);
+edit.type = "button";
+edit.setAttribute("aria-label", "Edit citation " + (idx + 1));
+edit.addEventListener("click", function () { loadItem(item); });
+const del = make("button", "", MSG.deleteBtn);
+del.type = "button";
+del.setAttribute("aria-label", "Delete citation " + (idx + 1));
+del.addEventListener("click", function () { deleteItem(item.id); });
+btns.appendChild(edit);
+btns.appendChild(del);
+row.appendChild(btns);
+box.appendChild(row);
+});
+}
+function loadItem(item) {
+state.editingId = item.id;
+writeForm(item.fields);
+$("editFinal").value = item.edited || "";
+state.edited = !!item.edited;
+$("addBtn").textContent = MSG.updateBtn;
+update();
+status(MSG.editing, "");
+$("fTitle").focus();
+}
+function deleteItem(id) {
+state.saved = state.saved.filter(function (x) { return x.id !== id; });
+if (state.editingId === id) {
+state.editingId = null;
+$("addBtn").textContent = MSG.addBtn;
+}
+renderSaved();
+status(MSG.statusDeleted, "");
+}
+function onAdd() {
+update();
+const f = readForm();
+const edited = state.edited ? $("editFinal").value.trim().slice(0, MAX_EDIT) : "";
+if (state.editingId) {
+const item = state.saved.filter(function (x) { return x.id === state.editingId; })[0];
+if (item) {
+item.fields = cloneFields(f);
+item.edited = edited;
+status(MSG.statusUpdated, "ok");
+}
+state.editingId = null;
+$("addBtn").textContent = MSG.addBtn;
+} else {
+if (state.saved.length >= MAX_SAVED) {
+status(MSG.savedFull, "err");
+return;
+}
+state.saved.push({ id: state.nextId, fields: cloneFields(f), edited: edited });
+state.nextId += 1;
+status(MSG.statusAdded, "ok");
+}
+renderSaved();
+}
+function onUseEdited() {
+const text = $("editFinal").value.trim();
+if (!text) {
+status(MSG.editEmpty, "err");
+$("editFinal").focus();
+return;
+}
+if (text.length > MAX_EDIT) {
+status(MSG.editTooLong, "err");
+return;
+}
+state.edited = true;
+update();
+status(MSG.statusEdited, "ok");
+}
+function onResetEdit() {
+$("editFinal").value = "";
+state.edited = false;
+update();
+status(MSG.statusEditReset, "");
+}
+function onCopyRef() {
+update();
+const built = state.last;
+const edited = state.edited ? $("editFinal").value.trim() : "";
+if (edited) {
+copyPlain(edited, MSG.statusCopied, MSG.statusCopyFail);
+return;
+}
+if (!built || !hasContent(built.fields) || !built.text) {
+status(MSG.nothingToCopy, "err");
+return;
+}
+copyRichWithFallback(built.segments, built.text);
+}
+function onCopyInText() {
+update();
+const built = state.last;
+if (!built || !hasContent(built.fields) || !built.inText) {
+status(MSG.nothingToCopy, "err");
+return;
+}
+copyPlain(built.inText, MSG.statusCopied, MSG.statusCopyFail);
+}
+function onCopyNote() {
+update();
+const built = state.last;
+if (!built || built.style !== "chicago-nb" || !built.notes) {
+status(MSG.nothingToCopy, "err");
+return;
+}
+copyPlain(built.notes.full + "\n\n" + built.notes.short, MSG.statusCopied, MSG.statusCopyFail);
+}
+function onCopyAll() {
+if (!state.saved.length) {
+status(MSG.exportEmpty, "err");
+return;
+}
+copyPlain(exportTxt(state.saved, state.sort), MSG.statusCopiedAll, MSG.statusCopyFail);
+}
+function onExportTxt() {
+if (!state.saved.length) {
+status(MSG.exportEmpty, "err");
+return;
+}
+downloadFile(exportFilename("txt", new Date()), exportTxt(state.saved, state.sort), "text/plain;charset=utf-8", MSG.statusExported);
+}
+function onExportHtml() {
+if (!state.saved.length) {
+status(MSG.exportEmpty, "err");
+return;
+}
+downloadFile(exportFilename("html", new Date()), exportHtml(state.saved, state.sort), "text/html;charset=utf-8", MSG.statusExportedHtml);
+}
+function onClearSaved() {
+state.saved = [];
+state.editingId = null;
+$("addBtn").textContent = MSG.addBtn;
+renderSaved();
+status(MSG.statusCleared, "");
+}
+$("addContribBtn").addEventListener("click", function () {
+if ($("contribList").querySelectorAll(".contrib-row").length >= MAX_CONTRIBUTORS) {
+status(MSG.tooManyContributors, "err");
+return;
+}
+const row = buildContribRow({ role: "author", kind: "person" });
+$("contribList").appendChild(row);
+if (row._parts && row._parts.first) row._parts.first.focus();
+update();
+});
+$("citeForm").addEventListener("input", inputChanged);
+$("citeForm").addEventListener("change", inputChanged);
+$("citeForm").addEventListener("submit", function (ev) { ev.preventDefault(); onAdd(); });
+$("resetFormBtn").addEventListener("click", resetForm);
+$("useEditedBtn").addEventListener("click", onUseEdited);
+$("resetEditBtn").addEventListener("click", onResetEdit);
+$("editFinal").addEventListener("input", function () { if (state.edited) update(); });
+$("copyRefBtn").addEventListener("click", onCopyRef);
+$("copyInTextBtn").addEventListener("click", onCopyInText);
+$("copyNoteBtn").addEventListener("click", onCopyNote);
+$("sortSel").addEventListener("change", function () {
+state.sort = $("sortSel").value === "alpha" ? "alpha" : "entered";
+renderSaved();
+});
+$("exportTxtBtn").addEventListener("click", onExportTxt);
+$("exportHtmlBtn").addEventListener("click", onExportHtml);
+$("copyAllBtn").addEventListener("click", onCopyAll);
+$("clearSavedBtn").addEventListener("click", onClearSaved);
+document.addEventListener("keydown", function (e) {
+if (e.key !== "Escape") return;
+var escTarget = e.target || document.activeElement;
+var escTag = escTarget && escTarget.tagName ? escTarget.tagName : "";
+if (/^(INPUT|TEXTAREA|SELECT)$/.test(escTag) || (escTarget && escTarget.isContentEditable)) return;
+$("resetFormBtn").click();
+});
+writeForm({ style: "apa", type: "website", contributors: [{ role: "author", kind: "person" }] });
+renderSaved();
+update();
+})();
+</script></body></html>
