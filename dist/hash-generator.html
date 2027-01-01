@@ -8,13 +8,14 @@ License:          GNU AGPL-3.0 (Public Utility - Zero Ads, Zero Tracking)
 Formula/Source:   RFC 1321 (MD5) own pure-JS implementation; WebCrypto subtle.digest (SHA-1/SHA-256/SHA-384/SHA-512)
 CSP profile:      P0 (connect-src 'none')
 Model(s):         none
-Audit Receipt:
-  Builder+Annotator: Freebuff Desktop (Step 1 BUILDER / SELF_SMOKE)  2027-01-01  reports/review/hash-generator-build.md
-  Lead:      pending
-  Security:  pending
-  QA:        pending
-  Fix rounds: 0    Final sign-off: pending
-SHA-256 (dist):   1aed797a8797de3dc59564717e0be8ea82f05ce122aaf03194a5cd6856b4b3b8
+Audit Receipt:    from reports/hash-generator.json (full review). Later re-sign-offs are listed there.
+  Builder+Annotator: Freebuff  2027-01-01  not recorded  reports/review/hash-generator-build.md
+  Lead:              Claude Sonnet  2027-01-01  not recorded  reports/review/hash-generator-lead.md
+  Security:          Codex  2027-01-01  not recorded  reports/review/hash-generator-security.md
+  QA:                Antigravity (Gemini)  2027-01-01  CLEAN  reports/review/hash-generator-qa.md
+  Final sign-off:    Claude Opus  2027-01-01  PASS  audit/hash-generator/AUDIT.md
+  Findings: 3 / fixed 1 / accepted 2    Fix rounds: 1    Big 5: PASS    Fallback: n/a
+SHA-256 (dist):   87922a1c83301fb671f991a87798f33780fa18dcab4148aaff9c4c2729c7957b
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Hash Generator — SHA-256, SHA-512, SHA-1 &amp; MD5 Online</title><meta name="description" content="Hash text or a file locally with SHA-256, SHA-512, SHA-384, SHA-1 or MD5. Copy hex digests and compare against an expected hash. Nothing is uploaded."><style>

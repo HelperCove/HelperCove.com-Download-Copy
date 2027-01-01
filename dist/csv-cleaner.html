@@ -8,13 +8,14 @@ License:          GNU AGPL-3.0 (Public Utility - Zero Ads, Zero Tracking)
 Formula/Source:   RFC 4180 (CSV), spec docs/build/csv-cleaner.md, pure JavaScript state machine
 CSP profile:      P0 (connect-src 'none')
 Model(s):         none
-Audit Receipt:
-  Builder+Annotator: Freebuff Subagent  2027-01-01  DRAFT  reports/review/csv-cleaner-build.md
-  Lead:      <model>  <date>  <verdict>  findings n / fixed n / accepted n
-  Security:  <model>  <date>  <verdict>  rounds n
-  QA:        <model>  <date>  <verdict>  Big5 PASS  Fallback n/a
-  Fix rounds: n    Final sign-off: <model> <date>
-SHA-256 (dist):   bae5bb2626ee1c67ec788aa465d24ce2c0672c71e2b8756f120e46c23e4eea9b
+Audit Receipt:    from reports/csv-cleaner.json (full review). Later re-sign-offs are listed there.
+  Builder+Annotator: Freebuff  2027-01-01  DRAFT  reports/review/csv-cleaner-build.md
+  Lead:              Claude Sonnet  2027-01-01  FIXED 3  reports/review/csv-cleaner-lead.md
+  Security:          Codex  2027-01-01  FAIL 3  reports/review/csv-cleaner-security.md
+  QA:                Antigravity (Gemini)  2027-01-01  CLEAN  reports/review/csv-cleaner-qa.md
+  Final sign-off:    Claude Opus  2027-01-01  PASS  audit/csv-cleaner/AUDIT.md
+  Findings: 4 / fixed 3 / accepted 1    Fix rounds: 1    Big 5: PASS    Fallback: n/a
+SHA-256 (dist):   ac7820b4f7d14d713d2eff7c3f7d9d9fedc283193ad481412c19c29c9eb7366c
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>CSV Cleaner and Merger — Trim, Dedupe, Merge CSV Free</title><meta name="description" content="Merge several CSV files, remove blank and duplicate rows, trim spaces, hide columns and download a clean CSV. Everything runs in your browser; no upload."><style>
