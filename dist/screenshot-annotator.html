@@ -1,0 +1,1314 @@
+<!--
+================================================================================
+ZONE 1: METADATA & AUDIT RECEIPT (HelperCove v2)
+Tool Name:        Screenshot Annotator
+Tool Slug:        screenshot-annotator
+Version:          2.0.0
+License:          GNU AGPL-3.0 (Public Utility - Zero Ads, Zero Tracking)
+Formula/Source:   Canvas 2D API; destructive block-average mosaic redaction (block size clamp >= 1)
+CSP profile:      P0 (connect-src 'none')
+Model(s):         none
+Audit Receipt:
+  Builder+Annotator: Freebuff Desktop (Step 1 builder) 2027-01-01 reports/review/screenshot-annotator-build.md
+  Lead:      pending  pending  pending  findings 0 / fixed 0 / accepted 0
+  Security:  pending  pending  pending  rounds 0
+  QA:        pending  pending  pending  Big5 pending  Fallback n/a
+  Fix rounds: 0    Final sign-off: pending pending
+SHA-256 (dist):   70a6c935d2a2a089f32d29543277ffd3519a6c1d4a1773b13ddb4276d78ed8a6
+================================================================================
+-->
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Screenshot Annotator — Arrows, Text and Redaction Offline</title><meta name="description" content="Mark up screenshots with arrows, shapes, text, numbered badges and a mosaic redaction, then export PNG, JPG or WebP. Free, private, no upload, no watermark."><style>
+/* ===== ZONE 2 START: CSS (system fonts, high contrast) ===== */
+:root{color-scheme:light;--bg:#ffffff;--ink:#111111;--muted:#404040;--line:#111111;--link:#0849b8;--accent:#111111;--on-accent:#ffffff;--focus:#0849b8;--logo-wave:#ffffff;--ok:#0d6330;--err:#a8201a;--warn:#9c3d00;--c-pdf:#a8201a;--on-pdf:#ffffff;--c-img:#0849b8;--on-img:#ffffff;--c-av:#0d6330;--on-av:#ffffff;--c-text:#1f1f1f;--on-text:#ffffff;--c-money:#ffc21a;--on-money:#000000;--c-work:#9c3d00;--on-work:#ffffff;--c-home:#005d66;--on-home:#ffffff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121212;--ink:#ffffff;--muted:#cccccc;--line:#ffffff;--link:#93bbff;--accent:#ffffff;--on-accent:#000000;--focus:#ffc21a;--logo-wave:#000000;--ok:#74dd93;--err:#ff9a92;--warn:#ffc21a;--c-pdf:#ff9a92;--on-pdf:#000000;--c-img:#93bbff;--on-img:#000000;--c-av:#74dd93;--on-av:#000000;--c-text:#e8e8e8;--on-text:#000000;--c-money:#ffc21a;--on-money:#000000;--c-work:#ffa566;--on-work:#000000;--c-home:#63d6e0;--on-home:#000000}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121212;--ink:#ffffff;--muted:#cccccc;--line:#ffffff;--link:#93bbff;--accent:#ffffff;--on-accent:#000000;--focus:#ffc21a;--logo-wave:#000000;--ok:#74dd93;--err:#ff9a92;--warn:#ffc21a;--c-pdf:#ff9a92;--on-pdf:#000000;--c-img:#93bbff;--on-img:#000000;--c-av:#74dd93;--on-av:#000000;--c-text:#e8e8e8;--on-text:#000000;--c-money:#ffc21a;--on-money:#000000;--c-work:#ffa566;--on-work:#000000;--c-home:#63d6e0;--on-home:#000000}
+:root{--body:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--display:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--r:14px;--bw:2px;--max:1120px}
+.hue-pdf{--hue:var(--c-pdf);--on-hue:var(--on-pdf)}
+.hue-img{--hue:var(--c-img);--on-hue:var(--on-img)}
+.hue-av{--hue:var(--c-av);--on-hue:var(--on-av)}
+.hue-text{--hue:var(--c-text);--on-hue:var(--on-text)}
+.hue-money{--hue:var(--c-money);--on-hue:var(--on-money)}
+.hue-work{--hue:var(--c-work);--on-hue:var(--on-work)}
+.hue-home{--hue:var(--c-home);--on-hue:var(--on-home)}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 var(--body);overflow-wrap:break-word}
+a{color:var(--link);text-underline-offset:.18em}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0 0 .5em;text-wrap:balance}
+h1{font-weight:900;letter-spacing:-.02em}
+h2{font-weight:800}
+button,input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:var(--bw) solid var(--line);border-radius:var(--r);min-height:44px}
+input,select,textarea{padding:.45rem .7rem;width:100%}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+input[type=range]{padding:0;border:0;accent-color:var(--accent)}
+input[type=checkbox],input[type=radio]{width:auto;min-height:0}
+button,.pill{cursor:pointer;padding:.5rem 1rem;font-weight:700;border-radius:28px}
+button:disabled{cursor:not-allowed;border-style:dashed;background:var(--bg);color:var(--muted);border-color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;border:var(--bw) solid var(--line);color:var(--ink);text-decoration:none}
+.btn-main{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.actions .btn-main{background:var(--hue);color:var(--on-hue);border-color:var(--hue);min-height:56px;font-size:1.1rem;flex:1 1 220px}
+.hue-money .actions .btn-main{border-color:var(--line)}
+.actions .btn-main:disabled{background:var(--bg);color:var(--muted);border-color:var(--muted)}
+button:hover,.pill:hover,summary:hover{text-decoration:underline;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.skip{position:absolute;left:8px;top:-90px;background:var(--bg);color:var(--ink);border:3px solid var(--ink);padding:.6rem 1rem;z-index:9;font-weight:700}
+.skip:focus{top:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding-inline:16px}
+.head{border-bottom:2px solid var(--line)}
+.head .wrap{display:flex;align-items:center;gap:.5rem .9rem;flex-wrap:wrap;padding-block:12px}
+.brand{display:flex;align-items:center;min-height:44px;gap:.55rem;font:800 1.3rem/1 var(--display);color:inherit;text-decoration:none;margin-right:auto}
+.head nav a{color:inherit;font-weight:600;display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:420px){.head .wrap{gap:8px}.brand{font-size:1.1rem;gap:.35rem}.brand svg{width:26px;height:26px}.head button{padding-inline:.6rem}.head nav a{font-size:.92rem}}
+.band{background:var(--hue);color:var(--on-hue);padding-block:24px;margin-bottom:24px}
+.band h1{margin:0 0 .2em;font-size:clamp(2rem,7vw,3rem)}
+.band p{margin:0;font-size:1.1rem}
+.band a{color:inherit;font-weight:700;display:inline-block;min-height:28px;line-height:28px}
+.band :focus-visible{outline-color:var(--on-hue)}
+.controls{border:3px solid var(--line);border-radius:var(--r);padding:16px}
+.stage{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.stage.two{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}}
+.fields{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.fields>*{min-width:0}
+.fields .full{grid-column:1/-1}
+label,.lab{display:block;font-weight:700;margin-bottom:.25rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-width:56px;padding-inline:.6rem}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.note{color:var(--muted);font-size:.92rem}
+.status.ok{color:var(--ok)}
+.status.err{color:var(--err);font-weight:700}
+.warn{color:var(--warn);font-weight:700}
+.keep{border:3px solid var(--line);border-radius:var(--r);padding:16px;margin-top:28px;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+.keep p{margin:0}
+.keep h2{margin:0;font-size:1.2rem}
+.get{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.inspect{font-size:.85rem}
+.prose{max-width:68ch;margin-top:32px}
+.prose table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;vertical-align:top;padding:.5rem .6rem .5rem 0;border-bottom:1px solid var(--line)}
+details{border:var(--bw) solid var(--line);border-radius:var(--r);margin-bottom:10px}
+summary{cursor:pointer;padding:.75rem .9rem;font-weight:700;min-height:44px}
+details>p{margin:0;padding:0 .9rem .9rem;max-width:68ch}
+.foot{margin-top:40px;padding-block:24px 32px;border-top:var(--bw) solid var(--line)}
+.sites{display:flex;flex-wrap:wrap;gap:.2rem .9rem;margin:0 0 14px;padding:0;list-style:none}
+.sites a{display:inline-block;padding:.35rem 0}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+/* Page-specific CSS (shared variables only) */
+.status{margin-top:.75rem;min-height:1.4em}
+.signoff{font-weight:600;margin:0 0 12px;max-width:72ch}
+.band .trust{font-size:1rem;font-weight:600;margin:0 0 .5rem}
+.trust-line,.type-trust,.drop-trust,.boundary,.fun-fact,.support-note,.signoff{font-size:.95rem;margin:0 0 12px}
+.save-row{margin:0 0 14px}
+.fun-fact{margin-top:18px}
+.support-note{border-top:2px solid var(--line);padding-top:14px;margin-top:24px;max-width:68ch}
+.panel-title{font-size:1.15rem;margin:0 0 10px}
+.open-row{margin-top:14px}
+.open-row input[type=file]{padding:.35rem;min-height:44px}
+.viewport{width:100%;max-width:100%;overflow:auto;margin-top:14px;border:2px solid var(--line);border-radius:var(--r);padding:6px;min-height:120px}
+.canvas-wrap{position:relative;display:inline-block;min-width:1px}
+#editor-canvas{display:block;max-width:none;touch-action:none;cursor:crosshair}
+.empty-note{margin:.5rem;max-width:40ch}
+.text-editor{position:absolute;z-index:2;margin:0;padding:2px 4px;border:2px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink);line-height:1.3;resize:none;overflow:hidden;min-height:0;height:auto}
+.swatch{width:44px;height:44px;min-width:44px;padding:0;border:2px solid var(--line);border-radius:10px}
+.swatch[aria-pressed=true]{outline:3px solid var(--focus);outline-offset:2px;border-color:var(--line)}
+.style-group{min-width:0}
+.style-group output{display:inline-block;font-weight:700}
+.check-line{display:flex;align-items:center;gap:8px;font-weight:700;min-height:44px}
+.check-line input{width:auto;min-height:0}
+.export-bar{border-top:2px solid var(--line);margin-top:16px;padding-top:14px}
+.export-bar .actions{margin-top:12px}
+.export-bar .actions .btn-main{min-height:48px;font-size:1rem;flex:1 1 160px}
+@media(max-width:420px){.viewport{padding:4px}}
+/* ===== ZONE 2 END ===== */
+</style></head><body class="tool hue-img"><a class="skip" href="#main">Skip to content</a><header class="head"><div class="wrap"><a class="brand" href="index.html" data-home><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" rx="7" fill="currentColor"/><path d="M7 21c3-8 7-8 9-2s6 6 9-3" fill="none" stroke="var(--logo-wave)" stroke-width="3" stroke-linecap="round"/></svg><span>HelperCove</span></a><nav aria-label="Site" data-web-only><a href="index.html">All tools</a></nav><button type="button" id="themeBtn" aria-label="Switch to dark theme"><span id="themeLabel">Dark</span></button></div></header><main id="main" tabindex="-1"><div class="band"><div class="wrap"><p><a href="image-tools.html" data-category>Images and design</a></p><h1>Screenshot Annotator</h1><p class="trust">Runs right in your browser—your files and browsing stay private, with zero tracking.</p><p>Mark up screenshots with arrows, shapes, text, numbered badges and a mosaic redaction, then export PNG, JPG or WebP.</p></div></div><div class="wrap"><p class="save-row" data-web-only><a class="pill" href="screenshot-annotator.html" download="helpercove-screenshot-annotator.html">Save offline copy</a></p><p class="note type-trust">Draw on your own screen—the image, your marks and your exports never leave this device.</p><section class="stage two" aria-label="Tool workspace"><div class="controls"><p class="lab" id="tools-lab">Tool</p><div class="chips" id="toolbar" role="group" aria-labelledby="tools-lab"><button type="button" data-tool="select" aria-pressed="false">Select</button><button type="button" data-tool="arrow" aria-pressed="true">Arrow</button><button type="button" data-tool="line" aria-pressed="false">Line</button><button type="button" data-tool="rect" aria-pressed="false">Rectangle</button><button type="button" data-tool="ellipse" aria-pressed="false">Ellipse</button><button type="button" data-tool="pen" aria-pressed="false">Pen</button><button type="button" data-tool="highlighter" aria-pressed="false">Highlighter</button><button type="button" data-tool="text" aria-pressed="false">Text</button><button type="button" data-tool="badge" aria-pressed="false">Badge</button><button type="button" data-tool="redact" aria-pressed="false">Redact</button></div><div class="open-row"><label for="file-input">Open a screenshot (PNG, JPG, WebP or GIF; up to 40 MB and 40 megapixels)</label><input id="file-input" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><p class="note drop-trust">You can also drop a file on the canvas or paste an image. One image at a time.</p></div><div id="viewport" class="viewport"><div id="canvas-wrap" class="canvas-wrap"><canvas id="editor-canvas" width="640" height="360" aria-label="Annotation canvas. Choose a tool, then draw or select on the image."></canvas><textarea id="text-editor" class="text-editor" rows="2" aria-label="Annotation text" hidden></textarea><p id="empty-note" class="note empty-note">No image yet. Open, drop or paste a screenshot to start.</p></div></div><div id="status-msg" class="status" role="status" aria-live="polite"></div><div class="actions"><button type="button" id="undo-btn">Undo</button><button type="button" id="redo-btn">Redo</button><button type="button" id="delete-btn">Delete selected</button><button type="button" id="zoom-btn">Zoom in</button><button type="button" id="fit-btn">Fit</button><button type="button" id="number-reset-btn">Reset numbering</button></div></div><div class="controls"><h2 class="panel-title">Style</h2><div class="fields"><div class="style-group" data-tools="arrow line rect ellipse pen highlighter"><label for="thickness">Thickness (2–30 px)</label><input id="thickness" type="range" min="2" max="30" step="1" value="4"><output id="thickness-out" for="thickness">4 px</output></div><div class="style-group" data-tools="highlighter"><label for="hl-opacity">Highlighter opacity (30–50%)</label><input id="hl-opacity" type="range" min="30" max="50" step="1" value="40"><output id="hl-opacity-out" for="hl-opacity">40%</output></div><div class="style-group" data-tools="redact"><label for="block-size">Block size (8–40 px)</label><input id="block-size" type="range" min="8" max="40" step="1" value="14"><output id="block-size-out" for="block-size">14 px</output></div><div class="style-group" data-tools="rect"><label for="radius">Corner radius (0–40 px)</label><input id="radius" type="range" min="0" max="40" step="1" value="0"><output id="radius-out" for="radius">0 px</output></div><div class="style-group" data-tools="text"><label for="font-family">Font</label><select id="font-family"><option value="sans" selected>Sans</option><option value="serif">Serif</option><option value="mono">Mono</option></select></div><div class="style-group" data-tools="text"><label for="font-size">Font size (10–120 px)</label><input id="font-size" type="range" min="10" max="120" step="1" value="24"><output id="font-size-out" for="font-size">24 px</output></div><div class="style-group" data-tools="rect"><label class="check-line" for="fill"><input id="fill" type="checkbox"> Fill 25%</label></div><div class="full style-group" data-tools="arrow line rect ellipse pen highlighter text badge"><p class="lab" id="colour-lab">Colour</p><div class="chips" id="palette" role="group" aria-labelledby="colour-lab"></div></div></div><div class="export-bar"><h2 class="panel-title">Export</h2><div class="fields"><div><label for="export-format">Format</label><select id="export-format"><option value="png" selected>PNG</option><option value="jpg">JPG</option><option value="webp">WebP</option></select></div><div><label for="quality">Quality (70–100, JPG and WebP)</label><input id="quality" type="range" min="70" max="100" step="1" value="90"><output id="quality-out" for="quality">90</output></div></div><div class="actions"><button type="button" id="export-btn" class="btn-main">Export image</button><button type="button" id="copy-btn">Copy image</button></div></div></div></section><div class="keep" data-web-only><div><h2>Keep a copy</h2><p>One file. Works without internet.</p><p class="note">Running v2.0.0 — check helpercove.com for updates.</p></div><div class="get"><a class="pill" href="screenshot-annotator.html" download="helpercove-screenshot-annotator.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>Download this tool</a><a class="inspect" href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/src/screenshot-annotator.html" rel="noopener noreferrer">Inspect Annotated Source</a></div></div><p class="note fun-fact">Fun fact: Once this page loads, you can even turn off your Wi-Fi—the tool will keep working right on your device.</p><p class="support-note" data-web-only>Glad we could help. HelperCove is free and ad-free—if it saved you some time today, you can <a href="sponsors.html">chip in to help keep the lights on</a>.</p><section class="prose" aria-label="About this tool"><h2>How it works</h2><p>Open a screenshot, then pick a tool and draw directly on the image. Select lets you move, resize with the handles, delete and reorder annotations. Redact covers a region with a mosaic that is applied to the final combined picture, so the hidden pixels are replaced, not just covered. Export saves the annotated image at its natural size.</p><table><caption class="sr">Limits and defaults</caption><tr><th scope="col">Setting</th><th scope="col">Value</th></tr><tr><td>Image size limit</td><td>40 megapixels</td></tr><tr><td>File size limit</td><td>40 MB</td></tr><tr><td>Undo / redo</td><td>40 steps</td></tr><tr><td>Thickness</td><td>2–30 px (default 4 px)</td></tr><tr><td>Highlighter opacity</td><td>30–50% (default 40%)</td></tr><tr><td>Block size</td><td>8–40 px (default 14 px)</td></tr><tr><td>Corner radius</td><td>0–40 px (default 0 px)</td></tr><tr><td>Font size</td><td>10–120 px (default 24 px)</td></tr><tr><td>Export quality</td><td>70–100 (default 90)</td></tr></table><p>Keys: Ctrl+Z undo, Ctrl+Shift+Z or Ctrl+Y redo, Delete removes the selected annotation, [ and ] change its order, Enter applies text and Shift+Enter adds a text line.</p><details><summary>Is my screenshot uploaded?</summary><p>No. The image is loaded, edited and exported in your browser; nothing is sent anywhere and nothing is stored.</p></details><details><summary>Does the mosaic redaction really hide the text?</summary><p>Yes. The box is drawn over the final combined picture and the pixels are replaced with block averages, so the hidden text cannot be recovered from the exported file. Do not use it for anything that must stay readable.</p></details><details><summary>Is there a size limit?</summary><p>One image at a time, up to 40 megapixels and 40 MB. Very large images can be slow on a phone.</p></details></section></div></main><footer class="foot"><div class="wrap"><p class="signoff">HelperCove — Private, browser-based tools made to help. Your files and browsing always stay yours.</p><ul class="sites" aria-label="Site pages" data-web-only><li><a href="about.html">About</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="contact.html">Contact</a></li><li><a href="terms.html">Terms</a></li><li><a href="status.html">Status</a></li><li><a href="sponsors.html">Sponsors</a></li></ul><p><a href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/audit/screenshot-annotator/AUDIT.md" rel="noopener noreferrer">View Audit Ledger</a></p><details><summary>Verify privacy</summary><p>Press F12 &rarr; Network &rarr; run the tool &rarr; confirm 0 requests. The browser itself blocks any network call (connect-src 'none'). You can disconnect Wi-Fi and it still works.</p></details><details><summary>Support HelperCove (optional, no ads)</summary><p>Free public utility software. Support is optional: GitHub Sponsors or Ko-fi. No popups, no account walls.</p></details></div></footer><script>
+"use strict";
+const MAX_PIXELS = 40000000;
+const MAX_FILE_BYTES = 40 * 1024 * 1024;
+const UNDO_LIMIT = 40;
+const MOBILE_WARN_PIXELS = 12000000;
+const THICKNESS_MIN = 2;
+const THICKNESS_MAX = 30;
+const THICKNESS_DEFAULT = 4;
+const HL_OPACITY_MIN = 30;
+const HL_OPACITY_MAX = 50;
+const HL_OPACITY_DEFAULT = 40;
+const BLOCK_MIN = 8;
+const BLOCK_MAX = 40;
+const BLOCK_DEFAULT = 14;
+const RADIUS_MIN = 0;
+const RADIUS_MAX = 40;
+const RADIUS_DEFAULT = 0;
+const FONT_MIN = 10;
+const FONT_MAX = 120;
+const FONT_DEFAULT = 24;
+const QUALITY_MIN = 70;
+const QUALITY_MAX = 100;
+const QUALITY_DEFAULT = 90;
+const ZOOM_MIN = 0.05;
+const ZOOM_MAX = 8;
+const ZOOM_STEP = 1.25;
+const BADGE_RADIUS_DEFAULT = 18;
+const BADGE_RADIUS_MIN = 6;
+const MIN_OBJECT_SIZE = 2;
+const DRAG_MIN = 2;
+const FILL_ALPHA = 0.25;
+const TEXT_PAD = 6;
+const LINE_HEIGHT_RATIO = 1.3;
+const ARROW_HEAD_MIN = 8;
+const ARROW_SPREAD = Math.PI / 7;
+const HIT_TOLERANCE = 6;
+const HANDLE_SIZE = 8;
+const DEFAULT_COLOUR = "#111111";
+const INK_DARK = "#111111";
+const INK_LIGHT = "#ffffff";
+const EXPORT_PREFIX = "helpercove-annotated";
+const ALLOWED_TYPES = Object.freeze(["image/png", "image/jpeg", "image/webp", "image/gif"]);
+const MIME_TYPES = Object.freeze({ png: "image/png", jpg: "image/jpeg", webp: "image/webp" });
+const FONT_STACKS = Object.freeze({ sans: '"Segoe UI", system-ui, -apple-system, Roboto, sans-serif', serif: 'Georgia, "Times New Roman", serif', mono: 'ui-monospace, "Cascadia Mono", Consolas, monospace' });
+const PALETTE = Object.freeze([["Black", "#111111"], ["White", "#ffffff"], ["Red", "#c62828"], ["Blue", "#0b57d0"], ["Green", "#1b7f3b"], ["Orange", "#b34700"], ["Yellow", "#f2c200"]]);
+const TOOL_TYPES = Object.freeze({ arrow: "arrow", line: "line", rect: "rect", ellipse: "ellipse", pen: "pen", highlighter: "highlighter", text: "text", badge: "badge", redact: "redaction" });
+const MSG = Object.freeze({
+loaded: "Image loaded. Add annotations or export it as it is.",
+noImage: "Open a screenshot first. Choose a file, drop it on the canvas or paste an image.",
+emptyExport: "Open a screenshot first. There is nothing to export or copy.",
+unsupportedType: "Unsupported file type. Use PNG, JPG, WebP or GIF. The current image is kept.",
+fileTooBig: "That file is larger than 40 MB. The current image is kept.",
+imageTooLarge: "That image is larger than 40 megapixels. The current image is kept.",
+fileCorrupt: "That file could not be read as an image. The current image is kept.",
+pasteHint: "No image found in the paste. Copy an image, then paste again here.",
+replaceConfirm: "Replace the current image? Your annotations on it will be lost.",
+mobileWarning: "Large image loaded. Editing may be slow on a phone.",
+exportDone: "Exported {name}.",
+exportFailed: "The browser could not create that export format. Try PNG instead.",
+copied: "A plain PNG copy is on the clipboard.",
+copyFailed: "Copy failed. The browser may block clipboard images. Use Export instead.",
+deleted: "Selected annotation deleted.",
+numberingReset: "Badge numbering restarts at 1.",
+orderChanged: "Order changed.",
+noSelection: "Select an annotation first."
+});
+function clamp(value, min, max) {
+const n = Number(value);
+if (!isFinite(n)) return min;
+return Math.min(max, Math.max(min, n));
+}
+function numOr(value, fallback) {
+return typeof value === "number" && isFinite(value) ? value : fallback;
+}
+let objectSeq = 0;
+function createObject(type, props) {
+const p = props || {};
+objectSeq += 1;
+const base = {
+id: typeof p.id === "string" && p.id ? p.id : "obj-" + objectSeq,
+type: type,
+z: Math.round(numOr(p.z, 0)),
+colour: typeof p.colour === "string" && p.colour ? p.colour : DEFAULT_COLOUR,
+thickness: clamp(numOr(p.thickness, THICKNESS_DEFAULT), THICKNESS_MIN, THICKNESS_MAX),
+opacity: clamp(numOr(p.opacity, 1), 0, 1)
+};
+if (type === "arrow" || type === "line") {
+base.x1 = numOr(p.x1, 0); base.y1 = numOr(p.y1, 0);
+base.x2 = numOr(p.x2, 0); base.y2 = numOr(p.y2, 0);
+return base;
+}
+if (type === "rect" || type === "ellipse") {
+base.x = numOr(p.x, 0); base.y = numOr(p.y, 0);
+base.w = Math.max(0, numOr(p.w, 0)); base.h = Math.max(0, numOr(p.h, 0));
+base.fill = p.fill === true;
+if (type === "rect") base.radius = clamp(numOr(p.radius, RADIUS_DEFAULT), RADIUS_MIN, RADIUS_MAX);
+return base;
+}
+if (type === "redaction") {
+base.x = numOr(p.x, 0); base.y = numOr(p.y, 0);
+base.w = Math.max(0, numOr(p.w, 0)); base.h = Math.max(0, numOr(p.h, 0));
+base.blockSize = clamp(numOr(p.blockSize, BLOCK_DEFAULT), 1, BLOCK_MAX);
+return base;
+}
+if (type === "pen" || type === "highlighter") {
+base.points = Array.isArray(p.points) ? p.points.map(function (pt) { return { x: numOr(pt && pt.x, 0), y: numOr(pt && pt.y, 0) }; }) : [];
+return base;
+}
+if (type === "text") {
+base.x = numOr(p.x, 0); base.y = numOr(p.y, 0);
+base.w = Math.max(MIN_OBJECT_SIZE, numOr(p.w, MIN_OBJECT_SIZE));
+base.h = Math.max(MIN_OBJECT_SIZE, numOr(p.h, MIN_OBJECT_SIZE));
+base.text = typeof p.text === "string" ? p.text : "";
+base.fontSize = clamp(numOr(p.fontSize, FONT_DEFAULT), FONT_MIN, FONT_MAX);
+base.fontFamily = FONT_STACKS[p.fontFamily] ? p.fontFamily : "sans";
+base.bold = p.bold === true; base.italic = p.italic === true; base.background = p.background === true;
+return base;
+}
+if (type === "badge") {
+base.x = numOr(p.x, 0); base.y = numOr(p.y, 0);
+base.r = Math.max(BADGE_RADIUS_MIN, numOr(p.r, BADGE_RADIUS_DEFAULT));
+base.number = Math.max(1, Math.round(numOr(p.number, 1)));
+return base;
+}
+base.x = numOr(p.x, 0); base.y = numOr(p.y, 0); base.w = 0; base.h = 0;
+return base;
+}
+function cloneValue(value) {
+if (Array.isArray(value)) return value.map(cloneValue);
+if (value && typeof value === "object") {
+const out = {};
+const keys = Object.keys(value);
+for (let i = 0; i < keys.length; i++) out[keys[i]] = cloneValue(value[keys[i]]);
+return out;
+}
+return value;
+}
+function cloneObjects(objects) {
+return Array.isArray(objects) ? objects.map(cloneValue) : [];
+}
+function syncZOrder(objects) {
+for (let i = 0; i < objects.length; i++) objects[i].z = i;
+return objects;
+}
+function objectBounds(obj) {
+if (!obj) return { x: 0, y: 0, w: 0, h: 0 };
+if (obj.type === "arrow" || obj.type === "line") return { x: Math.min(obj.x1, obj.x2), y: Math.min(obj.y1, obj.y2), w: Math.abs(obj.x2 - obj.x1), h: Math.abs(obj.y2 - obj.y1) };
+if (obj.type === "pen" || obj.type === "highlighter") {
+const pts = obj.points || [];
+if (pts.length === 0) return { x: 0, y: 0, w: 0, h: 0 };
+let minX = pts[0].x, maxX = pts[0].x, minY = pts[0].y, maxY = pts[0].y;
+for (let i = 1; i < pts.length; i++) {
+minX = Math.min(minX, pts[i].x); maxX = Math.max(maxX, pts[i].x);
+minY = Math.min(minY, pts[i].y); maxY = Math.max(maxY, pts[i].y);
+}
+return { x: minX, y: minY, w: maxX - minX, h: maxY - minY };
+}
+if (obj.type === "badge") return { x: obj.x - obj.r, y: obj.y - obj.r, w: obj.r * 2, h: obj.r * 2 };
+return { x: obj.x, y: obj.y, w: obj.w, h: obj.h };
+}
+function moveObject(obj, dx, dy) {
+const mx = numOr(dx, 0), my = numOr(dy, 0);
+if (obj.type === "arrow" || obj.type === "line") { obj.x1 += mx; obj.y1 += my; obj.x2 += mx; obj.y2 += my; return obj; }
+if (obj.type === "pen" || obj.type === "highlighter") {
+for (let i = 0; i < (obj.points || []).length; i++) { obj.points[i].x += mx; obj.points[i].y += my; }
+return obj;
+}
+obj.x += mx; obj.y += my;
+return obj;
+}
+function boxCorners(box) {
+return [
+{ x: box.x, y: box.y },
+{ x: box.x + box.w, y: box.y },
+{ x: box.x + box.w, y: box.y + box.h },
+{ x: box.x, y: box.y + box.h }
+];
+}
+function getHandles(obj) {
+if (!obj) return [];
+if (obj.type === "arrow" || obj.type === "line") return [{ x: obj.x1, y: obj.y1 }, { x: obj.x2, y: obj.y2 }];
+if (obj.type === "pen" || obj.type === "highlighter") return (obj.points || []).map(function (pt) { return { x: pt.x, y: pt.y }; });
+return boxCorners(objectBounds(obj));
+}
+function resizeObject(obj, handleIndex, x, y, base) {
+const b = base || obj;
+const px = numOr(x, 0), py = numOr(y, 0);
+if (obj.type === "arrow" || obj.type === "line") {
+if (handleIndex === 0) { obj.x1 = px; obj.y1 = py; } else { obj.x2 = px; obj.y2 = py; }
+return obj;
+}
+if (obj.type === "pen" || obj.type === "highlighter") {
+if (obj.points && handleIndex >= 0 && handleIndex < obj.points.length) obj.points[handleIndex] = { x: px, y: py };
+return obj;
+}
+if (obj.type === "text") {
+const corners = boxCorners(b);
+const opp = corners[(handleIndex + 2) % 4];
+const baseDiag = Math.hypot(b.w, b.h) || 1;
+const scale = Math.hypot(px - opp.x, py - opp.y) / baseDiag;
+const font = clamp(b.fontSize * scale, FONT_MIN, FONT_MAX);
+const applied = font / b.fontSize;
+obj.fontSize = Math.round(font * 100) / 100;
+obj.w = Math.max(MIN_OBJECT_SIZE, b.w * applied);
+obj.h = Math.max(MIN_OBJECT_SIZE, b.h * applied);
+obj.x = px >= opp.x ? opp.x : opp.x - obj.w;
+obj.y = py >= opp.y ? opp.y : opp.y - obj.h;
+return obj;
+}
+if (obj.type === "badge") {
+obj.r = Math.max(BADGE_RADIUS_MIN, Math.hypot(px - b.x, py - b.y) / Math.SQRT2);
+return obj;
+}
+const corners = boxCorners(b);
+const opp = corners[(handleIndex + 2) % 4];
+obj.x = Math.min(px, opp.x);
+obj.y = Math.min(py, opp.y);
+obj.w = Math.max(MIN_OBJECT_SIZE, Math.abs(px - opp.x));
+obj.h = Math.max(MIN_OBJECT_SIZE, Math.abs(py - opp.y));
+if (obj.type === "rect") obj.radius = Math.min(numOr(obj.radius, 0), Math.min(obj.w, obj.h) / 2);
+return obj;
+}
+function distanceToSegment(px, py, x1, y1, x2, y2) {
+const dx = x2 - x1, dy = y2 - y1;
+const len2 = dx * dx + dy * dy;
+if (len2 === 0) return Math.hypot(px - x1, py - y1);
+let t = ((px - x1) * dx + (py - y1) * dy) / len2;
+t = Math.max(0, Math.min(1, t));
+return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
+}
+function pointHitsObject(obj, x, y, tolerance) {
+const tol = Math.max(0, numOr(tolerance, 0));
+const reach = obj.thickness / 2 + tol;
+if (obj.type === "arrow" || obj.type === "line") return distanceToSegment(x, y, obj.x1, obj.y1, obj.x2, obj.y2) <= reach;
+if (obj.type === "pen" || obj.type === "highlighter") {
+const pts = obj.points || [];
+if (pts.length === 0) return false;
+if (pts.length === 1) return Math.hypot(x - pts[0].x, y - pts[0].y) <= reach;
+for (let i = 0; i < pts.length - 1; i++) {
+if (distanceToSegment(x, y, pts[i].x, pts[i].y, pts[i + 1].x, pts[i + 1].y) <= reach) return true;
+}
+return false;
+}
+if (obj.type === "ellipse") {
+const rx = obj.w / 2 + tol, ry = obj.h / 2 + tol;
+if (rx <= 0 || ry <= 0) return false;
+const ex = (x - (obj.x + obj.w / 2)) / rx, ey = (y - (obj.y + obj.h / 2)) / ry;
+return ex * ex + ey * ey <= 1;
+}
+if (obj.type === "badge") return Math.hypot(x - obj.x, y - obj.y) <= obj.r + tol;
+return x >= obj.x - tol && x <= obj.x + obj.w + tol && y >= obj.y - tol && y <= obj.y + obj.h + tol;
+}
+function hitTest(objects, x, y, tolerance, selectedId, handleTolerance) {
+const list = Array.isArray(objects) ? objects : [];
+const htol = Math.max(0, numOr(handleTolerance, tolerance));
+if (selectedId) {
+for (let s = 0; s < list.length; s++) {
+if (list[s].id !== selectedId) continue;
+const handles = getHandles(list[s]);
+for (let h = 0; h < handles.length; h++) {
+if (Math.hypot(x - handles[h].x, y - handles[h].y) <= htol) return { kind: "handle", object: list[s], handleIndex: h };
+}
+break;
+}
+}
+for (let i = list.length - 1; i >= 0; i--) {
+if (pointHitsObject(list[i], x, y, tolerance)) return { kind: "object", object: list[i] };
+}
+return null;
+}
+function bringForward(objects, obj) {
+const idx = objects.indexOf(obj);
+if (idx < 0 || idx >= objects.length - 1) return false;
+objects[idx] = objects[idx + 1];
+objects[idx + 1] = obj;
+syncZOrder(objects);
+return true;
+}
+function sendBackward(objects, obj) {
+const idx = objects.indexOf(obj);
+if (idx <= 0) return false;
+objects[idx] = objects[idx - 1];
+objects[idx - 1] = obj;
+syncZOrder(objects);
+return true;
+}
+function nextBadgeNumber(objects, reset) {
+if (reset === true) return 1;
+let max = 0;
+const list = Array.isArray(objects) ? objects : [];
+for (let i = 0; i < list.length; i++) {
+if (list[i].type === "badge" && list[i].number > max) max = list[i].number;
+}
+return max + 1;
+}
+function clampZoom(zoom) {
+const n = Number(zoom);
+if (!isFinite(n)) return 1;
+return clamp(n, ZOOM_MIN, ZOOM_MAX);
+}
+function mosaicRegion(imageData, x, y, w, h, blockSize) {
+if (!imageData || !imageData.data || imageData.width <= 0 || imageData.height <= 0) return imageData;
+const width = imageData.width, height = imageData.height, data = imageData.data;
+const rx = clamp(Math.floor(numOr(x, 0)), 0, width);
+const ry = clamp(Math.floor(numOr(y, 0)), 0, height);
+const rx2 = clamp(Math.floor(numOr(x, 0) + numOr(w, 0)), 0, width);
+const ry2 = clamp(Math.floor(numOr(y, 0) + numOr(h, 0)), 0, height);
+const rw = rx2 - rx, rh = ry2 - ry;
+if (rw <= 0 || rh <= 0) return imageData;
+const side = Math.min(Math.max(1, Math.floor(numOr(blockSize, 1))), Math.max(rw, rh));
+for (let by = ry; by < ry2; by += side) {
+for (let bx = rx; bx < rx2; bx += side) {
+const ex = Math.min(bx + side, rx2), ey = Math.min(by + side, ry2);
+let r = 0, g = 0, b = 0, a = 0, count = 0;
+for (let py = by; py < ey; py++) {
+for (let px = bx; px < ex; px++) {
+const i = (py * width + px) * 4;
+r += data[i]; g += data[i + 1]; b += data[i + 2]; a += data[i + 3];
+count += 1;
+}
+}
+if (count === 0) continue;
+const mr = Math.round(r / count), mg = Math.round(g / count), mb = Math.round(b / count), ma = Math.round(a / count);
+for (let py = by; py < ey; py++) {
+for (let px = bx; px < ex; px++) {
+const i = (py * width + px) * 4;
+data[i] = mr; data[i + 1] = mg; data[i + 2] = mb; data[i + 3] = ma;
+}
+}
+}
+}
+return imageData;
+}
+function applyRedaction(ctx, obj, scale) {
+const s = numOr(scale, 1);
+const cw = ctx.canvas && ctx.canvas.width ? ctx.canvas.width : 0;
+const ch = ctx.canvas && ctx.canvas.height ? ctx.canvas.height : 0;
+if (cw <= 0 || ch <= 0) return;
+const sx = clamp(Math.floor(obj.x * s), 0, cw);
+const sy = clamp(Math.floor(obj.y * s), 0, ch);
+const ex = clamp(Math.ceil((obj.x + obj.w) * s), 0, cw);
+const ey = clamp(Math.ceil((obj.y + obj.h) * s), 0, ch);
+const sw = ex - sx, sh = ey - sy;
+if (sw <= 0 || sh <= 0) return;
+const img = ctx.getImageData(sx, sy, sw, sh);
+mosaicRegion(img, 0, 0, sw, sh, obj.blockSize * s);
+ctx.putImageData(img, sx, sy);
+}
+function renderComposite(ctx, objects, image, scale) {
+const s = numOr(scale, 1);
+const iw = image && (image.naturalWidth || image.width) ? (image.naturalWidth || image.width) : 0;
+const ih = image && (image.naturalHeight || image.height) ? (image.naturalHeight || image.height) : 0;
+if (!ctx || !image || iw <= 0 || ih <= 0) return;
+ctx.drawImage(image, 0, 0, iw * s, ih * s);
+const list = (Array.isArray(objects) ? objects : []).slice().sort(function (a, b) { return (a.z || 0) - (b.z || 0); });
+for (let i = 0; i < list.length; i++) {
+const obj = list[i];
+if (obj.type === "redaction") applyRedaction(ctx, obj, s);
+else if (obj.type === "arrow") drawArrow(ctx, obj, s);
+else if (obj.type === "line") drawLine(ctx, obj, s);
+else if (obj.type === "rect") drawRect(ctx, obj, s);
+else if (obj.type === "ellipse") drawEllipse(ctx, obj, s);
+else if (obj.type === "pen" || obj.type === "highlighter") drawPen(ctx, obj, s);
+else if (obj.type === "text") drawText(ctx, obj, s);
+else if (obj.type === "badge") drawBadge(ctx, obj, s);
+}
+}
+function fontCss(sizePx, familyKey, bold, italic) {
+const stack = FONT_STACKS[familyKey] || FONT_STACKS.sans;
+return (italic ? "italic " : "") + (bold ? "700 " : "400 ") + Math.max(1, numOr(sizePx, 1)) + "px " + stack;
+}
+function drawArrow(ctx, obj, scale) {
+const x1 = obj.x1 * scale, y1 = obj.y1 * scale, x2 = obj.x2 * scale, y2 = obj.y2 * scale;
+const lw = Math.max(1, obj.thickness * scale);
+const head = Math.max(ARROW_HEAD_MIN * scale, lw * 3);
+const angle = Math.atan2(y2 - y1, x2 - x1);
+ctx.save();
+ctx.strokeStyle = obj.colour; ctx.fillStyle = obj.colour;
+ctx.lineWidth = lw; ctx.lineCap = "round"; ctx.lineJoin = "round";
+ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+const a1 = angle + Math.PI - ARROW_SPREAD, a2 = angle + Math.PI + ARROW_SPREAD;
+ctx.beginPath();
+ctx.moveTo(x2, y2);
+ctx.lineTo(x2 + Math.cos(a1) * head, y2 + Math.sin(a1) * head);
+ctx.lineTo(x2 + Math.cos(a2) * head, y2 + Math.sin(a2) * head);
+ctx.closePath(); ctx.fill();
+ctx.restore();
+}
+function drawLine(ctx, obj, scale) {
+ctx.save();
+ctx.strokeStyle = obj.colour;
+ctx.lineWidth = Math.max(1, obj.thickness * scale);
+ctx.lineCap = "round";
+ctx.beginPath();
+ctx.moveTo(obj.x1 * scale, obj.y1 * scale);
+ctx.lineTo(obj.x2 * scale, obj.y2 * scale);
+ctx.stroke();
+ctx.restore();
+}
+function drawRect(ctx, obj, scale) {
+const x = obj.x * scale, y = obj.y * scale, w = obj.w * scale, h = obj.h * scale;
+const r = Math.min((obj.radius || 0) * scale, w / 2, h / 2);
+ctx.save();
+ctx.strokeStyle = obj.colour; ctx.lineWidth = Math.max(1, obj.thickness * scale); ctx.lineJoin = "round";
+ctx.beginPath();
+if (r > 0) {
+ctx.moveTo(x + r, y);
+ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y);
+ctx.closePath();
+} else {
+ctx.rect(x, y, w, h);
+}
+if (obj.fill) { ctx.globalAlpha = FILL_ALPHA; ctx.fillStyle = obj.colour; ctx.fill(); ctx.globalAlpha = 1; }
+ctx.stroke();
+ctx.restore();
+}
+function drawEllipse(ctx, obj, scale) {
+const cx = (obj.x + obj.w / 2) * scale, cy = (obj.y + obj.h / 2) * scale;
+const rx = Math.max(0.5, (obj.w / 2) * scale), ry = Math.max(0.5, (obj.h / 2) * scale);
+ctx.save();
+ctx.strokeStyle = obj.colour; ctx.lineWidth = Math.max(1, obj.thickness * scale);
+ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+if (obj.fill) { ctx.globalAlpha = FILL_ALPHA; ctx.fillStyle = obj.colour; ctx.fill(); ctx.globalAlpha = 1; }
+ctx.stroke();
+ctx.restore();
+}
+function drawPen(ctx, obj, scale) {
+const pts = obj.points || [];
+if (pts.length === 0) return;
+const lw = Math.max(1, obj.thickness * scale);
+ctx.save();
+ctx.strokeStyle = obj.colour; ctx.fillStyle = obj.colour;
+ctx.lineWidth = lw; ctx.lineCap = "round"; ctx.lineJoin = "round";
+if (obj.type === "highlighter") { ctx.globalCompositeOperation = "multiply"; ctx.globalAlpha = clamp(obj.opacity, 0, 1); }
+if (pts.length === 1) {
+ctx.beginPath(); ctx.arc(pts[0].x * scale, pts[0].y * scale, lw / 2, 0, Math.PI * 2); ctx.fill();
+ctx.restore();
+return;
+}
+ctx.beginPath();
+ctx.moveTo(pts[0].x * scale, pts[0].y * scale);
+for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x * scale, pts[i].y * scale);
+ctx.stroke();
+ctx.restore();
+}
+function drawText(ctx, obj, scale) {
+const text = String(obj.text || "");
+if (!text) return;
+const px = obj.fontSize * scale;
+const lines = text.split("\n");
+const lh = px * LINE_HEIGHT_RATIO;
+const pad = TEXT_PAD * scale;
+const bx = obj.x * scale, by = obj.y * scale;
+ctx.save();
+ctx.font = fontCss(px, obj.fontFamily, obj.bold, obj.italic);
+ctx.textBaseline = "top"; ctx.textAlign = "left";
+if (obj.background) {
+ctx.globalAlpha = 0.85;
+ctx.fillStyle = contrastInk(obj.colour);
+for (let i = 0; i < lines.length; i++) {
+const lw = ctx.measureText(lines[i]).width;
+ctx.fillRect(bx, by + i * lh, lw + pad * 2, lh + pad);
+}
+ctx.globalAlpha = 1;
+}
+ctx.fillStyle = obj.colour;
+for (let i = 0; i < lines.length; i++) ctx.fillText(lines[i], bx + pad, by + pad + i * lh);
+ctx.restore();
+}
+function drawBadge(ctx, obj, scale) {
+const cx = obj.x * scale, cy = obj.y * scale, r = Math.max(1, obj.r * scale);
+ctx.save();
+ctx.fillStyle = obj.colour;
+ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.closePath(); ctx.fill();
+ctx.fillStyle = contrastInk(obj.colour);
+ctx.font = fontCss(r * 1.15, "sans", true, false);
+ctx.textAlign = "center"; ctx.textBaseline = "middle";
+ctx.fillText(String(obj.number), cx, cy + r * 0.05);
+ctx.restore();
+}
+function parseHexColour(hex) {
+const m = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(String(hex || "").trim());
+if (!m) return [0, 0, 0];
+let h = m[1];
+if (h.length === 3) h = h.charAt(0) + h.charAt(0) + h.charAt(1) + h.charAt(1) + h.charAt(2) + h.charAt(2);
+return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+}
+function relativeLuminance(hex) {
+const rgb = parseHexColour(hex);
+const lin = function (v) { const c = v / 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); };
+return 0.2126 * lin(rgb[0]) + 0.7152 * lin(rgb[1]) + 0.0722 * lin(rgb[2]);
+}
+function contrastInk(colour) {
+const l = relativeLuminance(colour);
+const onWhite = 1.05 / (l + 0.05);
+const onBlack = (l + 0.05) / 0.05;
+return onWhite >= onBlack ? INK_LIGHT : INK_DARK;
+}
+function formatExportName(date, ext) {
+const d = date instanceof Date && !isNaN(date.getTime()) ? date : new Date();
+const y = d.getFullYear();
+const mo = ("0" + (d.getMonth() + 1)).slice(-2);
+const da = ("0" + d.getDate()).slice(-2);
+const hh = ("0" + d.getHours()).slice(-2);
+const mi = ("0" + d.getMinutes()).slice(-2);
+const e = String(ext || "").toLowerCase();
+const safeExt = e === "jpg" || e === "webp" ? e : "png";
+return EXPORT_PREFIX + "-" + y + mo + da + "-" + hh + mi + "." + safeExt;
+}
+function formatMessage(template, values) {
+const vals = values || {};
+return String(template || "").replace(/\{([a-z0-9_]+)\}/gi, function (all, key) { return Object.prototype.hasOwnProperty.call(vals, key) ? String(vals[key]) : all; });
+}
+function encodeCanvas(canvas, mime, quality) {
+return new Promise(function (resolve, reject) {
+if (!canvas || typeof canvas.toBlob !== "function") { reject(new Error(MSG.exportFailed)); return; }
+const q = clamp(numOr(quality, QUALITY_DEFAULT), QUALITY_MIN, QUALITY_MAX) / 100;
+try {
+canvas.toBlob(function (blob) {
+if (!blob || blob.type !== mime) { reject(new Error(MSG.exportFailed)); return; }
+resolve(blob);
+}, mime, q);
+} catch (err) {
+reject(err);
+}
+});
+}
+const $ = (id) => document.getElementById(id);
+const state = {
+image: null, imageW: 0, imageH: 0,
+objects: [], selectedId: null,
+tool: "arrow", colour: DEFAULT_COLOUR,
+thickness: THICKNESS_DEFAULT, hlOpacity: HL_OPACITY_DEFAULT,
+blockSize: BLOCK_DEFAULT, radius: RADIUS_DEFAULT,
+fontFamily: "sans", fontSize: FONT_DEFAULT, fill: false,
+format: "png", quality: QUALITY_DEFAULT,
+zoom: 1, fitScale: 1, displayScale: 1,
+undoStack: [], redoStack: [], nextBadge: 1,
+drag: null, editing: null, rafId: 0
+};
+function setStatus(text, kind) {
+const el = $("status-msg");
+el.textContent = text || "";
+el.className = "status " + (kind || "");
+}
+function findObject(id) {
+for (let i = 0; i < state.objects.length; i++) {
+if (state.objects[i].id === id) return state.objects[i];
+}
+return null;
+}
+function getSelected() {
+return state.selectedId ? findObject(state.selectedId) : null;
+}
+function refreshButtons() {
+const hasImage = !!state.image;
+$("undo-btn").disabled = state.undoStack.length === 0;
+$("redo-btn").disabled = state.redoStack.length === 0;
+$("delete-btn").disabled = !getSelected();
+$("number-reset-btn").disabled = !hasImage;
+$("zoom-btn").disabled = !hasImage;
+$("fit-btn").disabled = !hasImage;
+$("export-btn").disabled = !hasImage;
+$("copy-btn").disabled = !hasImage;
+}
+function refreshStyleGroups() {
+document.querySelectorAll(".style-group").forEach(function (g) {
+const list = (g.dataset.tools || "").split(" ");
+g.hidden = list.indexOf(state.tool) === -1;
+});
+}
+function selectTool(tool) {
+if (state.editing) commitTextEditor();
+if (!TOOL_TYPES[tool] && tool !== "select") tool = "arrow";
+state.tool = tool;
+document.querySelectorAll("#toolbar button[data-tool]").forEach(function (b) {
+b.setAttribute("aria-pressed", b.dataset.tool === tool ? "true" : "false");
+});
+refreshStyleGroups();
+requestRender();
+}
+function buildPalette() {
+const wrap = $("palette");
+PALETTE.forEach(function (entry) {
+const btn = document.createElement("button");
+btn.type = "button";
+btn.className = "swatch";
+btn.dataset.colour = entry[1];
+btn.setAttribute("aria-label", entry[0]);
+btn.title = entry[0];
+btn.setAttribute("aria-pressed", entry[1] === state.colour ? "true" : "false");
+btn.style.backgroundColor = entry[1];
+btn.addEventListener("click", function () { applyColour(entry[1]); });
+wrap.appendChild(btn);
+});
+}
+function applyColour(colour) {
+state.colour = colour;
+document.querySelectorAll("#palette .swatch").forEach(function (b) {
+b.setAttribute("aria-pressed", b.dataset.colour === colour ? "true" : "false");
+});
+}
+function requestRender() {
+if (state.rafId) return;
+state.rafId = requestAnimationFrame(render);
+}
+function render() {
+state.rafId = 0;
+const canvas = $("editor-canvas");
+const emptyNote = $("empty-note");
+if (!state.image) {
+canvas.hidden = true;
+emptyNote.hidden = false;
+refreshButtons();
+return;
+}
+canvas.hidden = false;
+emptyNote.hidden = true;
+const avail = Math.max(120, $("viewport").clientWidth - 20);
+state.fitScale = Math.min(1, avail / state.imageW);
+const scale = clampZoom(state.fitScale * state.zoom);
+state.displayScale = scale;
+const cw = Math.max(1, Math.round(state.imageW * scale));
+const ch = Math.max(1, Math.round(state.imageH * scale));
+if (canvas.width !== cw) canvas.width = cw;
+if (canvas.height !== ch) canvas.height = ch;
+const ctx = canvas.getContext("2d");
+ctx.setTransform(1, 0, 0, 1, 0, 0);
+ctx.clearRect(0, 0, cw, ch);
+renderComposite(ctx, state.objects, state.image, cw / state.imageW);
+drawSelectionOverlay(ctx, cw / state.imageW);
+if (state.editing) positionTextEditor();
+refreshButtons();
+}
+function drawSelectionOverlay(ctx, scale) {
+const obj = getSelected();
+if (!obj) return;
+const b = objectBounds(obj);
+ctx.save();
+ctx.lineWidth = 1.5;
+ctx.strokeStyle = INK_DARK;
+if (typeof ctx.setLineDash === "function") ctx.setLineDash([4, 4]);
+ctx.strokeRect(b.x * scale, b.y * scale, b.w * scale, b.h * scale);
+if (typeof ctx.setLineDash === "function") ctx.setLineDash([]);
+const handles = getHandles(obj);
+for (let i = 0; i < handles.length; i++) {
+const hx = handles[i].x * scale - HANDLE_SIZE / 2, hy = handles[i].y * scale - HANDLE_SIZE / 2;
+ctx.fillStyle = INK_LIGHT;
+ctx.fillRect(hx, hy, HANDLE_SIZE, HANDLE_SIZE);
+ctx.strokeRect(hx, hy, HANDLE_SIZE, HANDLE_SIZE);
+}
+ctx.restore();
+}
+function isAllowedType(file) {
+const type = String(file.type || "").toLowerCase();
+if (ALLOWED_TYPES.indexOf(type) !== -1) return true;
+return /\.(png|jpe?g|webp|gif)$/i.test(String(file.name || ""));
+}
+function acceptImage(img) {
+state.image = img;
+state.imageW = img.naturalWidth;
+state.imageH = img.naturalHeight;
+state.objects = [];
+state.selectedId = null;
+state.undoStack = [];
+state.redoStack = [];
+state.nextBadge = 1;
+state.zoom = 1;
+state.drag = null;
+if (state.editing) cancelTextEditor();
+const small = !!(window.matchMedia && window.matchMedia("(max-width: 600px)").matches);
+if (state.imageW * state.imageH > MOBILE_WARN_PIXELS && small) setStatus(MSG.mobileWarning, "warn");
+else setStatus(MSG.loaded, "ok");
+render();
+}
+function handleFile(file) {
+if (!file) return;
+if (!isAllowedType(file)) { setStatus(MSG.unsupportedType, "err"); return; }
+if (file.size > MAX_FILE_BYTES) { setStatus(MSG.fileTooBig, "err"); return; }
+if (state.image && state.objects.length > 0 && !window.confirm(MSG.replaceConfirm)) return;
+const reader = new FileReader();
+reader.onerror = function () { setStatus(MSG.fileCorrupt, "err"); };
+reader.onload = function () {
+const img = new Image();
+img.onerror = function () { setStatus(MSG.fileCorrupt, "err"); };
+img.onload = function () {
+if (img.naturalWidth * img.naturalHeight > MAX_PIXELS) { setStatus(MSG.imageTooLarge, "err"); return; }
+acceptImage(img);
+};
+img.src = String(reader.result);
+};
+reader.readAsDataURL(file);
+}
+function screenToImage(clientX, clientY) {
+const r = $("editor-canvas").getBoundingClientRect();
+const x = r.width > 0 ? (clientX - r.left) * (state.imageW / r.width) : 0;
+const y = r.height > 0 ? (clientY - r.top) * (state.imageH / r.height) : 0;
+return { x: clamp(x, 0, state.imageW), y: clamp(y, 0, state.imageH) };
+}
+function startDrawing(tool, p) {
+const type = TOOL_TYPES[tool];
+if (!type) return;
+let obj;
+if (type === "arrow" || type === "line") {
+obj = createObject(type, { x1: p.x, y1: p.y, x2: p.x, y2: p.y, colour: state.colour, thickness: state.thickness });
+} else if (type === "pen" || type === "highlighter") {
+obj = createObject(type, { points: [{ x: p.x, y: p.y }], colour: state.colour, thickness: state.thickness, opacity: type === "highlighter" ? state.hlOpacity / 100 : 1 });
+} else if (type === "redaction") {
+obj = createObject(type, { x: p.x, y: p.y, w: 0, h: 0, blockSize: state.blockSize });
+} else if (type === "rect") {
+obj = createObject(type, { x: p.x, y: p.y, w: 0, h: 0, colour: state.colour, thickness: state.thickness, radius: state.radius, fill: state.fill });
+} else {
+obj = createObject(type, { x: p.x, y: p.y, w: 0, h: 0, colour: state.colour, thickness: state.thickness, fill: state.fill });
+}
+pushUndo();
+state.objects.push(obj);
+syncZOrder(state.objects);
+state.selectedId = obj.id;
+state.drag = { mode: "draw", tool: tool, id: obj.id, startX: p.x, startY: p.y, moved: false };
+requestRender();
+}
+function addBadgeAt(p) {
+pushUndo();
+const obj = createObject("badge", { x: p.x, y: p.y, r: BADGE_RADIUS_DEFAULT, number: state.nextBadge, colour: state.colour });
+state.objects.push(obj);
+syncZOrder(state.objects);
+state.selectedId = obj.id;
+state.nextBadge = nextBadgeNumber(state.objects);
+requestRender();
+}
+function startTextAt(p) {
+pushUndo();
+const obj = createObject("text", { x: p.x, y: p.y, w: MIN_OBJECT_SIZE, h: MIN_OBJECT_SIZE, text: "", fontSize: state.fontSize, fontFamily: state.fontFamily, colour: state.colour });
+state.objects.push(obj);
+syncZOrder(state.objects);
+state.selectedId = obj.id;
+openTextEditor(obj, true);
+}
+function openTextEditor(obj, isNew) {
+const ed = $("text-editor");
+state.editing = { id: obj.id, isNew: isNew, original: obj.text };
+ed.value = obj.text;
+ed.hidden = false;
+positionTextEditor();
+ed.focus();
+ed.select();
+requestRender();
+}
+function positionTextEditor() {
+if (!state.editing) return;
+const obj = findObject(state.editing.id);
+if (!obj) return;
+const ed = $("text-editor");
+const s = state.displayScale;
+ed.style.left = Math.round(obj.x * s) + "px";
+ed.style.top = Math.round(obj.y * s) + "px";
+ed.style.fontSize = Math.max(12, Math.round(obj.fontSize * s)) + "px";
+ed.style.width = Math.round(Math.min(320, Math.max(140, obj.w * s + 40))) + "px";
+}
+function measureTextObject(obj) {
+const ctx = $("editor-canvas").getContext("2d");
+const lines = String(obj.text || "").split("\n");
+ctx.save();
+ctx.font = fontCss(obj.fontSize, obj.fontFamily, obj.bold, obj.italic);
+let maxW = 0;
+for (let i = 0; i < lines.length; i++) maxW = Math.max(maxW, ctx.measureText(lines[i]).width);
+ctx.restore();
+obj.w = Math.max(MIN_OBJECT_SIZE, Math.ceil(maxW) + TEXT_PAD * 2);
+obj.h = Math.max(MIN_OBJECT_SIZE, Math.ceil(lines.length * obj.fontSize * LINE_HEIGHT_RATIO) + TEXT_PAD * 2);
+}
+function commitTextEditor() {
+if (!state.editing) return;
+const edit = state.editing;
+const ed = $("text-editor");
+const text = ed.value.trimEnd();
+state.editing = null;
+ed.hidden = true;
+const obj = findObject(edit.id);
+if (edit.isNew) {
+if (!obj || !text.trim()) {
+state.objects = state.objects.filter(function (o) { return o.id !== edit.id; });
+if (state.selectedId === edit.id) state.selectedId = null;
+if (state.undoStack.length) state.undoStack.pop();
+requestRender();
+return;
+}
+obj.text = text;
+measureTextObject(obj);
+requestRender();
+return;
+}
+if (!obj) return;
+if (text === edit.original) {
+if (state.undoStack.length) state.undoStack.pop();
+} else {
+obj.text = text;
+measureTextObject(obj);
+}
+requestRender();
+}
+function cancelTextEditor() {
+if (!state.editing) return;
+const edit = state.editing;
+state.editing = null;
+$("text-editor").hidden = true;
+const obj = findObject(edit.id);
+if (obj) {
+if (edit.isNew) {
+state.objects = state.objects.filter(function (o) { return o.id !== edit.id; });
+if (state.selectedId === edit.id) state.selectedId = null;
+} else {
+obj.text = edit.original;
+}
+}
+if (state.undoStack.length) state.undoStack.pop();
+requestRender();
+}
+function pushUndo() {
+state.undoStack.push(cloneObjects(state.objects));
+while (state.undoStack.length > UNDO_LIMIT) state.undoStack.shift();
+state.redoStack = [];
+}
+function undo() {
+if (state.editing) cancelTextEditor();
+if (state.undoStack.length === 0) return;
+state.redoStack.push(cloneObjects(state.objects));
+while (state.redoStack.length > UNDO_LIMIT) state.redoStack.shift();
+state.objects = state.undoStack.pop();
+state.selectedId = null;
+state.nextBadge = nextBadgeNumber(state.objects);
+requestRender();
+}
+function redo() {
+if (state.editing) cancelTextEditor();
+if (state.redoStack.length === 0) return;
+state.undoStack.push(cloneObjects(state.objects));
+while (state.undoStack.length > UNDO_LIMIT) state.undoStack.shift();
+state.objects = state.redoStack.pop();
+state.selectedId = null;
+state.nextBadge = nextBadgeNumber(state.objects);
+requestRender();
+}
+function deleteSelected() {
+if (state.editing) commitTextEditor();
+const obj = getSelected();
+if (!obj) { setStatus(MSG.noSelection, ""); return; }
+pushUndo();
+state.objects = state.objects.filter(function (o) { return o.id !== obj.id; });
+state.selectedId = null;
+syncZOrder(state.objects);
+setStatus(MSG.deleted, "ok");
+requestRender();
+}
+function orderSelected(isForward) {
+const obj = getSelected();
+if (!obj) { setStatus(MSG.noSelection, ""); return; }
+const idx = state.objects.indexOf(obj);
+const can = isForward ? idx >= 0 && idx < state.objects.length - 1 : idx > 0;
+if (!can) return;
+pushUndo();
+if (isForward) bringForward(state.objects, obj);
+else sendBackward(state.objects, obj);
+setStatus(MSG.orderChanged, "ok");
+requestRender();
+}
+function onPointerDown(e) {
+if (e.pointerType === "mouse" && e.button !== 0) return;
+if (!state.image) { setStatus(MSG.noImage, ""); return; }
+if (state.editing) commitTextEditor();
+const canvas = $("editor-canvas");
+try { canvas.setPointerCapture(e.pointerId); } catch (err) {   }
+const p = screenToImage(e.clientX, e.clientY);
+const tool = state.tool;
+if (tool === "select") {
+const tol = HIT_TOLERANCE / state.displayScale;
+const handleTol = HANDLE_SIZE / state.displayScale;
+const hit = hitTest(state.objects, p.x, p.y, tol, state.selectedId, handleTol);
+if (hit && hit.kind === "handle") {
+state.selectedId = hit.object.id;
+state.drag = { mode: "resize", id: hit.object.id, index: hit.handleIndex, base: cloneObjects([hit.object])[0], moved: false };
+requestRender();
+return;
+}
+if (hit && hit.kind === "object") {
+state.selectedId = hit.object.id;
+state.drag = { mode: "move", id: hit.object.id, lastX: p.x, lastY: p.y, moved: false };
+requestRender();
+return;
+}
+state.selectedId = null;
+const vp = $("viewport");
+state.drag = { mode: "pan", startX: e.clientX, startY: e.clientY, scrollLeft: vp.scrollLeft, scrollTop: vp.scrollTop };
+requestRender();
+return;
+}
+if (tool === "badge") { addBadgeAt(p); return; }
+if (tool === "text") { startTextAt(p); return; }
+startDrawing(tool, p);
+}
+function onPointerMove(e) {
+const d = state.drag;
+if (!d || !state.image) return;
+if (d.mode === "pan") {
+const vp = $("viewport");
+vp.scrollLeft = d.scrollLeft - (e.clientX - d.startX);
+vp.scrollTop = d.scrollTop - (e.clientY - d.startY);
+return;
+}
+const p = screenToImage(e.clientX, e.clientY);
+if (d.mode === "draw") {
+const obj = findObject(d.id);
+if (!obj) return;
+if (obj.type === "arrow" || obj.type === "line") {
+obj.x2 = p.x; obj.y2 = p.y;
+} else if (obj.type === "pen" || obj.type === "highlighter") {
+const pts = obj.points;
+const last = pts[pts.length - 1];
+if (!last || Math.hypot(p.x - last.x, p.y - last.y) >= 1) pts.push({ x: p.x, y: p.y });
+} else {
+obj.x = Math.min(d.startX, p.x);
+obj.y = Math.min(d.startY, p.y);
+obj.w = Math.abs(p.x - d.startX);
+obj.h = Math.abs(p.y - d.startY);
+}
+d.moved = true;
+requestRender();
+return;
+}
+if (d.mode === "move") {
+const obj = findObject(d.id);
+if (!obj) return;
+const dx = p.x - d.lastX, dy = p.y - d.lastY;
+if (dx === 0 && dy === 0) return;
+if (!d.moved) { pushUndo(); d.moved = true; }
+moveObject(obj, dx, dy);
+d.lastX = p.x; d.lastY = p.y;
+requestRender();
+return;
+}
+if (d.mode === "resize") {
+const obj = findObject(d.id);
+if (!obj) return;
+if (!d.moved) { pushUndo(); d.moved = true; }
+resizeObject(obj, d.index, p.x, p.y, d.base);
+requestRender();
+}
+}
+function onPointerUp(e) {
+const d = state.drag;
+if (!d) return;
+state.drag = null;
+if (d.mode === "draw") {
+const obj = findObject(d.id);
+if (!obj) { requestRender(); return; }
+let tiny = false;
+if (obj.type === "arrow" || obj.type === "line") tiny = Math.hypot(obj.x2 - obj.x1, obj.y2 - obj.y1) < DRAG_MIN;
+else if (obj.type !== "pen" && obj.type !== "highlighter") tiny = obj.w < DRAG_MIN || obj.h < DRAG_MIN;
+if (tiny) {
+state.objects = state.objects.filter(function (o) { return o.id !== d.id; });
+if (state.selectedId === d.id) state.selectedId = null;
+if (state.undoStack.length) state.undoStack.pop();
+syncZOrder(state.objects);
+}
+}
+requestRender();
+}
+function onDoubleClick(e) {
+if (!state.image || state.tool !== "select") return;
+const p = screenToImage(e.clientX, e.clientY);
+const hit = hitTest(state.objects, p.x, p.y, HIT_TOLERANCE / state.displayScale, null, 0);
+if (!hit || hit.kind !== "object" || hit.object.type !== "text") return;
+if (state.editing) commitTextEditor();
+pushUndo();
+state.selectedId = hit.object.id;
+openTextEditor(hit.object, false);
+}
+async function exportImage() {
+if (!state.image) { setStatus(MSG.emptyExport, "err"); return; }
+const fmt = state.format === "jpg" || state.format === "webp" ? state.format : "png";
+const name = formatExportName(new Date(), fmt);
+try {
+const canvas = document.createElement("canvas");
+canvas.width = state.imageW;
+canvas.height = state.imageH;
+const ctx = canvas.getContext("2d");
+if (fmt === "jpg") { ctx.fillStyle = INK_LIGHT; ctx.fillRect(0, 0, canvas.width, canvas.height); }
+renderComposite(ctx, state.objects, state.image, 1);
+const blob = await encodeCanvas(canvas, MIME_TYPES[fmt], state.quality);
+downloadBlob(blob, name);
+setStatus(formatMessage(MSG.exportDone, { name: name }), "ok");
+} catch (err) {
+setStatus(MSG.exportFailed, "err");
+}
+}
+async function copyImage() {
+if (!state.image) { setStatus(MSG.emptyExport, "err"); return; }
+if (!navigator.clipboard || typeof ClipboardItem === "undefined") { setStatus(MSG.copyFailed, "err"); return; }
+try {
+const canvas = document.createElement("canvas");
+canvas.width = state.imageW;
+canvas.height = state.imageH;
+renderComposite(canvas.getContext("2d"), state.objects, state.image, 1);
+const blob = await encodeCanvas(canvas, MIME_TYPES.png, state.quality);
+await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+setStatus(MSG.copied, "ok");
+} catch (err) {
+setStatus(MSG.copyFailed, "err");
+}
+}
+function downloadBlob(blob, name) {
+const url = URL.createObjectURL(blob);
+const a = document.createElement("a");
+a.href = url;
+a.download = name;
+a.hidden = true;
+document.body.appendChild(a);
+a.click();
+a.remove();
+setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+}
+function onKeyDown(e) {
+const t = e.target || document.activeElement;
+const tag = t && t.tagName ? t.tagName : "";
+if (/^(INPUT|TEXTAREA|SELECT)$/.test(tag) || (t && t.isContentEditable)) return;
+const key = String(e.key || "").toLowerCase();
+const mod = e.ctrlKey || e.metaKey;
+if (mod && key === "z") {
+e.preventDefault();
+if (e.shiftKey) redo(); else undo();
+return;
+}
+if (mod && key === "y") { e.preventDefault(); redo(); return; }
+if (e.key === "Delete" || e.key === "Backspace") {
+if (state.selectedId) { e.preventDefault(); deleteSelected(); }
+return;
+}
+if (e.key === "[") { orderSelected(false); return; }
+if (e.key === "]") { orderSelected(true); return; }
+if (e.key === "Escape") {
+state.drag = null;
+state.selectedId = null;
+requestRender();
+}
+}
+function onPaste(e) {
+const t = e.target || document.activeElement;
+const tag = t && t.tagName ? t.tagName : "";
+if (/^(INPUT|TEXTAREA|SELECT)$/.test(tag) || (t && t.isContentEditable)) return;
+const items = e.clipboardData && e.clipboardData.items ? e.clipboardData.items : [];
+for (let i = 0; i < items.length; i++) {
+if (items[i].type && items[i].type.indexOf("image/") === 0) {
+const file = items[i].getAsFile();
+if (file) { e.preventDefault(); handleFile(file); return; }
+}
+}
+setStatus(MSG.pasteHint, "");
+}
+function onBeforeUnload(e) {
+if (!state.image || state.objects.length === 0) return undefined;
+e.preventDefault();
+e.returnValue = "";
+return "";
+}
+function wireEvents() {
+const canvas = $("editor-canvas");
+canvas.addEventListener("pointerdown", onPointerDown);
+canvas.addEventListener("pointermove", onPointerMove);
+canvas.addEventListener("pointerup", onPointerUp);
+canvas.addEventListener("pointercancel", onPointerUp);
+canvas.addEventListener("dblclick", onDoubleClick);
+document.querySelectorAll("#toolbar button[data-tool]").forEach(function (btn) {
+btn.addEventListener("click", function () { selectTool(btn.dataset.tool); });
+});
+$("file-input").addEventListener("change", function () {
+const input = $("file-input");
+if (input.files && input.files.length > 0) handleFile(input.files[0]);
+input.value = "";
+});
+const vp = $("viewport");
+vp.addEventListener("dragover", function (e) { e.preventDefault(); });
+vp.addEventListener("drop", function (e) {
+e.preventDefault();
+const files = e.dataTransfer && e.dataTransfer.files ? e.dataTransfer.files : [];
+if (files.length > 0) handleFile(files[0]);
+});
+$("undo-btn").addEventListener("click", function () { undo(); });
+$("redo-btn").addEventListener("click", function () { redo(); });
+$("delete-btn").addEventListener("click", function () { deleteSelected(); });
+$("zoom-btn").addEventListener("click", function () {
+if (!state.image) return;
+state.zoom = clampZoom(state.zoom * ZOOM_STEP);
+requestRender();
+});
+$("fit-btn").addEventListener("click", function () { state.zoom = 1; requestRender(); });
+$("number-reset-btn").addEventListener("click", function () {
+state.nextBadge = nextBadgeNumber(state.objects, true);
+setStatus(MSG.numberingReset, "ok");
+});
+$("export-btn").addEventListener("click", function () { exportImage(); });
+$("copy-btn").addEventListener("click", function () { copyImage(); });
+$("thickness").addEventListener("input", function () {
+state.thickness = clamp(Number($("thickness").value), THICKNESS_MIN, THICKNESS_MAX);
+$("thickness-out").textContent = state.thickness + " px";
+});
+$("hl-opacity").addEventListener("input", function () {
+state.hlOpacity = clamp(Number($("hl-opacity").value), HL_OPACITY_MIN, HL_OPACITY_MAX);
+$("hl-opacity-out").textContent = state.hlOpacity + "%";
+});
+$("block-size").addEventListener("input", function () {
+state.blockSize = clamp(Number($("block-size").value), BLOCK_MIN, BLOCK_MAX);
+$("block-size-out").textContent = state.blockSize + " px";
+});
+$("radius").addEventListener("input", function () {
+state.radius = clamp(Number($("radius").value), RADIUS_MIN, RADIUS_MAX);
+$("radius-out").textContent = state.radius + " px";
+});
+$("font-family").addEventListener("change", function () {
+const v = $("font-family").value;
+state.fontFamily = FONT_STACKS[v] ? v : "sans";
+});
+$("font-size").addEventListener("input", function () {
+state.fontSize = clamp(Number($("font-size").value), FONT_MIN, FONT_MAX);
+$("font-size-out").textContent = state.fontSize + " px";
+});
+$("fill").addEventListener("change", function () { state.fill = $("fill").checked; });
+$("export-format").addEventListener("change", function () {
+const v = $("export-format").value;
+state.format = v === "jpg" || v === "webp" ? v : "png";
+});
+$("quality").addEventListener("input", function () {
+state.quality = clamp(Number($("quality").value), QUALITY_MIN, QUALITY_MAX);
+$("quality-out").textContent = String(state.quality);
+});
+const ed = $("text-editor");
+ed.addEventListener("keydown", function (e) {
+if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); commitTextEditor(); }
+else if (e.key === "Escape") { e.preventDefault(); cancelTextEditor(); }
+});
+ed.addEventListener("blur", function () { if (state.editing) commitTextEditor(); });
+document.addEventListener("keydown", onKeyDown);
+document.addEventListener("paste", onPaste);
+window.addEventListener("beforeunload", onBeforeUnload);
+window.addEventListener("resize", requestRender);
+}
+function applyTheme(theme) {
+document.documentElement.dataset.theme = theme;
+document.getElementById("themeBtn").setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
+document.getElementById("themeLabel").textContent = theme === "dark" ? "Light" : "Dark";
+}
+(function initTheme() {
+var choice = null;
+var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+applyTheme(mq && mq.matches ? "dark" : "light");
+if (mq) {
+var followSystem = function (ev) { if (!choice) applyTheme(ev.matches ? "dark" : "light"); };
+if (mq.addEventListener) mq.addEventListener("change", followSystem);
+else if (mq.addListener) mq.addListener(followSystem);
+}
+document.getElementById("themeBtn").addEventListener("click", function () {
+var current = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+choice = current === "dark" ? "light" : "dark";
+applyTheme(choice);
+});
+})();
+(function hideWebOnlyOnFile() {
+if (location.protocol !== "file:") return;
+document.querySelectorAll("[data-web-only]").forEach(function (el) { el.hidden = true; });
+document.querySelectorAll(".brand, a[data-category]").forEach(function (a) { a.removeAttribute("href"); });
+})();
+function initApp() {
+buildPalette();
+$("thickness-out").textContent = state.thickness + " px";
+$("hl-opacity-out").textContent = state.hlOpacity + "%";
+$("block-size-out").textContent = state.blockSize + " px";
+$("radius-out").textContent = state.radius + " px";
+$("font-size-out").textContent = state.fontSize + " px";
+$("quality-out").textContent = String(state.quality);
+wireEvents();
+refreshStyleGroups();
+selectTool("arrow");
+refreshButtons();
+render();
+}
+initApp();
+</script></body></html>

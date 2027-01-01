@@ -8,13 +8,14 @@ License:          GNU AGPL-3.0 (Public Utility - Zero Ads, Zero Tracking)
 Formula/Source:   STFT spectral subtraction (FFT 1024, Hann window, hop 256); RBJ biquad notch and high-pass; LAME MP3 encoder via @breezystack/lamejs 1.2.7 (LGPL-3.0)
 CSP profile:      P0 (connect-src 'none')
 Model(s):         none
-Audit Receipt:
-  Builder+Annotator: Freebuff Desktop (Step 1 BUILDER / SELF_SMOKE)  2026-12-31  reports/review/audio-noise-remover-build.md
-  Lead:      not run yet  n/a  n/a  findings 0 / fixed 0 / accepted 0
-  Security:  not run yet  n/a  n/a  rounds 0
-  QA:        not run yet  n/a  n/a  Big5 not run  Fallback n/a
-  Fix rounds: 0    Final sign-off: not run yet
-SHA-256 (dist):   ccd7cd11945697148c9e12fbe7ea24e7dccb5cec87bb74b46756a61af7cad28c
+Audit Receipt:    from reports/audio-noise-remover.json (full review). Later re-sign-offs are listed there.
+  Builder+Annotator: Freebuff  2026-12-31  DRAFT  reports/review/audio-noise-remover-build.md
+  Lead:              Claude Sonnet  2026-12-31  CLEAN  reports/review/audio-noise-remover-lead.md
+  Security:          Codex  2026-12-31  FAIL 3  reports/review/audio-noise-remover-security.md
+  QA:                Antigravity (Gemini)  2026-12-31  CLEAN  reports/review/audio-noise-remover-qa.md
+  Final sign-off:    Claude Opus  2026-12-31  PASS  audit/audio-noise-remover/AUDIT.md
+  Findings: 6 / fixed 3 / accepted 3    Fix rounds: 2    Big 5: PASS    Fallback: n/a
+SHA-256 (dist):   ef13f366542234b56c578eae58c904a29cebcd80d5568e595a03a48ae6fe7d5d
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Audio Noise Remover — Clean Voice and Background Noise Offline</title><meta name="description" content="Reduce fan, hum and hiss noise in audio in your browser. Spectral subtraction with noise-floor meter, WAV and MP3 export. Nothing is uploaded or stored."><style>

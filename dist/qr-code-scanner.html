@@ -8,13 +8,14 @@ License:          GNU AGPL-3.0 (Public Utility - Zero Ads, Zero Tracking)
 Formula/Source:   jsQR 1.4.0 (Apache-2.0, vendored inline, unmodified); rules per _team/specs/build/qr-code-scanner.md
 CSP profile:      P0 (connect-src 'none')
 Model(s):         none
-Audit Receipt:
-  Builder+Annotator: Freebuff Desktop  2026-12-31  reports/review/qr-code-scanner-build.md
-  Lead:      not yet reviewed
-  Security:  not yet reviewed
-  QA:        not yet reviewed
-  Fix rounds: 0    Final sign-off: not yet
-SHA-256 (dist):   f7dd1a383ec7b9be595c28b1ed2690948b582ac932f1ac15e3343c5335feeafa
+Audit Receipt:    from reports/qr-code-scanner.json (full review). Later re-sign-offs are listed there.
+  Builder+Annotator: Freebuff  2026-12-31  DRAFT  reports/review/qr-code-scanner-build.md
+  Lead:              Claude Sonnet  2026-12-31  OK (FIXED 4)  reports/review/qr-code-scanner-lead.md
+  Security:          Codex  2026-12-31  FAIL 2  reports/review/qr-code-scanner-security.md
+  QA:                Antigravity (Gemini)  2026-12-31  CLEAN  reports/review/qr-code-scanner-qa.md
+  Final sign-off:    Claude Opus  2026-12-31  PASS  audit/qr-code-scanner/AUDIT.md
+  Findings: 4 / fixed 2 / accepted 2    Fix rounds: 2    Big 5: PASS    Fallback: n/a
+SHA-256 (dist):   5c1596664c67e0a868e47c0a4980d579569c70733d862471b4f6a22189568e21
 ================================================================================
 -->
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>QR Code Scanner — Scan From Image or Camera Free</title><meta name="description" content="Scan a QR code from a photo, screenshot or your camera. See the link, Wi-Fi or contact details and copy them. Runs privately in your browser."><style>
