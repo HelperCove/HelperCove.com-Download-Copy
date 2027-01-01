@@ -1,0 +1,1114 @@
+<!--
+================================================================================
+ZONE 1: METADATA & AUDIT RECEIPT (HelperCove v2)
+Tool Name:        Net Worth Tracker
+Tool Slug:        net-worth-tracker
+Version:          2.0.0
+License:          GNU AGPL-3.0 (Public Utility - Zero Ads, Zero Tracking)
+Formula/Source:   Own integer-cent arithmetic; manual monthly snapshots (spec build/draft spec doc-16 V2 #36)
+CSP profile:      P0 (connect-src 'none')
+Model(s):         none
+Audit Receipt:    from reports/net-worth-tracker.json (full review). Later re-sign-offs are listed there.
+  Builder+Annotator: Freebuff  2027-01-01  DRAFT  reports/review/net-worth-tracker-build.md
+  Lead:              Claude Sonnet  2027-01-01  FIXED 5  reports/review/net-worth-tracker-lead.md
+  Security:          Codex  2027-01-01  FAIL 3  reports/review/net-worth-tracker-security.md
+  QA:                Antigravity (Gemini)  2027-01-01  CLEAN  reports/review/net-worth-tracker-qa.md
+  Final sign-off:    not recorded  not recorded  not recorded  not recorded
+  Findings: 10 / fixed 6 / accepted 4    Fix rounds: 2    Big 5: PASS    Fallback: n/a
+SHA-256 (dist):   7c8844989f4796da6c3c54d458574637b868d78f0b87b2887d49387befa59118
+================================================================================
+-->
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none';"><title>Net Worth Tracker — Assets, Liabilities and Monthly History</title><meta name="description" content="Track your net worth month by month: add assets and liabilities by category, see totals, change vs last month and a history chart. Runs in your browser; no account, nothing uploaded."><style>
+/* ===== ZONE 2 START: CSS (system fonts, high contrast) ===== */
+:root{color-scheme:light;--bg:#ffffff;--ink:#111111;--muted:#404040;--line:#111111;--link:#0849b8;--accent:#111111;--on-accent:#ffffff;--focus:#0849b8;--logo-wave:#ffffff;--ok:#0d6330;--err:#a8201a;--warn:#9c3d00;--c-pdf:#a8201a;--on-pdf:#ffffff;--c-img:#0849b8;--on-img:#ffffff;--c-av:#0d6330;--on-av:#ffffff;--c-text:#1f1f1f;--on-text:#ffffff;--c-money:#ffc21a;--on-money:#000000;--c-work:#9c3d00;--on-work:#ffffff;--c-home:#005d66;--on-home:#ffffff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121212;--ink:#ffffff;--muted:#cccccc;--line:#ffffff;--link:#93bbff;--accent:#ffffff;--on-accent:#000000;--focus:#ffc21a;--logo-wave:#000000;--ok:#74dd93;--err:#ff9a92;--warn:#ffc21a;--c-pdf:#ff9a92;--on-pdf:#000000;--c-img:#93bbff;--on-img:#000000;--c-av:#74dd93;--on-av:#000000;--c-text:#e8e8e8;--on-text:#000000;--c-money:#ffc21a;--on-money:#000000;--c-work:#ffa566;--on-work:#000000;--c-home:#63d6e0;--on-home:#000000}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121212;--ink:#ffffff;--muted:#cccccc;--line:#ffffff;--link:#93bbff;--accent:#ffffff;--on-accent:#000000;--focus:#ffc21a;--logo-wave:#000000;--ok:#74dd93;--err:#ff9a92;--warn:#ffc21a;--c-pdf:#ff9a92;--on-pdf:#000000;--c-img:#93bbff;--on-img:#000000;--c-av:#74dd93;--on-av:#000000;--c-text:#e8e8e8;--on-text:#000000;--c-money:#ffc21a;--on-money:#000000;--c-work:#ffa566;--on-work:#000000;--c-home:#63d6e0;--on-home:#000000}
+:root{--body:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--display:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--r:14px;--bw:2px;--max:1120px}
+.hue-pdf{--hue:var(--c-pdf);--on-hue:var(--on-pdf)}
+.hue-img{--hue:var(--c-img);--on-hue:var(--on-img)}
+.hue-av{--hue:var(--c-av);--on-hue:var(--on-av)}
+.hue-text{--hue:var(--c-text);--on-hue:var(--on-text)}
+.hue-money{--hue:var(--c-money);--on-hue:var(--on-money)}
+.hue-work{--hue:var(--c-work);--on-hue:var(--on-work)}
+.hue-home{--hue:var(--c-home);--on-hue:var(--on-home)}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 var(--body);overflow-wrap:break-word}
+a{color:var(--link);text-underline-offset:.18em}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0 0 .5em;text-wrap:balance}
+h1{font-weight:900;letter-spacing:-.02em}
+h2{font-weight:800}
+button,input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:var(--bw) solid var(--line);border-radius:var(--r);min-height:44px}
+input,select,textarea{padding:.45rem .7rem;width:100%}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+input[type=range]{padding:0;border:0;accent-color:var(--accent)}
+input[type=checkbox],input[type=radio]{width:auto;min-height:0}
+button,.pill{cursor:pointer;padding:.5rem 1rem;font-weight:700;border-radius:28px}
+button:disabled{cursor:not-allowed;border-style:dashed;background:var(--bg);color:var(--muted);border-color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;border:var(--bw) solid var(--line);color:var(--ink);text-decoration:none}
+.btn-main{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.hue-money .btn-main{background:var(--hue);color:var(--on-hue);border-color:var(--line)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.actions .btn-main{background:var(--hue);color:var(--on-hue);border-color:var(--hue);min-height:56px;font-size:1.1rem;flex:1 1 220px}
+.hue-money .actions .btn-main{border-color:var(--line)}
+.actions .btn-main:disabled{background:var(--bg);color:var(--muted);border-color:var(--muted)}
+button:hover,.pill:hover,summary:hover{text-decoration:underline;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.skip{position:absolute;left:8px;top:-90px;background:var(--bg);color:var(--ink);border:3px solid var(--ink);padding:.6rem 1rem;z-index:9;font-weight:700}
+.skip:focus{top:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding-inline:16px}
+.head{border-bottom:2px solid var(--line)}
+.head .wrap{display:flex;align-items:center;gap:.5rem .9rem;flex-wrap:wrap;padding-block:12px}
+.brand{display:flex;align-items:center;min-height:44px;gap:.55rem;font:800 1.3rem/1 var(--display);color:inherit;text-decoration:none;margin-right:auto}
+.head nav a{color:inherit;font-weight:600;display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:420px){.head .wrap{gap:8px}.brand{font-size:1.1rem;gap:.35rem}.brand svg{width:26px;height:26px}.head button{padding-inline:.6rem}.head nav a{font-size:.92rem}}
+.band{background:var(--hue);color:var(--on-hue);padding-block:24px;margin-bottom:24px}
+.band h1{margin:0 0 .2em;font-size:clamp(2rem,7vw,3rem)}
+.band p{margin:0;font-size:1.1rem}
+.band a{color:inherit;font-weight:700;display:inline-block;min-height:28px;line-height:28px}
+.band :focus-visible{outline-color:var(--on-hue)}
+.controls{border:3px solid var(--line);border-radius:var(--r);padding:16px}
+.stage{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+.fields{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.fields>*{min-width:0}
+.fields .full{grid-column:1/-1}
+label,.lab{display:block;font-weight:700;margin-bottom:.25rem}
+.note{color:var(--muted);font-size:.92rem}
+.status{margin-top:.75rem;min-height:1.4em;white-space:pre-line}
+.status.ok{color:var(--ok)}
+.status.err{color:var(--err);font-weight:700}
+.warn{color:var(--warn);font-weight:700}
+.keep{border:3px solid var(--line);border-radius:var(--r);padding:16px;margin-top:28px;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+.keep p{margin:0}
+.keep h2{margin:0;font-size:1.2rem}
+.get{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.inspect{font-size:.85rem}
+.prose{max-width:68ch;margin-top:32px}
+.prose table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;vertical-align:top;padding:.5rem .6rem .5rem 0;border-bottom:1px solid var(--line)}
+details{border:var(--bw) solid var(--line);border-radius:var(--r);margin-bottom:10px}
+summary{cursor:pointer;padding:.75rem .9rem;font-weight:700;min-height:44px}
+details>p{margin:0;padding:0 .9rem .9rem;max-width:68ch}
+.foot{margin-top:40px;padding-block:24px 32px;border-top:var(--bw) solid var(--line)}
+.sites{display:flex;flex-wrap:wrap;gap:.2rem .9rem;margin:0 0 14px;padding:0;list-style:none}
+.sites a{display:inline-block;padding:.35rem 0}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+/* Page-specific CSS (shared variables only) */
+.signoff{font-weight:600;margin:0 0 12px;max-width:72ch}
+.band .trust{font-size:1rem;font-weight:600;margin:0 0 .5rem}
+.trust-line,.type-trust,.boundary,.fun-fact,.support-note,.signoff{font-size:.95rem;margin:0 0 12px}
+.save-row{margin:0 0 14px}
+.fun-fact{margin-top:18px}
+.support-note{border-top:2px solid var(--line);padding-top:14px;margin-top:24px;max-width:68ch}
+.mt{margin-top:10px}
+.mt-lg{margin-top:18px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px;padding:0}
+.tabs button{border-radius:28px;background:var(--bg);color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabpanel:focus{outline:none}
+.cards{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:18px}
+@media(min-width:760px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.card{border:2px solid var(--line);border-radius:var(--r);padding:12px;min-width:0}
+.card h2{font-size:.9rem;margin:0 0 .2em;color:var(--muted)}
+.card .big{font-size:clamp(1.1rem,4.5vw,1.5rem);font-weight:900;margin:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.grid2{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.panel{border:2px solid var(--line);border-radius:var(--r);padding:14px;min-width:0}
+.panel h2{margin:0 0 .6em;font-size:1.1rem}
+.panel h3{margin:0 0 .6em;font-size:1.05rem}
+.tblwrap{width:100%;overflow-x:auto}
+table.data{width:100%;border-collapse:collapse;font-size:.95rem}
+table.data th,table.data td{padding:.45rem .5rem;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+table.data td.num,table.data th.num{text-align:right;font-variant-numeric:tabular-nums}
+table.data td.wrapcl{white-space:normal;overflow-wrap:anywhere}
+.donut{width:150px;height:150px;border-radius:50%;margin:0 auto 10px;position:relative;border:2px solid var(--line);display:flex;align-items:center;justify-content:center}
+.donut .hole{width:88px;height:88px;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:700;text-align:center;padding:6px;overflow-wrap:anywhere}
+.legend{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.legend li{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.swatch{width:14px;height:14px;border-radius:3px;flex:0 0 auto;border:1px solid var(--line)}
+.legend .lname{flex:1 1 90px;min-width:0}
+.legend .lval,.legend .lpct{font-variant-numeric:tabular-nums}
+.chartbox{border:2px solid var(--line);border-radius:var(--r);padding:10px;margin-top:10px}
+.chartbox svg{width:100%;height:auto;display:block}
+.fieldrow{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.fieldrow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fieldrow .full{grid-column:1/-1}
+.fieldrow>*{min-width:0}
+.item-actions button{padding:.35rem .8rem;min-height:36px}
+ul.items{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+ul.items li{border:2px solid var(--line);border-radius:var(--r);padding:8px 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.badge{display:inline-block;border:2px solid var(--line);border-radius:20px;padding:.05rem .5rem;font-size:.8rem;font-weight:700}
+ul.items .iname{font-weight:700;flex:1 1 110px;min-width:0;overflow-wrap:anywhere}
+ul.items .ival{font-variant-numeric:tabular-nums}
+.totals{font-weight:700;margin:12px 0 0}
+.inline-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.inline-actions button{padding-inline:.9rem}
+input[type=file]{max-width:100%;padding:.35rem}
+#paste-input{min-height:110px}
+.print-only{display:none}
+@media print{
+.screen-only{display:none!important}
+.print-only{display:block}
+body{background:#fff;color:#000}
+.print-only h1{font-size:20pt;margin:0 0 8pt}
+.print-only h2{font-size:14pt;margin:14pt 0 4pt}
+.print-only table{width:100%;border-collapse:collapse;font-size:11pt}
+.print-only th,.print-only td{border-bottom:1px solid #000;padding:4pt 6pt;text-align:left}
+.print-only .num{text-align:right}
+.print-only .disc{margin-top:14pt;font-size:10pt}
+}
+/* ===== ZONE 2 END ===== */
+</style></head><body class="tool hue-money"><a class="skip" href="#main">Skip to content</a><div class="screen-only"><header class="head"><div class="wrap"><a class="brand" href="index.html" data-home><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" rx="7" fill="currentColor"/><path d="M7 21c3-8 7-8 9-2s6 6 9-3" fill="none" stroke="var(--logo-wave)" stroke-width="3" stroke-linecap="round"/></svg><span>HelperCove</span></a><nav aria-label="Site" data-web-only><a href="index.html">All tools</a></nav><button type="button" id="themeBtn" aria-label="Switch to dark theme"><span id="themeLabel">Dark</span></button></div></header><main id="main" tabindex="-1"><div class="band"><div class="wrap"><p><a href="index.html#money" data-category>Money &amp; insurance</a></p><h1>Net Worth Tracker</h1><p class="trust">Runs right in your browser—your files and browsing stay private, with zero tracking.</p><p>Record monthly snapshots of your assets and liabilities. See totals, change vs last month and a history chart.</p></div></div><div class="wrap"><p class="save-row" data-web-only><a class="pill" href="net-worth-tracker.html" download="helpercove-net-worth-tracker.html">Save offline copy</a></p><p class="note type-trust">Type freely—everything stays on your screen and is never tracked or saved.</p><section class="stage" aria-label="Tool workspace"><div class="controls"><p class="note" id="session-note">Records stay in memory for this session only. They clear when you refresh or close the page. Use Export JSON backup to keep your months.</p><div class="tabs" role="tablist" aria-label="Tracker sections"><button type="button" role="tab" id="tab-dashboard" aria-controls="panel-dashboard" aria-selected="true">Dashboard</button><button type="button" role="tab" id="tab-edit" aria-controls="panel-edit" aria-selected="false">Edit month</button><button type="button" role="tab" id="tab-history" aria-controls="panel-history" aria-selected="false">History</button><button type="button" role="tab" id="tab-backup" aria-controls="panel-backup" aria-selected="false">Backup</button></div><div id="panel-dashboard" class="tabpanel" role="tabpanel" aria-labelledby="tab-dashboard" tabindex="0"><div class="cards" id="dash-cards"><div class="card"><h2>Total assets</h2><p class="big" id="dash-assets">$0.00</p></div><div class="card"><h2>Total liabilities</h2><p class="big" id="dash-liab">$0.00</p></div><div class="card"><h2>Net worth</h2><p class="big" id="dash-net">$0.00</p></div><div class="card"><h2>Change vs previous month</h2><p class="big" id="dash-change">—</p><p class="note" id="dash-month">No saved month yet.</p></div></div><div class="grid2"><div class="panel"><h2>Asset breakdown</h2><div id="asset-donut" class="donut" aria-hidden="true"><div class="hole" id="donut-hole">No assets</div></div><ul id="asset-legend" class="legend" aria-label="Asset categories"></ul><div class="tblwrap mt"><table class="data" id="asset-table"><thead><tr><th scope="col">Category</th><th scope="col" class="num">Value</th><th scope="col" class="num">Share</th></tr></thead><tbody id="asset-tbody"></tbody></table></div></div><div class="panel"><h2>Liability breakdown</h2><div class="tblwrap"><table class="data" id="liab-table"><thead><tr><th scope="col">Category</th><th scope="col" class="num">Value</th><th scope="col" class="num">Share</th></tr></thead><tbody id="liab-tbody"></tbody></table></div><h3 class="mt-lg">Net worth history</h3><div class="chartbox" id="history-chart"></div></div></div><div class="inline-actions"><button type="button" id="print-btn">Print summary</button></div><p class="note boundary">Manual entries only, no live prices or bank links. This is an educational record, not financial advice.</p></div><div id="panel-edit" class="tabpanel" role="tabpanel" aria-labelledby="tab-edit" tabindex="0" hidden><div class="fieldrow"><div><label for="edit-month">Month</label><input type="month" id="edit-month" autocomplete="off"></div><div><label for="item-kind">Type</label><select id="item-kind"><option value="asset">Asset</option><option value="liability">Liability</option></select></div><div><label for="item-category">Category</label><select id="item-category"></select></div><div><label for="item-label">Label</label><input type="text" id="item-label" maxlength="60" autocomplete="off" placeholder="e.g. Checking account"></div><div><label for="item-value">Value</label><input type="text" id="item-value" inputmode="decimal" autocomplete="off" placeholder="e.g. 1,234.50"></div><div class="full"><button type="button" id="add-item-btn" class="btn-main">Add item</button></div></div><p class="note">Enter liabilities as positive amounts owed. Negative values are allowed only in the Other category.</p><div id="edit-msg" class="status" role="status" aria-live="polite"></div><h2 class="mt-lg">Draft items for <span id="draft-month-label">this month</span></h2><ul id="draft-list" class="items" aria-label="Draft items"></ul><p class="totals" id="draft-totals">Assets $0.00 · Liabilities $0.00 · Net worth $0.00 · 0 of 200 items</p><div class="inline-actions"><button type="button" id="save-month-btn" class="btn-main">Save month</button><button type="button" id="copy-last-btn">Copy last month</button><button type="button" id="clear-draft-btn">Clear draft</button><button type="button" id="delete-month-btn">Delete month</button></div></div><div id="panel-history" class="tabpanel" role="tabpanel" aria-labelledby="tab-history" tabindex="0" hidden><h2>Saved months</h2><div class="tblwrap"><table class="data" id="history-table"><thead><tr><th scope="col">Month</th><th scope="col" class="num">Assets</th><th scope="col" class="num">Liabilities</th><th scope="col" class="num">Net worth</th><th scope="col" class="num">Change</th><th scope="col">Actions</th></tr></thead><tbody id="history-tbody"></tbody></table></div><div id="history-msg" class="status" role="status" aria-live="polite"></div><div class="inline-actions"><button type="button" id="export-csv-btn">Export history CSV</button></div></div><div id="panel-backup" class="tabpanel" role="tabpanel" aria-labelledby="tab-backup" tabindex="0" hidden><p class="note">Backups keep your saved months between sessions. Nothing is uploaded; the file is made on your device.</p><div class="inline-actions"><button type="button" id="export-json-btn">Export JSON backup</button></div><h2 class="mt-lg">Import JSON backup</h2><label for="import-file">Choose a backup file</label><input type="file" id="import-file" accept=".json,application/json"><label for="paste-input" class="mt">Or paste backup text</label><textarea id="paste-input" rows="5" placeholder="Paste backup JSON here"></textarea><div class="inline-actions"><button type="button" id="import-paste-btn">Import pasted JSON</button></div><div id="backup-msg" class="status" role="status" aria-live="polite"></div></div></div></section><div class="prose"><h2>How net worth is calculated</h2><p>Net worth is total assets minus total liabilities. Enter every value by hand each month. Everything is stored in memory for this session only, so export a JSON backup before you close the page.</p><p class="boundary">This is an educational record, not financial advice. There are no bank links and no live market prices.</p><h2>Questions</h2><h3>Does my data get uploaded or stored?</h3><p>No. Nothing is uploaded and nothing is saved in the browser. Your months live in memory while the page is open, so export a JSON backup to keep them.</p><h3>Does it connect to my bank or fetch live prices?</h3><p>No. There are no bank links and no live prices. You type each amount yourself.</p><h3>How do I enter a liability that is negative?</h3><p>Enter liabilities as positive amounts; they are subtracted from assets. A negative amount is allowed only in the Other category, for example a credit balance.</p></div><div class="keep" data-web-only><div><h2>Keep a copy</h2><p>One file. Works without internet.</p><p class="note">Running v2.0.0 — check helpercove.com for updates.</p></div><div class="get"><a class="pill" href="net-worth-tracker.html" download="helpercove-net-worth-tracker.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>Download this tool</a><a class="inspect" href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/src/net-worth-tracker.html" rel="noopener noreferrer">Inspect Annotated Source</a></div></div><p class="note fun-fact">Fun fact: Once this page loads, you can even turn off your Wi-Fi—the tool will keep working right on your device.</p><p class="support-note" data-web-only>Glad we could help. HelperCove is free and ad-free—if it saved you some time today, you can <a href="sponsors.html">chip in to help keep the lights on</a>.</p></div></main><footer class="foot"><div class="wrap"><p class="signoff">HelperCove — Private, browser-based tools made to help. Your files and browsing always stay yours.</p><ul class="sites" aria-label="Site pages" data-web-only><li><a href="about.html">About</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="contact.html">Contact</a></li><li><a href="terms.html">Terms</a></li><li><a href="status.html">Status</a></li><li><a href="sponsors.html">Sponsors</a></li></ul><p><a href="https://github.com/HelperCove/HelperCove.com-Reference-Copy/blob/main/audit/net-worth-tracker/AUDIT.md" rel="noopener noreferrer">View Audit Ledger</a></p><details><summary>Verify privacy</summary><p>Press F12 &rarr; Network &rarr; run the tool &rarr; confirm 0 requests. The browser itself blocks any network call (connect-src 'none'). You can disconnect Wi-Fi and it still works.</p></details><details><summary>Support HelperCove (optional, no ads)</summary><p>Free public utility software. Support is optional: GitHub Sponsors or Ko-fi. No popups, no account walls.</p></details></div></footer></div><div id="print-root" class="print-only"></div><script>
+"use strict";
+const APP_ID = "helpercove-net-worth-tracker";
+const BACKUP_VERSION = 1;
+const MAX_ITEMS = 200;
+const MAX_ABS_CENTS = 1e15;
+const LABEL_MAX = 60;
+const ASSET_CATEGORIES = [
+{ id: "cash", label: "Cash & savings" },
+{ id: "investments", label: "Investments" },
+{ id: "retirement", label: "Retirement" },
+{ id: "property", label: "Property" },
+{ id: "vehicles", label: "Vehicles" },
+{ id: "other", label: "Other" }
+];
+const LIABILITY_CATEGORIES = [
+{ id: "mortgage", label: "Mortgage" },
+{ id: "loans", label: "Loans" },
+{ id: "credit_cards", label: "Credit cards" },
+{ id: "other", label: "Other" }
+];
+const OTHER_CATEGORY = "other";
+const CHART_COLORS = ["#1f6fe0", "#1f9d55", "#c2410c", "#c02626", "#0e7c86", "#7a5b00"];
+const MSG = {
+labelRequired: "Item label is required.",
+labelTooLong: "Item label is too long.",
+badKind: "Choose asset or liability.",
+badCategory: "Choose a category for this item.",
+badAmount: "Enter a valid amount.",
+tooLarge: "Amount is too large.",
+loadedPrefix: "Loaded ",
+negativeOtherOnly: "Negative values are only allowed in the Other category.",
+badMonth: "Choose a valid month.",
+emptySnapshot: "Add at least one asset or liability.",
+tooManyItems: "A month can hold at most 200 items.",
+itemPrefix: "Item ",
+badJson: "This file is not valid JSON.",
+notBackup: "This is not a Net Worth Tracker backup file.",
+missingSnapshots: "The backup file is missing monthly snapshots.",
+noValidSnapshots: "The backup file has no valid monthly snapshots.",
+monthSaved: "Month saved.",
+monthDeleted: "Month deleted.",
+monthNotSaved: "This month has no saved data.",
+itemAdded: "Item added to the draft.",
+draftCleared: "Draft cleared. Saved months are not changed.",
+noEarlierMonth: "No saved earlier month to copy.",
+copiedPrefix: "Copied items from ",
+noSnapshots: "No saved months yet.",
+nothingToExport: "No saved months to export.",
+csvExported: "History CSV exported.",
+jsonExported: "JSON backup exported.",
+importedPrefix: "Imported months: ",
+importReplaced: "Saved months were replaced.",
+noSavedDashboard: "No saved month yet.",
+firstSavedMonth: "First saved month",
+showingMonth: "Showing ",
+noAssets: "No assets",
+noItems: "No items yet. Add one above.",
+noHistory: "Save a month to see the history chart.",
+noCategoryRows: "No items to show.",
+chartLabel: "Net worth history chart, one bar per saved month.",
+kindAsset: "Asset",
+kindLiability: "Liability",
+remove: "Remove",
+open: "Open",
+del: "Delete",
+confirmDeletePrefix: "Delete the saved month ",
+confirmDeleteSuffix: "? This cannot be undone.",
+totalsLabel: "Assets ",
+totalsMid: " · Liabilities ",
+totalsMid2: " · Net worth ",
+totalsEnd: " · ",
+ofMax: " of 200 items",
+printTitle: "Net Worth Summary",
+printMonth: "Month: ",
+printAdvice: "Not financial advice. This summary is an educational record of hand-entered values. No live prices or account links were used.",
+printAssets: "Assets",
+printLiabilities: "Liabilities",
+printNet: "Net worth",
+printAccount: "Account",
+printValue: "Value",
+printCategory: "Category",
+printShare: "Share",
+printNoMonth: "No saved month to print."
+};
+function parseMoneyToCents(raw) {
+if (typeof raw !== "string") return null;
+let s = raw.trim();
+if (!s) return null;
+let negative = false;
+if (s.charAt(0) === "(" && s.charAt(s.length - 1) === ")") {
+negative = true;
+s = s.slice(1, -1).trim();
+}
+if (s.charAt(0) === "-") {
+negative = !negative;
+s = s.slice(1).trim();
+} else if (s.charAt(0) === "+") {
+s = s.slice(1).trim();
+}
+if (s.charAt(0) === "$") s = s.slice(1).trim();
+if (!s) return null;
+const parts = s.split(".");
+if (parts.length > 2) return null;
+const whole = parts[0];
+let frac = "";
+if (parts.length === 2) {
+frac = parts[1];
+if (!/^\d{1,2}$/.test(frac)) return null;
+if (frac.length === 1) frac += "0";
+}
+if (!/^(\d+|\d{1,3}(,\d{3})+)$/.test(whole)) return null;
+const digits = whole.replace(/,/g, "");
+const cents = Number(digits) * 100 + Number(frac);
+if (!Number.isFinite(cents)) return null;
+const signed = Math.round(negative ? -cents : cents);
+return signed === 0 ? 0 : signed;
+}
+function formatCents(cents, opts) {
+const signOpt = !!(opts && opts.sign === true);
+const rounded = toBigCents(cents);
+if (rounded === null) return "$0.00";
+const abs = rounded < 0n ? -rounded : rounded;
+const dollars = abs / 100n;
+const rest = abs % 100n;
+const body = "$" + String(dollars).replace(/\B(?=(\d{3})+(?!\d))/g, ",") + "." + String(rest).padStart(2, "0");
+if (rounded < 0n) return "-" + body;
+if (signOpt && rounded > 0n) return "+" + body;
+return body;
+}
+function toBigCents(cents) {
+if (typeof cents === "bigint") return cents;
+const n = Number(cents);
+if (!Number.isFinite(n)) return null;
+return BigInt(Math.round(n));
+}
+function centsToDecimalString(cents) {
+const big = toBigCents(cents);
+const rounded = big === null ? 0n : big;
+const abs = rounded < 0n ? -rounded : rounded;
+const body = String(abs / 100n) + "." + String(abs % 100n).padStart(2, "0");
+return rounded < 0n ? "-" + body : body;
+}
+function isValidMonth(month) {
+return typeof month === "string" && /^\d{4}-(0[1-9]|1[0-2])$/.test(month);
+}
+function addMonths(month, delta) {
+if (!isValidMonth(month) || !Number.isInteger(delta)) return null;
+const parts = month.split("-");
+let year = Number(parts[0]);
+let idx = Number(parts[1]) - 1 + delta;
+year += Math.floor(idx / 12);
+idx = ((idx % 12) + 12) % 12;
+return String(year).padStart(4, "0") + "-" + String(idx + 1).padStart(2, "0");
+}
+function currentMonth() {
+const now = new Date();
+return String(now.getFullYear()).padStart(4, "0") + "-" + String(now.getMonth() + 1).padStart(2, "0");
+}
+function nextMonth(months, todayMonth) {
+const today = isValidMonth(todayMonth) ? todayMonth : currentMonth();
+if (!Array.isArray(months) || months.length === 0) return today;
+let max = null;
+months.forEach(function (m) {
+if (isValidMonth(m) && (max === null || m > max)) max = m;
+});
+return max ? addMonths(max, 1) : today;
+}
+function categoryIdsForKind(kind) {
+if (kind === "asset") return ASSET_CATEGORIES.map(function (c) { return c.id; });
+if (kind === "liability") return LIABILITY_CATEGORIES.map(function (c) { return c.id; });
+return [];
+}
+function categoryLabel(kind, category) {
+const list = kind === "asset" ? ASSET_CATEGORIES : (kind === "liability" ? LIABILITY_CATEGORIES : []);
+for (let i = 0; i < list.length; i++) {
+if (list[i].id === category) return list[i].label;
+}
+return String(category || "");
+}
+function validateItem(item) {
+const errors = [];
+if (!item || typeof item !== "object") return [MSG.labelRequired];
+const label = typeof item.label === "string" ? item.label.trim() : "";
+if (!label) errors.push(MSG.labelRequired);
+else if (label.length > LABEL_MAX) errors.push(MSG.labelTooLong);
+if (item.kind !== "asset" && item.kind !== "liability") errors.push(MSG.badKind);
+if (categoryIdsForKind(item.kind).indexOf(item.category) === -1) errors.push(MSG.badCategory);
+let cents = null;
+if (typeof item.valueCents === "number") {
+cents = Number.isInteger(item.valueCents) ? item.valueCents : null;
+} else {
+const rawText = typeof item.valueText === "string" ? item.valueText : (typeof item.value === "string" ? item.value : "");
+cents = parseMoneyToCents(rawText);
+}
+if (cents === null) {
+errors.push(MSG.badAmount);
+} else if (Math.abs(cents) > MAX_ABS_CENTS) {
+errors.push(MSG.tooLarge);
+} else if (cents < 0 && item.category !== OTHER_CATEGORY) {
+errors.push(MSG.negativeOtherOnly);
+}
+return errors;
+}
+function validateSnapshot(month, items) {
+const errors = [];
+if (!isValidMonth(month)) errors.push(MSG.badMonth);
+if (!Array.isArray(items) || items.length === 0) {
+errors.push(MSG.emptySnapshot);
+return errors;
+}
+if (items.length > MAX_ITEMS) {
+errors.push(MSG.tooManyItems);
+return errors;
+}
+items.forEach(function (item, idx) {
+validateItem(item).forEach(function (m) {
+errors.push(MSG.itemPrefix + (idx + 1) + ": " + m);
+});
+});
+return errors;
+}
+function summarizeSnapshot(items) {
+const list = Array.isArray(items) ? items : [];
+let totalAssets = 0n;
+let totalLiabilities = 0n;
+const assetMap = new Map();
+const liabMap = new Map();
+list.forEach(function (it) {
+if (!it || typeof it !== "object" || !Number.isInteger(it.valueCents)) return;
+if (it.kind === "asset") {
+const v = BigInt(it.valueCents);
+totalAssets += v;
+assetMap.set(it.category, (assetMap.get(it.category) || 0n) + v);
+} else if (it.kind === "liability") {
+const v = BigInt(it.valueCents);
+totalLiabilities += v;
+liabMap.set(it.category, (liabMap.get(it.category) || 0n) + v);
+}
+});
+function buildBreakdown(map, total, cats) {
+const rows = [];
+cats.forEach(function (c) {
+if (!map.has(c.id)) return;
+const value = map.get(c.id);
+const percent = total > 0n ? Math.round(Number(value) / Number(total) * 1000) / 10 : 0;
+rows.push({ category: c.id, label: c.label, value: value, percent: percent });
+});
+return rows;
+}
+return {
+totalAssets: totalAssets,
+totalLiabilities: totalLiabilities,
+netWorth: totalAssets - totalLiabilities,
+assetBreakdown: buildBreakdown(assetMap, totalAssets, ASSET_CATEGORIES),
+liabilityBreakdown: buildBreakdown(liabMap, totalLiabilities, LIABILITY_CATEGORIES)
+};
+}
+function historyRows(snapshots) {
+const list = Array.isArray(snapshots) ? snapshots.filter(function (s) { return s && isValidMonth(s.month); }).slice() : [];
+list.sort(function (a, b) { return a.month < b.month ? -1 : (a.month > b.month ? 1 : 0); });
+let prev = null;
+return list.map(function (s) {
+const sum = summarizeSnapshot(s.items);
+const row = {
+month: s.month,
+totalAssets: sum.totalAssets,
+totalLiabilities: sum.totalLiabilities,
+netWorth: sum.netWorth,
+change: prev === null ? null : sum.netWorth - prev
+};
+prev = sum.netWorth;
+return row;
+});
+}
+function snapshotToCSV(snapshots) {
+const rows = historyRows(snapshots);
+const lines = ["month,total_assets,total_liabilities,net_worth,change"];
+rows.forEach(function (r) {
+lines.push([
+r.month,
+centsToDecimalString(r.totalAssets),
+centsToDecimalString(r.totalLiabilities),
+centsToDecimalString(r.netWorth),
+r.change === null ? "" : centsToDecimalString(r.change)
+].join(","));
+});
+return lines.join("\n") + "\n";
+}
+function serializeBackup(snapshots, exportedAt) {
+const list = Array.isArray(snapshots) ? snapshots : [];
+const out = {
+app: APP_ID,
+version: BACKUP_VERSION,
+exportedAt: exportedAt || new Date().toISOString(),
+snapshots: list.map(function (s) {
+return {
+month: s.month,
+items: (Array.isArray(s.items) ? s.items : []).map(function (it) {
+return { id: it.id, kind: it.kind, category: it.category, label: it.label, valueCents: it.valueCents };
+})
+};
+})
+};
+return JSON.stringify(out);
+}
+function sanitizeImportedItem(raw, index) {
+if (!raw || typeof raw !== "object") return null;
+if (raw.kind !== "asset" && raw.kind !== "liability") return null;
+if (categoryIdsForKind(raw.kind).indexOf(raw.category) === -1) return null;
+if (typeof raw.label !== "string") return null;
+const label = raw.label.trim();
+if (!label || label.length > LABEL_MAX) return null;
+if (typeof raw.valueCents !== "number" || !Number.isInteger(raw.valueCents)) return null;
+if (Math.abs(raw.valueCents) > MAX_ABS_CENTS) return null;
+if (raw.valueCents < 0 && raw.category !== OTHER_CATEGORY) return null;
+const id = typeof raw.id === "string" && raw.id.trim() ? raw.id.trim().slice(0, 80) : "imp-" + index;
+return { id: id, kind: raw.kind, category: raw.category, label: label, valueCents: raw.valueCents };
+}
+function parseBackup(text) {
+if (typeof text !== "string" || !text.trim()) return { ok: false, error: MSG.badJson };
+let data;
+try {
+data = JSON.parse(text);
+} catch (e) {
+return { ok: false, error: MSG.badJson };
+}
+if (!data || typeof data !== "object" || Array.isArray(data) || data.app !== APP_ID) {
+return { ok: false, error: MSG.notBackup };
+}
+if (!Array.isArray(data.snapshots)) return { ok: false, error: MSG.missingSnapshots };
+const seen = new Set();
+const snapshots = [];
+data.snapshots.forEach(function (s) {
+if (!s || typeof s !== "object" || !isValidMonth(s.month) || seen.has(s.month)) return;
+if (!Array.isArray(s.items)) return;
+const items = [];
+for (let i = 0; i < s.items.length && items.length < MAX_ITEMS; i++) {
+const it = sanitizeImportedItem(s.items[i], i);
+if (it) items.push(it);
+}
+if (items.length === 0) return;
+seen.add(s.month);
+snapshots.push({ month: s.month, items: items });
+});
+if (snapshots.length === 0) return { ok: false, error: MSG.noValidSnapshots };
+snapshots.sort(function (a, b) { return a.month < b.month ? -1 : (a.month > b.month ? 1 : 0); });
+return { ok: true, snapshots: snapshots };
+}
+const state = {
+snapshots: [],
+draft: { month: currentMonth(), items: [] },
+activeTab: "dashboard"
+};
+let idCounter = 0;
+function setMessage(el, messages, kind) {
+const text = Array.isArray(messages) ? messages.join("\n") : String(messages || "");
+el.textContent = text;
+el.className = "status" + (kind ? " " + kind : "");
+}
+function makeEl(tag, cls, text) {
+const el = document.createElement(tag);
+if (cls) el.className = cls;
+if (text !== undefined) el.textContent = text;
+return el;
+}
+function clearEl(el) {
+while (el.firstChild) el.removeChild(el.firstChild);
+}
+function cloneItems(items) {
+const list = Array.isArray(items) ? items : [];
+return list.map(function (it) {
+idCounter += 1;
+return {
+id: "it-" + Date.now().toString(36) + "-" + idCounter,
+kind: it.kind,
+category: it.category,
+label: it.label,
+valueCents: it.valueCents
+};
+});
+}
+function findSnapshot(month) {
+if (!isValidMonth(month)) return null;
+for (let i = 0; i < state.snapshots.length; i++) {
+if (state.snapshots[i].month === month) return state.snapshots[i];
+}
+return null;
+}
+function latestSnapshot() {
+let best = null;
+state.snapshots.forEach(function (s) {
+if (!isValidMonth(s.month)) return;
+if (best === null || s.month > best.month) best = s;
+});
+return best;
+}
+function putSnapshot(month, items) {
+const kept = state.snapshots.filter(function (s) { return s.month !== month; });
+kept.push({ month: month, items: cloneItems(items) });
+kept.sort(function (a, b) { return a.month < b.month ? -1 : (a.month > b.month ? 1 : 0); });
+state.snapshots = kept;
+}
+function setBusy(busy) {
+["save-month-btn", "export-json-btn", "import-paste-btn"].forEach(function (id) {
+const btn = document.getElementById(id);
+if (btn) btn.disabled = !!busy;
+});
+}
+function renderAll() {
+renderDashboard();
+renderEdit();
+renderHistory();
+}
+function renderDashboard() {
+const $ = function (id) { return document.getElementById(id); };
+const rows = historyRows(state.snapshots);
+const latest = rows.length ? rows[rows.length - 1] : null;
+$("dash-assets").textContent = formatCents(latest ? latest.totalAssets : 0);
+$("dash-liab").textContent = formatCents(latest ? latest.totalLiabilities : 0);
+$("dash-net").textContent = formatCents(latest ? latest.netWorth : 0);
+if (!latest) {
+$("dash-change").textContent = "—";
+$("dash-month").textContent = MSG.noSavedDashboard;
+} else if (latest.change === null) {
+$("dash-change").textContent = "—";
+$("dash-month").textContent = MSG.firstSavedMonth + " — " + latest.month;
+} else {
+$("dash-change").textContent = formatCents(latest.change, { sign: true });
+$("dash-month").textContent = MSG.showingMonth + latest.month;
+}
+const snap = latestSnapshot();
+const summary = summarizeSnapshot(snap ? snap.items : []);
+renderDonut(summary);
+renderBreakdownTables(summary);
+renderHistoryChart(rows);
+}
+function renderDonut(summary) {
+const donut = document.getElementById("asset-donut");
+const hole = document.getElementById("donut-hole");
+const legend = document.getElementById("asset-legend");
+clearEl(legend);
+const rows = summary.assetBreakdown;
+if (!rows.length || summary.totalAssets <= 0) {
+donut.style.background = "";
+hole.textContent = MSG.noAssets;
+return;
+}
+hole.textContent = formatCents(summary.totalAssets);
+const stops = [];
+let start = 0;
+rows.forEach(function (row, i) {
+const pct = row.percent;
+const end = Math.min(100, start + pct);
+const color = CHART_COLORS[i % CHART_COLORS.length];
+stops.push(color + " " + start + "% " + end + "%");
+start = end;
+const li = makeEl("li");
+const sw = makeEl("span", "swatch");
+sw.style.backgroundColor = color;
+li.appendChild(sw);
+li.appendChild(makeEl("span", "lname", row.label));
+li.appendChild(makeEl("span", "lval", formatCents(row.value)));
+li.appendChild(makeEl("span", "lpct", row.percent.toFixed(1) + "%"));
+legend.appendChild(li);
+});
+if (start < 100) stops.push(CHART_COLORS[(rows.length - 1) % CHART_COLORS.length] + " " + start + "% 100%");
+donut.style.background = "conic-gradient(" + stops.join(", ") + ")";
+}
+function renderBreakdownTables(summary) {
+const assetBody = document.getElementById("asset-tbody");
+const liabBody = document.getElementById("liab-tbody");
+clearEl(assetBody);
+clearEl(liabBody);
+function fill(body, rows) {
+if (!rows.length) {
+const tr = makeEl("tr");
+const td = makeEl("td", "wrapcl", MSG.noCategoryRows);
+td.colSpan = 3;
+tr.appendChild(td);
+body.appendChild(tr);
+return;
+}
+rows.forEach(function (row) {
+const tr = makeEl("tr");
+tr.appendChild(makeEl("td", "wrapcl", row.label));
+tr.appendChild(makeEl("td", "num", formatCents(row.value)));
+tr.appendChild(makeEl("td", "num", row.percent.toFixed(1) + "%"));
+body.appendChild(tr);
+});
+}
+fill(assetBody, summary.assetBreakdown);
+fill(liabBody, summary.liabilityBreakdown);
+}
+function renderHistoryChart(rows) {
+const box = document.getElementById("history-chart");
+clearEl(box);
+if (!rows.length) {
+box.appendChild(makeEl("p", "note", MSG.noHistory));
+return;
+}
+const NS = "http://www.w3.org/2000/svg";
+const W = 320;
+const H = 200;
+const padL = 8;
+const padR = 8;
+const padT = 18;
+const padB = 30;
+const innerW = W - padL - padR;
+const innerH = H - padT - padB;
+let lo = 0;
+let hi = 0;
+rows.forEach(function (r) {
+const nw = Number(r.netWorth);
+if (nw < lo) lo = nw;
+if (nw > hi) hi = nw;
+});
+const span = (hi - lo) || 1;
+const svg = document.createElementNS(NS, "svg");
+svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+svg.setAttribute("role", "img");
+svg.setAttribute("aria-label", MSG.chartLabel);
+svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+const zeroY = padT + ((hi - 0) / span) * innerH;
+const slot = innerW / rows.length;
+const barW = Math.max(6, Math.min(44, slot * 0.62));
+const labelStep = Math.max(1, Math.ceil(rows.length / 6));
+rows.forEach(function (r, i) {
+const x = padL + i * slot + (slot - barW) / 2;
+const valY = padT + ((hi - Number(r.netWorth)) / span) * innerH;
+const top = Math.min(zeroY, valY);
+const height = Math.max(1, Math.abs(valY - zeroY));
+const rect = document.createElementNS(NS, "rect");
+rect.setAttribute("x", String(x));
+rect.setAttribute("y", String(top));
+rect.setAttribute("width", String(barW));
+rect.setAttribute("height", String(height));
+rect.setAttribute("fill", r.netWorth < 0 ? CHART_COLORS[3] : CHART_COLORS[0]);
+const title = document.createElementNS(NS, "title");
+title.textContent = r.month + ": " + formatCents(r.netWorth);
+rect.appendChild(title);
+svg.appendChild(rect);
+if (i % labelStep === 0 || i === rows.length - 1) {
+const label = document.createElementNS(NS, "text");
+label.setAttribute("x", String(x + barW / 2));
+label.setAttribute("y", String(H - 10));
+label.setAttribute("text-anchor", "middle");
+label.setAttribute("font-size", "10");
+label.setAttribute("fill", "currentColor");
+label.textContent = r.month.slice(2);
+svg.appendChild(label);
+}
+});
+const line = document.createElementNS(NS, "line");
+line.setAttribute("x1", String(padL));
+line.setAttribute("x2", String(W - padR));
+line.setAttribute("y1", String(zeroY));
+line.setAttribute("y2", String(zeroY));
+line.setAttribute("stroke", "currentColor");
+line.setAttribute("stroke-width", "1");
+svg.appendChild(line);
+box.appendChild(svg);
+}
+function fillCategoryOptions(preferred) {
+const kindEl = document.getElementById("item-kind");
+const catEl = document.getElementById("item-category");
+const kind = kindEl.value === "liability" ? "liability" : "asset";
+const list = kind === "asset" ? ASSET_CATEGORIES : LIABILITY_CATEGORIES;
+clearEl(catEl);
+list.forEach(function (c) {
+const opt = document.createElement("option");
+opt.value = c.id;
+opt.textContent = c.label;
+catEl.appendChild(opt);
+});
+if (preferred && categoryIdsForKind(kind).indexOf(preferred) !== -1) catEl.value = preferred;
+}
+function renderEdit() {
+const monthEl = document.getElementById("edit-month");
+if (isValidMonth(state.draft.month)) monthEl.value = state.draft.month;
+else monthEl.value = "";
+fillCategoryOptions(document.getElementById("item-category").value);
+document.getElementById("draft-month-label").textContent = isValidMonth(state.draft.month) ? state.draft.month : "—";
+const listEl = document.getElementById("draft-list");
+clearEl(listEl);
+if (!state.draft.items.length) {
+listEl.appendChild(makeEl("li", "note", MSG.noItems));
+} else {
+state.draft.items.forEach(function (item, idx) {
+const li = makeEl("li");
+li.appendChild(makeEl("span", "badge", item.kind === "liability" ? MSG.kindLiability : MSG.kindAsset));
+li.appendChild(makeEl("span", "iname", item.label));
+const cat = makeEl("span", "note", categoryLabel(item.kind, item.category));
+li.appendChild(cat);
+li.appendChild(makeEl("span", "ival", formatCents(item.valueCents)));
+const rm = makeEl("button", "", MSG.remove);
+rm.type = "button";
+rm.setAttribute("aria-label", "Remove " + item.label);
+rm.addEventListener("click", function () {
+removeDraftItem(idx);
+});
+li.appendChild(rm);
+listEl.appendChild(li);
+});
+}
+const sum = summarizeSnapshot(state.draft.items);
+document.getElementById("draft-totals").textContent = MSG.totalsLabel + formatCents(sum.totalAssets) + MSG.totalsMid + formatCents(sum.totalLiabilities) + MSG.totalsMid2 + formatCents(sum.netWorth) + MSG.totalsEnd + state.draft.items.length + MSG.ofMax;
+}
+function renderHistory() {
+const body = document.getElementById("history-tbody");
+clearEl(body);
+const rows = historyRows(state.snapshots);
+if (!rows.length) {
+const tr = makeEl("tr");
+const td = makeEl("td", "wrapcl", MSG.noSnapshots);
+td.colSpan = 6;
+tr.appendChild(td);
+body.appendChild(tr);
+return;
+}
+rows.forEach(function (r) {
+const tr = makeEl("tr");
+tr.appendChild(makeEl("td", "wrapcl", r.month));
+tr.appendChild(makeEl("td", "num", formatCents(r.totalAssets)));
+tr.appendChild(makeEl("td", "num", formatCents(r.totalLiabilities)));
+tr.appendChild(makeEl("td", "num", formatCents(r.netWorth)));
+tr.appendChild(makeEl("td", "num", r.change === null ? "—" : formatCents(r.change, { sign: true })));
+const td = makeEl("td");
+const openBtn = makeEl("button", "", MSG.open);
+openBtn.type = "button";
+openBtn.setAttribute("aria-label", "Open " + r.month);
+openBtn.addEventListener("click", function () { openMonth(r.month); });
+const delBtn = makeEl("button", "item-actions", MSG.del);
+delBtn.type = "button";
+delBtn.setAttribute("aria-label", "Delete " + r.month);
+delBtn.addEventListener("click", function () { deleteSavedMonth(r.month); });
+td.appendChild(openBtn);
+td.appendChild(document.createTextNode(" "));
+td.appendChild(delBtn);
+tr.appendChild(td);
+body.appendChild(tr);
+});
+}
+function switchTab(name) {
+const names = ["dashboard", "edit", "history", "backup"];
+if (names.indexOf(name) === -1) return;
+state.activeTab = name;
+names.forEach(function (n) {
+const tab = document.getElementById("tab-" + n);
+const panel = document.getElementById("panel-" + n);
+const on = n === name;
+tab.setAttribute("aria-selected", on ? "true" : "false");
+panel.hidden = !on;
+});
+}
+function removeDraftItem(idx) {
+if (!Number.isInteger(idx) || idx < 0 || idx >= state.draft.items.length) return;
+state.draft.items.splice(idx, 1);
+renderEdit();
+setMessage(document.getElementById("edit-msg"), "Item removed from the draft.", "");
+}
+function onKindChange() {
+fillCategoryOptions(document.getElementById("item-category").value);
+}
+function onMonthChange() {
+const val = document.getElementById("edit-month").value;
+state.draft.month = val;
+const snap = findSnapshot(val);
+state.draft.items = snap ? cloneItems(snap.items) : [];
+renderEdit();
+setMessage(document.getElementById("edit-msg"), snap ? MSG.loadedPrefix + val + "." : "", "");
+}
+function onAddItem() {
+const msgEl = document.getElementById("edit-msg");
+if (state.draft.items.length >= MAX_ITEMS) {
+setMessage(msgEl, MSG.tooManyItems, "err");
+return;
+}
+const item = {
+kind: document.getElementById("item-kind").value,
+category: document.getElementById("item-category").value,
+label: document.getElementById("item-label").value,
+valueText: document.getElementById("item-value").value
+};
+const errors = validateItem(item);
+if (errors.length) {
+setMessage(msgEl, errors, "err");
+return;
+}
+idCounter += 1;
+state.draft.items.push({
+id: "it-" + Date.now().toString(36) + "-" + idCounter,
+kind: item.kind,
+category: item.category,
+label: item.label.trim(),
+valueCents: parseMoneyToCents(item.valueText)
+});
+document.getElementById("item-label").value = "";
+document.getElementById("item-value").value = "";
+renderEdit();
+setMessage(msgEl, MSG.itemAdded, "ok");
+document.getElementById("item-label").focus();
+}
+function onSaveMonth() {
+const msgEl = document.getElementById("edit-msg");
+const errors = validateSnapshot(state.draft.month, state.draft.items);
+if (errors.length) {
+setMessage(msgEl, errors, "err");
+return;
+}
+putSnapshot(state.draft.month, state.draft.items);
+renderAll();
+setMessage(msgEl, MSG.monthSaved + " " + state.draft.month, "ok");
+}
+function onCopyLast() {
+const msgEl = document.getElementById("edit-msg");
+if (!isValidMonth(state.draft.month)) {
+setMessage(msgEl, MSG.badMonth, "err");
+return;
+}
+let best = null;
+state.snapshots.forEach(function (s) {
+if (isValidMonth(s.month) && s.month < state.draft.month && (best === null || s.month > best.month)) best = s;
+});
+if (!best) {
+setMessage(msgEl, MSG.noEarlierMonth, "err");
+return;
+}
+state.draft.items = cloneItems(best.items).slice(0, MAX_ITEMS);
+renderEdit();
+setMessage(msgEl, MSG.copiedPrefix + best.month + ".", "ok");
+}
+function onClearDraft() {
+state.draft.items = [];
+renderEdit();
+setMessage(document.getElementById("edit-msg"), MSG.draftCleared, "");
+}
+function onDeleteMonth() {
+const msgEl = document.getElementById("edit-msg");
+const snap = findSnapshot(state.draft.month);
+if (!snap) {
+setMessage(msgEl, MSG.monthNotSaved, "err");
+return;
+}
+state.snapshots = state.snapshots.filter(function (s) { return s.month !== state.draft.month; });
+renderAll();
+setMessage(msgEl, MSG.monthDeleted + " " + state.draft.month, "ok");
+}
+function openMonth(month) {
+const snap = findSnapshot(month);
+if (!snap) return;
+state.draft.month = month;
+state.draft.items = cloneItems(snap.items);
+switchTab("edit");
+renderEdit();
+setMessage(document.getElementById("edit-msg"), "Loaded " + month + ".", "");
+const monthEl = document.getElementById("edit-month");
+if (monthEl.focus) monthEl.focus();
+}
+function deleteSavedMonth(month) {
+const msgEl = document.getElementById("history-msg");
+const snap = findSnapshot(month);
+if (!snap) return;
+const ok = window.confirm(MSG.confirmDeletePrefix + month + MSG.confirmDeleteSuffix);
+if (!ok) return;
+state.snapshots = state.snapshots.filter(function (s) { return s.month !== month; });
+renderAll();
+setMessage(msgEl, MSG.monthDeleted + " " + month, "ok");
+}
+function downloadText(filename, text, mime) {
+const blob = new Blob([text], { type: mime });
+const url = URL.createObjectURL(blob);
+const a = document.createElement("a");
+a.href = url;
+a.download = filename;
+document.body.appendChild(a);
+a.click();
+document.body.removeChild(a);
+setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+}
+function onExportCSV() {
+const msgEl = document.getElementById("history-msg");
+if (!state.snapshots.length) {
+setMessage(msgEl, MSG.nothingToExport, "err");
+return;
+}
+downloadText("net-worth-history.csv", snapshotToCSV(state.snapshots), "text/csv");
+setMessage(msgEl, MSG.csvExported, "ok");
+}
+function onExportJSON() {
+const msgEl = document.getElementById("backup-msg");
+if (!state.snapshots.length) {
+setMessage(msgEl, MSG.nothingToExport, "err");
+return;
+}
+downloadText("net-worth-backup.json", serializeBackup(state.snapshots), "application/json");
+setMessage(msgEl, MSG.jsonExported, "ok");
+}
+function importBackupText(text) {
+const msgEl = document.getElementById("backup-msg");
+const parsed = parseBackup(text);
+if (!parsed.ok) {
+setMessage(msgEl, parsed.error, "err");
+return false;
+}
+state.snapshots = cloneSnapshotList(parsed.snapshots);
+const draftSnap = findSnapshot(state.draft.month);
+state.draft.items = draftSnap ? cloneItems(draftSnap.items) : [];
+renderAll();
+setMessage(msgEl, MSG.importedPrefix + state.snapshots.length + ". " + MSG.importReplaced, "ok");
+return true;
+}
+function cloneSnapshotList(list) {
+const arr = Array.isArray(list) ? list : [];
+return arr.map(function (s) {
+return { month: s.month, items: cloneItems(s.items) };
+});
+}
+function onImportFile(ev) {
+const msgEl = document.getElementById("backup-msg");
+const input = ev.target;
+const file = input && input.files && input.files[0] ? input.files[0] : null;
+if (!file) return;
+setBusy(true);
+file.text().then(function (text) {
+importBackupText(text);
+setBusy(false);
+input.value = "";
+}).catch(function () {
+setBusy(false);
+setMessage(msgEl, MSG.badJson, "err");
+});
+}
+function onImportPaste() {
+importBackupText(document.getElementById("paste-input").value);
+}
+function buildPrintRoot() {
+const root = document.getElementById("print-root");
+clearEl(root);
+root.appendChild(makeEl("h1", "", MSG.printTitle));
+const rows = historyRows(state.snapshots);
+if (!rows.length) {
+root.appendChild(makeEl("p", "", MSG.printNoMonth));
+root.appendChild(makeEl("p", "disc", MSG.printAdvice));
+return;
+}
+const latest = rows[rows.length - 1];
+const snap = latestSnapshot();
+const summary = summarizeSnapshot(snap ? snap.items : []);
+root.appendChild(makeEl("p", "", MSG.printMonth + latest.month));
+const totals = makeEl("table");
+const tbody = makeEl("tbody");
+[[MSG.printAssets, latest.totalAssets], [MSG.printLiabilities, latest.totalLiabilities], [MSG.printNet, latest.netWorth]].forEach(function (pair) {
+const tr = makeEl("tr");
+tr.appendChild(makeEl("th", "", pair[0]));
+tr.appendChild(makeEl("td", "num", formatCents(pair[1])));
+tbody.appendChild(tr);
+});
+totals.appendChild(tbody);
+root.appendChild(totals);
+root.appendChild(makeEl("h2", "", MSG.printAssets));
+root.appendChild(buildPrintTable(summary.assetBreakdown));
+root.appendChild(makeEl("h2", "", MSG.printLiabilities));
+root.appendChild(buildPrintTable(summary.liabilityBreakdown));
+root.appendChild(makeEl("p", "disc", MSG.printAdvice));
+}
+function buildPrintTable(rows) {
+const table = makeEl("table");
+const head = makeEl("thead");
+const htr = makeEl("tr");
+htr.appendChild(makeEl("th", "", MSG.printCategory));
+const vh = makeEl("th", "num", MSG.printValue);
+htr.appendChild(vh);
+htr.appendChild(makeEl("th", "num", MSG.printShare));
+head.appendChild(htr);
+table.appendChild(head);
+const body = makeEl("tbody");
+rows.forEach(function (r) {
+const tr = makeEl("tr");
+tr.appendChild(makeEl("td", "", r.label));
+tr.appendChild(makeEl("td", "num", formatCents(r.value)));
+tr.appendChild(makeEl("td", "num", r.percent.toFixed(1) + "%"));
+body.appendChild(tr);
+});
+table.appendChild(body);
+return table;
+}
+function onPrint() {
+buildPrintRoot();
+if (window.print) window.print();
+}
+function applyTheme(theme) {
+document.documentElement.dataset.theme = theme;
+document.getElementById("themeBtn").setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
+document.getElementById("themeLabel").textContent = theme === "dark" ? "Light" : "Dark";
+}
+function initTheme() {
+let choice = null;
+const mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+applyTheme(mq && mq.matches ? "dark" : "light");
+if (mq) {
+const followSystem = function (ev) { if (!choice) applyTheme(ev.matches ? "dark" : "light"); };
+if (mq.addEventListener) mq.addEventListener("change", followSystem);
+else if (mq.addListener) mq.addListener(followSystem);
+}
+document.getElementById("themeBtn").addEventListener("click", function () {
+const current = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+choice = current === "dark" ? "light" : "dark";
+applyTheme(choice);
+});
+}
+function hideWebOnlyOnFile() {
+if (location.protocol !== "file:") return;
+document.querySelectorAll("[data-web-only]").forEach(function (el) { el.hidden = true; });
+document.querySelectorAll(".brand, a[data-category]").forEach(function (a) { a.removeAttribute("href"); });
+}
+function initEvents() {
+["dashboard", "edit", "history", "backup"].forEach(function (name) {
+document.getElementById("tab-" + name).addEventListener("click", function () { switchTab(name); });
+});
+document.getElementById("item-kind").addEventListener("change", onKindChange);
+document.getElementById("edit-month").addEventListener("change", onMonthChange);
+document.getElementById("add-item-btn").addEventListener("click", onAddItem);
+document.getElementById("save-month-btn").addEventListener("click", onSaveMonth);
+document.getElementById("copy-last-btn").addEventListener("click", onCopyLast);
+document.getElementById("clear-draft-btn").addEventListener("click", onClearDraft);
+document.getElementById("delete-month-btn").addEventListener("click", onDeleteMonth);
+document.getElementById("export-csv-btn").addEventListener("click", onExportCSV);
+document.getElementById("export-json-btn").addEventListener("click", onExportJSON);
+document.getElementById("import-file").addEventListener("change", onImportFile);
+document.getElementById("import-paste-btn").addEventListener("click", onImportPaste);
+document.getElementById("print-btn").addEventListener("click", onPrint);
+document.addEventListener("keydown", function (e) {
+if (e.key !== "Escape") return;
+const t = e.target || document.activeElement;
+const tag = t && t.tagName ? t.tagName : "";
+if (/^(INPUT|TEXTAREA|SELECT)$/.test(tag) || (t && t.isContentEditable)) return;
+document.getElementById("clear-draft-btn").click();
+});
+}
+function initApp() {
+state.draft.month = currentMonth();
+state.draft.items = [];
+fillCategoryOptions("");
+renderAll();
+initEvents();
+initTheme();
+hideWebOnlyOnFile();
+switchTab("dashboard");
+}
+initApp();
+</script></body></html>
