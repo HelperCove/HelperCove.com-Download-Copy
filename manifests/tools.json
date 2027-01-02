@@ -2500,6 +2500,71 @@
       "csp_verified": true,
       "status": "PASSING",
       "built_at": "2027-01-02"
+    },
+    {
+      "slug": "drywall-calculator",
+      "name": "drywall-calculator",
+      "csp_profile": "P0",
+      "models": [],
+      "size_raw_bytes": 42098,
+      "size_gzip_bytes": 12204,
+      "model_bytes": 0,
+      "sha256_dist": "9a6041fc2be66fad0d5399909357ccea4eff3627d318698274ddfdc2ba8c1b53",
+      "csp_verified": true,
+      "status": "BUILT-NOT-SIGNED",
+      "built_at": "2027-01-02"
+    },
+    {
+      "slug": "floor-plan-maker",
+      "name": "floor-plan-maker",
+      "csp_profile": "P0",
+      "models": [],
+      "size_raw_bytes": 627293,
+      "size_gzip_bytes": 234352,
+      "model_bytes": 0,
+      "sha256_dist": "4691e1e7d72483b17eb6d48a3a1385227c0290e9a499f3dbdb98d09cd0a591d8",
+      "csp_verified": true,
+      "status": "BUILT-NOT-SIGNED",
+      "built_at": "2027-01-02"
+    },
+    {
+      "slug": "gravel-mulch-calculator",
+      "name": "gravel-mulch-calculator",
+      "csp_profile": "P0",
+      "models": [],
+      "size_raw_bytes": 60082,
+      "size_gzip_bytes": 16240,
+      "model_bytes": 0,
+      "sha256_dist": "3fafd653ce9f5171c850616e114f6c26b5ec4722a3d2eb1dcd62f5ff8f8ce1b9",
+      "csp_verified": true,
+      "status": "BUILT-NOT-SIGNED",
+      "built_at": "2027-01-02"
+    },
+    {
+      "slug": "jwt-decoder",
+      "name": "jwt-decoder",
+      "csp_profile": "P0",
+      "models": [],
+      "size_raw_bytes": 38047,
+      "size_gzip_bytes": 11843,
+      "model_bytes": 0,
+      "sha256_dist": "96c9781c8ebfb1f1fad9583472196a7a7c6d2d62fcb159668069c3b84ab66bbe",
+      "csp_verified": true,
+      "status": "BUILT-NOT-SIGNED",
+      "built_at": "2027-01-02"
+    },
+    {
+      "slug": "sql-formatter",
+      "name": "sql-formatter",
+      "csp_profile": "P0",
+      "models": [],
+      "size_raw_bytes": 50381,
+      "size_gzip_bytes": 15487,
+      "model_bytes": 0,
+      "sha256_dist": "17105634c1eb0feb5ded12a72a554bd21b60851f2d9505e3d76a37a558b4cd59",
+      "csp_verified": true,
+      "status": "BUILT-NOT-SIGNED",
+      "built_at": "2027-01-02"
     }
   ],
   "updated_at": "2027-01-02"
