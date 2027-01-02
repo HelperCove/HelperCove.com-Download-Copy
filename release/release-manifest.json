@@ -69,6 +69,15 @@
     },
     {
       "csp_profile": "P0",
+      "path": "ai-text-cleaner.html",
+      "role": "hosted-page",
+      "sha256": "8e3a8986233ac0b82c17e8ca2499c587ecbb091d428a39a642a1345a0799ce17",
+      "size": 38798,
+      "slug": "ai-text-cleaner",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
       "path": "angle-converter.html",
       "role": "hosted-page",
       "sha256": "43e4b70f7c06bf4e68e7a5ea686210c690040927265da03f03ac786fc689201c",
@@ -105,6 +114,15 @@
     },
     {
       "csp_profile": "P0",
+      "path": "audio-noise-remover.html",
+      "role": "hosted-page",
+      "sha256": "a9120df99a2fbc1b0a19f76c7013acdeb78808c4f206ce481beb52263ede743d",
+      "size": 243448,
+      "slug": "audio-noise-remover",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
       "path": "audio-to-text-no-ai.html",
       "role": "hosted-page",
       "sha256": "9906f241e6c2667c08392b613491d7492c350eebba790d04fd5bb6178b9ca296",
@@ -124,8 +142,8 @@
     {
       "path": "audio-video-tools.html",
       "role": "hosted-page",
-      "sha256": "ef81c3a9c176dc3765ca16488d5f6cf6a692e93903b284e391616002e09e2afa",
-      "size": 15165,
+      "sha256": "b5e24adf6aae6865daf788f70805b5669826b97b56ef7ea2d67631e8caddc7ea",
+      "size": 16209,
       "slug": "audio-video-tools"
     },
     {
@@ -135,6 +153,15 @@
       "sha256": "b024ffce6f60032a5385d0b37033ae4ed10442b0b839f10d65969301694181a2",
       "size": 37946,
       "slug": "auto-loan-calculator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "bank-statement-to-csv.html",
+      "role": "hosted-page",
+      "sha256": "e6becba1ca49eeff66fce87fb08421c3df10a0c3139a4e85b6f14e28cd7cdb29",
+      "size": 1589647,
+      "slug": "bank-statement-to-csv",
       "tool_status": "PASSING"
     },
     {
@@ -153,6 +180,24 @@
       "sha256": "1e5cf2e3f9a3a5e4dd93594782578fe4a4d07ec3d3bb0f705f346558f926fa26",
       "size": 38655,
       "slug": "base64-encoder-decoder",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "bingo-card-maker.html",
+      "role": "hosted-page",
+      "sha256": "abfd02e34d31c9c322d8bde16726ab47424eff267b2522687d6bc0acea307c3a",
+      "size": 579236,
+      "slug": "bingo-card-maker",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "blood-pressure-log.html",
+      "role": "hosted-page",
+      "sha256": "751148342bae2b04a71808155cfb26284a8da7a52904fd1061d43f9f32a4af31",
+      "size": 32694,
+      "slug": "blood-pressure-log",
       "tool_status": "PASSING"
     },
     {
@@ -184,6 +229,15 @@
     },
     {
       "csp_profile": "P0",
+      "path": "break-even-calculator.html",
+      "role": "hosted-page",
+      "sha256": "952f2bb7d876a34de8aea031ce03d71dba57a622f25740041af65bb457378076",
+      "size": 38669,
+      "slug": "break-even-calculator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
       "path": "brick-calculator.html",
       "role": "hosted-page",
       "sha256": "c18a96b29d170d027acb26b927f162c248eb330c70bdbd7a798b2d822cf03bf9",
@@ -198,6 +252,15 @@
       "sha256": "8780ef2cb4ad47d6a8584e6149d2177d952168e2873da94e89cadce9b726154b",
       "size": 100458,
       "slug": "budget-planner",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "calendar-maker.html",
+      "role": "hosted-page",
+      "sha256": "31606e01cc90d451d4c2e66bc1caabf75c68144e20f9f50c5259521741770123",
+      "size": 76526,
+      "slug": "calendar-maker",
       "tool_status": "PASSING"
     },
     {
@@ -219,10 +282,46 @@
       "tool_status": "PASSING"
     },
     {
+      "csp_profile": "P0",
+      "path": "certificate-maker.html",
+      "role": "hosted-page",
+      "sha256": "bbf1787853e340bc72876d3412c9e09237e871df3b27cc83bb0ee30cc3a8f8ca",
+      "size": 626823,
+      "slug": "certificate-maker",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "chart-maker.html",
+      "role": "hosted-page",
+      "sha256": "e82ea24f298a100c1730ef91099e8f6da10ce6a44589fcd72c1d5902942f0647",
+      "size": 61766,
+      "slug": "chart-maker",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "citation-generator.html",
+      "role": "hosted-page",
+      "sha256": "0502a9dadd88100bb8ba757594535c9203fff423c117addce380aa57249724e4",
+      "size": 73197,
+      "slug": "citation-generator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "code-minifier.html",
+      "role": "hosted-page",
+      "sha256": "c046298c0ca5a32451d5c0f01cad7695fcde9dcd13fa9c4bf621bb6f351c8206",
+      "size": 39549,
+      "slug": "code-minifier",
+      "tool_status": "PASSING"
+    },
+    {
       "path": "code-tools.html",
       "role": "hosted-page",
-      "sha256": "97f450e34ab897d04bf0a4324cbf693769d247d9151dcc1c6b3b37074153f2d4",
-      "size": 15000,
+      "sha256": "efb3287c5fb476dd1c9a84fe090004ab51afbfebe07ada090df0876bb83825d1",
+      "size": 16158,
       "slug": "code-tools"
     },
     {
@@ -288,6 +387,15 @@
     },
     {
       "csp_profile": "P0",
+      "path": "cooking-converter.html",
+      "role": "hosted-page",
+      "sha256": "bd75cf4672da89f8eb1f258d4c52878f91aa2c91d46ab0a915c08de448f7c3b9",
+      "size": 44755,
+      "slug": "cooking-converter",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
       "path": "countdown-timer.html",
       "role": "hosted-page",
       "sha256": "9bce6a029563176d2b0b0dbe9d12e9e1bcfd13889d3758ff3f3b36bca2da0810",
@@ -302,6 +410,24 @@
       "sha256": "10b1697f46df21c61fa777b00048b1028e9c39c21915d7d33946aa89fcbf49a6",
       "size": 45851,
       "slug": "cron-dst-schedule-previewer",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "csv-cleaner.html",
+      "role": "hosted-page",
+      "sha256": "54a9f425a2256355d9a2a13329e961de01eb0c64fd647f5b3236a5674c768320",
+      "size": 45857,
+      "slug": "csv-cleaner",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "csv-to-json.html",
+      "role": "hosted-page",
+      "sha256": "8804ea0089ef05a6a1ceb286d7973a7e93d76ffaae6f84d2064dcecb43bb3adf",
+      "size": 33676,
+      "slug": "csv-to-json",
       "tool_status": "PASSING"
     },
     {
@@ -398,6 +524,16 @@
     },
     {
       "csp_profile": "P0",
+      "path": "dist/ai-text-cleaner.html",
+      "role": "download",
+      "sha256": "64bb13638f5d287d2e46a94d4500cab6a7944bd20664941444f6c56f03097137",
+      "size": 37395,
+      "slug": "ai-text-cleaner",
+      "stamp_sha256_dist": "25ad916d5eec619296fc3d216048dc779d46a174bc7d95497b7a7177042e9e88",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
       "path": "dist/angle-converter.html",
       "role": "download",
       "sha256": "635d42d0e0777791ec6e3e481cdbafbae85ba16f2eeb9d694e5b867c0b390a6e",
@@ -438,6 +574,16 @@
     },
     {
       "csp_profile": "P0",
+      "path": "dist/audio-noise-remover.html",
+      "role": "download",
+      "sha256": "935239251540596c0a4c52caaca58ccb2b8f82ee6e9363e99936f3fd4d309394",
+      "size": 242085,
+      "slug": "audio-noise-remover",
+      "stamp_sha256_dist": "ef13f366542234b56c578eae58c904a29cebcd80d5568e595a03a48ae6fe7d5d",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
       "path": "dist/audio-to-text-no-ai.html",
       "role": "download",
       "sha256": "51bd9c9744dfafd9dd1bde1624c4907ef7d53ea39d882fce7c44ba23c67ffc65",
@@ -459,8 +605,8 @@
     {
       "path": "dist/audio-video-tools.html",
       "role": "download",
-      "sha256": "c65264f13436135481971cae8358902a6c8ed2ee2e282fbda06841e5e58a77cd",
-      "size": 13898,
+      "sha256": "2e4da9a93be667b8ba48a3f074a11b3955a713cb5e9769bfc2783de5abe34c2c",
+      "size": 14962,
       "slug": "audio-video-tools"
     },
     {
@@ -471,6 +617,16 @@
       "size": 36628,
       "slug": "auto-loan-calculator",
       "stamp_sha256_dist": "26da264541945d3e54bfbe1659a7e8de95da888f1eba5ba96fc94f63f8ff9a06",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/bank-statement-to-csv.html",
+      "role": "download",
+      "sha256": "51d69a295c88808bebfb865137b4354df6c07b0ab2781f42a1746ea1ca23ef36",
+      "size": 1588271,
+      "slug": "bank-statement-to-csv",
+      "stamp_sha256_dist": "d7347f79e972bc69f2fc2032fe9515d242536fe1bdbb94d14f83090509aadcdd",
       "tool_status": "PASSING"
     },
     {
@@ -491,6 +647,26 @@
       "size": 37313,
       "slug": "base64-encoder-decoder",
       "stamp_sha256_dist": "857489fa0f4c5eb48e8c4c450867717df82188fe5e6d06ec94c7f22276fd1f28",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/bingo-card-maker.html",
+      "role": "download",
+      "sha256": "4b46f294f9c5b5930fe14dc61f3bc2a37a8601a4870f0d15039b49df404f4cab",
+      "size": 577801,
+      "slug": "bingo-card-maker",
+      "stamp_sha256_dist": "3cf4f870715e66476f21b102059ebd0c86f9d7ac1cb1efd9bb15ce265c793692",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/blood-pressure-log.html",
+      "role": "download",
+      "sha256": "9435aba139fb901939be180af4a5793127294c9a1f231f8db6bd6b48e49fd27c",
+      "size": 31331,
+      "slug": "blood-pressure-log",
+      "stamp_sha256_dist": "f2e02a321e4a27177450a0e1dec7b83dd1a5e788b93ff30fd307b6c955e400f2",
       "tool_status": "PASSING"
     },
     {
@@ -525,6 +701,16 @@
     },
     {
       "csp_profile": "P0",
+      "path": "dist/break-even-calculator.html",
+      "role": "download",
+      "sha256": "0c30d0e9f67aaa68714651af8f29b99ca0f46a33044d53140c6c6a3b4f0ad654",
+      "size": 37284,
+      "slug": "break-even-calculator",
+      "stamp_sha256_dist": "36b5974c9ddf6965b08a992aed58d15ecb0098328532c78e9c1854690c8ef285",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
       "path": "dist/brick-calculator.html",
       "role": "download",
       "sha256": "b6895a1ce6e343c710ca3c7b28b054c4d0196f0295718de48244b4af903319eb",
@@ -541,6 +727,16 @@
       "size": 99138,
       "slug": "budget-planner",
       "stamp_sha256_dist": "118deba1bae185dc2981d774b413b50f4a37a98df73554b18a6da0571bba4c84",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/calendar-maker.html",
+      "role": "download",
+      "sha256": "b042bc00934b17579fa8bf6e7dee65826f69edbde4ba7628fc54cc1d55fef058",
+      "size": 75123,
+      "slug": "calendar-maker",
+      "stamp_sha256_dist": "48e172d3ce24cd31dd03e5ec1712dcad201a7e342f5e4b3543fe3f4693df9e04",
       "tool_status": "PASSING"
     },
     {
@@ -564,10 +760,50 @@
       "tool_status": "PASSING"
     },
     {
+      "csp_profile": "P0",
+      "path": "dist/certificate-maker.html",
+      "role": "download",
+      "sha256": "2cf36c8f47c396d6cbb70eae3d61147d4fec98a8c280e1f662c0cad23a829029",
+      "size": 625426,
+      "slug": "certificate-maker",
+      "stamp_sha256_dist": "4953167b200097bfaec569fb304d74f05b58c79269e1df2d0fbfff28fc29e67b",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/chart-maker.html",
+      "role": "download",
+      "sha256": "eaee1f497976d1e68a3988a1d31aa38cbd4410693e59f40fb7073cf03937228e",
+      "size": 60391,
+      "slug": "chart-maker",
+      "stamp_sha256_dist": "37a8a2be391306e2e6307f51c7f4fc0133626de91d9e782c7b190cf05e1cc654",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/citation-generator.html",
+      "role": "download",
+      "sha256": "a0a4d318c8f2e15999215b80bdacb6a9b5c2e266b352e546b8e6c0bd669ff21e",
+      "size": 71813,
+      "slug": "citation-generator",
+      "stamp_sha256_dist": "8ca8650ffe3e2be09b47c2cfddbc673b9e69a22ca5ffb63e20de711ef4f80d14",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/code-minifier.html",
+      "role": "download",
+      "sha256": "2bfe27c7dbd9cee049620da18dc8c6636d4f70352fd9bf023ad8eb33d2684324",
+      "size": 38209,
+      "slug": "code-minifier",
+      "stamp_sha256_dist": "11ebec5726dc59e87eebe38d5378f12279f626b2a2c30f935cfa3779e73cc982",
+      "tool_status": "PASSING"
+    },
+    {
       "path": "dist/code-tools.html",
       "role": "download",
-      "sha256": "c313347c831188d89663e4920e39ce52faf0a26b4fc591eabcf7c1eacd6236df",
-      "size": 13725,
+      "sha256": "55ac5df26e79a06c51193ffe59faab18ca288a3c965fc4c4ed52214738f704e8",
+      "size": 14907,
       "slug": "code-tools"
     },
     {
@@ -639,6 +875,16 @@
     },
     {
       "csp_profile": "P0",
+      "path": "dist/cooking-converter.html",
+      "role": "download",
+      "sha256": "48b39e2a25d89b51836b49196f00dd78efdf83d1a7b88b6da0e080e80182d532",
+      "size": 43317,
+      "slug": "cooking-converter",
+      "stamp_sha256_dist": "4fcab5a2b9c626589da6249cf7b4158b8ffa4ead1748369fe110aee00fc62a80",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
       "path": "dist/countdown-timer.html",
       "role": "download",
       "sha256": "5a907828a15e2053d8f459d2829d6b1c815c71f6b5f2507678c2f8af7d371f3d",
@@ -655,6 +901,26 @@
       "size": 44449,
       "slug": "cron-dst-schedule-previewer",
       "stamp_sha256_dist": "3df1ef8da898fadb8bcc8c4e67bcb8bc51c1344a288aae373a26c1119720c10f",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/csv-cleaner.html",
+      "role": "download",
+      "sha256": "358d4349ceb44807887b21fb883602e5f6c99f608e1f10d959915657aea71e18",
+      "size": 44468,
+      "slug": "csv-cleaner",
+      "stamp_sha256_dist": "ac7820b4f7d14d713d2eff7c3f7d9d9fedc283193ad481412c19c29c9eb7366c",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/csv-to-json.html",
+      "role": "download",
+      "sha256": "34e8c3b14ac469d2a3ee33ee4c9221ef95e95b59e12c768f2eac17bbf9b96552",
+      "size": 32339,
+      "slug": "csv-to-json",
+      "stamp_sha256_dist": "b8d6f98e11e9ff73bffa720072aec916bd58664fd4975dfe1c35968f853931f8",
       "tool_status": "PASSING"
     },
     {
@@ -709,6 +975,26 @@
     },
     {
       "csp_profile": "P0",
+      "path": "dist/document-scanner.html",
+      "role": "download",
+      "sha256": "a2037a37c189bfcaf43e33f071023d51af016f7f877bef7f43c910903b8ac33c",
+      "size": 582859,
+      "slug": "document-scanner",
+      "stamp_sha256_dist": "6f43eb8cb6e91200c0a66f65d364453cd7fb4abb7608a8275dd52e6bb3ed64dd",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/drywall-calculator.html",
+      "role": "download",
+      "sha256": "4eed630e2fd9cbca3e2f9bc453214ab8f80a57346e740b4907fea6a86f80cbc7",
+      "size": 42108,
+      "slug": "drywall-calculator",
+      "stamp_sha256_dist": "114cbfcfb761e1d762468d57c125d86ed974d4351545710817711d87085bccc1",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
       "path": "dist/due-date-calculator.html",
       "role": "download",
       "sha256": "8aba16f9f243998cc6856230ca621373ae0a98678c5e185ce4c06839dcf04ac2",
@@ -759,6 +1045,16 @@
     },
     {
       "csp_profile": "P0",
+      "path": "dist/epub-to-pdf.html",
+      "role": "download",
+      "sha256": "7223ab190bdec6d24c4941e71fb6c729049a0c81f8276cbee85acef8b716651b",
+      "size": 612226,
+      "slug": "epub-to-pdf",
+      "stamp_sha256_dist": "2abd1004d4cd672015d24648c847a73bac5977c92cd0169a9b6b34179a4980f7",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
       "path": "dist/excel-to-pdf.html",
       "role": "download",
       "sha256": "fad9eef4e5a6aba72218cb3f55a6e63f1c883a8901261abda00358e1811cba22",
@@ -775,6 +1071,16 @@
       "size": 31453,
       "slug": "factor-calculator",
       "stamp_sha256_dist": "23ab73e168697c1f7d2350e4f14a038edaf7501e524c54b7589466829299e2c5",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/fancy-text-generator.html",
+      "role": "download",
+      "sha256": "d9ee800e2400b4a72fa02db39040b9eab73effe76575a7f1443fa7207a650e24",
+      "size": 37102,
+      "slug": "fancy-text-generator",
+      "stamp_sha256_dist": "1e99bde3ae06e7c8397ed044c33f31205bd0a033e87cd83fc81789d10f9fabd5",
       "tool_status": "PASSING"
     },
     {
@@ -805,6 +1111,16 @@
       "size": 79182,
       "slug": "flashcard-maker",
       "stamp_sha256_dist": "38cd64fca65f93cd94acdd85a2f3be2b8a2b4f6e764898f0f3c0c1158050c9bc",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/floor-plan-maker.html",
+      "role": "download",
+      "sha256": "d346ed693a609f7d95e156c677868830ddd739be779d787d5c607d430b0abe69",
+      "size": 627301,
+      "slug": "floor-plan-maker",
+      "stamp_sha256_dist": "3b9ebc3c57bcf53652f076d18f779834e995ad93cdc1998b80e011d82a8ce658",
       "tool_status": "PASSING"
     },
     {
@@ -909,6 +1225,26 @@
     },
     {
       "csp_profile": "P0",
+      "path": "dist/gravel-mulch-calculator.html",
+      "role": "download",
+      "sha256": "2919ed0638e38c7a99939a9f6e82fc2052521f65720f4393867ca142f8110be8",
+      "size": 60104,
+      "slug": "gravel-mulch-calculator",
+      "stamp_sha256_dist": "9496824e38faf3741f1da370b68c48b4b7a39ecfa0be066344cc1ca8c4e8ec95",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/hash-generator.html",
+      "role": "download",
+      "sha256": "62ae44d955265870e9f83f42ba1c39d85f3d7b0086906a2d27a7614943afcee8",
+      "size": 32960,
+      "slug": "hash-generator",
+      "stamp_sha256_dist": "87922a1c83301fb671f991a87798f33780fa18dcab4148aaff9c4c2729c7957b",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
       "path": "dist/heic-to-jpg.html",
       "role": "download",
       "sha256": "d4220f17a9308cce538f45f59e8b90ff27d423ba3f96b892180c7f38b896627c",
@@ -928,10 +1264,20 @@
       "tool_status": "PASSING"
     },
     {
+      "csp_profile": "P0",
+      "path": "dist/home-affordability-calculator.html",
+      "role": "download",
+      "sha256": "bbe0bd3cc451c1ec14fa1675c22eab67c26f195938652b662a5380a766cdcbbe",
+      "size": 36120,
+      "slug": "home-affordability-calculator",
+      "stamp_sha256_dist": "29534165ac01aa714d9cbb8f0888174bc90d4c985016b22b8735c5414e9812c7",
+      "tool_status": "PASSING"
+    },
+    {
       "path": "dist/home-health-tools.html",
       "role": "download",
-      "sha256": "a2571e207df9fa68496aa42777d5e5a1c34834249d3e65331da58e4d540da133",
-      "size": 16859,
+      "sha256": "5ee3918e85af70a313b1d302a9494332917cd961ba71064da57b42f16b70e565",
+      "size": 18718,
       "slug": "home-health-tools"
     },
     {
@@ -986,6 +1332,16 @@
     },
     {
       "csp_profile": "P0",
+      "path": "dist/image-redactor.html",
+      "role": "download",
+      "sha256": "b5c3384ef71b03e56133663f1801e84f115cf83dd8601adcd5fd3c3c28f46fd3",
+      "size": 49929,
+      "slug": "image-redactor",
+      "stamp_sha256_dist": "cb4a5bb726a5c0c07d95efef6694211db17b80ee4d9735d12064514a40e1bd55",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
       "path": "dist/image-to-text-no-ai.html",
       "role": "download",
       "sha256": "37ab5a0f4ca44b0affd177101f1fe37c4a3afdcd23f4c64d0f1b5985cf2bc455",
@@ -1007,8 +1363,8 @@
     {
       "path": "dist/image-tools.html",
       "role": "download",
-      "sha256": "ba949162b7edc8e0dd946d742f10a83dc53e71716298b8f9e6fcbffc78f63e5b",
-      "size": 15260,
+      "sha256": "80f2e4041e215ee3714ce5e0e04c8a1d53eea2f9708edc193260e0355a253d87",
+      "size": 16676,
       "slug": "image-tools"
     },
     {
@@ -1019,6 +1375,16 @@
       "size": 43506,
       "slug": "image-upscaler",
       "stamp_sha256_dist": "def25d990de55744980bf28521043f676fe3b16e86788cf5b115e199e1e16f0a",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/image-watermark.html",
+      "role": "download",
+      "sha256": "9a9ce6f540c851dfb0f78235054f867315960e96d4da7184c41f25a26506b92a",
+      "size": 48119,
+      "slug": "image-watermark",
+      "stamp_sha256_dist": "e0d5b4cba63ad9bcb26ad672d41f9b285d5dd7f578c248e0a61e0981bea4d107",
       "tool_status": "PASSING"
     },
     {
@@ -1034,8 +1400,8 @@
     {
       "path": "dist/index.html",
       "role": "download",
-      "sha256": "25a5603fdc51e901ae51c5a8846f9b5b4a462dd8850cd12849ec314ec81ae958",
-      "size": 41881,
+      "sha256": "8a345d153a58894df082261cf51cc76ef5a0acf64a136716120035c691a41fd4",
+      "size": 51506,
       "slug": "index"
     },
     {
@@ -1070,12 +1436,42 @@
     },
     {
       "csp_profile": "P0",
+      "path": "dist/json-to-csv.html",
+      "role": "download",
+      "sha256": "facb1982bf8850b0f1987fc073f7e18101b5ea42c54c6e4fa553b65b303a8a45",
+      "size": 29079,
+      "slug": "json-to-csv",
+      "stamp_sha256_dist": "55ab64430c476d5c59a3bd6f39116bdef96b66e774b51724eec433f1b966cc68",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/jwt-decoder.html",
+      "role": "download",
+      "sha256": "9291cf798f5a2a80a1ba0c17243af85fa9629f895a33dbe5d0d2f974d90f0d1f",
+      "size": 38050,
+      "slug": "jwt-decoder",
+      "stamp_sha256_dist": "8e4a31332c77af898cea973431cd32267b11127e6a7ed41ed88cb1de4a280bef",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
       "path": "dist/kinetic-typography-studio.html",
       "role": "download",
       "sha256": "61d0936c044b895030551cb0cec3323ec2258b889a91758eff332d1a8273ba7b",
       "size": 33925,
       "slug": "kinetic-typography-studio",
       "stamp_sha256_dist": "516404077b9c932c3c81cc0e6753eb382833045ada89b2369ae647ca748eb977",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/label-maker.html",
+      "role": "download",
+      "sha256": "264f8967161bc24ac0679b797011d2ef9cb5b3aed72881bd5a8ec703d7b162a3",
+      "size": 594949,
+      "slug": "label-maker",
+      "stamp_sha256_dist": "dde9835ce2f838026e38bc708897bf94312fef149b7ea44d2ebbc8182e653ea7",
       "tool_status": "PASSING"
     },
     {
@@ -1120,6 +1516,16 @@
     },
     {
       "csp_profile": "P0",
+      "path": "dist/loan-calculator.html",
+      "role": "download",
+      "sha256": "8d59d690573c0ff069680f2c0c91028a75a2098a1e7240abef196aaf6eb6fc35",
+      "size": 30872,
+      "slug": "loan-calculator",
+      "stamp_sha256_dist": "21050d45da88f7fc091a4b7c8f0af7a4b1abdb3376aa8bc2510d5f3b8ba3de9f",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
       "path": "dist/logo-maker.html",
       "role": "download",
       "sha256": "d76f1f2d8858aa478bb5b26296a2663e1347b3282dae1a286b211fb749f004e2",
@@ -1141,9 +1547,29 @@
     {
       "path": "dist/math-time-tools.html",
       "role": "download",
-      "sha256": "6e717ee53f4bf870b625b940c0425fb613197f8dec4a857a91ef79c9d9d34389",
+      "sha256": "6c1edcf766c4ddfb550ce8153190fb8389ca3c35af182b2fc7d8b27ab05498df",
       "size": 16217,
       "slug": "math-time-tools"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/math-worksheet-maker.html",
+      "role": "download",
+      "sha256": "3d63b1e75cfb4d8d12eff954078f7439d22feb0642608549171e6930516b0933",
+      "size": 637522,
+      "slug": "math-worksheet-maker",
+      "stamp_sha256_dist": "1776203ac4d7143db8d648e3279325a666f14e8f0bf4688142abd085f4b2bd0b",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/meal-planner.html",
+      "role": "download",
+      "sha256": "f26aac93d573da74065fa6c2843cfb7481809887001c687b65c2907399107768",
+      "size": 68595,
+      "slug": "meal-planner",
+      "stamp_sha256_dist": "6c6e225cfdf9829c1dd8d063f610bc8db86be80dead35e14034411a16e5d6f66",
+      "tool_status": "PASSING"
     },
     {
       "csp_profile": "P0",
@@ -1306,8 +1732,8 @@
     {
       "path": "dist/money-tools.html",
       "role": "download",
-      "sha256": "6c06c36c75d99aa3a12a691560d9cf60519c1e55a9b16ceb11c8aeeba7ba3c69",
-      "size": 15391,
+      "sha256": "b25ec23b9aa9e76c65973bf7c1b24f87d4cf2b7fe0c7d2858548d610a16db06c",
+      "size": 16868,
       "slug": "money-tools"
     },
     {
@@ -1322,6 +1748,16 @@
     },
     {
       "csp_profile": "P0",
+      "path": "dist/mortgage-payoff-calculator.html",
+      "role": "download",
+      "sha256": "7c2c01b179df10b3dfe56ed2c878cf4af659b61bc3ab70b53c633beea58bdfd9",
+      "size": 45905,
+      "slug": "mortgage-payoff-calculator",
+      "stamp_sha256_dist": "1e840a387904fc202f2a275f1e35db44a49d44e84172c1cc9fbc9559c5628034",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
       "path": "dist/mortgage-refinance-calculator.html",
       "role": "download",
       "sha256": "0956abf6fedcc1d3349ae1c03821256b2831ff31ca5ca07b7f495568997c17aa",
@@ -1332,12 +1768,32 @@
     },
     {
       "csp_profile": "P2",
+      "path": "dist/motion-studio.html",
+      "role": "download",
+      "sha256": "14aa4e720aaae32607176b91b4f2f13ffd62e36e76f2fe4e8ca4d327bfdb1771",
+      "size": 158804,
+      "slug": "motion-studio",
+      "stamp_sha256_dist": "3d0f3c26b4907836427486dba2755cf41866012ff27947fa73057900edeea6d7",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P2",
       "path": "dist/movie-maker.html",
       "role": "download",
       "sha256": "e3d4ce590574b89f43ab61571e182e8a7592204cbd7400680ee95f9490add79d",
       "size": 862015,
       "slug": "movie-maker",
       "stamp_sha256_dist": "744c744eaa5c6d9402355370ae365f99a04fa5a784c5b953612d3afa93fbda74",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/mp3-tag-editor.html",
+      "role": "download",
+      "sha256": "276fb83aeefb5ee11450ec471abcab0dc4def29d20d02ad40252753c26ca42ae",
+      "size": 42856,
+      "slug": "mp3-tag-editor",
+      "stamp_sha256_dist": "4b3e4d3c6f2ac32c65ac5c854d869919600cf0567cd952cef314890572f0adb6",
       "tool_status": "PASSING"
     },
     {
@@ -1352,12 +1808,32 @@
     },
     {
       "csp_profile": "P0",
+      "path": "dist/net-worth-tracker.html",
+      "role": "download",
+      "sha256": "b36e8cee2919e5e25adb6cbdc410bb07b8da9dcdda2addb2c12aa84bbe98bec4",
+      "size": 57078,
+      "slug": "net-worth-tracker",
+      "stamp_sha256_dist": "c923581b294f51956ad68815d528e1bbd7e758a474b7ffc7e9ecc04d572f64a4",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
       "path": "dist/number-base-converter.html",
       "role": "download",
       "sha256": "56e295cc9ce084f2e0d2a8b16de638847a8716fb82ce3d816e10f5e68345ac4d",
       "size": 32950,
       "slug": "number-base-converter",
       "stamp_sha256_dist": "f5131ad1f3620d23a535878fe65c54998f113718d35a1c2fedee2a83092f83b1",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/office-metadata-cleaner.html",
+      "role": "download",
+      "sha256": "497cdc609b22e9b1d1a38f89194b9c52d507060658ceb10746926a770ec5054d",
+      "size": 98899,
+      "slug": "office-metadata-cleaner",
+      "stamp_sha256_dist": "8389a201f2583f6ca7946aa8aea96a5c44053507b16f54f069068ce4e8dec550",
       "tool_status": "PASSING"
     },
     {
@@ -1372,12 +1848,32 @@
     },
     {
       "csp_profile": "P0",
+      "path": "dist/pace-calculator.html",
+      "role": "download",
+      "sha256": "5d8de85cbe39157cffaa5d447c7ad3cd242fd47db91f785e0ceb6d8ba615d238",
+      "size": 35785,
+      "slug": "pace-calculator",
+      "stamp_sha256_dist": "3beeb819de348950fe9be319af11caa5832fdaa7a9ae130a2ecb2fe419fee22e",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
       "path": "dist/paint-calculator.html",
       "role": "download",
       "sha256": "b9387abac1885abb127673cc836803b7bf181dd70e2239860260f85db91fa57e",
       "size": 39365,
       "slug": "paint-calculator",
       "stamp_sha256_dist": "52271844e1b23495f763c6cad56844fb73767392a5750d30b3e97e98ca66dc5c",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/passport-photo-maker.html",
+      "role": "download",
+      "sha256": "648f71c67142f74a688c4aa63722f74334f0b7ead054b9965ef79fa6f0abb207",
+      "size": 52217,
+      "slug": "passport-photo-maker",
+      "stamp_sha256_dist": "577c273f30042d27d2b65a415edb8a2c6416e4f5cbbd0c75447ab4227e012094",
       "tool_status": "PASSING"
     },
     {
@@ -1398,6 +1894,16 @@
       "size": 32277,
       "slug": "paver-calculator",
       "stamp_sha256_dist": "ee9d4d07d71dc4b568e1254cd3ba6ccf62f82bde17a9185408ab80d3cc6dd854",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/pdf-annotator.html",
+      "role": "download",
+      "sha256": "4f76d33b8dfcc3cef4fcad989760cb98d79f6a568e6aed28846098f08ba85fd5",
+      "size": 2006179,
+      "slug": "pdf-annotator",
+      "stamp_sha256_dist": "53b3dfd0ddd77bacb74c601d09d962a557c586e4bdf68c224efa037dff70370b",
       "tool_status": "PASSING"
     },
     {
@@ -1431,6 +1937,26 @@
       "tool_status": "PASSING"
     },
     {
+      "csp_profile": "P0",
+      "path": "dist/pdf-page-numbers.html",
+      "role": "download",
+      "sha256": "90573443502d8a198a9eb74b251cbf5cd487657f2f981c3e4801dd69e7496943",
+      "size": 564769,
+      "slug": "pdf-page-numbers",
+      "stamp_sha256_dist": "26a30b674aeb00e3c49f113d167874e660a4a84e6c5d1a120b5802edc51f909f",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/pdf-redactor.html",
+      "role": "download",
+      "sha256": "3147458ee383e68fb1838ec9a39925a52cf211d58afd4e094849796f93f68af8",
+      "size": 1984448,
+      "slug": "pdf-redactor",
+      "stamp_sha256_dist": "bf1d556e4ea3fd97b5b9e96333815100c4d50dfcd15297a8a8c2422b7ad27af4",
+      "tool_status": "PASSING"
+    },
+    {
       "csp_profile": "P2",
       "path": "dist/pdf-to-excel.html",
       "role": "download",
@@ -1451,6 +1977,16 @@
       "tool_status": "PASSING"
     },
     {
+      "csp_profile": "P2",
+      "path": "dist/pdf-to-powerpoint.html",
+      "role": "download",
+      "sha256": "d21c6bf640fa75938bc16120e4b75d14d0b3dee78fcf0fb8bbe3429756d70e64",
+      "size": 4847159,
+      "slug": "pdf-to-powerpoint",
+      "stamp_sha256_dist": "e43b443d5f0665a9da1077605fb3447d513118cb18e261a48b86bb416c32dee0",
+      "tool_status": "PASSING"
+    },
+    {
       "csp_profile": "P0",
       "path": "dist/pdf-to-word.html",
       "role": "download",
@@ -1463,8 +1999,8 @@
     {
       "path": "dist/pdf-tools.html",
       "role": "download",
-      "sha256": "cf46cbed589ba0cf7b0a7999b30e2d61042e5518b1b0999c8d6b32ca17c5b866",
-      "size": 15514,
+      "sha256": "6b545e7cbbbe097359fc786c669f56d1702633602bab5ac69e039186ef9045e4",
+      "size": 17184,
       "slug": "pdf-tools"
     },
     {
@@ -1475,6 +2011,16 @@
       "size": 49620,
       "slug": "percentage-calculator",
       "stamp_sha256_dist": "92c6ae18dca85eb43bf9a60c7a3c43e9f2854ee4df974389b7c2b8b570c3d1f2",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/photo-metadata-remover.html",
+      "role": "download",
+      "sha256": "d5baa56d892d39a259ab02cab647fb6bca99b8ae3b1b1dea1cebc4ea9421a037",
+      "size": 71593,
+      "slug": "photo-metadata-remover",
+      "stamp_sha256_dist": "3f054203bd043db5af563bad99a4b96a9cf59e23c2fe0aeb1b57f99b0d929b1c",
       "tool_status": "PASSING"
     },
     {
@@ -1500,8 +2046,8 @@
     {
       "path": "dist/privacy.html",
       "role": "download",
-      "sha256": "cd77b8e196fe75ee1ba99d6f5ea4fe81ce80fcd4528f5ae2edcf26117eb3049a",
-      "size": 12434,
+      "sha256": "168935870968ee206a247bd27a1f6f2f4741dfc8bf6b8145e15ad9d2a7a68e6f",
+      "size": 12950,
       "slug": "privacy"
     },
     {
@@ -1536,6 +2082,36 @@
     },
     {
       "csp_profile": "P0",
+      "path": "dist/qr-code-scanner.html",
+      "role": "download",
+      "sha256": "a4a4922473054aa0f513555ff12bd6288d2dfd3f8e7968917bc21a08db989e92",
+      "size": 310224,
+      "slug": "qr-code-scanner",
+      "stamp_sha256_dist": "5c1596664c67e0a868e47c0a4980d579569c70733d862471b4f6a22189568e21",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/quadratic-formula-calculator.html",
+      "role": "download",
+      "sha256": "ce58479bfdd5da0e03ddcc524a5438283c9335d039f29d7c198e9ed4b14aa930",
+      "size": 31561,
+      "slug": "quadratic-formula-calculator",
+      "stamp_sha256_dist": "e43a667f506343fed4b3877b682f10971b181cab2dd840eb6f503e3090c591ef",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/quiz-maker.html",
+      "role": "download",
+      "sha256": "2764cf94f1253da25f7c66ff86c6d3ecf93f14469339916c7d1e54a2acc15ce4",
+      "size": 604727,
+      "slug": "quiz-maker",
+      "stamp_sha256_dist": "468f5b871b27b9b65b0e9bb1dca72664a4a7b5dfb07847d7b00c5552ee93a2a1",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
       "path": "dist/random-picker.html",
       "role": "download",
       "sha256": "59b99a26228ebc351dbc6f9fece22dd7224626746f36a1b609c6edfc6518bf31",
@@ -1552,6 +2128,16 @@
       "size": 42624,
       "slug": "ratio-calculator",
       "stamp_sha256_dist": "af5481831b7b1e060c479b327fb347cc085110e9ec042a7d088d8162b4c444e1",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/readability-checker.html",
+      "role": "download",
+      "sha256": "ec7f881869ab9b24ae3e14239b38758ec0289e2db41650e899681cf16a39c3a7",
+      "size": 31950,
+      "slug": "readability-checker",
+      "stamp_sha256_dist": "4c90344602325fc27c1a10db31de523ae05a6fcfec5d408d261086657e279f9b",
       "tool_status": "PASSING"
     },
     {
@@ -1616,6 +2202,26 @@
     },
     {
       "csp_profile": "P0",
+      "path": "dist/ringtone-maker.html",
+      "role": "download",
+      "sha256": "cbf7497ec35d824a4c8a7285a7483b0de9cc45ae7a6f611a6f312fe5d8ed9db3",
+      "size": 45953,
+      "slug": "ringtone-maker",
+      "stamp_sha256_dist": "47d501ce5697212da899721c930aeb543c54aa014d64623d166dd59f17e92f8d",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/roofing-calculator.html",
+      "role": "download",
+      "sha256": "119201649b844de3a0ebbd0ead3b87ff13551631c8ceca8e82a001e7beb49018",
+      "size": 36346,
+      "slug": "roofing-calculator",
+      "stamp_sha256_dist": "b207ab29006eea45e7ca3204b2e67530f94024ff9347e6d4fe0c4fad7dd70024",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
       "path": "dist/roth-ira-calculator.html",
       "role": "download",
       "sha256": "996be18acc3fb12edd868f1e8bd57f2b4a51268f8ee68e195f30095b38b74b86",
@@ -1645,6 +2251,16 @@
       "tool_status": "PASSING"
     },
     {
+      "csp_profile": "P0",
+      "path": "dist/savings-goal-calculator.html",
+      "role": "download",
+      "sha256": "6846d330eefb406b30c731284809fdb909c7e27f138f7d9d0e03757984abf086",
+      "size": 41598,
+      "slug": "savings-goal-calculator",
+      "stamp_sha256_dist": "c8dd6f4fd280d0686b4f87b089ce5fdcce2462011d1a7dbdcfabb5541f63f579",
+      "tool_status": "PASSING"
+    },
+    {
       "csp_profile": "P2",
       "path": "dist/screen-recorder.html",
       "role": "download",
@@ -1652,6 +2268,16 @@
       "size": 73600,
       "slug": "screen-recorder",
       "stamp_sha256_dist": "ed3b67dd486c329c318af0dcc71d21ef888800067fc6e63dfae35150bfc9053d",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/screenshot-annotator.html",
+      "role": "download",
+      "sha256": "d28d192c907a79f2c61e68939e0b73d66062c3678784f4fc9f37943e801f6dfc",
+      "size": 66577,
+      "slug": "screenshot-annotator",
+      "stamp_sha256_dist": "ff8e427875ac06e599e44c70f1ab6f5a5cb8a5f35f0236f8df6c55791aa51ee4",
       "tool_status": "PASSING"
     },
     {
@@ -1733,6 +2359,16 @@
     },
     {
       "csp_profile": "P0",
+      "path": "dist/sql-formatter.html",
+      "role": "download",
+      "sha256": "c921288c516170ec2cfb47890e5bb15367fb104ae64e7965f54d4524ca33b8fd",
+      "size": 50386,
+      "slug": "sql-formatter",
+      "stamp_sha256_dist": "fc70f50191f6bcf178d5523b130bdeccdd0af2ac4f002efa6c4707001412ccc7",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
       "path": "dist/square-footage-calculator.html",
       "role": "download",
       "sha256": "49769f7a6257cbd02ffcfa818ebd8a4eba4c60169c477c5c7cdfaf87055264c0",
@@ -1752,18 +2388,68 @@
       "tool_status": "PASSING"
     },
     {
+      "csp_profile": "P0",
+      "path": "dist/standard-deviation-calculator.html",
+      "role": "download",
+      "sha256": "2021b8731404c0af4d2b0ef026e1523e29ec8678eb8becc621b6fd95903dced8",
+      "size": 27324,
+      "slug": "standard-deviation-calculator",
+      "stamp_sha256_dist": "ba9721bf1f363be9d28541946ac45107a7292695a13eab907163ecdc5ce8857e",
+      "tool_status": "PASSING"
+    },
+    {
       "path": "dist/status.html",
       "role": "download",
-      "sha256": "857d26a48e31b9f6b5d903a3b7e431db36e91cbab1deb70f1ad3216a5937e27f",
-      "size": 135338,
+      "sha256": "0f94c859a6183cca0f126d9ec9f704afbac7d6e889711c43432d44f3fd029baa",
+      "size": 192180,
       "slug": "status"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/study-timetable.html",
+      "role": "download",
+      "sha256": "05cdb083ea90fe46b12dd14b379441ad71341e3b856b09097c1bb19b64dc6a69",
+      "size": 611230,
+      "slug": "study-timetable",
+      "stamp_sha256_dist": "2ea8e47f870c8e8ab2316dbdb9f5aebec9489b915ac171507857506e484c3726",
+      "tool_status": "PASSING"
     },
     {
       "path": "dist/study-tools.html",
       "role": "download",
-      "sha256": "a55d826175d581a54a5b97587c1a1febf8294d9b972628ff32afb1e61fec1604",
-      "size": 12368,
+      "sha256": "69d6abaece0c7e713e0c4b6bb0dc757c510aa403ed3b712c79606b4abddaee5c",
+      "size": 13159,
       "slug": "study-tools"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/subnet-calculator.html",
+      "role": "download",
+      "sha256": "ff63b9c2ab2f5a1698e671e715aeb318ab9a72f484dbcfb300d2be2525b5eab3",
+      "size": 35245,
+      "slug": "subnet-calculator",
+      "stamp_sha256_dist": "99b9600a6db85f018a03d9164417b85991bf3df89c246aae1d1560f49bfb0bf2",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/subtitle-editor.html",
+      "role": "download",
+      "sha256": "78a6627717d77502ae42895cab3e0dbae3484ad73f873e4b6848d11a84c33d28",
+      "size": 49916,
+      "slug": "subtitle-editor",
+      "stamp_sha256_dist": "cdabf7c43cfe8f15821992df093b434aaac3783b8f0e810a915683132b7b7044",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/svg-converter.html",
+      "role": "download",
+      "sha256": "5ab8550065e5b09a00ca7bb9af96e9a94375e47782383151ad0e3ae4c47b0aed",
+      "size": 105725,
+      "slug": "svg-converter",
+      "stamp_sha256_dist": "21f111de71b14d431d9d1ac479842d00de52cc39737ae0f6ba0585efef69d37e",
+      "tool_status": "PASSING"
     },
     {
       "path": "dist/terms.html",
@@ -1771,6 +2457,16 @@
       "sha256": "1b0c1e49f93d9793952499345bdb382a1e6a4ef1521659d26566ff99807d410a",
       "size": 14155,
       "slug": "terms"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/text-compare.html",
+      "role": "download",
+      "sha256": "07d33d52f90d9bb32f7360ec865a878217bea8398292b3377c3a1e31a1682a8a",
+      "size": 51520,
+      "slug": "text-compare",
+      "stamp_sha256_dist": "40d6c492c30d9fefbc92b801af1e7472d0151c3993f17d01d7792e9160a3673d",
+      "tool_status": "PASSING"
     },
     {
       "csp_profile": "P2",
@@ -1783,6 +2479,16 @@
       "tool_status": "PASSING"
     },
     {
+      "csp_profile": "P2",
+      "path": "dist/textreel-studio.html",
+      "role": "download",
+      "sha256": "e4aa5b03b86fc51f77fc44e92277993c783ef2b645651fea4c69dc8e9fea6894",
+      "size": 698686,
+      "slug": "textreel-studio",
+      "stamp_sha256_dist": "3311a3943048b164ea33587e59c504130eff1600b3a32a3ee47ff236f8382494",
+      "tool_status": "PASSING"
+    },
+    {
       "csp_profile": "P0",
       "path": "dist/thumbnail-maker.html",
       "role": "download",
@@ -1790,6 +2496,26 @@
       "size": 92727,
       "slug": "thumbnail-maker",
       "stamp_sha256_dist": "2f836c3c019fd2e004af276d5d4b27db391d76d449846c0a48ae0b53b3085469",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/time-card-calculator.html",
+      "role": "download",
+      "sha256": "63d99590a81d90c89ea79488fcbc61c744850fa286c8921f3fd954c4a7d40569",
+      "size": 38693,
+      "slug": "time-card-calculator",
+      "stamp_sha256_dist": "39f76fac644ebbb2e0646b3f1bc44a42142ad8f96ac85ad556017b4b8f1491a7",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/time-zone-converter.html",
+      "role": "download",
+      "sha256": "6ffac9ccbcfd0d9bccabd105204b56738109dec2df7894c29bfe09e938bf2430",
+      "size": 62567,
+      "slug": "time-zone-converter",
+      "stamp_sha256_dist": "ce3071b932ee14e708edd65c05414c66d69d352a869a43997f4fd021a7846422",
       "tool_status": "PASSING"
     },
     {
@@ -1883,6 +2609,16 @@
       "tool_status": "PASSING"
     },
     {
+      "csp_profile": "P0",
+      "path": "dist/video-crop-resize.html",
+      "role": "download",
+      "sha256": "1f2dc8e08d5ba4ecb19bb357f65c613cf957c26541d78bb5c33e2702ddf69821",
+      "size": 831473,
+      "slug": "video-crop-resize",
+      "stamp_sha256_dist": "a7f2c11bb249988eac2bdabedc09843c265756cec12dcc0038a7fdf5318a4013",
+      "tool_status": "PASSING"
+    },
+    {
       "csp_profile": "P2",
       "path": "dist/video-to-gif.html",
       "role": "download",
@@ -1890,6 +2626,26 @@
       "size": 64456,
       "slug": "video-to-gif",
       "stamp_sha256_dist": "8913cb5d33090cea121b4dd6dbd7c5f57ad9f63ba7f8967a70695b9b2d3e825c",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/voice-changer.html",
+      "role": "download",
+      "sha256": "112e2e081eab38b3dcb8514d3671f680bc88250acb58ba25b77647e4ddb1db17",
+      "size": 224983,
+      "slug": "voice-changer",
+      "stamp_sha256_dist": "6dc2b0f0d72e78d19189790e0874e337030d442494c1180d302046e246856531",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "dist/voice-recorder.html",
+      "role": "download",
+      "sha256": "d8c61f8361197593c71eea63765061117725ff174dc400bcc884343e5743bb88",
+      "size": 234460,
+      "slug": "voice-recorder",
+      "stamp_sha256_dist": "401563860ca13f1111c36ae26bb520fdf7599a896b19e932bac0e063fcbd2b74",
       "tool_status": "PASSING"
     },
     {
@@ -1943,10 +2699,20 @@
       "tool_status": "PASSING"
     },
     {
+      "csp_profile": "P0",
+      "path": "dist/word-unscrambler.html",
+      "role": "download",
+      "sha256": "1efd646081bf3de8cf2bf909fb2055749f832e35eb00cd759255a855074a0f11",
+      "size": 543145,
+      "slug": "word-unscrambler",
+      "stamp_sha256_dist": "561a23ea5d5a65b961998d540f92cf37527cdc0b52993915f7dd037970d3e784",
+      "tool_status": "PASSING"
+    },
+    {
       "path": "dist/writing-tools.html",
       "role": "download",
-      "sha256": "7fa33c307ce112b2de910ea4bc4dbdf70962f58b71f8ad48efbddc28fcd1656e",
-      "size": 13159,
+      "sha256": "550520c1d5b3f6972e075c998a69b98990905d8bffc9b7d856d624c651d8f681",
+      "size": 18041,
       "slug": "writing-tools"
     },
     {
@@ -1977,6 +2743,24 @@
       "size": 106918,
       "slug": "zip-unzip",
       "stamp_sha256_dist": "53ddfb58f05d40e0b32fa2bc84be547adb02a48a0181aacdda17445fa9ea3377",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "document-scanner.html",
+      "role": "hosted-page",
+      "sha256": "457ef0da33d543e7472f0682ebd0faa870e92b36618628ba6bbe3b063b25783a",
+      "size": 584215,
+      "slug": "document-scanner",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "drywall-calculator.html",
+      "role": "hosted-page",
+      "sha256": "3c4f1d95317a585944a151583724f2b222748d39b652231150c0d3d044e6ff9e",
+      "size": 43499,
+      "slug": "drywall-calculator",
       "tool_status": "PASSING"
     },
     {
@@ -2026,6 +2810,15 @@
     },
     {
       "csp_profile": "P0",
+      "path": "epub-to-pdf.html",
+      "role": "hosted-page",
+      "sha256": "003e06e277e2cd3c13fc7b5864a28c568f5563d39ef299e6d52cc1daf0b98343",
+      "size": 613570,
+      "slug": "epub-to-pdf",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
       "path": "excel-to-pdf.html",
       "role": "hosted-page",
       "sha256": "bb5836986c587189ad4b0e45b5726b57f338963a4047aa5d05ff038c7a8a493b",
@@ -2040,6 +2833,15 @@
       "sha256": "1cb36c8be94e549f03d33f1aec1f79c740d2abd824deabc4b87fa785d483e0af",
       "size": 32796,
       "slug": "factor-calculator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "fancy-text-generator.html",
+      "role": "hosted-page",
+      "sha256": "20a17f2792943ce05955b77b0b696ef1c6b433dd103c340327e8b1504ec84d1e",
+      "size": 38463,
+      "slug": "fancy-text-generator",
       "tool_status": "PASSING"
     },
     {
@@ -2073,6 +2875,15 @@
       "sha256": "c4810113e69b496f6b907cffd4861e5f20046b11eb68369eec65afc3949c1ada",
       "size": 80572,
       "slug": "flashcard-maker",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "floor-plan-maker.html",
+      "role": "hosted-page",
+      "sha256": "14c434fa6fa86abac5310189879562b9e4b936414bcebf86a0b07987993fe3a0",
+      "size": 628692,
+      "slug": "floor-plan-maker",
       "tool_status": "PASSING"
     },
     {
@@ -2167,6 +2978,24 @@
     },
     {
       "csp_profile": "P0",
+      "path": "gravel-mulch-calculator.html",
+      "role": "hosted-page",
+      "sha256": "09f634682b9c4befccf8c5987b53056e69745f58caac87f892999aaaafd8b55f",
+      "size": 61521,
+      "slug": "gravel-mulch-calculator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "hash-generator.html",
+      "role": "hosted-page",
+      "sha256": "314a2d288af40583aed09b699be93e50a795a6ae51716032bbd86bc0121bc80d",
+      "size": 34322,
+      "slug": "hash-generator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
       "path": "heic-to-jpg.html",
       "role": "hosted-page",
       "sha256": "579d91b805e7f72fd6de5e5fffe725301a008206b1b93fb1de8d3fb893b4e4af",
@@ -2184,10 +3013,19 @@
       "tool_status": "PASSING"
     },
     {
+      "csp_profile": "P0",
+      "path": "home-affordability-calculator.html",
+      "role": "hosted-page",
+      "sha256": "0f7c107e5b70559c174c3c436bb52a32e75d914865223f1a301f0cdcab7de97d",
+      "size": 37525,
+      "slug": "home-affordability-calculator",
+      "tool_status": "PASSING"
+    },
+    {
       "path": "home-health-tools.html",
       "role": "hosted-page",
-      "sha256": "db3ecad55439e8b0d298f6c456983ff684e1ad716df6e220d02d5ba36fce8227",
-      "size": 18033,
+      "sha256": "166735533358d61815096debca3be6780a67e75ea053fbe7c5e8674332746e05",
+      "size": 19860,
       "slug": "home-health-tools"
     },
     {
@@ -2249,6 +3087,15 @@
     },
     {
       "csp_profile": "P0",
+      "path": "image-redactor.html",
+      "role": "hosted-page",
+      "sha256": "8851c2d8f7e109c9166c5cef864f2d33e4626d641ffac1cb94bc526ff986e50e",
+      "size": 51323,
+      "slug": "image-redactor",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
       "path": "image-to-text-no-ai.html",
       "role": "hosted-page",
       "sha256": "c48add0398e859af2177040fb3cae8f2b5da86f8f31667ccacaf84092e06dcf6",
@@ -2268,8 +3115,8 @@
     {
       "path": "image-tools.html",
       "role": "hosted-page",
-      "sha256": "055d0a6bfea1bc200ea6e10522deb6ddfe2bc9fb43de306858e50488c3d49fc3",
-      "size": 16488,
+      "sha256": "0a1a325259d03f40ce131969891c611253f6a5180222965efcc1adfe9742881a",
+      "size": 17880,
       "slug": "image-tools"
     },
     {
@@ -2279,6 +3126,15 @@
       "sha256": "3d0d434254b6ce7e000967fb6945800fbf839697562acf64f70b2db933710fbb",
       "size": 44827,
       "slug": "image-upscaler",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "image-watermark.html",
+      "role": "hosted-page",
+      "sha256": "2d49dfd2f7f6e7a98272bb76389f975f23e67bd43dc0ead6cc01a7b36427e4cf",
+      "size": 49493,
+      "slug": "image-watermark",
       "tool_status": "PASSING"
     },
     {
@@ -2293,8 +3149,8 @@
     {
       "path": "index.html",
       "role": "hosted-page",
-      "sha256": "0d4f3a97d5cf4005ba9622261aa6fa1644afec8c50a60c5ae464dbae0495b458",
-      "size": 42549,
+      "sha256": "f6c8dcbf750a1cd7546d581a9bb2320b3f66ad364435bc48fd17d77f90e73630",
+      "size": 51918,
       "slug": "index"
     },
     {
@@ -2326,11 +3182,38 @@
     },
     {
       "csp_profile": "P0",
+      "path": "json-to-csv.html",
+      "role": "hosted-page",
+      "sha256": "0e0837eb28e00aa5d3e186b2c61c4bbc666c3b04eda2452878332d8bb4ae8253",
+      "size": 30417,
+      "slug": "json-to-csv",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "jwt-decoder.html",
+      "role": "hosted-page",
+      "sha256": "ec2e86b45e1ad1f091fff2389fb6dcf9864528f67d590f687288ab28853cad4a",
+      "size": 39424,
+      "slug": "jwt-decoder",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
       "path": "kinetic-typography-studio.html",
       "role": "hosted-page",
       "sha256": "b8b91d1c0c326b58c5297db085d10177dc07b858dc0d5cf8a6096e5645306bb4",
       "size": 35318,
       "slug": "kinetic-typography-studio",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "label-maker.html",
+      "role": "hosted-page",
+      "sha256": "8032d63522e7b1fac78b9a19fa6eb1fcd4e3c96a9f7bb55820ecf274a5c34246",
+      "size": 596344,
+      "slug": "label-maker",
       "tool_status": "PASSING"
     },
     {
@@ -2371,6 +3254,15 @@
     },
     {
       "csp_profile": "P0",
+      "path": "loan-calculator.html",
+      "role": "hosted-page",
+      "sha256": "7f969198bad87b27904d3d9fb3a961f312b09cc3d0d0ff49734e6f4d8580681e",
+      "size": 32251,
+      "slug": "loan-calculator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
       "path": "logo-maker.html",
       "role": "hosted-page",
       "sha256": "375db5b0543d713c3db0b4cc369feec24e143a936ad7726b0818e95ef9050957",
@@ -2396,9 +3288,27 @@
     {
       "path": "math-time-tools.html",
       "role": "hosted-page",
-      "sha256": "a67959bcce67dc175547fc2cc8c12153bf211242ac4227ff72eb8570127a66d1",
+      "sha256": "b746001ef857dd597401fe6427f1d0f1473033f657edcbb910760971712c0e0b",
       "size": 17527,
       "slug": "math-time-tools"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "math-worksheet-maker.html",
+      "role": "hosted-page",
+      "sha256": "1771c2548eb04d3c68e9a59d44efc1d001421ae51fc6864cb98d75adab193201",
+      "size": 638979,
+      "slug": "math-worksheet-maker",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "meal-planner.html",
+      "role": "hosted-page",
+      "sha256": "bb484eead7a4ab0c682590497d7bbf9db76a997e3957c191d37fad1f5db4047a",
+      "size": 69970,
+      "slug": "meal-planner",
+      "tool_status": "PASSING"
     },
     {
       "csp_profile": "P0",
@@ -2559,8 +3469,8 @@
     {
       "path": "money-tools.html",
       "role": "hosted-page",
-      "sha256": "0c0336bc5ff9da618f66467f0384288f6b1b990e7282e9f6919613af25765216",
-      "size": 16586,
+      "sha256": "7ec8a50db2d1a9e74b8866d8d8422c2618d3cf0975acd63ef0c4c4184d4022a3",
+      "size": 18039,
       "slug": "money-tools"
     },
     {
@@ -2574,6 +3484,15 @@
     },
     {
       "csp_profile": "P0",
+      "path": "mortgage-payoff-calculator.html",
+      "role": "hosted-page",
+      "sha256": "097c409758a5067d8b25741f16307548a6007421af4fcb591cafb7f40f6cdf54",
+      "size": 47291,
+      "slug": "mortgage-payoff-calculator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
       "path": "mortgage-refinance-calculator.html",
       "role": "hosted-page",
       "sha256": "3a2d22601f1052ed314f16d36d32edff0648f4aa96c440c8324e1e43919533c7",
@@ -2583,11 +3502,29 @@
     },
     {
       "csp_profile": "P2",
+      "path": "motion-studio.html",
+      "role": "hosted-page",
+      "sha256": "0d8f63f9f53d83bdb4b0aef3bf506213fe3c9bc3dc1ecee24f70216d7fbe8032",
+      "size": 160181,
+      "slug": "motion-studio",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P2",
       "path": "movie-maker.html",
       "role": "hosted-page",
       "sha256": "8afbeaeda433491652918c17cd71d210f3efc66a8d6805d150572a53ebbfb1a3",
       "size": 863356,
       "slug": "movie-maker",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "mp3-tag-editor.html",
+      "role": "hosted-page",
+      "sha256": "2c59db02f3bd231247a6fa5a7e43238d30df0c30de9a7850011fc22c16b62341",
+      "size": 44221,
+      "slug": "mp3-tag-editor",
       "tool_status": "PASSING"
     },
     {
@@ -2601,11 +3538,29 @@
     },
     {
       "csp_profile": "P0",
+      "path": "net-worth-tracker.html",
+      "role": "hosted-page",
+      "sha256": "76bab8f7be61aeacf1b7e401abf563a6a3dc1aaf9ebf12e12597b56609470764",
+      "size": 58481,
+      "slug": "net-worth-tracker",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
       "path": "number-base-converter.html",
       "role": "hosted-page",
       "sha256": "4912fe17dfd3eb5cd92e621816c5d8be6d0feca35b1f7b4098d405d8fc138195",
       "size": 34320,
       "slug": "number-base-converter",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "office-metadata-cleaner.html",
+      "role": "hosted-page",
+      "sha256": "0b62172e1e0fc2d77efd46881081b24c52ca1efd3f24ed3e433d6c2e34999bb6",
+      "size": 100286,
+      "slug": "office-metadata-cleaner",
       "tool_status": "PASSING"
     },
     {
@@ -2619,11 +3574,29 @@
     },
     {
       "csp_profile": "P0",
+      "path": "pace-calculator.html",
+      "role": "hosted-page",
+      "sha256": "49261a60d85822bfa818e76a3be0df685eded85cd0e04f83de40595850c3c423",
+      "size": 37151,
+      "slug": "pace-calculator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
       "path": "paint-calculator.html",
       "role": "hosted-page",
       "sha256": "0de96a917e5ff6b350d98bb11e4d3e2db41c902313d6838e2ceee14ece4e2807",
       "size": 40684,
       "slug": "paint-calculator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "passport-photo-maker.html",
+      "role": "hosted-page",
+      "sha256": "6a58f19992baadefbf5e65a3ec0103a1d9cd93ecc952de8f634267bf5232ebb9",
+      "size": 53601,
+      "slug": "passport-photo-maker",
       "tool_status": "PASSING"
     },
     {
@@ -2642,6 +3615,15 @@
       "sha256": "d227589d87c376d7dfeaf8e7e00cecc0c9c6e16c5ecc2d55f633971b1365e797",
       "size": 33641,
       "slug": "paver-calculator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "pdf-annotator.html",
+      "role": "hosted-page",
+      "sha256": "f2172d101fb18dec58f0aec917e931d6a67b0efcb1addc27405ae92a1e59e74c",
+      "size": 2007551,
+      "slug": "pdf-annotator",
       "tool_status": "PASSING"
     },
     {
@@ -2672,6 +3654,24 @@
       "tool_status": "PASSING"
     },
     {
+      "csp_profile": "P0",
+      "path": "pdf-page-numbers.html",
+      "role": "hosted-page",
+      "sha256": "7bb8e623a9214caee0fec3a16fdc1967353234e6728dcf0c6f7c1a0c93625c3c",
+      "size": 566167,
+      "slug": "pdf-page-numbers",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "pdf-redactor.html",
+      "role": "hosted-page",
+      "sha256": "49a8adbd894359f61903ccb11fc7a7e3ca0847bf3e7de1d6068a9f6203e5ac75",
+      "size": 1985807,
+      "slug": "pdf-redactor",
+      "tool_status": "PASSING"
+    },
+    {
       "csp_profile": "P2",
       "path": "pdf-to-excel.html",
       "role": "hosted-page",
@@ -2690,6 +3690,15 @@
       "tool_status": "PASSING"
     },
     {
+      "csp_profile": "P2",
+      "path": "pdf-to-powerpoint.html",
+      "role": "hosted-page",
+      "sha256": "afb264b560da7cb64eef87edf7de4c8b4821e49f9cf0ede2b6b33f68482af775",
+      "size": 4848574,
+      "slug": "pdf-to-powerpoint",
+      "tool_status": "PASSING"
+    },
+    {
       "csp_profile": "P0",
       "path": "pdf-to-word.html",
       "role": "hosted-page",
@@ -2701,8 +3710,8 @@
     {
       "path": "pdf-tools.html",
       "role": "hosted-page",
-      "sha256": "964d9a78aaa939d7dd25e3b0ea26298d14b42bb070e1456276bb0f17c9f1f533",
-      "size": 16771,
+      "sha256": "6c3286344be38dd92842daf12bbad7fc92b120879e1745c6d9086a4c009c81c0",
+      "size": 18409,
       "slug": "pdf-tools"
     },
     {
@@ -2712,6 +3721,15 @@
       "sha256": "10bb68cb28844c2f2efd8fe29786e6aadb4696fa3b079b3b319c1e8eca439189",
       "size": 50956,
       "slug": "percentage-calculator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "photo-metadata-remover.html",
+      "role": "hosted-page",
+      "sha256": "c7a7500801c584816818ec7731712858e38286a20560d355426dc46d2aa7663f",
+      "size": 72981,
+      "slug": "photo-metadata-remover",
       "tool_status": "PASSING"
     },
     {
@@ -2735,8 +3753,8 @@
     {
       "path": "privacy.html",
       "role": "hosted-page",
-      "sha256": "716abe0daa2a14eaf3cf7671f6492b9d863f555161866dca14781a07d5dfa422",
-      "size": 13771,
+      "sha256": "2663f7ea6d64c5d72eb3587d9c52c268e6dbda89bf9933f2cd04263e74e945df",
+      "size": 14287,
       "slug": "privacy"
     },
     {
@@ -2768,6 +3786,33 @@
     },
     {
       "csp_profile": "P0",
+      "path": "qr-code-scanner.html",
+      "role": "hosted-page",
+      "sha256": "d4111ea2a8b12077e4256eeb9c45cf2bed3fd45d53347ca3cc1c34df8bdb0c44",
+      "size": 311571,
+      "slug": "qr-code-scanner",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "quadratic-formula-calculator.html",
+      "role": "hosted-page",
+      "sha256": "444be94328d5a8253dae7acb5d21791d227e0947cb1cb8a5d8b8a4052ccb06b9",
+      "size": 32959,
+      "slug": "quadratic-formula-calculator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "quiz-maker.html",
+      "role": "hosted-page",
+      "sha256": "c862a0b80d96ae062e313749c492d52d71cdfdee4e5c17cb25d8dc2b4d1f9ad4",
+      "size": 606139,
+      "slug": "quiz-maker",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
       "path": "random-picker.html",
       "role": "hosted-page",
       "sha256": "e7445c066de8c8ba6e01b379d1c461a935fbb5607081ccfe89ed96622232f5c8",
@@ -2785,6 +3830,15 @@
       "tool_status": "PASSING"
     },
     {
+      "csp_profile": "P0",
+      "path": "readability-checker.html",
+      "role": "hosted-page",
+      "sha256": "a3583c2d9f28ba444e880fd7f1cd67293d2742b3a8fb5ea551e260f5e2f1a984",
+      "size": 33369,
+      "slug": "readability-checker",
+      "tool_status": "PASSING"
+    },
+    {
       "csp_profile": "P2",
       "path": "regex-tester.html",
       "role": "hosted-page",
@@ -2796,7 +3850,7 @@
     {
       "path": "release.json",
       "role": "other",
-      "sha256": "627a429ff4ddc8387ff279f7210feb15c2619cb703cd343a78ccb4b704505abf",
+      "sha256": "79ae09e4db23d3ff5c6b869ed1e3e4475a14585a10b78699d2ae624358320845",
       "size": 130
     },
     {
@@ -2845,10 +3899,28 @@
       "tool_status": "PASSING"
     },
     {
+      "csp_profile": "P0",
+      "path": "ringtone-maker.html",
+      "role": "hosted-page",
+      "sha256": "8079aaec9a9b88f21d623f70c4a8ac88741ac53f35af5fa56afaa25b457c0f65",
+      "size": 47317,
+      "slug": "ringtone-maker",
+      "tool_status": "PASSING"
+    },
+    {
       "path": "robots.txt",
       "role": "other",
       "sha256": "d9a95d8dde637f64b3888b268eeb6b6b29081fe4fd0be086f0cb8c9c87b35e59",
       "size": 68
+    },
+    {
+      "csp_profile": "P0",
+      "path": "roofing-calculator.html",
+      "role": "hosted-page",
+      "sha256": "dbf59b0659011795c4a368dbd0eea392af4cb1b0995b0f8a21fb5966d82bdd61",
+      "size": 37735,
+      "slug": "roofing-calculator",
+      "tool_status": "PASSING"
     },
     {
       "csp_profile": "P0",
@@ -2878,12 +3950,30 @@
       "tool_status": "PASSING"
     },
     {
+      "csp_profile": "P0",
+      "path": "savings-goal-calculator.html",
+      "role": "hosted-page",
+      "sha256": "3f963b73b27c1f0c79cd0069a5f283350e80cc9ca6fb798e84b6f01d27521b27",
+      "size": 43042,
+      "slug": "savings-goal-calculator",
+      "tool_status": "PASSING"
+    },
+    {
       "csp_profile": "P2",
       "path": "screen-recorder.html",
       "role": "hosted-page",
       "sha256": "11e6be32145bd7df4ecdf1a6a1f32fe5bfc69f2e2410e24e51aa3787eb6a16eb",
       "size": 74935,
       "slug": "screen-recorder",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "screenshot-annotator.html",
+      "role": "hosted-page",
+      "sha256": "ff8616fed84179585f20a408bd0d8dbe550d031e9dfd1760bf689bebb9569ade",
+      "size": 67958,
+      "slug": "screenshot-annotator",
       "tool_status": "PASSING"
     },
     {
@@ -2907,8 +3997,8 @@
     {
       "path": "sitemap.xml",
       "role": "other",
-      "sha256": "868a674f2b3d3d327b20266df35d0f6b4041f9aa517b457cf6dfaac25f9359d9",
-      "size": 10039
+      "sha256": "2987f68167b136a37fb972c4b8ebc568977f28c2b9c2a8127b7421770e788536",
+      "size": 14172
     },
     {
       "csp_profile": "P0",
@@ -2964,6 +4054,15 @@
     },
     {
       "csp_profile": "P0",
+      "path": "sql-formatter.html",
+      "role": "hosted-page",
+      "sha256": "65890ba36c2e503f2cc4cc02b578e6302c310ff78511c64a4905aad379a7cadf",
+      "size": 51769,
+      "slug": "sql-formatter",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
       "path": "square-footage-calculator.html",
       "role": "hosted-page",
       "sha256": "3566fda0d33cf644ec9fd1290db60d20d0ba3d0e9a95b7c1248ef7e0befd5486",
@@ -2981,24 +4080,69 @@
       "tool_status": "PASSING"
     },
     {
+      "csp_profile": "P0",
+      "path": "standard-deviation-calculator.html",
+      "role": "hosted-page",
+      "sha256": "ec66cb7fe6497a2273dce50fb3b5d98a976cf492000599bd7fbb331cd241c4e8",
+      "size": 28715,
+      "slug": "standard-deviation-calculator",
+      "tool_status": "PASSING"
+    },
+    {
       "path": "status.html",
       "role": "hosted-page",
-      "sha256": "5c4b3477e546548f5bd8e1d809b82dc386f8ea054859bdbec413bc00cf5886b8",
-      "size": 136955,
+      "sha256": "5dbd7a8d6ce3b53119908affd5a79f6540bfdeafa67c6cf5e4a9972614ab64ea",
+      "size": 193925,
       "slug": "status"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "study-timetable.html",
+      "role": "hosted-page",
+      "sha256": "c453a1a3f3a2819c9894505bb3a20783dc0a193a7a6dfa2770de9703e50010fe",
+      "size": 612676,
+      "slug": "study-timetable",
+      "tool_status": "PASSING"
     },
     {
       "path": "study-tools.html",
       "role": "hosted-page",
-      "sha256": "10b4f159ac704240149229297ff88469f2db1e45c40d04fb9509cf8f6fccc5d5",
-      "size": 13641,
+      "sha256": "018ed9621c7f8373c54d31cf054ea06a337b7193f0029924fef4c5b9dbeb7be2",
+      "size": 14420,
       "slug": "study-tools"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "subnet-calculator.html",
+      "role": "hosted-page",
+      "sha256": "0be0d5dcb5373ac4bfafcaf92382ae34e89ed1e9e1648ab8623b1b9c4fc2706c",
+      "size": 36599,
+      "slug": "subnet-calculator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "subtitle-editor.html",
+      "role": "hosted-page",
+      "sha256": "d47d808b2cfbe01a9b4b4ffb1a009ff1a8600b6efae0b6875c8545c05f32c16b",
+      "size": 51282,
+      "slug": "subtitle-editor",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "svg-converter.html",
+      "role": "hosted-page",
+      "sha256": "09defa47944f5cbd6d9dde45ac90b8ca3ab69a71626e24931ef3baec51abdcf4",
+      "size": 107082,
+      "slug": "svg-converter",
+      "tool_status": "PASSING"
     },
     {
       "path": "sw.js",
       "role": "service-worker",
-      "sha256": "c6395aec1451640c7b1f56ad22815cb874633ccc18b566b210cb1f0a58e2417a",
-      "size": 4991
+      "sha256": "c8babfceca116b198b60c062cf5a07b5d36ef4b378e86bfcff2b8658e2bd1315",
+      "size": 5199
     },
     {
       "path": "terms.html",
@@ -3006,6 +4150,15 @@
       "sha256": "988eb4a73df53d5cd9c58b986c6008843c21ead897b2e40b31433ad14b97f14c",
       "size": 15482,
       "slug": "terms"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "text-compare.html",
+      "role": "hosted-page",
+      "sha256": "be65c329d86f940fea4b3538805adf85a87a6a871b3d2864afb5c1e792872851",
+      "size": 52901,
+      "slug": "text-compare",
+      "tool_status": "PASSING"
     },
     {
       "csp_profile": "P2",
@@ -3017,12 +4170,39 @@
       "tool_status": "PASSING"
     },
     {
+      "csp_profile": "P2",
+      "path": "textreel-studio.html",
+      "role": "hosted-page",
+      "sha256": "02bbde90d00c267768832647cfa57903aac9719bcc4ecc31f884a6a9a29d1fa2",
+      "size": 700034,
+      "slug": "textreel-studio",
+      "tool_status": "PASSING"
+    },
+    {
       "csp_profile": "P0",
       "path": "thumbnail-maker.html",
       "role": "hosted-page",
       "sha256": "1e791226e61816c7b54e0606e3465ad765afc0ec790bd8116d1a79bf8e7f68b4",
       "size": 94107,
       "slug": "thumbnail-maker",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "time-card-calculator.html",
+      "role": "hosted-page",
+      "sha256": "35719c733a86a8e01917a64a7ba0536438e1e9bd779e9f3dad858b8a89b0ce61",
+      "size": 40066,
+      "slug": "time-card-calculator",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "time-zone-converter.html",
+      "role": "hosted-page",
+      "sha256": "93ce9bd8af3a450068fa59a44e05ce92910a1cfe5561a042604ee33bac7f0be4",
+      "size": 63960,
+      "slug": "time-zone-converter",
       "tool_status": "PASSING"
     },
     {
@@ -3107,12 +4287,39 @@
       "tool_status": "PASSING"
     },
     {
+      "csp_profile": "P0",
+      "path": "video-crop-resize.html",
+      "role": "hosted-page",
+      "sha256": "d881999ad692e2398d978946100e0bbb31033f8801835f232bf602f8de337c9a",
+      "size": 832832,
+      "slug": "video-crop-resize",
+      "tool_status": "PASSING"
+    },
+    {
       "csp_profile": "P2",
       "path": "video-to-gif.html",
       "role": "hosted-page",
       "sha256": "ac1d44af54e25f90f8ca871fee405a98400ee346ef8b2ef4b46a33bc7e415e7c",
       "size": 65798,
       "slug": "video-to-gif",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "voice-changer.html",
+      "role": "hosted-page",
+      "sha256": "5021dc64ffdb187feb2f126710f968958796263c2d72cd14e2c63f580c6658ec",
+      "size": 226354,
+      "slug": "voice-changer",
+      "tool_status": "PASSING"
+    },
+    {
+      "csp_profile": "P0",
+      "path": "voice-recorder.html",
+      "role": "hosted-page",
+      "sha256": "6936952411806de3675cac9c9571157e1b134ec9c6d279d91987c2fc17a7c6c0",
+      "size": 235836,
+      "slug": "voice-recorder",
       "tool_status": "PASSING"
     },
     {
@@ -3161,10 +4368,19 @@
       "tool_status": "PASSING"
     },
     {
+      "csp_profile": "P0",
+      "path": "word-unscrambler.html",
+      "role": "hosted-page",
+      "sha256": "11c5c8dae53dbb27f4a8c9c8cd59535f9b1bd7fb127902a5c4b91aad51308567",
+      "size": 544499,
+      "slug": "word-unscrambler",
+      "tool_status": "PASSING"
+    },
+    {
       "path": "writing-tools.html",
       "role": "hosted-page",
-      "sha256": "0f042bb93a5553cb574ddd457494d1473876f5853c17464b9451cb04168d6f60",
-      "size": 14438,
+      "sha256": "3879dbe9c0928b07d760fd949a8293325d9709980fce0028f23ed7ec3eefb9df",
+      "size": 19232,
       "slug": "writing-tools"
     },
     {
@@ -3206,6 +4422,6 @@
     }
   ],
   "note": "hosted-page sha256 is the hash of the hosted bytes; download sha256 is the hash of the sealed file as published, stamp_sha256_dist is its stamp from tools.json",
-  "release_id": "rel-20261231-2",
-  "tools": 138
+  "release_id": "rel-20270102-1",
+  "tools": 202
 }
