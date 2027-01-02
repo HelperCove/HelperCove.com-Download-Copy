@@ -2435,6 +2435,71 @@
       "csp_verified": true,
       "status": "PASSING",
       "built_at": "2027-01-02"
+    },
+    {
+      "slug": "ai-text-cleaner",
+      "name": "ai-text-cleaner",
+      "csp_profile": "P0",
+      "models": [],
+      "size_raw_bytes": 37388,
+      "size_gzip_bytes": 11982,
+      "model_bytes": 0,
+      "sha256_dist": "2d8cf2db5d391123f5da5c2600dd9062132d3bba384f017aa134cb4ae931b5b6",
+      "csp_verified": true,
+      "status": "BUILT-NOT-SIGNED",
+      "built_at": "2027-01-02"
+    },
+    {
+      "slug": "fancy-text-generator",
+      "name": "fancy-text-generator",
+      "csp_profile": "P0",
+      "models": [],
+      "size_raw_bytes": 37090,
+      "size_gzip_bytes": 11915,
+      "model_bytes": 0,
+      "sha256_dist": "61a3827c62e0a1ebf1631068334b88a01ef626bc6df00f606f787f19721f6553",
+      "csp_verified": true,
+      "status": "BUILT-NOT-SIGNED",
+      "built_at": "2027-01-02"
+    },
+    {
+      "slug": "quadratic-formula-calculator",
+      "name": "quadratic-formula-calculator",
+      "csp_profile": "P0",
+      "models": [],
+      "size_raw_bytes": 31541,
+      "size_gzip_bytes": 10302,
+      "model_bytes": 0,
+      "sha256_dist": "fcd36106725d4da8bf4fa0940611e51fb3c8b2484df51b46c255180bf8357feb",
+      "csp_verified": true,
+      "status": "BUILT-NOT-SIGNED",
+      "built_at": "2027-01-02"
+    },
+    {
+      "slug": "roofing-calculator",
+      "name": "roofing-calculator",
+      "csp_profile": "P0",
+      "models": [],
+      "size_raw_bytes": 36336,
+      "size_gzip_bytes": 11133,
+      "model_bytes": 0,
+      "sha256_dist": "2d969d7c86cf89d09b5eebc4763c88b33f0d0fce39d06304f79cde6153b21eb4",
+      "csp_verified": true,
+      "status": "BUILT-NOT-SIGNED",
+      "built_at": "2027-01-02"
+    },
+    {
+      "slug": "standard-deviation-calculator",
+      "name": "standard-deviation-calculator",
+      "csp_profile": "P0",
+      "models": [],
+      "size_raw_bytes": 27303,
+      "size_gzip_bytes": 9096,
+      "model_bytes": 0,
+      "sha256_dist": "0fbe208b5ea19fd548f20ac00ee78e223f2d994dc2173f4b56462c8d54acecb6",
+      "csp_verified": true,
+      "status": "BUILT-NOT-SIGNED",
+      "built_at": "2027-01-02"
     }
   ],
   "updated_at": "2027-01-02"
