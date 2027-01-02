@@ -1809,7 +1809,7 @@
       "model_bytes": 0,
       "sha256_dist": "d7347f79e972bc69f2fc2032fe9515d242536fe1bdbb94d14f83090509aadcdd",
       "csp_verified": true,
-      "status": "BUILT-NOT-SIGNED",
+      "status": "PASSING",
       "built_at": "2027-01-02"
     },
     {
@@ -1822,7 +1822,7 @@
       "model_bytes": 0,
       "sha256_dist": "6f43eb8cb6e91200c0a66f65d364453cd7fb4abb7608a8275dd52e6bb3ed64dd",
       "csp_verified": true,
-      "status": "BUILT-NOT-SIGNED",
+      "status": "PASSING",
       "built_at": "2027-01-02"
     },
     {
@@ -1835,7 +1835,7 @@
       "model_bytes": 0,
       "sha256_dist": "cb4a5bb726a5c0c07d95efef6694211db17b80ee4d9735d12064514a40e1bd55",
       "csp_verified": true,
-      "status": "BUILT-NOT-SIGNED",
+      "status": "PASSING",
       "built_at": "2027-01-02"
     },
     {
@@ -1848,7 +1848,7 @@
       "model_bytes": 0,
       "sha256_dist": "577c273f30042d27d2b65a415edb8a2c6416e4f5cbbd0c75447ab4227e012094",
       "csp_verified": true,
-      "status": "BUILT-NOT-SIGNED",
+      "status": "PASSING",
       "built_at": "2027-01-02"
     },
     {
@@ -1861,7 +1861,7 @@
       "model_bytes": 0,
       "sha256_dist": "53b3dfd0ddd77bacb74c601d09d962a557c586e4bdf68c224efa037dff70370b",
       "csp_verified": true,
-      "status": "BUILT-NOT-SIGNED",
+      "status": "PASSING",
       "built_at": "2027-01-02"
     },
     {
@@ -1874,7 +1874,7 @@
       "model_bytes": 0,
       "sha256_dist": "bf1d556e4ea3fd97b5b9e96333815100c4d50dfcd15297a8a8c2422b7ad27af4",
       "csp_verified": true,
-      "status": "BUILT-NOT-SIGNED",
+      "status": "PASSING",
       "built_at": "2027-01-02"
     },
     {
@@ -1887,7 +1887,7 @@
       "model_bytes": 0,
       "sha256_dist": "3f054203bd043db5af563bad99a4b96a9cf59e23c2fe0aeb1b57f99b0d929b1c",
       "csp_verified": true,
-      "status": "BUILT-NOT-SIGNED",
+      "status": "PASSING",
       "built_at": "2027-01-02"
     },
     {
@@ -1900,7 +1900,7 @@
       "model_bytes": 0,
       "sha256_dist": "40d6c492c30d9fefbc92b801af1e7472d0151c3993f17d01d7792e9160a3673d",
       "csp_verified": true,
-      "status": "BUILT-NOT-SIGNED",
+      "status": "PASSING",
       "built_at": "2027-01-02"
     },
     {
@@ -1913,7 +1913,7 @@
       "model_bytes": 0,
       "sha256_dist": "ef13f366542234b56c578eae58c904a29cebcd80d5568e595a03a48ae6fe7d5d",
       "csp_verified": true,
-      "status": "BUILT-NOT-SIGNED",
+      "status": "PASSING",
       "built_at": "2027-01-02"
     },
     {
@@ -1926,7 +1926,7 @@
       "model_bytes": 0,
       "sha256_dist": "8ca8650ffe3e2be09b47c2cfddbc673b9e69a22ca5ffb63e20de711ef4f80d14",
       "csp_verified": true,
-      "status": "BUILT-NOT-SIGNED",
+      "status": "PASSING",
       "built_at": "2027-01-02"
     },
     {
@@ -1939,7 +1939,7 @@
       "model_bytes": 0,
       "sha256_dist": "21050d45da88f7fc091a4b7c8f0af7a4b1abdb3376aa8bc2510d5f3b8ba3de9f",
       "csp_verified": true,
-      "status": "BUILT-NOT-SIGNED",
+      "status": "PASSING",
       "built_at": "2027-01-02"
     },
     {
@@ -1952,7 +1952,7 @@
       "model_bytes": 0,
       "sha256_dist": "26a30b674aeb00e3c49f113d167874e660a4a84e6c5d1a120b5802edc51f909f",
       "csp_verified": true,
-      "status": "BUILT-NOT-SIGNED",
+      "status": "PASSING",
       "built_at": "2027-01-02"
     },
     {
@@ -1965,7 +1965,7 @@
       "model_bytes": 0,
       "sha256_dist": "5c1596664c67e0a868e47c0a4980d579569c70733d862471b4f6a22189568e21",
       "csp_verified": true,
-      "status": "BUILT-NOT-SIGNED",
+      "status": "PASSING",
       "built_at": "2027-01-02"
     },
     {
@@ -1978,7 +1978,7 @@
       "model_bytes": 0,
       "sha256_dist": "e0d5b4cba63ad9bcb26ad672d41f9b285d5dd7f578c248e0a61e0981bea4d107",
       "csp_verified": true,
-      "status": "BUILT-NOT-SIGNED",
+      "status": "PASSING",
       "built_at": "2027-01-02"
     },
     {
@@ -1991,7 +1991,7 @@
       "model_bytes": 0,
       "sha256_dist": "8389a201f2583f6ca7946aa8aea96a5c44053507b16f54f069068ce4e8dec550",
       "csp_verified": true,
-      "status": "BUILT-NOT-SIGNED",
+      "status": "PASSING",
       "built_at": "2027-01-02"
     },
     {
@@ -2004,7 +2004,7 @@
       "model_bytes": 0,
       "sha256_dist": "e43b443d5f0665a9da1077605fb3447d513118cb18e261a48b86bb416c32dee0",
       "csp_verified": true,
-      "status": "BUILT-NOT-SIGNED",
+      "status": "PASSING",
       "built_at": "2027-01-02"
     },
     {
@@ -2017,7 +2017,7 @@
       "model_bytes": 0,
       "sha256_dist": "ff8e427875ac06e599e44c70f1ab6f5a5cb8a5f35f0236f8df6c55791aa51ee4",
       "csp_verified": true,
-      "status": "BUILT-NOT-SIGNED",
+      "status": "PASSING",
       "built_at": "2027-01-02"
     },
     {
@@ -2030,7 +2030,7 @@
       "model_bytes": 0,
       "sha256_dist": "21f111de71b14d431d9d1ac479842d00de52cc39737ae0f6ba0585efef69d37e",
       "csp_verified": true,
-      "status": "BUILT-NOT-SIGNED",
+      "status": "PASSING",
       "built_at": "2027-01-02"
     },
     {
@@ -2043,7 +2043,7 @@
       "model_bytes": 0,
       "sha256_dist": "ac7820b4f7d14d713d2eff7c3f7d9d9fedc283193ad481412c19c29c9eb7366c",
       "csp_verified": true,
-      "status": "BUILT-NOT-SIGNED",
+      "status": "PASSING",
       "built_at": "2027-01-02"
     },
     {
@@ -2056,7 +2056,7 @@
       "model_bytes": 0,
       "sha256_dist": "b8d6f98e11e9ff73bffa720072aec916bd58664fd4975dfe1c35968f853931f8",
       "csp_verified": true,
-      "status": "BUILT-NOT-SIGNED",
+      "status": "PASSING",
       "built_at": "2027-01-02"
     },
     {
@@ -2069,7 +2069,7 @@
       "model_bytes": 0,
       "sha256_dist": "87922a1c83301fb671f991a87798f33780fa18dcab4148aaff9c4c2729c7957b",
       "csp_verified": true,
-      "status": "BUILT-NOT-SIGNED",
+      "status": "PASSING",
       "built_at": "2027-01-02"
     },
     {
@@ -2082,7 +2082,7 @@
       "model_bytes": 0,
       "sha256_dist": "55ab64430c476d5c59a3bd6f39116bdef96b66e774b51724eec433f1b966cc68",
       "csp_verified": true,
-      "status": "BUILT-NOT-SIGNED",
+      "status": "PASSING",
       "built_at": "2027-01-02"
     },
     {
@@ -2090,12 +2090,12 @@
       "name": "voice-recorder",
       "csp_profile": "P0",
       "models": [],
-      "size_raw_bytes": 234451,
-      "size_gzip_bytes": 77801,
+      "size_raw_bytes": 234460,
+      "size_gzip_bytes": 77805,
       "model_bytes": 0,
-      "sha256_dist": "26addbe54b747e30b7b76e620a71a6bab237d09ccb6a47bcb8c086f4e1753f7a",
+      "sha256_dist": "401563860ca13f1111c36ae26bb520fdf7599a896b19e932bac0e063fcbd2b74",
       "csp_verified": true,
-      "status": "BUILT-NOT-SIGNED",
+      "status": "PASSING",
       "built_at": "2027-01-02"
     },
     {
@@ -2249,7 +2249,7 @@
       "size_raw_bytes": 45905,
       "size_gzip_bytes": 13717,
       "model_bytes": 0,
-      "sha256_dist": "288ebb8d70d3cf22e229f2bfd68904dd8a715a7d2f9ab3d3be497f774f398a51",
+      "sha256_dist": "1e840a387904fc202f2a275f1e35db44a49d44e84172c1cc9fbc9559c5628034",
       "csp_verified": true,
       "status": "PASSING",
       "built_at": "2027-01-02"
@@ -2260,9 +2260,9 @@
       "csp_profile": "P0",
       "models": [],
       "size_raw_bytes": 57078,
-      "size_gzip_bytes": 15949,
+      "size_gzip_bytes": 15954,
       "model_bytes": 0,
-      "sha256_dist": "2fe44d85aaa7a32b8fb4696d987ed2f1e9dbd68c81540996334592be93334442",
+      "sha256_dist": "c923581b294f51956ad68815d528e1bbd7e758a474b7ffc7e9ecc04d572f64a4",
       "csp_verified": true,
       "status": "PASSING",
       "built_at": "2027-01-02"
@@ -2532,10 +2532,10 @@
       "name": "gravel-mulch-calculator",
       "csp_profile": "P0",
       "models": [],
-      "size_raw_bytes": 60097,
-      "size_gzip_bytes": 16238,
+      "size_raw_bytes": 60104,
+      "size_gzip_bytes": 16246,
       "model_bytes": 0,
-      "sha256_dist": "774e7efc902ca0c36c01a0c2dc3f08fb8945165f58bd1e8697d65862fed2bac8",
+      "sha256_dist": "9496824e38faf3741f1da370b68c48b4b7a39ecfa0be066344cc1ca8c4e8ec95",
       "csp_verified": true,
       "status": "PASSING",
       "built_at": "2027-01-02"
@@ -2571,12 +2571,12 @@
       "name": "code-minifier",
       "csp_profile": "P0",
       "models": [],
-      "size_raw_bytes": 38204,
-      "size_gzip_bytes": 11949,
+      "size_raw_bytes": 38209,
+      "size_gzip_bytes": 11950,
       "model_bytes": 0,
-      "sha256_dist": "391c59a0fddc365421002e3bd808d4a551296da8862f9b06aefbfc1e887273ab",
+      "sha256_dist": "11ebec5726dc59e87eebe38d5378f12279f626b2a2c30f935cfa3779e73cc982",
       "csp_verified": true,
-      "status": "BUILT-NOT-SIGNED",
+      "status": "PASSING",
       "built_at": "2027-01-02"
     },
     {
@@ -2584,12 +2584,12 @@
       "name": "epub-to-pdf",
       "csp_profile": "P0",
       "models": [],
-      "size_raw_bytes": 612223,
-      "size_gzip_bytes": 238274,
+      "size_raw_bytes": 612226,
+      "size_gzip_bytes": 238272,
       "model_bytes": 0,
-      "sha256_dist": "2f1656369bb098b71ca6d36781ee8341af272bb6354d77953c1842e7a71f6fda",
+      "sha256_dist": "2abd1004d4cd672015d24648c847a73bac5977c92cd0169a9b6b34179a4980f7",
       "csp_verified": true,
-      "status": "BUILT-NOT-SIGNED",
+      "status": "PASSING",
       "built_at": "2027-01-02"
     },
     {
@@ -2597,12 +2597,12 @@
       "name": "subnet-calculator",
       "csp_profile": "P0",
       "models": [],
-      "size_raw_bytes": 35236,
-      "size_gzip_bytes": 10991,
+      "size_raw_bytes": 35245,
+      "size_gzip_bytes": 10993,
       "model_bytes": 0,
-      "sha256_dist": "155c14f77d2e02fc3589a8c29a44483a8d198cdfc8eb09a9f62ee6b0ce5c70ab",
+      "sha256_dist": "99b9600a6db85f018a03d9164417b85991bf3df89c246aae1d1560f49bfb0bf2",
       "csp_verified": true,
-      "status": "BUILT-NOT-SIGNED",
+      "status": "PASSING",
       "built_at": "2027-01-02"
     },
     {
@@ -2610,12 +2610,12 @@
       "name": "textreel-studio",
       "csp_profile": "P2",
       "models": [],
-      "size_raw_bytes": 698679,
-      "size_gzip_bytes": 189138,
+      "size_raw_bytes": 698686,
+      "size_gzip_bytes": 189147,
       "model_bytes": 0,
-      "sha256_dist": "c252e8e0a7288f8d3b1e2f69112010a6473f01df04ecabf658ded14958008885",
+      "sha256_dist": "3311a3943048b164ea33587e59c504130eff1600b3a32a3ee47ff236f8382494",
       "csp_verified": true,
-      "status": "BUILT-NOT-SIGNED",
+      "status": "PASSING",
       "built_at": "2027-01-02"
     },
     {
@@ -2623,12 +2623,12 @@
       "name": "word-unscrambler",
       "csp_profile": "P0",
       "models": [],
-      "size_raw_bytes": 543137,
-      "size_gzip_bytes": 170827,
+      "size_raw_bytes": 543145,
+      "size_gzip_bytes": 170833,
       "model_bytes": 0,
-      "sha256_dist": "d60eb0e04cccdce7ca361bb1c8c919a879da50ff8fe4e6c475129221000c0dc7",
+      "sha256_dist": "561a23ea5d5a65b961998d540f92cf37527cdc0b52993915f7dd037970d3e784",
       "csp_verified": true,
-      "status": "BUILT-NOT-SIGNED",
+      "status": "PASSING",
       "built_at": "2027-01-02"
     }
   ],
