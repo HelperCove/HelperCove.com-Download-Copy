@@ -2565,6 +2565,71 @@
       "csp_verified": true,
       "status": "PASSING",
       "built_at": "2027-01-02"
+    },
+    {
+      "slug": "code-minifier",
+      "name": "code-minifier",
+      "csp_profile": "P0",
+      "models": [],
+      "size_raw_bytes": 38204,
+      "size_gzip_bytes": 11949,
+      "model_bytes": 0,
+      "sha256_dist": "391c59a0fddc365421002e3bd808d4a551296da8862f9b06aefbfc1e887273ab",
+      "csp_verified": true,
+      "status": "BUILT-NOT-SIGNED",
+      "built_at": "2027-01-02"
+    },
+    {
+      "slug": "epub-to-pdf",
+      "name": "epub-to-pdf",
+      "csp_profile": "P0",
+      "models": [],
+      "size_raw_bytes": 612223,
+      "size_gzip_bytes": 238274,
+      "model_bytes": 0,
+      "sha256_dist": "2f1656369bb098b71ca6d36781ee8341af272bb6354d77953c1842e7a71f6fda",
+      "csp_verified": true,
+      "status": "BUILT-NOT-SIGNED",
+      "built_at": "2027-01-02"
+    },
+    {
+      "slug": "subnet-calculator",
+      "name": "subnet-calculator",
+      "csp_profile": "P0",
+      "models": [],
+      "size_raw_bytes": 35236,
+      "size_gzip_bytes": 10991,
+      "model_bytes": 0,
+      "sha256_dist": "155c14f77d2e02fc3589a8c29a44483a8d198cdfc8eb09a9f62ee6b0ce5c70ab",
+      "csp_verified": true,
+      "status": "BUILT-NOT-SIGNED",
+      "built_at": "2027-01-02"
+    },
+    {
+      "slug": "textreel-studio",
+      "name": "textreel-studio",
+      "csp_profile": "P2",
+      "models": [],
+      "size_raw_bytes": 698679,
+      "size_gzip_bytes": 189138,
+      "model_bytes": 0,
+      "sha256_dist": "c252e8e0a7288f8d3b1e2f69112010a6473f01df04ecabf658ded14958008885",
+      "csp_verified": true,
+      "status": "BUILT-NOT-SIGNED",
+      "built_at": "2027-01-02"
+    },
+    {
+      "slug": "word-unscrambler",
+      "name": "word-unscrambler",
+      "csp_profile": "P0",
+      "models": [],
+      "size_raw_bytes": 543137,
+      "size_gzip_bytes": 170827,
+      "model_bytes": 0,
+      "sha256_dist": "d60eb0e04cccdce7ca361bb1c8c919a879da50ff8fe4e6c475129221000c0dc7",
+      "csp_verified": true,
+      "status": "BUILT-NOT-SIGNED",
+      "built_at": "2027-01-02"
     }
   ],
   "updated_at": "2027-01-02"
