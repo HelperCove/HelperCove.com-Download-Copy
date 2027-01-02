@@ -16,7 +16,7 @@ Clean, stamped downloads of the free [HelperCove](https://helpercove.com) tools.
 | `LICENSE` | GNU AGPL-3.0 licence. |
 | `TRADEMARKS.md` | Policy for the HelperCove name and logo. |
 
-Security profiles: 118 pages are **P0** (no AI, no network), 18 are **P2** (no AI; WASM or workers allowed, still no network), and 2 are **P1** (small local AI model; each has a no-AI twin). 169 tools show `PASSING` status and 28 are `BUILT-NOT-SIGNED` (not yet signed).
+Security profiles: 118 pages are **P0** (no AI, no network), 18 are **P2** (no AI; WASM or workers allowed, still no network), and 2 are **P1** (small local AI model; each has a no-AI twin). 174 tools show `PASSING` status and 23 are `BUILT-NOT-SIGNED` (not yet signed).
 
 ## Verify a file
 
